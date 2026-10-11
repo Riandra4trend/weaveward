@@ -1,0 +1,3 @@
+import { services } from "@/content/services";
+import { site, absoluteUrl } from "@/content/site";
+export function GET() { return new Response(`# Weaveward\n\n> ${site.description}\n\n## Company\n- [About](${absoluteUrl("/about")}): Who we are and how we work.\n- [Work](${absoluteUrl("/work")}): Internal prototypes and project engineering notes; project maturity is stated on each case study.\n- [Contact](${absoluteUrl("/contact")}): Project enquiries.\n\n## Services\n${services.map(s => `- [${s.name}](${absoluteUrl(`/services/${s.slug}`)}): ${s.summary}`).join("\n")}\n\n## Insights\n- [Journal](${absoluteUrl("/blog")}): Existing guides on technology and business decisions.\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } }); }
