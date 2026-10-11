@@ -2,7 +2,7 @@
 
 Owner record updated 12 October 2026. The source inventory covers twelve folders under `C:\Users\riand\Project\AI`: eleven owned products or integrations and one upstream CVAT checkout. The website includes those eleven cases plus IT Skill Meter, a credited prior team project.
 
-The five existing private GitHub repositories keep their original URLs and local changes. Five additional repositories are now **PRIVATE**, with their reviewed initial revisions pushed to `main`. Weaveward is the sixth planned private repository and remains pending until its final publication is verified.
+The five existing private GitHub repositories keep their original URLs and local changes. All six additional repositories are now **PRIVATE**, with their reviewed source revisions pushed to `main` and remote commits verified against the local source.
 
 ## Local projects and repositories
 
@@ -19,7 +19,7 @@ The five existing private GitHub repositories keep their original URLs and local
 | RAG-Finance | [RAG Finance](../content/work/finance-tax-regulatory-research-assistant.md) | [Riandra4trend/RAG-Finance](https://github.com/Riandra4trend/RAG-Finance) | Existing PRIVATE repository — unchanged |
 | Retail CCTV AI | [Store & Workforce Vision](../content/work/retail-cctv-ai.md) | [Riandra4trend/retail-cctv-ai](https://github.com/Riandra4trend/retail-cctv-ai) | Existing PRIVATE repository — unchanged |
 | Spatial Digital Twin | [Spatial Digital Twin](../content/work/spatial-digital-twin.md) | [Riandra4trend/spatial-digital-twin](https://github.com/Riandra4trend/spatial-digital-twin) | New PRIVATE repository — main push verified |
-| Weaveward | [Weaveward company website](../content/work/weaveward-company-website.md) | [Riandra4trend/weaveward](https://github.com/Riandra4trend/weaveward) | New PRIVATE repository — publication verification pending |
+| Weaveward | [Weaveward company website](../content/work/weaveward-company-website.md) | [Riandra4trend/weaveward](https://github.com/Riandra4trend/weaveward) | New PRIVATE repository — main push verified |
 
 CVAT belongs to its upstream authors. The owned contribution is the detector adapter, tiling and deployment workflow in `cvat-ball-autolabel`; CVAT, pretrained models and their licences remain separately attributed.
 
@@ -47,7 +47,9 @@ The public website uses original interface illustrations labelled as illustratio
 
 Existing repository URLs, branches and working changes are preserved. The initial read-only inventory recorded local changes in Finly, RAG-Finance and Retail CCTV AI; they were not reset, committed or republished by the new-repository preparation. Ahead/behind data in that inventory came from existing tracking refs, without a fetch.
 
-The preparation report records clean source snapshots, initial commits and full staged secret scans with no unresolved findings for the five new application repositories outside Weaveward. The publication record confirms PRIVATE visibility and matching remote `main` revisions: Venue `9ab58ccb`, CVAT adapter `04c2af5e`, Claim Triage `a6b6a030`, Logistics `bc4c98ff` and Spatial Digital Twin `7aded45c`. These are source-publication checks, not application deployment checks. Weaveward's final QA and sixth private publication remain pending.
+The preparation report records clean source snapshots, initial commits and full staged secret scans with no unresolved findings for the five new application repositories outside Weaveward. The publication record confirms PRIVATE visibility and matching remote `main` revisions: Venue `9ab58ccb`, CVAT adapter `04c2af5e`, Claim Triage `a6b6a030`, Logistics `bc4c98ff` and Spatial Digital Twin `7aded45c`. Weaveward's 173-file source snapshot also passed the full secret scan, and its initial company-profile revision `5f610588` was pushed and verified in the sixth private repository. Subsequent publication-record changes are committed on the same `main` branch. These are source-publication checks, not application deployment checks.
+
+Weaveward passed its Cloudflare build, production browser checks at desktop and mobile widths, automated accessibility checks, content-link audit and lead-storage tests. The exact commands and deployment prerequisites are in [the README](../README.md).
 
 ## Evidence and limits
 
@@ -59,5 +61,6 @@ Local audit records are retained in the ignored `.artifacts` directory:
 - `project-content-group-a.json` and `project-content-group-b.json`: implementation evidence, maturity and asset exclusions.
 - `prepared-publications.json`: prepared source commits and scan evidence for the five new application repositories.
 - `published-projects.json`: verified private repository URLs, `main` branches and exact pushed revisions for those five repositories.
+- `weaveward-staged-scan.json` and `published-weaveward.json`: reviewed website source and verified private publication.
 
 These local reports, private source snapshots and credential-bearing material are not included in the public website bundle.
