@@ -1,7 +1,7 @@
 ---
 title: "Workflow Automation: Design Exceptions Before Shortcuts"
 slug: workflow-automation
-date: 2026-10-12
+date: 2024-06-26
 updated: 2026-10-12
 category: "Business Systems"
 tags: ["workflow-automation","approvals","business-processes"]

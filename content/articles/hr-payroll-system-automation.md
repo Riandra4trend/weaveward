@@ -1,7 +1,7 @@
 ---
 title: "HR and Payroll Automation: Keep Approvals and Audit Clear"
 slug: hr-payroll-system-automation
-date: 2026-10-12
+date: 2026-03-05
 updated: 2026-10-12
 category: "Business Systems"
 tags: ["HR workflow","payroll controls","approval history"]

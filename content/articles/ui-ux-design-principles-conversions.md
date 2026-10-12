@@ -1,7 +1,7 @@
 ---
 title: "UI and UX Principles for Clearer Enquiry Journeys"
 slug: ui-ux-design-principles-conversions
-date: 2026-10-12
+date: 2024-06-18
 updated: 2026-10-12
 category: "Web Development"
 tags: ["website UX","enquiry journey","accessible forms"]

@@ -1,7 +1,7 @@
 ---
 title: "Database Backup Plans: Prove You Can Restore the Data"
 slug: "database-backup-restore-plan"
-date: "2026-10-12"
+date: "2024-04-04"
 updated: "2026-10-12"
 category: "Security & Cloud"
 tags: ["database-backups","disaster-recovery","restore-testing"]

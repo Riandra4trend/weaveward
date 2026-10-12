@@ -1,7 +1,7 @@
 ---
 title: "Data Warehouses: A Practical Guide for Growing Teams"
 slug: data-warehouse-beginners-guide
-date: 2026-10-12
+date: 2026-03-17
 updated: 2026-10-12
 category: "Data & Dashboards"
 tags: ["data warehouse","analytics architecture","data modelling"]

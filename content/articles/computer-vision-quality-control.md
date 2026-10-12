@@ -1,7 +1,7 @@
 ---
 title: "Computer Vision Quality Control: Plan a Factory Pilot"
 slug: computer-vision-quality-control
-date: 2026-10-12
+date: 2026-06-24
 updated: 2026-10-12
 category: "Computer Vision"
 tags: ["quality inspection","vision pilot","manufacturing"]

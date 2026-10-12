@@ -1,7 +1,7 @@
 ---
 title: "B2B Service Page Content That Answers Buyer Questions"
 slug: b2b-service-page-content
-date: 2026-10-12
+date: 2026-02-05
 updated: 2026-10-12
 category: "Web Development"
 tags: ["b2b-websites","service-pages","content-strategy"]

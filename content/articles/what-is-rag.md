@@ -1,7 +1,7 @@
 ---
 title: "What Is RAG? Ground AI Answers in Business Documents"
 slug: "what-is-rag"
-date: "2026-10-12"
+date: "2025-07-10"
 updated: "2026-10-12"
 category: "AI"
 tags: ["rag","knowledge-assistants","document-retrieval"]

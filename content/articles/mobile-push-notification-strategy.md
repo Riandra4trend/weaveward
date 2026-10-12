@@ -1,7 +1,7 @@
 ---
 title: "Mobile Push Notifications: Design Useful Next Actions"
 slug: "mobile-push-notification-strategy"
-date: "2026-10-12"
+date: "2026-07-15"
 updated: "2026-10-12"
 category: "Mobile Apps"
 tags: ["push-notifications","mobile-apps","user-permissions"]

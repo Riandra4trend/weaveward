@@ -11,7 +11,6 @@ export const APP_MESSAGE = {
 		"An idea, a challenge, or a system that could work better. Tell us where you want to go. We’ll work out how to get there.",
 	CTA_BUTTON: "Discuss your project",
 	WORK_CARD_KICKER: "WEAVEWARD /",
-	WORK_CARD_LINK: "View project",
 	PROJECT_PREVIEW_ALT: "project preview",
 	MINUTES_READ: "min read",
 	SITE_TITLE_DEFAULT: "Weaveward: Software and AI for the way you work",

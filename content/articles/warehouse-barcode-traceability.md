@@ -1,7 +1,7 @@
 ---
 title: "Warehouse Barcode Traceability: Record Events Clearly"
 slug: "warehouse-barcode-traceability"
-date: "2026-10-12"
+date: "2024-09-10"
 updated: "2026-10-12"
 category: "Industry Guides"
 tags: ["barcode-scanning","warehouse-operations","traceability"]

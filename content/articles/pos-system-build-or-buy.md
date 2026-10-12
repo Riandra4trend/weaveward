@@ -1,7 +1,7 @@
 ---
 title: "POS System Build or Buy: Compare Operational Fit"
 slug: pos-system-build-or-buy
-date: 2026-10-12
+date: 2026-08-26
 updated: 2026-10-12
 category: "Business Systems"
 tags: ["POS software","build vs buy","store operations"]

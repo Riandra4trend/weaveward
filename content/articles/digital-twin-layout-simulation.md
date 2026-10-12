@@ -1,7 +1,7 @@
 ---
 title: "Digital Twin Layout Simulation: Test Assumptions First"
 slug: digital-twin-layout-simulation
-date: 2026-10-12
+date: 2025-09-17
 updated: 2026-10-12
 category: "Industry Guides"
 tags: ["digital twins", "layout simulation", "operational modeling"]

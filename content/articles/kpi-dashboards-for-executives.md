@@ -1,7 +1,7 @@
 ---
 title: "Executive KPI Dashboards: Design for Decisions"
 slug: kpi-dashboards-for-executives
-date: 2026-10-12
+date: 2024-10-10
 updated: 2026-10-12
 category: "Data & Dashboards"
 tags: ["executive dashboard","KPI definitions","decision ownership"]

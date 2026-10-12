@@ -1,7 +1,7 @@
 ---
 title: "Role-Based Access Control for Business Applications"
 slug: role-based-access-control-business-apps
-date: 2026-10-12
+date: 2024-10-30
 updated: 2026-10-12
 category: "Security & Cloud"
 tags: ["access control", "business security", "permissions"]

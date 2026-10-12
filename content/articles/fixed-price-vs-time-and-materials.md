@@ -1,7 +1,7 @@
 ---
 title: "Fixed Price vs Time and Materials: Match Contract to Risk"
 slug: fixed-price-vs-time-and-materials
-date: 2026-10-12
+date: 2024-10-22
 updated: 2026-10-12
 category: "Cost & Process"
 tags: ["software contracts","scope management","project budgeting"]

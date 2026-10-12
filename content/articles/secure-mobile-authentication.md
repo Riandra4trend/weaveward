@@ -1,7 +1,7 @@
 ---
 title: "Secure Mobile Authentication: Keep Access Revocable"
 slug: "secure-mobile-authentication"
-date: "2026-10-12"
+date: "2024-09-24"
 updated: "2026-10-12"
 category: "Mobile Apps"
 tags: ["mobile-security","authentication","session-management"]

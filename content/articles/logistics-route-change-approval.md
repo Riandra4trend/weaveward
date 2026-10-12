@@ -1,7 +1,7 @@
 ---
 title: "Logistics Route Changes: Design an Approval Workflow"
 slug: logistics-route-change-approval
-date: 2026-10-12
+date: 2024-03-27
 updated: 2026-10-12
 category: "Industry Guides"
 tags: ["logistics workflow", "route planning", "dispatch approvals"]

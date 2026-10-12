@@ -1,7 +1,7 @@
 ---
 title: "API Integration Guide for Business System Buyers"
 slug: api-integration-guide
-date: 2026-10-12
+date: 2024-05-08
 updated: 2026-10-12
 category: "Business Systems"
 tags: ["API integration","data contracts","system ownership"]

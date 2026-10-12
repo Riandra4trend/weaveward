@@ -1,7 +1,7 @@
 ---
 title: "Sales Dashboard Guide: Separate Revenue and Pipeline"
 slug: sales-dashboard-guide
-date: 2026-10-12
+date: 2026-09-24
 updated: 2026-10-12
 category: "Data & Dashboards"
 tags: ["sales metrics","pipeline","revenue definitions"]

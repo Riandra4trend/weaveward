@@ -1,7 +1,7 @@
 ---
 title: "Manufacturing Dashboards: Explain Output and Downtime"
 slug: "manufacturing-production-dashboard"
-date: "2026-10-12"
+date: "2026-06-04"
 updated: "2026-10-12"
 category: "Industry Guides"
 tags: ["manufacturing","production-dashboards","operational-metrics"]

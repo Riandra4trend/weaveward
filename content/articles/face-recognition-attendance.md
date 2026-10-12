@@ -1,7 +1,7 @@
 ---
 title: "Face Recognition Attendance: Evaluate Safer Alternatives"
 slug: face-recognition-attendance
-date: 2026-10-12
+date: 2026-03-25
 updated: 2026-10-12
 category: "Computer Vision"
 tags: ["attendance systems","biometrics","privacy design"]

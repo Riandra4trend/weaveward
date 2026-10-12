@@ -1,7 +1,7 @@
 ---
 title: "Data-Driven Decisions: Turn Metrics into Business Actions"
 slug: data-driven-decision-making
-date: 2026-10-12
+date: 2025-01-28
 updated: 2026-10-12
 category: "Data & Dashboards"
 tags: ["decision process","business metrics","data interpretation"]

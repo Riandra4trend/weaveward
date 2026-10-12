@@ -1,7 +1,7 @@
 ---
 title: "What Is Computer Vision? A Business Planning Guide"
 slug: "what-is-computer-vision"
-date: "2026-10-12"
+date: "2025-08-07"
 updated: "2026-10-12"
 category: "Computer Vision"
 tags: ["computer-vision","camera-analytics","ai-pilots"]

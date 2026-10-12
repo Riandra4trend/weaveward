@@ -1,7 +1,7 @@
 ---
 title: "Software Discovery Workshop: Turn Questions into Scope"
 slug: software-discovery-workshop
-date: 2026-10-12
+date: 2024-05-28
 updated: 2026-10-12
 category: "Cost & Process"
 tags: ["software discovery", "requirements", "workshop planning"]

@@ -1,7 +1,7 @@
 ---
 title: "Retail CCTV Analytics: Start with an Operational Question"
 slug: retail-cctv-analytics
-date: 2026-10-12
+date: 2026-02-17
 updated: 2026-10-12
 category: "Computer Vision"
 tags: ["retail analytics","camera events","pilot design"]

@@ -1,7 +1,7 @@
 ---
 title: "AI Insurance Claims: Design a Reviewable Workflow"
 slug: ai-insurance-claims-processing
-date: 2026-10-12
+date: 2026-08-18
 updated: 2026-10-12
 category: "Industry Guides"
 tags: ["insurance workflow","document AI","claims review"]

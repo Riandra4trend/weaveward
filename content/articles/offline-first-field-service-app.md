@@ -1,7 +1,7 @@
 ---
 title: "Offline Field Service Apps: Plan Sync and Conflicts"
 slug: "offline-first-field-service-app"
-date: "2026-10-12"
+date: "2026-09-16"
 updated: "2026-10-12"
 category: "Mobile Apps"
 tags: ["offline-first","field-service","data-synchronisation"]

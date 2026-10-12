@@ -1,7 +1,7 @@
 ---
 title: "Booking Software Features That Prevent Scheduling Errors"
 slug: booking-reservation-system-features
-date: 2026-10-12
+date: 2025-08-19
 updated: 2026-10-12
 category: "Business Systems"
 tags: ["booking software","availability","reservation workflow"]

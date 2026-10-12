@@ -17,6 +17,7 @@
 			"open-next.config.ts",
 			"vitest.config.mts",
 			"!src/content/generated.json",
+			"!!**/.next",
 			"!!**/.open-next"
 		]
 	},

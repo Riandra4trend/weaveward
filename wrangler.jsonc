@@ -32,6 +32,22 @@
   "vars": {
     "LOG_LEVEL": "info"
   },
+  // Branch builds run `wrangler preview`, which never inherits the bindings above.
+  // Previews get their own D1 so a branch cannot read or write production leads
+  // or CMS records. No service binding: a self reference would call production.
+  "previews": {
+    "vars": {
+      "LOG_LEVEL": "debug"
+    },
+    "d1_databases": [
+      {
+        "binding": "LEADS_DB",
+        "database_name": "weaveward-leads-preview",
+        "database_id": "c09ed54a-9c44-49bb-9c34-cdfa8c748ef3",
+        "migrations_dir": "migrations"
+      }
+    ]
+  },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,

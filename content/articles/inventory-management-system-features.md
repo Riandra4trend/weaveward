@@ -1,7 +1,7 @@
 ---
 title: "Inventory System Features for Reliable Stock Decisions"
 slug: inventory-management-system-features
-date: 2026-10-12
+date: 2025-08-27
 updated: 2026-10-12
 category: "Business Systems"
 tags: ["inventory system","stock movements","reservations"]

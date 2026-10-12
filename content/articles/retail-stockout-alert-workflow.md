@@ -1,7 +1,7 @@
 ---
 title: "Retail Stockout Alerts: Connect Signals to Store Actions"
 slug: retail-stockout-alert-workflow
-date: 2026-10-12
+date: 2026-04-15
 updated: 2026-10-12
 category: "Industry Guides"
 tags: ["retail operations", "stockout alerts", "inventory workflow"]

@@ -775,7 +775,7 @@
       "data": {
         "title": "Acceptance Criteria for Business Software: Useful Examples",
         "slug": "acceptance-criteria-business-software",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-09-03T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -796,7 +796,7 @@
       "data": {
         "title": "Agile vs Waterfall: Choosing a Delivery Model",
         "slug": "agile-vs-waterfall",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-07-16T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -817,7 +817,7 @@
       "data": {
         "title": "AI Agent Tool Permissions: Limit Actions and Approvals",
         "slug": "ai-agent-tool-permissions",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-10-28T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
@@ -838,7 +838,7 @@
       "data": {
         "title": "AI Agents Explained: Actions, Tools and Human Review",
         "slug": "ai-agents-explained",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-04-03T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
@@ -880,7 +880,7 @@
       "data": {
         "title": "AI Insurance Claims: Design a Reviewable Workflow",
         "slug": "ai-insurance-claims-processing",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-08-18T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Industry Guides",
         "tags": [
@@ -922,7 +922,7 @@
       "data": {
         "title": "API Integration Guide for Business System Buyers",
         "slug": "api-integration-guide",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-05-08T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [
@@ -943,7 +943,7 @@
       "data": {
         "title": "API Webhook Reliability: Handle Retries Without Duplicates",
         "slug": "api-webhook-reliability",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-04-23T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [
@@ -964,7 +964,7 @@
       "data": {
         "title": "Article Schema for Company Blogs: Keep Metadata Honest",
         "slug": "article-schema-company-blog",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-01-08T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
@@ -985,7 +985,7 @@
       "data": {
         "title": "B2B Service Page Content That Answers Buyer Questions",
         "slug": "b2b-service-page-content",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-02-05T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
@@ -1006,7 +1006,7 @@
       "data": {
         "title": "Booking Software Features That Prevent Scheduling Errors",
         "slug": "booking-reservation-system-features",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-08-19T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [
@@ -1048,7 +1048,7 @@
       "data": {
         "title": "Camera Analytics Pilot: Measure Real Operational Quality",
         "slug": "camera-analytics-pilot-plan",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-06-16T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Computer Vision",
         "tags": [
@@ -1090,7 +1090,7 @@
       "data": {
         "title": "Clinic Appointment Software: Design the Booking Workflow",
         "slug": "clinic-appointment-workflow-software",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-07-30T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Industry Guides",
         "tags": [
@@ -1153,7 +1153,7 @@
       "data": {
         "title": "Next.js on Cloudflare Workers: A Deployment Checklist",
         "slug": "cloudflare-workers-nextjs-deployment",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-04-16T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Security & Cloud",
         "tags": [
@@ -1174,7 +1174,7 @@
       "data": {
         "title": "Computer Vision Quality Control: Plan a Factory Pilot",
         "slug": "computer-vision-quality-control",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-06-24T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Computer Vision",
         "tags": [
@@ -1195,7 +1195,7 @@
       "data": {
         "title": "Core Web Vitals Explained for Company Website Owners",
         "slug": "core-web-vitals-explained",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-03-19T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
@@ -1258,7 +1258,7 @@
       "data": {
         "title": "Dashboard Metric Definitions: Agree Before You Chart",
         "slug": "dashboard-metric-definitions",
-        "date": "2026-10-12",
+        "date": "2026-05-27",
         "updated": "2026-10-12",
         "category": "Data & Dashboards",
         "tags": [
@@ -1274,14 +1274,14 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward data & dashboards editorial illustration"
       },
-      "content": "\r\nA dashboard metric definition turns a familiar label into an agreed calculation. Revenue, active customers and on-time delivery can mean different things to different departments. If those differences remain implicit, a polished chart may create disagreement instead of clarity.\r\n\r\nFor a hypothetical distributor, sales may count an accepted order while finance counts an issued invoice. Both views can be useful, but calling them the same metric hides the difference. A metric dictionary makes the intended decision and underlying calculation visible.\r\n\r\n## Start with a decision\r\n\r\nAsk what someone will do when the value changes. A purchasing manager may need to investigate stock risk, while an executive may need a monthly trend. Their required detail, freshness and comparison period differ.\r\n\r\nWrite the metric's purpose in a sentence before selecting its visual form. If the team cannot explain an action or question the metric supports, consider whether it belongs on the first dashboard at all.\r\n\r\n## Record the calculation contract\r\n\r\nGive each metric a stable name, plain-language definition, formula, unit and owner. Specify the included records and important exclusions. Define whether a cancelled order, partial delivery or later refund changes the original period.\r\n\r\n| Definition field | Example question |\r\n| --- | --- |\r\n| Grain | Is each row an order, item or shipment? |\r\n| Time boundary | Which timezone and business calendar apply? |\r\n| Exclusions | How are test records and cancellations handled? |\r\n| Denominator | Which eligible events are counted? |\r\n| Owner | Who approves a changed definition? |\r\n\r\nKeep example records with expected results so reviewers can check the definition without reading a large query.\r\n\r\n## Understand the model beneath the chart\r\n\r\n[Microsoft's star schema guidance](https://learn.microsoft.com/power-bi/guidance/star-schema) explains modelling concepts relevant to Power BI. Our recommendation is to inspect the actual relationship between transactions and dimensions before adding totals; duplicated joins can create a convincing but incorrect result.\r\n\r\nFor instance, joining an order to several delivery events may multiply its value. Decide whether the metric requires order-level aggregation, delivery-level aggregation or a separate bridge. Document the choice in terms the business owner can validate.\r\n\r\n## Specify freshness and incomplete data\r\n\r\nShow when the data was last updated and what period is complete. A day's sales at midday should not be compared with a completed prior day without explaining the difference. Late-arriving records may require a restatement policy.\r\n\r\nUse a visible warning when a source feed is delayed or missing. Reporting zero activity for an unavailable source creates a false operational signal. Keep freshness status separate from the metric's business result.\r\n\r\n## Make the definition accessible\r\n\r\nReaders should be able to find the formula and context near the chart. Avoid relying on colour alone for performance status. The [W3C accessibility overview](https://www.w3.org/WAI/standards-guidelines/wcag/) is a reference for reviewing how people perceive and operate the dashboard; the metric's wording still needs editorial judgment.\r\n\r\n## Govern changes deliberately\n\nVersion a definition when it materially changes. Record the reason, effective date and whether history was recalculated. Do not quietly change the denominator and present the new line as directly comparable with previous reports.\n\nWork through a deliberately small example before release. In a hypothetical ledger, eight of ten delivered orders arrived on time, while two additional overdue orders remain open. A delivered-order measure gives eight out of ten; an eligible-order measure might include the open orders and give eight out of twelve. Neither should appear under an ambiguous shared label. Agree the decision each measure supports and preserve the sample as an acceptance check.\n\r\nRead the [data quality guide](/blog/data-quality-dashboards) and [executive KPI guide](/blog/kpi-dashboards-for-executives). Our [data and dashboard team](/services/data-analytics-dashboards) can help turn competing spreadsheet definitions into a reviewable reporting model.\r\n"
+      "content": "\nA dashboard metric definition turns a familiar label into an agreed calculation. Revenue, active customers and on-time delivery can mean different things to different departments. If those differences remain implicit, a polished chart may create disagreement instead of clarity.\n\nFor a hypothetical distributor, sales may count an accepted order while finance counts an issued invoice. Both views can be useful, but calling them the same metric hides the difference. A metric dictionary makes the intended decision and underlying calculation visible.\n\n## Start with a decision\n\nAsk what someone will do when the value changes. A purchasing manager may need to investigate stock risk, while an executive may need a monthly trend. Their required detail, freshness and comparison period differ.\n\nWrite the metric's purpose in a sentence before selecting its visual form. If the team cannot explain an action or question the metric supports, consider whether it belongs on the first dashboard at all.\n\n## Record the calculation contract\n\nGive each metric a stable name, plain-language definition, formula, unit and owner. Specify the included records and important exclusions. Define whether a cancelled order, partial delivery or later refund changes the original period.\n\n| Definition field | Example question |\n| --- | --- |\n| Grain | Is each row an order, item or shipment? |\n| Time boundary | Which timezone and business calendar apply? |\n| Exclusions | How are test records and cancellations handled? |\n| Denominator | Which eligible events are counted? |\n| Owner | Who approves a changed definition? |\n\nKeep example records with expected results so reviewers can check the definition without reading a large query.\n\n## Understand the model beneath the chart\n\n[Microsoft's star schema guidance](https://learn.microsoft.com/power-bi/guidance/star-schema) explains modelling concepts relevant to Power BI. Our recommendation is to inspect the actual relationship between transactions and dimensions before adding totals; duplicated joins can create a convincing but incorrect result.\n\nFor instance, joining an order to several delivery events may multiply its value. Decide whether the metric requires order-level aggregation, delivery-level aggregation or a separate bridge. Document the choice in terms the business owner can validate.\n\n## Specify freshness and incomplete data\n\nShow when the data was last updated and what period is complete. A day's sales at midday should not be compared with a completed prior day without explaining the difference. Late-arriving records may require a restatement policy.\n\nUse a visible warning when a source feed is delayed or missing. Reporting zero activity for an unavailable source creates a false operational signal. Keep freshness status separate from the metric's business result.\n\n## Make the definition accessible\n\nReaders should be able to find the formula and context near the chart. Avoid relying on colour alone for performance status. The [W3C accessibility overview](https://www.w3.org/WAI/standards-guidelines/wcag/) is a reference for reviewing how people perceive and operate the dashboard; the metric's wording still needs editorial judgment.\n\n## Govern changes deliberately\n\nVersion a definition when it materially changes. Record the reason, effective date and whether history was recalculated. Do not quietly change the denominator and present the new line as directly comparable with previous reports.\n\nWork through a deliberately small example before release. In a hypothetical ledger, eight of ten delivered orders arrived on time, while two additional overdue orders remain open. A delivered-order measure gives eight out of ten; an eligible-order measure might include the open orders and give eight out of twelve. Neither should appear under an ambiguous shared label. Agree the decision each measure supports and preserve the sample as an acceptance check.\n\nRead the [data quality guide](/blog/data-quality-dashboards) and [executive KPI guide](/blog/kpi-dashboards-for-executives). Our [data and dashboard team](/services/data-analytics-dashboards) can help turn competing spreadsheet definitions into a reviewable reporting model.\n"
     },
     {
       "filename": "data-driven-decision-making.md",
       "data": {
         "title": "Data-Driven Decisions: Turn Metrics into Business Actions",
         "slug": "data-driven-decision-making",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-01-28T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Data & Dashboards",
         "tags": [
@@ -1323,7 +1323,7 @@
       "data": {
         "title": "Data Quality Dashboards: Know When a Number Is Usable",
         "slug": "data-quality-dashboards",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-05-19T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Data & Dashboards",
         "tags": [
@@ -1344,7 +1344,7 @@
       "data": {
         "title": "Data Warehouses: A Practical Guide for Growing Teams",
         "slug": "data-warehouse-beginners-guide",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-03-17T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Data & Dashboards",
         "tags": [
@@ -1365,7 +1365,7 @@
       "data": {
         "title": "Database Backup Plans: Prove You Can Restore the Data",
         "slug": "database-backup-restore-plan",
-        "date": "2026-10-12",
+        "date": "2024-04-04",
         "updated": "2026-10-12",
         "category": "Security & Cloud",
         "tags": [
@@ -1381,14 +1381,14 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward security & cloud editorial illustration"
       },
-      "content": "\r\nA database backup plan should answer a practical question: can the business recover the records it needs within an acceptable time? A scheduled copy is only one part of that answer. Restoration also depends on credentials, application versions, storage access and the consistency of related files.\r\n\r\nFor a hypothetical booking service, restoring a database without its uploaded documents or current deployment configuration may leave an incomplete system. Plan recovery around the working service, while keeping the backup process understandable enough for another authorised operator to run.\r\n\r\n## Define the recovery objective\r\n\r\nAsk process owners how much missing data and downtime they can tolerate. These are different questions. A service may require recent records but accept a longer recovery window, or it may need to resume quickly with a limited read-only function.\r\n\r\nUse the [NIST contingency planning guide](https://csrc.nist.gov/pubs/sp/800/34/r1/final) as a reference for organising recovery planning. Our recommendation is to record the chosen objectives, responsible people and dependencies in a short service recovery sheet rather than leaving them as assumptions in a hosting contract.\r\n\r\n## Choose an appropriate backup method\r\n\r\nDatabase engines offer different backup and recovery mechanisms. [PostgreSQL's backup documentation](https://www.postgresql.org/docs/current/backup.html) describes its available approaches. Select the method supported by your actual engine and hosting arrangement; do not treat a copied live database file as universally safe.\r\n\r\nInclude the records outside the main database: private media, configuration needed to rebuild the service and any external identifiers required for reconciliation. Keep secrets protected separately, with a documented way for authorised operators to recover access.\r\n\r\n## Protect copies as private data\r\n\r\nBackups often contain the same personal or confidential information as production. Restrict access, encrypt where appropriate and define retention. A backup stored in a publicly served folder can undo the application's access controls.\r\n\r\nDecide how deletion requests and retention changes affect older copies. The organisation needs a reviewed policy that accounts for its actual obligations, not an assumption that a production deletion removes every historical version immediately.\r\n\r\n## Run a restore exercise\r\n\r\nRestore into an isolated environment with outbound emails, payments and operational integrations disabled. Avoid reconnecting a recovered snapshot to live services before reviewing its state. A restored job queue could otherwise replay actions already completed in production.\r\n\r\nCheck both database integrity and application behaviour. Sign in with an authorised test account, open representative records and inspect relationships, files and timestamps. Compare a small set of known totals or references rather than relying only on a successful restore command.\r\n\r\n## Measure the whole recovery\r\n\r\nRecord the time needed to obtain credentials, provision infrastructure, restore records and verify the application. The database import may take minutes while locating a forgotten account owner takes hours. That difference matters to the business's recovery objective.\r\n\r\nDocument failures and update the runbook. Repeat the exercise after material schema, hosting or storage changes. Assign someone to check that scheduled backups continue to run and that their destination still has capacity.\r\n\r\n## Make the decision reviewable\r\n\r\nA useful evidence sheet names the restored snapshot, application version, checks performed and unresolved limitations. Keep synthetic test data separate from customer records and record who can authorise a production recovery.\r\n\r\nRead the [website security checklist](/blog/website-security-checklist) and [software maintenance guide](/blog/software-maintenance-service-levels). Our [business systems team](/services/business-systems) can help connect backup choices to an actual recovery workflow.\r\n"
+      "content": "\nA database backup plan should answer a practical question: can the business recover the records it needs within an acceptable time? A scheduled copy is only one part of that answer. Restoration also depends on credentials, application versions, storage access and the consistency of related files.\n\nFor a hypothetical booking service, restoring a database without its uploaded documents or current deployment configuration may leave an incomplete system. Plan recovery around the working service, while keeping the backup process understandable enough for another authorised operator to run.\n\n## Define the recovery objective\n\nAsk process owners how much missing data and downtime they can tolerate. These are different questions. A service may require recent records but accept a longer recovery window, or it may need to resume quickly with a limited read-only function.\n\nUse the [NIST contingency planning guide](https://csrc.nist.gov/pubs/sp/800/34/r1/final) as a reference for organising recovery planning. Our recommendation is to record the chosen objectives, responsible people and dependencies in a short service recovery sheet rather than leaving them as assumptions in a hosting contract.\n\n## Choose an appropriate backup method\n\nDatabase engines offer different backup and recovery mechanisms. [PostgreSQL's backup documentation](https://www.postgresql.org/docs/current/backup.html) describes its available approaches. Select the method supported by your actual engine and hosting arrangement; do not treat a copied live database file as universally safe.\n\nInclude the records outside the main database: private media, configuration needed to rebuild the service and any external identifiers required for reconciliation. Keep secrets protected separately, with a documented way for authorised operators to recover access.\n\n## Protect copies as private data\n\nBackups often contain the same personal or confidential information as production. Restrict access, encrypt where appropriate and define retention. A backup stored in a publicly served folder can undo the application's access controls.\n\nDecide how deletion requests and retention changes affect older copies. The organisation needs a reviewed policy that accounts for its actual obligations, not an assumption that a production deletion removes every historical version immediately.\n\n## Run a restore exercise\n\nRestore into an isolated environment with outbound emails, payments and operational integrations disabled. Avoid reconnecting a recovered snapshot to live services before reviewing its state. A restored job queue could otherwise replay actions already completed in production.\n\nCheck both database integrity and application behaviour. Sign in with an authorised test account, open representative records and inspect relationships, files and timestamps. Compare a small set of known totals or references rather than relying only on a successful restore command.\n\n## Measure the whole recovery\n\nRecord the time needed to obtain credentials, provision infrastructure, restore records and verify the application. The database import may take minutes while locating a forgotten account owner takes hours. That difference matters to the business's recovery objective.\n\nDocument failures and update the runbook. Repeat the exercise after material schema, hosting or storage changes. Assign someone to check that scheduled backups continue to run and that their destination still has capacity.\n\n## Make the decision reviewable\n\nA useful evidence sheet names the restored snapshot, application version, checks performed and unresolved limitations. Keep synthetic test data separate from customer records and record who can authorise a production recovery.\n\nRead the [website security checklist](/blog/website-security-checklist) and [software maintenance guide](/blog/software-maintenance-service-levels). Our [business systems team](/services/business-systems) can help connect backup choices to an actual recovery workflow.\n"
     },
     {
       "filename": "digital-transformation-roi.md",
       "data": {
         "title": "Digital Transformation ROI: Build a Defensible Business Case",
         "slug": "digital-transformation-roi",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-12-18T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Digital Transformation",
         "tags": [
@@ -1409,7 +1409,7 @@
       "data": {
         "title": "Digital Transformation in 2025: Lessons for 2026 Planning",
         "slug": "digital-transformation-trends-2025",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-10-07T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Digital Transformation",
         "tags": [
@@ -1430,7 +1430,7 @@
       "data": {
         "title": "Digital Twin Layout Simulation: Test Assumptions First",
         "slug": "digital-twin-layout-simulation",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-09-17T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Industry Guides",
         "tags": [
@@ -1472,7 +1472,7 @@
       "data": {
         "title": "Document AI Human Review: Turn Extraction into Evidence",
         "slug": "document-ai-human-review",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-12-04T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
@@ -1493,7 +1493,7 @@
       "data": {
         "title": "Edge AI for Computer Vision: Where Processing Should Run",
         "slug": "edge-ai-computer-vision",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-08-06T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Computer Vision",
         "tags": [
@@ -1535,7 +1535,7 @@
       "data": {
         "title": "Evaluate AI Accuracy Before Deployment: A Buyer Checklist",
         "slug": "evaluate-ai-accuracy-before-deployment",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-10-02T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
@@ -1556,7 +1556,7 @@
       "data": {
         "title": "Face Recognition Attendance: Evaluate Safer Alternatives",
         "slug": "face-recognition-attendance",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-03-25T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Computer Vision",
         "tags": [
@@ -1577,7 +1577,7 @@
       "data": {
         "title": "Fixed Price vs Time and Materials: Match Contract to Risk",
         "slug": "fixed-price-vs-time-and-materials",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-10-22T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -1619,7 +1619,7 @@
       "data": {
         "title": "Generative AI Use Cases with Clear Business Boundaries",
         "slug": "generative-ai-use-cases-business",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-03-07T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
@@ -1703,7 +1703,7 @@
       "data": {
         "title": "How to Choose a Software House with Evidence",
         "slug": "how-to-choose-a-software-house",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-02-13T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -1724,7 +1724,7 @@
       "data": {
         "title": "HR and Payroll Automation: Keep Approvals and Audit Clear",
         "slug": "hr-payroll-system-automation",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-03-05T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [
@@ -1745,7 +1745,7 @@
       "data": {
         "title": "Insurance Claim Review Workbench: Keep Evidence Visible",
         "slug": "insurance-claim-review-workbench",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-07-22T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Industry Guides",
         "tags": [
@@ -1787,7 +1787,7 @@
       "data": {
         "title": "Inventory System Features for Reliable Stock Decisions",
         "slug": "inventory-management-system-features",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-08-27T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [
@@ -1808,7 +1808,7 @@
       "data": {
         "title": "Executive KPI Dashboards: Design for Decisions",
         "slug": "kpi-dashboards-for-executives",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-10-10T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Data & Dashboards",
         "tags": [
@@ -1850,7 +1850,7 @@
       "data": {
         "title": "Logistics Route Changes: Design an Approval Workflow",
         "slug": "logistics-route-change-approval",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-03-27T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Industry Guides",
         "tags": [
@@ -1871,7 +1871,7 @@
       "data": {
         "title": "Manufacturing Dashboards: Explain Output and Downtime",
         "slug": "manufacturing-production-dashboard",
-        "date": "2026-10-12",
+        "date": "2026-06-04",
         "updated": "2026-10-12",
         "category": "Industry Guides",
         "tags": [
@@ -1887,7 +1887,7 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward industry guides editorial illustration"
       },
-      "content": "\r\nA manufacturing production dashboard should explain what is happening on the line and where an operator or supervisor can act. Output totals alone rarely show whether a delay comes from material shortages, planned changeovers, equipment faults or missing data. Begin with the decisions made during a shift, then define the events required to support them.\r\n\r\nFor a hypothetical assembly line, a slower hour might be expected during a product changeover. Treating every reduction as a machine problem can send the team toward the wrong response. Context belongs beside the chart.\r\n\r\n## Agree the production event model\r\n\r\nDefine the difference between started, completed, accepted and rejected units. Record rework separately where it changes the interpretation. Specify which system or station supplies each event and how duplicates are detected.\r\n\r\nThe [MTConnect data item model](https://model.mtconnect.org/Version2.2/DeviceInformationModel/DataItems/DataItemTypes/) is a reference for structured machine observations. A business dashboard still needs a reviewed mapping from those observations to its production process; an equipment signal does not automatically explain an operational cause.\r\n\r\n## Define shifts and comparison periods\r\n\r\nUse the plant's actual timezone, shift calendar and planned breaks. Decide how events that span a shift boundary are assigned. Keep the original event timestamp available for reconciliation.\r\n\r\nCompare like-for-like conditions where possible. Product mix, staffing and planned maintenance can change expected output. Avoid presenting a target for one product as a universal measure of another line's performance without the necessary context.\r\n\r\n## Make downtime reasons usable\r\n\r\nSeparate observed equipment state from a confirmed reason. An unavailable machine may require an operator to classify the event after inspection. Provide a short, agreed reason list and a path for unknown cases.\r\n\r\n| View | Useful operational question |\r\n| --- | --- |\r\n| Current line state | Is the signal current and trustworthy? |\r\n| Output against plan | Which product and shift are included? |\r\n| Downtime review | Which events need a reason or correction? |\r\n| Quality result | Which units were inspected and accepted? |\r\n\r\nKeep manual corrections traceable without turning the interface into an overwhelming event log.\r\n\r\n## Check the reporting model\r\n\r\nMachine events, production orders and quality checks may have different grains. [Microsoft's star schema guidance](https://learn.microsoft.com/power-bi/guidance/star-schema) offers a modelling reference. Our recommendation is to validate small sample orders through every join before trusting aggregated totals.\r\n\r\nFor example, one unit may have several inspection attempts. Counting inspection rows as finished units inflates output. Define whether the report uses the first attempt, final disposition or a separate inspection metric.\r\n\r\n## Show missing coverage honestly\r\n\r\nDisplay the last event time and the status of each source. A disconnected adapter should appear as missing information rather than as a perfectly idle machine. Give supervisors a fallback process for confirming current conditions.\r\n\r\n## Pilot with the people who use it\n\nReview a normal shift, a changeover, a fault and a late correction with operators and supervisors. Ask whether the dashboard leads to a supported action and whether its totals reconcile with trusted records. Keep any productivity example hypothetical until measured in the actual plant.\n\nUse a short event walkthrough during that review. A hypothetical operator can select one production order, follow its start and completion records, and explain a planned changeover between batches. The reviewer then checks whether the chart attributes that period consistently with the agreed shift calendar. If a reason is corrected later, verify that both the updated summary and the original evidence remain understandable. This reveals problems that a large daily total can conceal.\n\r\nRead the [metric definition guide](/blog/dashboard-metric-definitions) and [computer vision quality control guide](/blog/computer-vision-quality-control), or explore [data and dashboards](/services/data-analytics-dashboards) to scope a production view with clear evidence.\r\n"
+      "content": "\nA manufacturing production dashboard should explain what is happening on the line and where an operator or supervisor can act. Output totals alone rarely show whether a delay comes from material shortages, planned changeovers, equipment faults or missing data. Begin with the decisions made during a shift, then define the events required to support them.\n\nFor a hypothetical assembly line, a slower hour might be expected during a product changeover. Treating every reduction as a machine problem can send the team toward the wrong response. Context belongs beside the chart.\n\n## Agree the production event model\n\nDefine the difference between started, completed, accepted and rejected units. Record rework separately where it changes the interpretation. Specify which system or station supplies each event and how duplicates are detected.\n\nThe [MTConnect data item model](https://model.mtconnect.org/Version2.2/DeviceInformationModel/DataItems/DataItemTypes/) is a reference for structured machine observations. A business dashboard still needs a reviewed mapping from those observations to its production process; an equipment signal does not automatically explain an operational cause.\n\n## Define shifts and comparison periods\n\nUse the plant's actual timezone, shift calendar and planned breaks. Decide how events that span a shift boundary are assigned. Keep the original event timestamp available for reconciliation.\n\nCompare like-for-like conditions where possible. Product mix, staffing and planned maintenance can change expected output. Avoid presenting a target for one product as a universal measure of another line's performance without the necessary context.\n\n## Make downtime reasons usable\n\nSeparate observed equipment state from a confirmed reason. An unavailable machine may require an operator to classify the event after inspection. Provide a short, agreed reason list and a path for unknown cases.\n\n| View | Useful operational question |\n| --- | --- |\n| Current line state | Is the signal current and trustworthy? |\n| Output against plan | Which product and shift are included? |\n| Downtime review | Which events need a reason or correction? |\n| Quality result | Which units were inspected and accepted? |\n\nKeep manual corrections traceable without turning the interface into an overwhelming event log.\n\n## Check the reporting model\n\nMachine events, production orders and quality checks may have different grains. [Microsoft's star schema guidance](https://learn.microsoft.com/power-bi/guidance/star-schema) offers a modelling reference. Our recommendation is to validate small sample orders through every join before trusting aggregated totals.\n\nFor example, one unit may have several inspection attempts. Counting inspection rows as finished units inflates output. Define whether the report uses the first attempt, final disposition or a separate inspection metric.\n\n## Show missing coverage honestly\n\nDisplay the last event time and the status of each source. A disconnected adapter should appear as missing information rather than as a perfectly idle machine. Give supervisors a fallback process for confirming current conditions.\n\n## Pilot with the people who use it\n\nReview a normal shift, a changeover, a fault and a late correction with operators and supervisors. Ask whether the dashboard leads to a supported action and whether its totals reconcile with trusted records. Keep any productivity example hypothetical until measured in the actual plant.\n\nUse a short event walkthrough during that review. A hypothetical operator can select one production order, follow its start and completion records, and explain a planned changeover between batches. The reviewer then checks whether the chart attributes that period consistently with the agreed shift calendar. If a reason is corrected later, verify that both the updated summary and the original evidence remain understandable. This reveals problems that a large daily total can conceal.\n\nRead the [metric definition guide](/blog/dashboard-metric-definitions) and [computer vision quality control guide](/blog/computer-vision-quality-control), or explore [data and dashboards](/services/data-analytics-dashboards) to scope a production view with clear evidence.\n"
     },
     {
       "filename": "microservices-vs-monolith.md",
@@ -1936,7 +1936,7 @@
       "data": {
         "title": "Mobile App Maintenance: Plan Releases Beyond Launch",
         "slug": "mobile-app-maintenance",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-01-16T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Mobile Apps",
         "tags": [
@@ -1978,7 +1978,7 @@
       "data": {
         "title": "Mobile Push Notifications: Design Useful Next Actions",
         "slug": "mobile-push-notification-strategy",
-        "date": "2026-10-12",
+        "date": "2026-07-15",
         "updated": "2026-10-12",
         "category": "Mobile Apps",
         "tags": [
@@ -1994,14 +1994,14 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward mobile apps editorial illustration"
       },
-      "content": "\r\nA mobile push notification should help someone take a useful next action. It is not a reliable substitute for the application's authoritative task list, and it should not expose private details on a lock screen. Begin with the user decision that an alert supports, then decide whether push is the right channel.\r\n\r\nFor a hypothetical field service app, a changed assignment may justify a prompt alert. A routine nightly summary may fit better inside the app. Treating both as equally urgent can train staff to ignore the channel when an important change arrives.\r\n\r\n## Define a notification catalogue\r\n\r\nList event types, intended recipients, urgency and destination. Include what should happen if the notification is late, repeated or never displayed. Assign an owner for each message so obsolete events do not remain in the system indefinitely.\r\n\r\nUse the [Firebase Cloud Messaging documentation](https://firebase.google.com/docs/cloud-messaging) to understand the selected provider's delivery model. Our recommendation is to distinguish provider acceptance from device receipt and from a user's actual completion of the task. Those are different measurements.\r\n\r\n## Ask for permission in context\r\n\r\nExplain the useful reason for enabling notifications before requesting platform permission. An assignment app can connect the request to receiving schedule changes; a generic request on first launch gives the user little basis for deciding.\r\n\r\nFollow the target platform's current permission requirements. [Android's notification permission documentation](https://developer.android.com/develop/ui/compose/notifications/notification-permission) is one reference. Test the denied state and keep essential information available inside the app instead of repeatedly pressuring the user.\r\n\r\n## Keep messages appropriately private\r\n\r\nUse concise lock-screen wording. A notification can say that a task needs review without including a customer's address, health detail or confidential claim amount. Fetch the actual record through the app after authentication and permission checks.\r\n\r\nHandle deep links as untrusted inputs. Validate the destination and the signed-in user's access to the requested record. If access has changed since the notification was created, show a clear explanation rather than opening stale private information.\r\n\r\n## Control repetition and expiry\r\n\r\nChoose how related events combine. Several edits to one assignment may need a single updated alert, while unrelated urgent incidents may need separate attention. Keep a stable event reference for duplicate protection.\r\n\r\nSet an appropriate usefulness window. A notification for yesterday's cancelled appointment should not appear as a fresh instruction when a device reconnects. The app should check the current record state before presenting an action from an older message.\r\n\r\n## Support user preferences\r\n\r\nSeparate genuinely required operational communication from optional announcements. Where the product allows it, provide topic preferences, quiet periods and channel choices. Explain any organisational requirement through the actual workplace policy rather than disguising it as a technical limitation.\r\n\r\n## Evaluate the complete action\n\nTest foreground, background and signed-out states, plus device changes and expired links. Measure whether people find and complete the intended task, not only how many pushes the service sends. Review opt-outs and support complaints as evidence of relevance problems.\n\nFor an urgent assignment, define escalation against the task's actual acknowledgement state. A hypothetical dispatcher might review unacknowledged changes after an agreed interval and contact the technician through an approved alternative channel. The interval is a business rule, not proof that push delivery failed. Stop the escalation when the task is acknowledged through any authorised interface, so a completed action does not continue generating reminders on another device.\n\r\nA useful notification strategy creates fewer surprises and a clearer path into the app. Read the [offline field service guide](/blog/offline-first-field-service-app) and [mobile maintenance guide](/blog/mobile-app-maintenance). Our [mobile app team](/services/mobile-apps) can help connect message types to a practical user workflow.\r\n"
+      "content": "\nA mobile push notification should help someone take a useful next action. It is not a reliable substitute for the application's authoritative task list, and it should not expose private details on a lock screen. Begin with the user decision that an alert supports, then decide whether push is the right channel.\n\nFor a hypothetical field service app, a changed assignment may justify a prompt alert. A routine nightly summary may fit better inside the app. Treating both as equally urgent can train staff to ignore the channel when an important change arrives.\n\n## Define a notification catalogue\n\nList event types, intended recipients, urgency and destination. Include what should happen if the notification is late, repeated or never displayed. Assign an owner for each message so obsolete events do not remain in the system indefinitely.\n\nUse the [Firebase Cloud Messaging documentation](https://firebase.google.com/docs/cloud-messaging) to understand the selected provider's delivery model. Our recommendation is to distinguish provider acceptance from device receipt and from a user's actual completion of the task. Those are different measurements.\n\n## Ask for permission in context\n\nExplain the useful reason for enabling notifications before requesting platform permission. An assignment app can connect the request to receiving schedule changes; a generic request on first launch gives the user little basis for deciding.\n\nFollow the target platform's current permission requirements. [Android's notification permission documentation](https://developer.android.com/develop/ui/compose/notifications/notification-permission) is one reference. Test the denied state and keep essential information available inside the app instead of repeatedly pressuring the user.\n\n## Keep messages appropriately private\n\nUse concise lock-screen wording. A notification can say that a task needs review without including a customer's address, health detail or confidential claim amount. Fetch the actual record through the app after authentication and permission checks.\n\nHandle deep links as untrusted inputs. Validate the destination and the signed-in user's access to the requested record. If access has changed since the notification was created, show a clear explanation rather than opening stale private information.\n\n## Control repetition and expiry\n\nChoose how related events combine. Several edits to one assignment may need a single updated alert, while unrelated urgent incidents may need separate attention. Keep a stable event reference for duplicate protection.\n\nSet an appropriate usefulness window. A notification for yesterday's cancelled appointment should not appear as a fresh instruction when a device reconnects. The app should check the current record state before presenting an action from an older message.\n\n## Support user preferences\n\nSeparate genuinely required operational communication from optional announcements. Where the product allows it, provide topic preferences, quiet periods and channel choices. Explain any organisational requirement through the actual workplace policy rather than disguising it as a technical limitation.\n\n## Evaluate the complete action\n\nTest foreground, background and signed-out states, plus device changes and expired links. Measure whether people find and complete the intended task, not only how many pushes the service sends. Review opt-outs and support complaints as evidence of relevance problems.\n\nFor an urgent assignment, define escalation against the task's actual acknowledgement state. A hypothetical dispatcher might review unacknowledged changes after an agreed interval and contact the technician through an approved alternative channel. The interval is a business rule, not proof that push delivery failed. Stop the escalation when the task is acknowledged through any authorised interface, so a completed action does not continue generating reminders on another device.\n\nA useful notification strategy creates fewer surprises and a clearer path into the app. Read the [offline field service guide](/blog/offline-first-field-service-app) and [mobile maintenance guide](/blog/mobile-app-maintenance). Our [mobile app team](/services/mobile-apps) can help connect message types to a practical user workflow.\n"
     },
     {
       "filename": "multi-warehouse-inventory-sync.md",
       "data": {
         "title": "Multi-Warehouse Inventory Sync Without Double Counting",
         "slug": "multi-warehouse-inventory-sync",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-08-20T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [
@@ -2022,7 +2022,7 @@
       "data": {
         "title": "A 90-Day MVP Plan: Set Scope Before Promising a Date",
         "slug": "mvp-guide-launch-in-90-days",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-04-24T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -2064,7 +2064,7 @@
       "data": {
         "title": "Next.js for Business Websites: Buyer Trade-offs",
         "slug": "nextjs-for-business-websites",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-05-07T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
@@ -2127,7 +2127,7 @@
       "data": {
         "title": "Offline Field Service Apps: Plan Sync and Conflicts",
         "slug": "offline-first-field-service-app",
-        "date": "2026-10-12",
+        "date": "2026-09-16",
         "updated": "2026-10-12",
         "category": "Mobile Apps",
         "tags": [
@@ -2143,7 +2143,7 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward mobile apps editorial illustration"
       },
-      "content": "\r\nAn offline field service app lets staff complete useful work when connectivity is unreliable. That requires a design for local information, queued changes and later reconciliation. A screen that keeps showing cached data is helpful, but it does not establish that a completed inspection or uploaded photograph has reached the business system.\r\n\r\nFor a hypothetical maintenance team, an engineer may record a site visit in a basement without signal. The app should preserve the work, explain its upload state and reconcile it safely when connectivity returns. Supervisors need to distinguish a locally completed task from a server-confirmed record.\r\n\r\n## Choose the offline scope\r\n\r\nList actions that should work without a network: opening assigned tasks, entering measurements, taking notes and capturing approved attachments. Identify actions that still need a live check, such as reserving scarce inventory or changing another person's assignment.\r\n\r\nThe [Android offline-first architecture guide](https://developer.android.com/topic/architecture/data-layer/offline-first) describes a local data source and synchronisation approach. Our recommendation is to define offline permissions and available records before designing the sync queue, rather than downloading every business record to every device.\r\n\r\n## Give changes stable identities\r\n\r\nEach queued operation needs a durable identifier. If a request times out after reaching the server, the app should be able to retry without creating a duplicate inspection. Store the operation's state across app restarts.\r\n\r\nKeep device capture time separate from server receipt time. A photograph taken yesterday may upload today. Both timestamps can be useful, but silently replacing one with the other makes later audit and scheduling decisions harder to interpret.\r\n\r\n## Make synchronisation visible\r\n\r\nUse clear states such as saved on device, waiting to sync, syncing and confirmed. Provide a task-level explanation when an attachment fails even though the text record succeeded. Avoid a single green badge that hides incomplete evidence.\r\n\r\nUsers should be able to review pending work before signing out or switching devices. Explain what remains local and what the system has confirmed. Do not discard queued changes merely because a session expires; protect them and provide an appropriate re-authentication path.\r\n\r\n## Define conflict rules\r\n\r\nTwo people may edit the same task while disconnected. Decide which fields can merge, which need version checks and which require a supervisor. Automatically choosing the latest timestamp can lose valid work or reward an incorrect device clock.\r\n\r\nDatabase concurrency also needs explicit handling. [PostgreSQL's isolation documentation](https://www.postgresql.org/docs/current/transaction-iso.html) is a reference for server-side transactions. The product decision remains yours: what should happen when a technician uploads work for a task that was reassigned or cancelled?\r\n\r\n## Protect local records\r\n\r\nTreat cached customer details and attachments as private data. Minimise the downloaded scope, use the platform's supported protected storage and define a device-loss response. Decide how long confirmed records remain on the device and what an authorised account change should remove.\r\n\r\n## Test disrupted journeys\n\nRun a visit without signal, restart the app mid-task and reconnect through an unstable network. Test large attachments, duplicate retries, revoked access and conflicting edits. Check the supervisor's view as well as the engineer's screen.\n\nInclude storage pressure in the rehearsal. In a hypothetical visit, the device may save a checklist but lack room for a second photograph. The app should explain which evidence is missing and preserve the completed fields. Agree whether the technician can finish with a recorded exception or must collect the photograph later. A storage failure should not silently turn an incomplete evidence package into a confirmed inspection.\n\r\nRead the [mobile maintenance guide](/blog/mobile-app-maintenance) and [secure mobile authentication guide](/blog/secure-mobile-authentication), or explore [mobile app services](/services/mobile-apps) to scope an offline workflow with clear recovery rules.\r\n"
+      "content": "\nAn offline field service app lets staff complete useful work when connectivity is unreliable. That requires a design for local information, queued changes and later reconciliation. A screen that keeps showing cached data is helpful, but it does not establish that a completed inspection or uploaded photograph has reached the business system.\n\nFor a hypothetical maintenance team, an engineer may record a site visit in a basement without signal. The app should preserve the work, explain its upload state and reconcile it safely when connectivity returns. Supervisors need to distinguish a locally completed task from a server-confirmed record.\n\n## Choose the offline scope\n\nList actions that should work without a network: opening assigned tasks, entering measurements, taking notes and capturing approved attachments. Identify actions that still need a live check, such as reserving scarce inventory or changing another person's assignment.\n\nThe [Android offline-first architecture guide](https://developer.android.com/topic/architecture/data-layer/offline-first) describes a local data source and synchronisation approach. Our recommendation is to define offline permissions and available records before designing the sync queue, rather than downloading every business record to every device.\n\n## Give changes stable identities\n\nEach queued operation needs a durable identifier. If a request times out after reaching the server, the app should be able to retry without creating a duplicate inspection. Store the operation's state across app restarts.\n\nKeep device capture time separate from server receipt time. A photograph taken yesterday may upload today. Both timestamps can be useful, but silently replacing one with the other makes later audit and scheduling decisions harder to interpret.\n\n## Make synchronisation visible\n\nUse clear states such as saved on device, waiting to sync, syncing and confirmed. Provide a task-level explanation when an attachment fails even though the text record succeeded. Avoid a single green badge that hides incomplete evidence.\n\nUsers should be able to review pending work before signing out or switching devices. Explain what remains local and what the system has confirmed. Do not discard queued changes merely because a session expires; protect them and provide an appropriate re-authentication path.\n\n## Define conflict rules\n\nTwo people may edit the same task while disconnected. Decide which fields can merge, which need version checks and which require a supervisor. Automatically choosing the latest timestamp can lose valid work or reward an incorrect device clock.\n\nDatabase concurrency also needs explicit handling. [PostgreSQL's isolation documentation](https://www.postgresql.org/docs/current/transaction-iso.html) is a reference for server-side transactions. The product decision remains yours: what should happen when a technician uploads work for a task that was reassigned or cancelled?\n\n## Protect local records\n\nTreat cached customer details and attachments as private data. Minimise the downloaded scope, use the platform's supported protected storage and define a device-loss response. Decide how long confirmed records remain on the device and what an authorised account change should remove.\n\n## Test disrupted journeys\n\nRun a visit without signal, restart the app mid-task and reconnect through an unstable network. Test large attachments, duplicate retries, revoked access and conflicting edits. Check the supervisor's view as well as the engineer's screen.\n\nInclude storage pressure in the rehearsal. In a hypothetical visit, the device may save a checklist but lack room for a second photograph. The app should explain which evidence is missing and preserve the completed fields. Agree whether the technician can finish with a recorded exception or must collect the photograph later. A storage failure should not silently turn an incomplete evidence package into a confirmed inspection.\n\nRead the [mobile maintenance guide](/blog/mobile-app-maintenance) and [secure mobile authentication guide](/blog/secure-mobile-authentication), or explore [mobile app services](/services/mobile-apps) to scope an offline workflow with clear recovery rules.\n"
     },
     {
       "filename": "open-source-llm-vs-commercial-api.md",
@@ -2213,7 +2213,7 @@
       "data": {
         "title": "POS System Build or Buy: Compare Operational Fit",
         "slug": "pos-system-build-or-buy",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-08-26T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [
@@ -2255,7 +2255,7 @@
       "data": {
         "title": "PPE Detection: Design Alerts for Human Safety Review",
         "slug": "ppe-detection-safety-monitoring",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-12-11T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Computer Vision",
         "tags": [
@@ -2276,7 +2276,7 @@
       "data": {
         "title": "Sales Forecasting: Evaluate Predictions Before Using Them",
         "slug": "predictive-analytics-sales-forecasting",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-07-24T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Data & Dashboards",
         "tags": [
@@ -2318,7 +2318,7 @@
       "data": {
         "title": "Prompt Engineering for Teams: Make Instructions Testable",
         "slug": "prompt-engineering-for-teams",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-05-15T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
@@ -2339,7 +2339,7 @@
       "data": {
         "title": "RAG Evaluation: Test the Questions Your Business Asks",
         "slug": "rag-evaluation-business-questions",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-11-06T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
@@ -2360,7 +2360,7 @@
       "data": {
         "title": "Real-Time Dashboards: Define Freshness Before Architecture",
         "slug": "real-time-dashboards",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-06-17T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Data & Dashboards",
         "tags": [
@@ -2423,7 +2423,7 @@
       "data": {
         "title": "Restaurant Kitchen Workflows: Keep Orders in Context",
         "slug": "restaurant-kitchen-order-workflow",
-        "date": "2026-10-12",
+        "date": "2025-10-09",
         "updated": "2026-10-12",
         "category": "Industry Guides",
         "tags": [
@@ -2439,14 +2439,14 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward industry guides editorial illustration"
       },
-      "content": "\r\nA restaurant kitchen order workflow connects what a customer requested with what staff prepare and serve. It needs to preserve modifiers, timing and changes without confusing preparation status with payment status. A fast ticket display is useful only if the right station receives the right information and can recover when an order changes.\r\n\r\nFor a hypothetical cafe, a drink and a cooked meal may go to different stations but belong to one customer order. Marking the drink ready should not imply the meal is finished, and cancelling an item should remain visible to the station already preparing it.\r\n\r\n## Define order and item states\r\n\r\nSeparate an order's overall state from the state of each item. Use terms staff can apply consistently, such as received, preparing, ready and fulfilled. Decide which role can make each transition.\r\n\r\nThe [Square Orders API overview](https://developer.squareup.com/docs/orders-api/what-it-does) provides a reference for an order model that includes line items and fulfilment information. Your kitchen workflow still needs an operational mapping that matches the restaurant's own service process rather than simply copying an API's labels.\r\n\r\n## Route tickets with the necessary context\r\n\r\nSend each station the items it prepares, their modifiers and the relevant timing. Keep a visible link to the full order when coordination matters. Avoid hiding a dietary instruction in a general note that never reaches the preparation screen.\r\n\r\nDo not imply the software can determine food safety from a ticket. The restaurant needs its actual procedures and responsible staff. The interface should preserve instructions and make exceptions visible without replacing professional or operational judgment.\r\n\r\n## Handle changes after preparation begins\r\n\r\nAn added item, cancellation or changed modifier can arrive after a station has started work. Show the change distinctly and require acknowledgement where the process needs it. Preserve the previous version so staff can understand what changed.\r\n\r\nDecide how a manager resolves an uncertain cancellation. A customer's payment reversal does not automatically prove the kitchen stopped preparing the item. Keep financial and operational events separate, with a reviewed relationship between them.\r\n\r\n## Protect the shared record\r\n\r\nTwo terminals may update the same order. Use server-side version checks or the database's supported atomic controls so one update does not silently erase another. [PostgreSQL's isolation documentation](https://www.postgresql.org/docs/current/transaction-iso.html) is one reference for understanding concurrent writes.\r\n\r\nAssign stable identifiers to order events and recognise duplicate retries. If connectivity drops after an update, staff should be able to confirm the current state rather than repeatedly creating the same ticket.\r\n\r\n## Design for the working environment\r\n\r\nUse legible text, clear contrast and controls appropriate to the actual display and station. Show elapsed time with its meaning explained: time since ordering and time since preparation started answer different questions.\r\n\r\nProvide a fallback for printer, display or network failure. Staff should know which record remains authoritative and how manually completed work will be reconciled. Avoid automatically replaying old tickets as fresh preparation requests when a device reconnects.\r\n\r\n## Pilot through a service period\r\n\r\nTest a multi-station order, a changed modifier, partial fulfilment, duplicate submission and device interruption. Review the workflow with kitchen and front-of-house staff. Measure unresolved tickets and recovery effort before claiming an improvement in service speed.\r\n\r\nRead the [POS build-or-buy guide](/blog/pos-system-build-or-buy) and [workflow automation guide](/blog/workflow-automation), or explore [business systems](/services/business-systems) to plan an order journey staff can explain and trust.\r\n"
+      "content": "\nA restaurant kitchen order workflow connects what a customer requested with what staff prepare and serve. It needs to preserve modifiers, timing and changes without confusing preparation status with payment status. A fast ticket display is useful only if the right station receives the right information and can recover when an order changes.\n\nFor a hypothetical cafe, a drink and a cooked meal may go to different stations but belong to one customer order. Marking the drink ready should not imply the meal is finished, and cancelling an item should remain visible to the station already preparing it.\n\n## Define order and item states\n\nSeparate an order's overall state from the state of each item. Use terms staff can apply consistently, such as received, preparing, ready and fulfilled. Decide which role can make each transition.\n\nThe [Square Orders API overview](https://developer.squareup.com/docs/orders-api/what-it-does) provides a reference for an order model that includes line items and fulfilment information. Your kitchen workflow still needs an operational mapping that matches the restaurant's own service process rather than simply copying an API's labels.\n\n## Route tickets with the necessary context\n\nSend each station the items it prepares, their modifiers and the relevant timing. Keep a visible link to the full order when coordination matters. Avoid hiding a dietary instruction in a general note that never reaches the preparation screen.\n\nDo not imply the software can determine food safety from a ticket. The restaurant needs its actual procedures and responsible staff. The interface should preserve instructions and make exceptions visible without replacing professional or operational judgment.\n\n## Handle changes after preparation begins\n\nAn added item, cancellation or changed modifier can arrive after a station has started work. Show the change distinctly and require acknowledgement where the process needs it. Preserve the previous version so staff can understand what changed.\n\nDecide how a manager resolves an uncertain cancellation. A customer's payment reversal does not automatically prove the kitchen stopped preparing the item. Keep financial and operational events separate, with a reviewed relationship between them.\n\n## Protect the shared record\n\nTwo terminals may update the same order. Use server-side version checks or the database's supported atomic controls so one update does not silently erase another. [PostgreSQL's isolation documentation](https://www.postgresql.org/docs/current/transaction-iso.html) is one reference for understanding concurrent writes.\n\nAssign stable identifiers to order events and recognise duplicate retries. If connectivity drops after an update, staff should be able to confirm the current state rather than repeatedly creating the same ticket.\n\n## Design for the working environment\n\nUse legible text, clear contrast and controls appropriate to the actual display and station. Show elapsed time with its meaning explained: time since ordering and time since preparation started answer different questions.\n\nProvide a fallback for printer, display or network failure. Staff should know which record remains authoritative and how manually completed work will be reconciled. Avoid automatically replaying old tickets as fresh preparation requests when a device reconnects.\n\n## Pilot through a service period\n\nTest a multi-station order, a changed modifier, partial fulfilment, duplicate submission and device interruption. Review the workflow with kitchen and front-of-house staff. Measure unresolved tickets and recovery effort before claiming an improvement in service speed.\n\nRead the [POS build-or-buy guide](/blog/pos-system-build-or-buy) and [workflow automation guide](/blog/workflow-automation), or explore [business systems](/services/business-systems) to plan an order journey staff can explain and trust.\n"
     },
     {
       "filename": "retail-cctv-analytics.md",
       "data": {
         "title": "Retail CCTV Analytics: Start with an Operational Question",
         "slug": "retail-cctv-analytics",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-02-17T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Computer Vision",
         "tags": [
@@ -2467,7 +2467,7 @@
       "data": {
         "title": "Retail Stockout Alerts: Connect Signals to Store Actions",
         "slug": "retail-stockout-alert-workflow",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-04-15T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Industry Guides",
         "tags": [
@@ -2488,7 +2488,7 @@
       "data": {
         "title": "Role-Based Access Control for Business Applications",
         "slug": "role-based-access-control-business-apps",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-10-30T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Security & Cloud",
         "tags": [
@@ -2509,7 +2509,7 @@
       "data": {
         "title": "Sales Dashboard Guide: Separate Revenue and Pipeline",
         "slug": "sales-dashboard-guide",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-09-24T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Data & Dashboards",
         "tags": [
@@ -2530,7 +2530,7 @@
       "data": {
         "title": "Search Console Launch Checklist for Company Websites",
         "slug": "search-console-launch-checklist",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-07-02T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
@@ -2551,7 +2551,7 @@
       "data": {
         "title": "Secure Contact Forms: Save Enquiries with Clear Consent",
         "slug": "secure-contact-form-lead-capture",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-05-27T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Security & Cloud",
         "tags": [
@@ -2572,7 +2572,7 @@
       "data": {
         "title": "Secure Mobile Authentication: Keep Access Revocable",
         "slug": "secure-mobile-authentication",
-        "date": "2026-10-12",
+        "date": "2024-09-24",
         "updated": "2026-10-12",
         "category": "Mobile Apps",
         "tags": [
@@ -2588,7 +2588,7 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward mobile apps editorial illustration"
       },
-      "content": "\r\nMobile authentication establishes who is using an application. The product still needs authorization rules for what that person can access, and a way to end access when employment, device ownership or account status changes. A polished sign-in screen is only the visible part of this system.\r\n\r\nFor a hypothetical inspection app, a technician may need assigned-site records but not company payroll or another team's customer list. Those restrictions belong at the server, including when the app opens a record from a notification or attempts to sync older offline work.\r\n\r\n## Use a supported identity flow\r\n\r\nChoose an identity provider or authentication approach suited to the organisation and platforms. Native applications cannot keep a shared embedded secret confidential merely because their package is compiled.\r\n\r\n[RFC 8252](https://www.rfc-editor.org/rfc/rfc8252) describes OAuth considerations for native apps. When using that approach, follow the supported browser-based flow and provider guidance instead of collecting identity-provider passwords inside a custom app screen. Keep the implementation version and configuration documented for maintenance.\r\n\r\n## Protect credentials on the device\r\n\r\nUse the platform's supported protected storage for tokens or other sensitive session material. Minimise what is retained and avoid placing credentials in logs, crash reports or ordinary preference files.\r\n\r\nThe [OWASP Mobile Application Security Verification Standard](https://mas.owasp.org/MASVS/) offers a reference for mobile security verification. Our recommendation is to review storage, networking and platform interaction together, because protecting a token at rest does not help if it is exposed by a debug log or unsafe redirect.\r\n\r\n## Make expiry understandable\r\n\r\nDecide how the app behaves when a session expires during a task. Preserve unsent work safely, ask for re-authentication where required and explain whether the operation completed. A generic network error can cause users to repeat an action that the server already accepted.\r\n\r\nDistinguish losing connectivity from losing permission. A locally cached task may remain readable under an agreed offline policy, but a consequential server action still needs current authorization. Document what the organisation permits during the disconnected period.\r\n\r\n## Make logout and revocation real\r\n\r\nSigning out should end the relevant server session and remove or protect local account data according to the product policy. Test that a copied old token cannot continue making privileged requests after revocation where the chosen session design supports it.\r\n\r\nAccount removal and device loss need an operational path. Name who can revoke access, how quickly that change reaches the server and what remains on an offline device. Do not promise immediate deletion from a device that cannot be contacted.\r\n\r\n## Check each private operation\r\n\r\nTreat identifiers in deep links, sync requests and file URLs as untrusted. The server must verify the user's relationship to the record. Test changed roles and reassigned tasks rather than only a fully privileged development account.\r\n\r\n## Verify realistic failure states\n\nExercise cancelled sign-in, expired sessions, device clock differences, revoked accounts and two users sharing one device. Confirm that account switching does not show the previous person's cached records. Review support and recovery procedures before opening access to a real workforce.\n\nAccount recovery deserves its own test. A technician who loses a phone should have a documented route to restore access without a support operator casually bypassing identity checks. Define who verifies the request, which existing sessions are revoked and how the replacement device receives authorised work. Keep the recovery record separate from ordinary usage analytics. Convenience during an urgent shift should not create a permanent exception to the access model.\n\r\nRead the [offline app guide](/blog/offline-first-field-service-app) and [role-based access guide](/blog/role-based-access-control-business-apps), or discuss the identity boundary with our [mobile app team](/services/mobile-apps).\r\n"
+      "content": "\nMobile authentication establishes who is using an application. The product still needs authorization rules for what that person can access, and a way to end access when employment, device ownership or account status changes. A polished sign-in screen is only the visible part of this system.\n\nFor a hypothetical inspection app, a technician may need assigned-site records but not company payroll or another team's customer list. Those restrictions belong at the server, including when the app opens a record from a notification or attempts to sync older offline work.\n\n## Use a supported identity flow\n\nChoose an identity provider or authentication approach suited to the organisation and platforms. Native applications cannot keep a shared embedded secret confidential merely because their package is compiled.\n\n[RFC 8252](https://www.rfc-editor.org/rfc/rfc8252) describes OAuth considerations for native apps. When using that approach, follow the supported browser-based flow and provider guidance instead of collecting identity-provider passwords inside a custom app screen. Keep the implementation version and configuration documented for maintenance.\n\n## Protect credentials on the device\n\nUse the platform's supported protected storage for tokens or other sensitive session material. Minimise what is retained and avoid placing credentials in logs, crash reports or ordinary preference files.\n\nThe [OWASP Mobile Application Security Verification Standard](https://mas.owasp.org/MASVS/) offers a reference for mobile security verification. Our recommendation is to review storage, networking and platform interaction together, because protecting a token at rest does not help if it is exposed by a debug log or unsafe redirect.\n\n## Make expiry understandable\n\nDecide how the app behaves when a session expires during a task. Preserve unsent work safely, ask for re-authentication where required and explain whether the operation completed. A generic network error can cause users to repeat an action that the server already accepted.\n\nDistinguish losing connectivity from losing permission. A locally cached task may remain readable under an agreed offline policy, but a consequential server action still needs current authorization. Document what the organisation permits during the disconnected period.\n\n## Make logout and revocation real\n\nSigning out should end the relevant server session and remove or protect local account data according to the product policy. Test that a copied old token cannot continue making privileged requests after revocation where the chosen session design supports it.\n\nAccount removal and device loss need an operational path. Name who can revoke access, how quickly that change reaches the server and what remains on an offline device. Do not promise immediate deletion from a device that cannot be contacted.\n\n## Check each private operation\n\nTreat identifiers in deep links, sync requests and file URLs as untrusted. The server must verify the user's relationship to the record. Test changed roles and reassigned tasks rather than only a fully privileged development account.\n\n## Verify realistic failure states\n\nExercise cancelled sign-in, expired sessions, device clock differences, revoked accounts and two users sharing one device. Confirm that account switching does not show the previous person's cached records. Review support and recovery procedures before opening access to a real workforce.\n\nAccount recovery deserves its own test. A technician who loses a phone should have a documented route to restore access without a support operator casually bypassing identity checks. Define who verifies the request, which existing sessions are revoked and how the replacement device receives authorised work. Keep the recovery record separate from ordinary usage analytics. Convenience during an urgent shift should not create a permanent exception to the access model.\n\nRead the [offline app guide](/blog/offline-first-field-service-app) and [role-based access guide](/blog/role-based-access-control-business-apps), or discuss the identity boundary with our [mobile app team](/services/mobile-apps).\n"
     },
     {
       "filename": "self-service-analytics.md",
@@ -2678,7 +2678,7 @@
       "data": {
         "title": "Software Discovery Workshop: Turn Questions into Scope",
         "slug": "software-discovery-workshop",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-05-28T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -2699,7 +2699,7 @@
       "data": {
         "title": "Software Maintenance Service Levels: Set Clear Expectations",
         "slug": "software-maintenance-service-levels",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-06-05T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -2720,7 +2720,7 @@
       "data": {
         "title": "Software Requirements Template for Business Owners",
         "slug": "software-requirements-document-template",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-12-10T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -2741,7 +2741,7 @@
       "data": {
         "title": "Software Total Cost of Ownership: Compare the Full Lifecycle",
         "slug": "software-total-cost-of-ownership",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-05-16T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -2825,7 +2825,7 @@
       "data": {
         "title": "UI and UX Principles for Clearer Enquiry Journeys",
         "slug": "ui-ux-design-principles-conversions",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-06-18T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
@@ -2846,7 +2846,7 @@
       "data": {
         "title": "UU PDP and App Design: Prepare the Technical Workstream",
         "slug": "uu-pdp-compliance-apps",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-06-06T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Security & Cloud",
         "tags": [
@@ -2867,7 +2867,7 @@
       "data": {
         "title": "Software Vendor Handover: Verify Ownership and Recovery",
         "slug": "vendor-handover-checklist",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-05-07T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Cost & Process",
         "tags": [
@@ -2888,7 +2888,7 @@
       "data": {
         "title": "Voice AI for Call Centres: Plan Handoffs and Recovery",
         "slug": "voice-ai-call-centers",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-11-18T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
@@ -2909,7 +2909,7 @@
       "data": {
         "title": "Warehouse Barcode Traceability: Record Events Clearly",
         "slug": "warehouse-barcode-traceability",
-        "date": "2026-10-12",
+        "date": "2024-09-10",
         "updated": "2026-10-12",
         "category": "Industry Guides",
         "tags": [
@@ -2925,7 +2925,7 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward industry guides editorial illustration"
       },
-      "content": "\r\nWarehouse barcode traceability connects an identified item or handling unit to its operational history. A scanner reads an identifier; the application must still record what happened, where it happened and who or what confirmed the event. Scanning alone does not prove a parcel was received, stored or dispatched correctly.\r\n\r\nFor a hypothetical distributor, a carton may pass through receiving, quality review, a storage location and outbound staging. Each step should create an understandable event linked to the same identity, while preserving the difference between a planned movement and a confirmed one.\r\n\r\n## Define the identities first\r\n\r\nDecide whether the process tracks products, lots, serialised units, cartons or pallets. A product code identifies a kind of item; it may not identify the particular physical unit involved in a movement. Record the relationships required for your use case.\r\n\r\nUse a controlled process for printing and replacing labels. If a damaged label is replaced, preserve its connection to the original record. An operator should not accidentally create a second item merely because a scanner cannot read the first label.\r\n\r\n## Model useful events\r\n\r\nThe [GS1 EPCIS standard](https://ref.gs1.org/standards/epcis/2.0.1/) provides a reference for supply-chain visibility events. Our recommendation is to write a short event contract for each warehouse step, including identifier, time, location, business action and confirmation source.\r\n\r\nSeparate event capture time from server receipt time when devices can work offline. A late upload should not make yesterday's movement look as if it happened today. Preserve enough context to reconcile out-of-order events.\r\n\r\n## Design the scan interaction\r\n\r\nTell the operator what to scan next and show the interpreted item and destination. Provide clear feedback for an unknown code, a duplicate scan or a movement that violates the current process.\r\n\r\nAvoid treating any valid barcode as an authorised action. The signed-in user and workflow state still determine whether a receipt, transfer or adjustment is permitted. Keep high-consequence inventory corrections behind an appropriate approval process.\r\n\r\n## Protect against duplicate writes\r\n\r\nNetworks can fail after the server accepts a movement. Give each operation a stable reference and let the server recognise retries. If two devices try to move the same unit, use an atomic state transition or explicit conflict handling.\r\n\r\n[PostgreSQL's transaction isolation documentation](https://www.postgresql.org/docs/current/transaction-iso.html) explains relevant database concurrency behaviour. The application should be tested against its actual database rather than relying on a user interface that normally prevents double-clicking.\r\n\r\n## Provide correction and reconciliation\r\n\r\nShow a traceable history and a controlled way to correct an error. Keep the original event and the correction relationship where the business requires an audit trail. Simply overwriting the current location can remove the evidence needed to explain a discrepancy.\r\n\r\nReconcile selected physical counts with the system. Investigate items with contradictory histories, missing confirmations or unresolved offline events. A dashboard should surface those uncertainties instead of implying that every location is confirmed.\r\n\r\n## Pilot one movement chain\r\n\r\nTest a normal receipt-to-dispatch path, a damaged label, a duplicate retry and a mistaken destination. Include actual scanner hardware and the intended lighting or work conditions. Confirm that staff can recover without using an untracked spreadsheet workaround.\r\n\r\nRead the [inventory system guide](/blog/inventory-management-system-features) and [multi-warehouse sync guide](/blog/multi-warehouse-inventory-sync), or explore our [business systems service](/services/business-systems) to plan a traceable warehouse workflow.\r\n"
+      "content": "\nWarehouse barcode traceability connects an identified item or handling unit to its operational history. A scanner reads an identifier; the application must still record what happened, where it happened and who or what confirmed the event. Scanning alone does not prove a parcel was received, stored or dispatched correctly.\n\nFor a hypothetical distributor, a carton may pass through receiving, quality review, a storage location and outbound staging. Each step should create an understandable event linked to the same identity, while preserving the difference between a planned movement and a confirmed one.\n\n## Define the identities first\n\nDecide whether the process tracks products, lots, serialised units, cartons or pallets. A product code identifies a kind of item; it may not identify the particular physical unit involved in a movement. Record the relationships required for your use case.\n\nUse a controlled process for printing and replacing labels. If a damaged label is replaced, preserve its connection to the original record. An operator should not accidentally create a second item merely because a scanner cannot read the first label.\n\n## Model useful events\n\nThe [GS1 EPCIS standard](https://ref.gs1.org/standards/epcis/2.0.1/) provides a reference for supply-chain visibility events. Our recommendation is to write a short event contract for each warehouse step, including identifier, time, location, business action and confirmation source.\n\nSeparate event capture time from server receipt time when devices can work offline. A late upload should not make yesterday's movement look as if it happened today. Preserve enough context to reconcile out-of-order events.\n\n## Design the scan interaction\n\nTell the operator what to scan next and show the interpreted item and destination. Provide clear feedback for an unknown code, a duplicate scan or a movement that violates the current process.\n\nAvoid treating any valid barcode as an authorised action. The signed-in user and workflow state still determine whether a receipt, transfer or adjustment is permitted. Keep high-consequence inventory corrections behind an appropriate approval process.\n\n## Protect against duplicate writes\n\nNetworks can fail after the server accepts a movement. Give each operation a stable reference and let the server recognise retries. If two devices try to move the same unit, use an atomic state transition or explicit conflict handling.\n\n[PostgreSQL's transaction isolation documentation](https://www.postgresql.org/docs/current/transaction-iso.html) explains relevant database concurrency behaviour. The application should be tested against its actual database rather than relying on a user interface that normally prevents double-clicking.\n\n## Provide correction and reconciliation\n\nShow a traceable history and a controlled way to correct an error. Keep the original event and the correction relationship where the business requires an audit trail. Simply overwriting the current location can remove the evidence needed to explain a discrepancy.\n\nReconcile selected physical counts with the system. Investigate items with contradictory histories, missing confirmations or unresolved offline events. A dashboard should surface those uncertainties instead of implying that every location is confirmed.\n\n## Pilot one movement chain\n\nTest a normal receipt-to-dispatch path, a damaged label, a duplicate retry and a mistaken destination. Include actual scanner hardware and the intended lighting or work conditions. Confirm that staff can recover without using an untracked spreadsheet workaround.\n\nRead the [inventory system guide](/blog/inventory-management-system-features) and [multi-warehouse sync guide](/blog/multi-warehouse-inventory-sync), or explore our [business systems service](/services/business-systems) to plan a traceable warehouse workflow.\n"
     },
     {
       "filename": "web-app-development-cost-2024.md",
@@ -2952,7 +2952,7 @@
       "data": {
         "title": "Website Accessibility Audit: Check Real Visitor Tasks",
         "slug": "website-accessibility-audit-business",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2026-02-25T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
@@ -2973,7 +2973,7 @@
       "data": {
         "title": "Website Content Migration: Inventory, Map and Verify",
         "slug": "website-content-migration-plan",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2025-11-26T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
@@ -2994,7 +2994,7 @@
       "data": {
         "title": "Website Redesign SEO: Map URLs Before You Launch",
         "slug": "website-redesign-without-losing-seo",
-        "date": "2026-10-12",
+        "date": "2024-07-04",
         "updated": "2026-10-12",
         "category": "Web Development",
         "tags": [
@@ -3010,14 +3010,14 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward web development editorial illustration"
       },
-      "content": "\r\nA website redesign changes more than colours and navigation. Old links, search results, bookmarked pages and sales documents may still point to the previous site. A migration plan gives each useful URL a clear destination and makes the new experience understandable to people arriving through those older paths.\r\n\r\nNo checklist can guarantee unchanged rankings. The practical objective is to avoid preventable access and content problems while measuring what happens after launch. Separate technical migration work from a simultaneous rewrite of every service proposition; combining both makes unexpected changes harder to explain.\r\n\r\n## Build an inventory before changing routes\r\n\r\nCollect URLs from the current sitemap, analytics, the CMS and a site crawl. Add important documents and manually maintained landing pages. Record page purpose, traffic where available, backlinks where known, owner and proposed destination. Do not assume the sitemap contains every URL people use.\r\n\r\nFor a hypothetical consultancy, an old logistics case might already appear in proposals. Preserve its address if the underlying project is still relevant. Changing that slug simply because the new title reads better creates avoidable maintenance work.\r\n\r\n## Map each old page deliberately\r\n\r\nGoogle describes URL mapping and redirects in its [site move guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). Apply that guidance through a reviewed mapping sheet rather than an indiscriminate redirect to the homepage.\r\n\r\n| Old content | Practical treatment |\r\n| --- | --- |\r\n| Same service and purpose | Preserve the URL when possible |\r\n| Clear replacement | Redirect to the relevant replacement |\r\n| Several overlapping guides | Choose a useful consolidated destination |\r\n| Permanently removed material | Return an appropriate missing-page response |\r\n\r\nCheck redirects for loops and unnecessary chains. A deleted case should not send readers to an unrelated industry merely to avoid a missing page.\r\n\r\n## Review the staging environment\r\n\r\nKeep unfinished staging content out of search, but verify the production configuration separately. Teams sometimes carry a staging noindex instruction into launch. Check rendered HTML, canonical URLs, robots rules, sitemap domain and links to images or downloads.\r\n\r\nTest the important journeys on desktop and mobile: service discovery, project reading, enquiry submission and article navigation. A visually attractive hero does little for an old search visitor whose required content has disappeared below it.\r\n\r\n## Preserve useful meaning\r\n\r\nTitles, headings and descriptions should match the new visible content. Keep the information that helped the old page answer its question, including evidence, limitations and relevant internal links. Improve clarity without replacing specific explanations with repeated marketing phrases.\r\n\r\nGoogle's [helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) provides a useful editorial reference. Our recommendation is to review each migrated page as a reader task: can someone still understand the service, judge the evidence and take the intended next step?\r\n\r\n## Launch with a short observation plan\r\n\r\nBefore release, assign owners for redirects, content corrections and infrastructure failures. Save the previous route inventory and record the deployment time. After launch, inspect important URLs, broken links, form results and search indexing reports. Compare like-for-like periods rather than interpreting a single day's traffic as proof of success or failure.\r\n\r\nIf an important destination is wrong, fix it directly. If content performance changes, investigate page intent and indexing before repeatedly renaming URLs. Keep a migration log so later reviewers can distinguish deliberate consolidation from accidental loss.\r\n\r\nA successful redesign leaves the site easier to use and the transition explainable. Explore [Core Web Vitals](/blog/core-web-vitals-explained), then use the [content migration plan](/blog/website-content-migration-plan) to organise the editorial work. Our [web application team](/services/web-apps) can help scope the migration and its verification.\r\n"
+      "content": "\nA website redesign changes more than colours and navigation. Old links, search results, bookmarked pages and sales documents may still point to the previous site. A migration plan gives each useful URL a clear destination and makes the new experience understandable to people arriving through those older paths.\n\nNo checklist can guarantee unchanged rankings. The practical objective is to avoid preventable access and content problems while measuring what happens after launch. Separate technical migration work from a simultaneous rewrite of every service proposition; combining both makes unexpected changes harder to explain.\n\n## Build an inventory before changing routes\n\nCollect URLs from the current sitemap, analytics, the CMS and a site crawl. Add important documents and manually maintained landing pages. Record page purpose, traffic where available, backlinks where known, owner and proposed destination. Do not assume the sitemap contains every URL people use.\n\nFor a hypothetical consultancy, an old logistics case might already appear in proposals. Preserve its address if the underlying project is still relevant. Changing that slug simply because the new title reads better creates avoidable maintenance work.\n\n## Map each old page deliberately\n\nGoogle describes URL mapping and redirects in its [site move guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). Apply that guidance through a reviewed mapping sheet rather than an indiscriminate redirect to the homepage.\n\n| Old content | Practical treatment |\n| --- | --- |\n| Same service and purpose | Preserve the URL when possible |\n| Clear replacement | Redirect to the relevant replacement |\n| Several overlapping guides | Choose a useful consolidated destination |\n| Permanently removed material | Return an appropriate missing-page response |\n\nCheck redirects for loops and unnecessary chains. A deleted case should not send readers to an unrelated industry merely to avoid a missing page.\n\n## Review the staging environment\n\nKeep unfinished staging content out of search, but verify the production configuration separately. Teams sometimes carry a staging noindex instruction into launch. Check rendered HTML, canonical URLs, robots rules, sitemap domain and links to images or downloads.\n\nTest the important journeys on desktop and mobile: service discovery, project reading, enquiry submission and article navigation. A visually attractive hero does little for an old search visitor whose required content has disappeared below it.\n\n## Preserve useful meaning\n\nTitles, headings and descriptions should match the new visible content. Keep the information that helped the old page answer its question, including evidence, limitations and relevant internal links. Improve clarity without replacing specific explanations with repeated marketing phrases.\n\nGoogle's [helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) provides a useful editorial reference. Our recommendation is to review each migrated page as a reader task: can someone still understand the service, judge the evidence and take the intended next step?\n\n## Launch with a short observation plan\n\nBefore release, assign owners for redirects, content corrections and infrastructure failures. Save the previous route inventory and record the deployment time. After launch, inspect important URLs, broken links, form results and search indexing reports. Compare like-for-like periods rather than interpreting a single day's traffic as proof of success or failure.\n\nIf an important destination is wrong, fix it directly. If content performance changes, investigate page intent and indexing before repeatedly renaming URLs. Keep a migration log so later reviewers can distinguish deliberate consolidation from accidental loss.\n\nA successful redesign leaves the site easier to use and the transition explainable. Explore [Core Web Vitals](/blog/core-web-vitals-explained), then use the [content migration plan](/blog/website-content-migration-plan) to organise the editorial work. Our [web application team](/services/web-apps) can help scope the migration and its verification.\n"
     },
     {
       "filename": "website-security-checklist.md",
       "data": {
         "title": "Website Security Checklist for a Business Launch",
         "slug": "website-security-checklist",
-        "date": "2026-10-12",
+        "date": "2025-06-25",
         "updated": "2026-10-12",
         "category": "Security & Cloud",
         "tags": [
@@ -3033,14 +3033,14 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward security & cloud editorial illustration"
       },
-      "content": "\r\nA business website's security depends on what it actually does. A brochure site, an owner CMS and a customer portal have different failure paths. Start a security checklist by identifying stored information, privileged actions and external services, then test those boundaries through the application rather than treating HTTPS as the whole review.\r\n\r\nFor a hypothetical company profile, the most consequential paths may be editor access, enquiry storage and uploaded images. An attacker should not be able to read private leads or publish an article merely by discovering an API address.\r\n\r\n## Draw the access boundaries\r\n\r\nList public pages, signed-in owner functions and server-only operations. Include file URLs, exports and background jobs. A private button in the interface does not make its underlying endpoint private.\r\n\r\n[OWASP's authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) distinguishes identity from permission. For your own checklist, specify who can read, create, update and delete each record. Test an anonymous request and a user attempting to access another user's identifier where accounts exist.\r\n\r\n## Keep credentials out of delivery assets\r\n\r\nSeparate public build configuration from server secrets. Review environment examples, screenshots, logs and source archives before sharing them. A variable's name does not provide protection if its value is embedded in browser JavaScript.\r\n\r\nUse independent credentials for the database, email provider and session signing. Document how to rotate them and who controls the accounts. Avoid passing sensitive values as shell arguments that may remain in terminal history or process listings.\r\n\r\n## Review input and uploaded files\r\n\r\nSet explicit request and file-size limits. Validate expected fields on the server, including status values and record versions. Encode or sanitize content for the context in which it appears; validating a title does not automatically make arbitrary HTML safe.\r\n\r\nUse [OWASP's file upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) as a reference when uploads exist. Decide which formats are necessary, assign server-generated filenames and define when an upload becomes publicly accessible. A draft article's media can contain private information even if the article itself is hidden.\r\n\r\n## Make sessions and logout meaningful\r\n\r\nCheck cookie settings, expiry and server-side revocation. Verify that an expired login cannot continue making changes through a stale tab. Owner sign-out should end the actual session rather than only removing a visual indicator.\r\n\r\nRate-limit login attempts and sensitive public forms using a storage mechanism appropriate to the hosting runtime. An in-memory limit disappears when a process restarts and may split across multiple instances. Test the behaviour expected from your actual deployment.\r\n\r\n## Prepare for dependencies and failure\r\n\r\nMaintain a dependency update process with a named owner and a staging check. Review what a changed package can affect, especially rendering, authentication and the deployment adapter. Pin or constrain critical infrastructure versions when compatibility requires it, while documenting how the constraint will be revisited.\r\n\r\nBack up the records the business cannot reconstruct. Perform a restore into an isolated environment and check access permissions afterward. A backup schedule without evidence of restoration leaves a major operational uncertainty.\r\n\r\n## Use a release evidence sheet\r\n\r\nRecord the tested action, expected response, result and remaining limitation. Useful checks include anonymous editor access, rejected unsafe uploads, cross-origin writes, draft visibility, secret scanning and a failed dependency service. Resolve material failures before collecting genuine customer information.\r\n\r\nThis checklist does not replace a risk review or penetration test for a sensitive portal. It gives a small business website a concrete starting point that can grow with its functions. Read the [secure contact form guide](/blog/secure-contact-form-lead-capture) and [backup restore plan](/blog/database-backup-restore-plan), or discuss the release with our [web application team](/services/web-apps).\r\n"
+      "content": "\nA business website's security depends on what it actually does. A brochure site, an owner CMS and a customer portal have different failure paths. Start a security checklist by identifying stored information, privileged actions and external services, then test those boundaries through the application rather than treating HTTPS as the whole review.\n\nFor a hypothetical company profile, the most consequential paths may be editor access, enquiry storage and uploaded images. An attacker should not be able to read private leads or publish an article merely by discovering an API address.\n\n## Draw the access boundaries\n\nList public pages, signed-in owner functions and server-only operations. Include file URLs, exports and background jobs. A private button in the interface does not make its underlying endpoint private.\n\n[OWASP's authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) distinguishes identity from permission. For your own checklist, specify who can read, create, update and delete each record. Test an anonymous request and a user attempting to access another user's identifier where accounts exist.\n\n## Keep credentials out of delivery assets\n\nSeparate public build configuration from server secrets. Review environment examples, screenshots, logs and source archives before sharing them. A variable's name does not provide protection if its value is embedded in browser JavaScript.\n\nUse independent credentials for the database, email provider and session signing. Document how to rotate them and who controls the accounts. Avoid passing sensitive values as shell arguments that may remain in terminal history or process listings.\n\n## Review input and uploaded files\n\nSet explicit request and file-size limits. Validate expected fields on the server, including status values and record versions. Encode or sanitize content for the context in which it appears; validating a title does not automatically make arbitrary HTML safe.\n\nUse [OWASP's file upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) as a reference when uploads exist. Decide which formats are necessary, assign server-generated filenames and define when an upload becomes publicly accessible. A draft article's media can contain private information even if the article itself is hidden.\n\n## Make sessions and logout meaningful\n\nCheck cookie settings, expiry and server-side revocation. Verify that an expired login cannot continue making changes through a stale tab. Owner sign-out should end the actual session rather than only removing a visual indicator.\n\nRate-limit login attempts and sensitive public forms using a storage mechanism appropriate to the hosting runtime. An in-memory limit disappears when a process restarts and may split across multiple instances. Test the behaviour expected from your actual deployment.\n\n## Prepare for dependencies and failure\n\nMaintain a dependency update process with a named owner and a staging check. Review what a changed package can affect, especially rendering, authentication and the deployment adapter. Pin or constrain critical infrastructure versions when compatibility requires it, while documenting how the constraint will be revisited.\n\nBack up the records the business cannot reconstruct. Perform a restore into an isolated environment and check access permissions afterward. A backup schedule without evidence of restoration leaves a major operational uncertainty.\n\n## Use a release evidence sheet\n\nRecord the tested action, expected response, result and remaining limitation. Useful checks include anonymous editor access, rejected unsafe uploads, cross-origin writes, draft visibility, secret scanning and a failed dependency service. Resolve material failures before collecting genuine customer information.\n\nThis checklist does not replace a risk review or penetration test for a sensitive portal. It gives a small business website a concrete starting point that can grow with its functions. Read the [secure contact form guide](/blog/secure-contact-form-lead-capture) and [backup restore plan](/blog/database-backup-restore-plan), or discuss the release with our [web application team](/services/web-apps).\n"
     },
     {
       "filename": "what-is-computer-vision.md",
       "data": {
         "title": "What Is Computer Vision? A Business Planning Guide",
         "slug": "what-is-computer-vision",
-        "date": "2026-10-12",
+        "date": "2025-08-07",
         "updated": "2026-10-12",
         "category": "Computer Vision",
         "tags": [
@@ -3056,7 +3056,7 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward computer vision editorial illustration"
       },
-      "content": "\r\nComputer vision is software that extracts useful information from images or video. It can classify a product image, locate an object, track movement or estimate whether a visual condition is present. Each task has different evidence requirements, so a business should begin with the decision it needs to support rather than a broad request to add cameras and AI.\r\n\r\nA hypothetical warehouse might want to identify parcels entering a staging area. That is different from proving a parcel was delivered or deciding who is responsible for a loss. The camera observes a limited scene; business conclusions need additional context.\r\n\r\n## Choose the visual task\r\n\r\nClassification assigns a label to an image. Detection finds objects within it. Tracking connects observations across frames. Segmentation marks regions more precisely. These terms describe useful distinctions, but a project brief should also state which action follows the output.\r\n\r\nThe [OpenCV tutorials](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html) illustrate the range of image-processing and vision tools. Choosing a library is a later implementation decision. First decide whether the business needs a count, an alert, an annotated image or a review queue.\r\n\r\n## Check what the camera can observe\r\n\r\nWalk through the intended scene at different times. Record lighting, mounting height, motion, occlusion and changes in background. A camera may cover a doorway well while missing the labels required for item identification.\r\n\r\nUse footage collected with appropriate permissions and agreed retention. Ask whether a less intrusive sensor or an existing operational record can answer the question. Where people appear, privacy and workplace considerations need their own review; model accuracy does not settle those questions.\r\n\r\n## Define errors in business terms\r\n\r\nA missed object and an incorrect alert have different consequences. A stock-counting pilot may tolerate manual reconciliation, while a safety workflow requires a carefully designed human response and must not treat automated detection as a complete protective measure.\r\n\r\n| Question | Example evidence |\r\n| --- | --- |\r\n| What should be detected? | Written labels and example frames |\r\n| When does it matter? | Defined zone and event window |\r\n| What is a false alert? | Reviewed negative cases |\r\n| What happens after detection? | Named operator and supported action |\r\n\r\nKeep these definitions stable during evaluation so results remain comparable.\r\n\r\n## Separate training from acceptance\r\n\r\nUse representative evaluation data that was not used to tune the model. Review difficult conditions separately: shadows, crowds, unusual packaging and partial views. A single aggregate score can hide an unacceptable failure in a particular camera or shift.\r\n\r\nThe [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a reference for considering risks across an AI system's lifecycle. Our practical recommendation is to keep a pilot register containing the intended use, measured errors, operating limits and accountable owner.\r\n\r\n## Plan deployment and review\r\n\r\nDecide whether processing runs near the camera or in a central service. Consider connectivity, hardware maintenance, footage access and how a model update will be tested. A successful notebook demonstration does not establish continuous service reliability.\r\n\r\nProvide a review interface that shows the relevant frame and timestamp, with a way to correct or dismiss a result. Preserve a distinction between an observation and a confirmed operational event. If the camera disconnects, the system should show missing coverage instead of silently reporting no activity.\r\n\r\nStart with one scene and one observable task. Read our [camera pilot plan](/blog/camera-analytics-pilot-plan) and [quality control guide](/blog/computer-vision-quality-control), or explore [computer vision services](/services/computer-vision) for a bounded proof of concept.\r\n"
+      "content": "\nComputer vision is software that extracts useful information from images or video. It can classify a product image, locate an object, track movement or estimate whether a visual condition is present. Each task has different evidence requirements, so a business should begin with the decision it needs to support rather than a broad request to add cameras and AI.\n\nA hypothetical warehouse might want to identify parcels entering a staging area. That is different from proving a parcel was delivered or deciding who is responsible for a loss. The camera observes a limited scene; business conclusions need additional context.\n\n## Choose the visual task\n\nClassification assigns a label to an image. Detection finds objects within it. Tracking connects observations across frames. Segmentation marks regions more precisely. These terms describe useful distinctions, but a project brief should also state which action follows the output.\n\nThe [OpenCV tutorials](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html) illustrate the range of image-processing and vision tools. Choosing a library is a later implementation decision. First decide whether the business needs a count, an alert, an annotated image or a review queue.\n\n## Check what the camera can observe\n\nWalk through the intended scene at different times. Record lighting, mounting height, motion, occlusion and changes in background. A camera may cover a doorway well while missing the labels required for item identification.\n\nUse footage collected with appropriate permissions and agreed retention. Ask whether a less intrusive sensor or an existing operational record can answer the question. Where people appear, privacy and workplace considerations need their own review; model accuracy does not settle those questions.\n\n## Define errors in business terms\n\nA missed object and an incorrect alert have different consequences. A stock-counting pilot may tolerate manual reconciliation, while a safety workflow requires a carefully designed human response and must not treat automated detection as a complete protective measure.\n\n| Question | Example evidence |\n| --- | --- |\n| What should be detected? | Written labels and example frames |\n| When does it matter? | Defined zone and event window |\n| What is a false alert? | Reviewed negative cases |\n| What happens after detection? | Named operator and supported action |\n\nKeep these definitions stable during evaluation so results remain comparable.\n\n## Separate training from acceptance\n\nUse representative evaluation data that was not used to tune the model. Review difficult conditions separately: shadows, crowds, unusual packaging and partial views. A single aggregate score can hide an unacceptable failure in a particular camera or shift.\n\nThe [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a reference for considering risks across an AI system's lifecycle. Our practical recommendation is to keep a pilot register containing the intended use, measured errors, operating limits and accountable owner.\n\n## Plan deployment and review\n\nDecide whether processing runs near the camera or in a central service. Consider connectivity, hardware maintenance, footage access and how a model update will be tested. A successful notebook demonstration does not establish continuous service reliability.\n\nProvide a review interface that shows the relevant frame and timestamp, with a way to correct or dismiss a result. Preserve a distinction between an observation and a confirmed operational event. If the camera disconnects, the system should show missing coverage instead of silently reporting no activity.\n\nStart with one scene and one observable task. Read our [camera pilot plan](/blog/camera-analytics-pilot-plan) and [quality control guide](/blog/computer-vision-quality-control), or explore [computer vision services](/services/computer-vision) for a bounded proof of concept.\n"
     },
     {
       "filename": "what-is-digital-transformation-smes.md",
@@ -3084,7 +3084,7 @@
       "data": {
         "title": "What Is RAG? Ground AI Answers in Business Documents",
         "slug": "what-is-rag",
-        "date": "2026-10-12",
+        "date": "2025-07-10",
         "updated": "2026-10-12",
         "category": "AI",
         "tags": [
@@ -3100,14 +3100,14 @@
         "thumbnail": "/brand/social.png",
         "thumbnailAlt": "Weaveward ai editorial illustration"
       },
-      "content": "\r\nRetrieval augmented generation, usually called RAG, combines document retrieval with generated answers. Instead of relying only on a model's learned information, an application finds relevant material and supplies it as context for a response. This can help a team work with its own manuals, policies or product references, but retrieved text does not automatically make an answer correct.\r\n\r\nThe original [RAG research paper](https://arxiv.org/abs/2005.11401) describes combining generation with retrieved external knowledge. A business deployment adds practical concerns around document ownership, access restrictions, updates and the decisions people make from an answer.\r\n\r\n## Follow the question through the system\r\n\r\nA user asks a question. The application checks access, searches an indexed collection, selects relevant passages and asks the model to answer using that evidence. The interface then presents the response with references the reader can inspect.\r\n\r\nFor a hypothetical equipment supplier, an employee might ask which maintenance steps apply to a particular model. The system should retrieve the correct model's current manual, not a similar machine's instructions merely because the wording is close.\r\n\r\n## Prepare the documents\r\n\r\nRecord source identifiers, owners, versions and publication status. Remove superseded files from the active collection or make their status explicit. Extract text carefully from tables and scans; a missing column heading can change the meaning of a retrieved number.\r\n\r\nBreak documents into useful passages while retaining context such as section title and document version. There is no universal passage size that suits every collection. Compare retrieval on the questions your employees actually ask before settling on an indexing configuration.\r\n\r\n## Enforce document permissions\r\n\r\nA user should not receive restricted content because it shares a search index with public material. Apply access rules during retrieval and when opening cited documents. Avoid exposing snippets, filenames or answer summaries that disclose private records.\r\n\r\n[OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) is a useful reference for permission checks. Our recommendation is to test both allowed and forbidden questions with different roles, including a user who guesses a document's title.\r\n\r\n## Make citations useful\r\n\r\nA reference should point to the passage that supports the answer, with enough context for review. A link to the right document does not prove every statement in a paragraph is supported. Check whether the cited section actually contains the relevant condition, date or exception.\r\n\r\nShow uncertainty when sources disagree or do not answer the question. A useful assistant can explain that evidence is missing and suggest who can resolve it. Inventing a confident policy is a worse outcome than a clear handoff.\r\n\r\n## Evaluate retrieval and answers separately\r\n\r\nCreate a small question set with expected evidence and known exclusions. First ask whether retrieval found the needed passage. Then inspect whether the answer represented it faithfully. These checks reveal different fixes: indexing changes may help a retrieval miss, while a misleading answer may require instructions or a constrained response format.\r\n\r\nInclude outdated policies, similar product names and questions outside the collection. Re-run the set after changing documents, search settings or models. Record unresolved cases instead of presenting a fluent demo as acceptance evidence.\r\n\r\n## Start with a narrow workflow\r\n\r\nBegin with read-only assistance for a well-owned document collection. Keep consequential actions behind the existing approval process. Measure review effort and answer usefulness alongside error rates.\r\n\r\nRead the [RAG evaluation guide](/blog/rag-evaluation-business-questions) and [document AI review workflow](/blog/document-ai-human-review). Our [AI solutions team](/services/ai-solutions) can help define the source boundaries and tests for a practical first release.\r\n"
+      "content": "\nRetrieval augmented generation, usually called RAG, combines document retrieval with generated answers. Instead of relying only on a model's learned information, an application finds relevant material and supplies it as context for a response. This can help a team work with its own manuals, policies or product references, but retrieved text does not automatically make an answer correct.\n\nThe original [RAG research paper](https://arxiv.org/abs/2005.11401) describes combining generation with retrieved external knowledge. A business deployment adds practical concerns around document ownership, access restrictions, updates and the decisions people make from an answer.\n\n## Follow the question through the system\n\nA user asks a question. The application checks access, searches an indexed collection, selects relevant passages and asks the model to answer using that evidence. The interface then presents the response with references the reader can inspect.\n\nFor a hypothetical equipment supplier, an employee might ask which maintenance steps apply to a particular model. The system should retrieve the correct model's current manual, not a similar machine's instructions merely because the wording is close.\n\n## Prepare the documents\n\nRecord source identifiers, owners, versions and publication status. Remove superseded files from the active collection or make their status explicit. Extract text carefully from tables and scans; a missing column heading can change the meaning of a retrieved number.\n\nBreak documents into useful passages while retaining context such as section title and document version. There is no universal passage size that suits every collection. Compare retrieval on the questions your employees actually ask before settling on an indexing configuration.\n\n## Enforce document permissions\n\nA user should not receive restricted content because it shares a search index with public material. Apply access rules during retrieval and when opening cited documents. Avoid exposing snippets, filenames or answer summaries that disclose private records.\n\n[OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) is a useful reference for permission checks. Our recommendation is to test both allowed and forbidden questions with different roles, including a user who guesses a document's title.\n\n## Make citations useful\n\nA reference should point to the passage that supports the answer, with enough context for review. A link to the right document does not prove every statement in a paragraph is supported. Check whether the cited section actually contains the relevant condition, date or exception.\n\nShow uncertainty when sources disagree or do not answer the question. A useful assistant can explain that evidence is missing and suggest who can resolve it. Inventing a confident policy is a worse outcome than a clear handoff.\n\n## Evaluate retrieval and answers separately\n\nCreate a small question set with expected evidence and known exclusions. First ask whether retrieval found the needed passage. Then inspect whether the answer represented it faithfully. These checks reveal different fixes: indexing changes may help a retrieval miss, while a misleading answer may require instructions or a constrained response format.\n\nInclude outdated policies, similar product names and questions outside the collection. Re-run the set after changing documents, search settings or models. Record unresolved cases instead of presenting a fluent demo as acceptance evidence.\n\n## Start with a narrow workflow\n\nBegin with read-only assistance for a well-owned document collection. Keep consequential actions behind the existing approval process. Measure review effort and answer usefulness alongside error rates.\n\nRead the [RAG evaluation guide](/blog/rag-evaluation-business-questions) and [document AI review workflow](/blog/document-ai-human-review). Our [AI solutions team](/services/ai-solutions) can help define the source boundaries and tests for a practical first release.\n"
     },
     {
       "filename": "workflow-automation.md",
       "data": {
         "title": "Workflow Automation: Design Exceptions Before Shortcuts",
         "slug": "workflow-automation",
-        "date": "2026-10-12T00:00:00.000Z",
+        "date": "2024-06-26T00:00:00.000Z",
         "updated": "2026-10-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [

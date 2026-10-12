@@ -1,7 +1,7 @@
 ---
 title: "Website Content Migration: Inventory, Map and Verify"
 slug: website-content-migration-plan
-date: 2026-10-12
+date: 2025-11-26
 updated: 2026-10-12
 category: "Web Development"
 tags: ["content-migration","website-redesign","editorial-workflow"]

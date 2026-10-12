@@ -71,9 +71,6 @@ export const WorkCard: FC<TWorkCardProps> = (props): ReactElement => {
 					<Arrow />
 				</div>
 				<p>{study.summary}</p>
-				<span className="card-link">
-					{APP_MESSAGE.WORK_CARD_LINK} <Arrow />
-				</span>
 			</div>
 		</Link>
 	);

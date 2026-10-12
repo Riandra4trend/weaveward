@@ -1,7 +1,7 @@
 ---
 title: "AI Agent Tool Permissions: Limit Actions and Approvals"
 slug: ai-agent-tool-permissions
-date: 2026-10-12
+date: 2025-10-28
 updated: 2026-10-12
 category: "AI"
 tags: ["AI agents", "tool permissions", "approval workflows"]

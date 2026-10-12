@@ -1,7 +1,7 @@
 ---
 title: "Software Vendor Handover: Verify Ownership and Recovery"
 slug: vendor-handover-checklist
-date: 2026-10-12
+date: 2026-05-07
 updated: 2026-10-12
 category: "Cost & Process"
 tags: ["vendor handover", "software ownership", "operational documentation"]

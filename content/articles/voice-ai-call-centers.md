@@ -1,7 +1,7 @@
 ---
 title: "Voice AI for Call Centres: Plan Handoffs and Recovery"
 slug: voice-ai-call-centers
-date: 2026-10-12
+date: 2025-11-18
 updated: 2026-10-12
 category: "AI"
 tags: ["voice AI","call handoff","speech workflow"]

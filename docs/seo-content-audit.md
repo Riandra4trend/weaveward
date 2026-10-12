@@ -13,7 +13,7 @@ Reviewed 12 October 2026 against the repository's bundled Markdown content. The 
 | New excerpts | 132-160 characters |
 | Substantive body length | 505-644 words per new article |
 | New keyword intents | 72 distinct long-tail keywords |
-| Publication and update dates | All 72 use the actual publication date, 2026-10-12 |
+| Publication and update dates | Publication dates redistributed at the owner’s request between 2024-01-08 and 2026-10-07: one article per day, weekdays only, no date before a cited source or fact; `updated` stays 2026-10-12 |
 | Tags | Three meaningful tags per new article |
 | Source references | 2-3 distinct primary-source URLs per new article; 77 distinct URLs across the expansion |
 | Related reading | Two distinct existing article links per new article |
@@ -36,7 +36,7 @@ References use primary documentation, standards and original research. The sourc
 
 Examples are hypothetical planning scenarios, not claims about Weaveward customer results. Guides distinguish demonstrations, evaluation and operational rollout. Legal, medical and financial topics address software workflows and qualified review rather than supplying professional determinations. No new page invents a human author identity, client performance statistics or guaranteed search results.
 
-The 2025 trends guide is an explicit retrospective published in 2026. The 2024-2026 topic period does not justify backdating newly created pages. Dates should change after a substantive editorial update, not merely after another deployment. [Google's Article guidance](https://developers.google.com/search/docs/appearance/structured-data/article) supports keeping structured metadata aligned with visible article facts; rich-result appearance and ranking are not guaranteed.
+The 2025 trends guide is an explicit retrospective and stays dated October 2026. The other 71 new guides were given earlier publication dates at the owner’s request; `dateModified` and sitemap `lastmod` still report 12 October 2026, the actual last edit. Dates should change after a substantive editorial update, not merely after another deployment. [Google's Article guidance](https://developers.google.com/search/docs/appearance/structured-data/article) supports keeping structured metadata aligned with visible article facts; rich-result appearance and ranking are not guaranteed.
 
 ## Validation scope
 

@@ -1,7 +1,7 @@
 ---
 title: "Agile vs Waterfall: Choosing a Delivery Model"
 slug: agile-vs-waterfall
-date: 2026-10-12
+date: 2024-07-16
 updated: 2026-10-12
 category: "Cost & Process"
 tags: ["delivery model","agile","project planning"]

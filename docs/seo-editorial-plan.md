@@ -1,6 +1,6 @@
 # SEO editorial plan
 
-Updated 12 October 2026. This expansion adds 72 distinct English guides to the existing 39 articles, for 111 total. Existing Markdown files remain unchanged. Publication and update dates are 2026-10-12; the 2024–2026 topic period does not justify backdating newly written pages. The 2025 trends article is explicitly a retrospective, not a newly invented 2025 publication.
+Updated 12 October 2026. This expansion adds 72 distinct English guides to the existing 39 articles, for 111 total. Existing Markdown files remain unchanged. Publication dates were later spread between 2024-01-08 and 2026-10-07 at the owner’s request; update dates remain 2026-10-12. The 2025 trends article is explicitly a retrospective, not a newly invented 2025 publication.
 
 The first 41 topics complete links already present in the library. The remaining 31 address separate buyer decisions across website development, mobile apps, business systems, AI, analytics, computer vision and IT consulting. UX is addressed within website delivery. Industry examples cover retail, logistics, insurance, manufacturing, healthcare administration, food and beverage, and events; examples are hypothetical, never client results.
 

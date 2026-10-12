@@ -1,7 +1,7 @@
 ---
 title: "Next.js on Cloudflare Workers: A Deployment Checklist"
 slug: cloudflare-workers-nextjs-deployment
-date: 2026-10-12
+date: 2025-04-16
 updated: 2026-10-12
 category: "Security & Cloud"
 tags: ["nextjs","cloudflare-workers","deployment"]

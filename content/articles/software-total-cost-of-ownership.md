@@ -1,7 +1,7 @@
 ---
 title: "Software Total Cost of Ownership: Compare the Full Lifecycle"
 slug: software-total-cost-of-ownership
-date: 2026-10-12
+date: 2024-05-16
 updated: 2026-10-12
 category: "Cost & Process"
 tags: ["software TCO", "budget planning", "lifecycle costs"]

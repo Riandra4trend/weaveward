@@ -1,7 +1,7 @@
 ---
 title: "Digital Transformation in 2025: Lessons for 2026 Planning"
 slug: digital-transformation-trends-2025
-date: 2026-10-12
+date: 2026-10-07
 updated: 2026-10-12
 category: "Digital Transformation"
 tags: ["2025 retrospective","digital planning","technology strategy"]
