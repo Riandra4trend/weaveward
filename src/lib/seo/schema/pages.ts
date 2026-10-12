@@ -79,10 +79,13 @@ export const servicesJsonLd = (): TSchemaNode =>
 		path: ROUTE.SERVICES,
 		name: SERVICE_MESSAGE.TITLE,
 		description: SERVICE_MESSAGE.DESCRIPTION,
-		entries: A.map(services, (service: TService): TListEntry => ({
-			path: servicePath(service.slug),
-			name: service.name,
-		})),
+		entries: A.map(
+			services,
+			(service: TService): TListEntry => ({
+				path: servicePath(service.slug),
+				name: service.name,
+			}),
+		),
 	});
 
 export const industriesJsonLd = (): TSchemaNode =>
@@ -90,10 +93,13 @@ export const industriesJsonLd = (): TSchemaNode =>
 		path: ROUTE.INDUSTRIES,
 		name: INDUSTRY_MESSAGE.TITLE,
 		description: INDUSTRY_MESSAGE.DESCRIPTION,
-		entries: A.map(industries, (industry: TIndustry): TListEntry => ({
-			path: industryPath(industry.slug),
-			name: industry.name,
-		})),
+		entries: A.map(
+			industries,
+			(industry: TIndustry): TListEntry => ({
+				path: industryPath(industry.slug),
+				name: industry.name,
+			}),
+		),
 	});
 
 export const workJsonLd = (studies: readonly TCaseStudy[]): TSchemaNode =>
@@ -101,10 +107,13 @@ export const workJsonLd = (studies: readonly TCaseStudy[]): TSchemaNode =>
 		path: ROUTE.WORK,
 		name: WORK_MESSAGE.META_TITLE,
 		description: WORK_MESSAGE.META_DESCRIPTION,
-		entries: A.map(studies, (study: TCaseStudy): TListEntry => ({
-			path: workPath(study.slug),
-			name: study.project,
-		})),
+		entries: A.map(
+			studies,
+			(study: TCaseStudy): TListEntry => ({
+				path: workPath(study.slug),
+				name: study.project,
+			}),
+		),
 	});
 
 export const articlesJsonLd = (
@@ -114,8 +123,11 @@ export const articlesJsonLd = (
 		path: ROUTE.ARTICLES,
 		name: ARTICLE_MESSAGE.LISTING_TITLE,
 		description: ARTICLE_MESSAGE.LISTING_DESCRIPTION,
-		entries: A.map(articles, (article: TArticleSummary): TListEntry => ({
-			path: articlePath(article.slug),
-			name: article.title,
-		})),
+		entries: A.map(
+			articles,
+			(article: TArticleSummary): TListEntry => ({
+				path: articlePath(article.slug),
+				name: article.title,
+			}),
+		),
 	});

@@ -48,6 +48,9 @@ const author = (): TJsonFeedAuthor => ({
 	url: absoluteUrl(ROUTE.HOME),
 });
 
+const newestFirst = (first: TArticle, second: TArticle): number =>
+	byNewestThenTitle(first, second);
+
 const feedItem = (article: TArticle): TJsonFeedItem => {
 	const url = absoluteUrl(articlePath(article.slug));
 	const published = siteDateTime(article.date);
@@ -78,7 +81,7 @@ export const jsonFeed = (articles: readonly TArticle[]): TJsonFeed => ({
 	authors: [author()],
 	items: pipe(
 		articles,
-		A.sort(byNewestThenTitle),
+		A.sort(newestFirst),
 		A.take(JSON_FEED_ITEM_LIMIT),
 		A.map(feedItem),
 	),

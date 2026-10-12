@@ -35,7 +35,7 @@ These are compiled into the build or served to anyone, so they need no protectio
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | The build shell | Must be set together with `TURNSTILE_SECRET_KEY`, or the contact form answers 503 |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | The build shell | Blank hides the WhatsApp button |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | The build shell | Only for the meta tag method; DNS verification needs neither ([seo.md](seo.md)) |
-| `INDEXNOW_KEY` | `.env.local` or the shell running `npm run indexnow` | Public by design: the site serves it at `/<key>.txt`. Rotate by choosing a new key, deploying, and submitting again |
+| IndexNow key | `src/shared/indexnow.ts` and `public/<key>.txt` | Public by design: the site serves it at `/<key>.txt`. Rotate by generating a new key, renaming the file, deploying and submitting again ([seo.md](seo.md)) |
 | `LOG_LEVEL` | `vars` in `wrangler.jsonc` | `info` in production |
 
 ## Where secrets must never go

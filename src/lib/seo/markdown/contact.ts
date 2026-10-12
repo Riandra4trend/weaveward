@@ -23,9 +23,10 @@ import { SECTION_LEVEL } from "./sections";
 
 const SPACE = " ";
 const EMPTY = "";
+const FULL_STOP = ".";
 
 const channelLine = (channel: TContactChannelInfo): string =>
-	`${labelled(strong(channel.label), mailLink(channel.email))}${SPACE}${channel.description}`;
+	`${labelled(strong(channel.label), mailLink(channel.email))}${FULL_STOP}${SPACE}${channel.description}`;
 
 const nextStep = (title: string, body: string): string =>
 	`${strong(title)}${SPACE}${body}`;

@@ -33,7 +33,7 @@ On Windows without `make`, use the npm script in the second column.
 | `make cf-deploy` | `npm run deploy:cloudflare` | Uploads and deploys the built Worker. Run it in an interactive terminal |
 | `make cf-zone` | `npm run cloudflare:zone` | Plans the zone, AI crawler, redirect and email DNS settings; add `ARGS=--apply` (make) or `-- --apply` (npm) to write them |
 | `make db-migrate-remote` | `npm run db:migrate:remote` | Applies D1 migrations to the remote database |
-| `make indexnow` | `npm run indexnow` | Submits the sitemap URLs to IndexNow after a deploy |
+| `make indexnow` | `npm run indexnow` | Plans an IndexNow submission of the sitemap URLs after a deploy; add `ARGS=--apply` (make) or `-- --apply` (npm) to send it |
 | `make cf-bootstrap` | `npm run cloudflare:bootstrap` | Plans the D1 database, remote migrations and Worker secrets; add `--apply` to make them |
 
 Both Cloudflare scripts only plan by default. Nothing changes until `--apply`, every write reads the current state first, and re-running them is safe.

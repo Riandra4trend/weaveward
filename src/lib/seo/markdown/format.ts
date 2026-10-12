@@ -1,4 +1,4 @@
-import { A, S } from "@mobily/ts-belt";
+import { A, O, type Option, S } from "@mobily/ts-belt";
 
 const MARKDOWN = {
 	HEADING_MARK: "#",
@@ -24,6 +24,7 @@ const ESCAPED_BRACKET = "\\$&";
 const HEADING_HASHES = /^#{1,6}(?=[ \t])/gm;
 const FENCED_BLOCK = /(^(?:```|~~~)[^\n]*\n[\s\S]*?^(?:```|~~~)[ \t]*$)/m;
 const EVEN = 2;
+const CLOSING_FULL_STOP = /(?<!\.)\.$/;
 
 export const normalizeNewlines = (text: string): string =>
 	S.replaceByRe(text, LINE_BREAKS, MARKDOWN.NEWLINE);
@@ -66,9 +67,15 @@ export const labelled = (label: string, value: string): string =>
 export const commaList = (items: readonly string[]): string =>
 	A.join(items, MARKDOWN.LIST_SEPARATOR);
 
+export const listItem = (item: string): string =>
+	S.replaceByRe(S.trim(item), CLOSING_FULL_STOP, MARKDOWN.EMPTY);
+
 export const bulletList = (items: readonly string[]): string =>
 	A.join(
-		A.map(items, (item: string): string => `${MARKDOWN.BULLET}${item}`),
+		A.map(
+			items,
+			(item: string): string => `${MARKDOWN.BULLET}${listItem(item)}`,
+		),
 		MARKDOWN.NEWLINE,
 	);
 
@@ -77,7 +84,7 @@ export const orderedList = (items: readonly string[]): string =>
 		A.mapWithIndex(
 			items,
 			(index: number, item: string): string =>
-				`${index + FIRST_ORDINAL}${MARKDOWN.ORDERED_SUFFIX}${item}`,
+				`${index + FIRST_ORDINAL}${MARKDOWN.ORDERED_SUFFIX}${listItem(item)}`,
 		),
 		MARKDOWN.NEWLINE,
 	);
@@ -102,10 +109,10 @@ export const shiftHeadings = (markdown: string, offset: number): string =>
 		: A.join(
 				A.mapWithIndex(
 					S.splitByRe(markdown, FENCED_BLOCK),
-					(index: number, part: string | undefined): string =>
-						index % EVEN === 0
-							? shiftOutsideFences(part ?? MARKDOWN.EMPTY, offset)
-							: (part ?? MARKDOWN.EMPTY),
+					(index: number, part: Option<string>): string => {
+						const text = O.getWithDefault(part, MARKDOWN.EMPTY);
+						return index % EVEN === 0 ? shiftOutsideFences(text, offset) : text;
+					},
 				),
 				MARKDOWN.EMPTY,
 			);

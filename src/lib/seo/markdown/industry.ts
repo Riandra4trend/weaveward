@@ -1,10 +1,6 @@
 import { SERVICE_BY_SLUG } from "@/content/services";
 import { absoluteUrl } from "@/content/site";
-import type {
-	TCaseStudy,
-	TIndustry,
-	TIndustrySolution,
-} from "@/content/types";
+import type { TCaseStudy, TIndustry, TIndustrySolution } from "@/content/types";
 import { INDUSTRY_MESSAGE, SEO_MESSAGE } from "@/messages";
 import { industryPath, servicePath } from "@/shared/routes";
 import { A, pipe } from "@mobily/ts-belt";

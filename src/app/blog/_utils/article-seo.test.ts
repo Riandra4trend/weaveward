@@ -1,8 +1,9 @@
 import { absoluteUrl, site } from "@/content/site";
 import type { TArticle } from "@/content/types";
+import { pageAlternates } from "@/lib/seo/alternates";
 import { describe, expect, it } from "vitest";
 import { articleListingMetadata, articleMetadata } from "./article-metadata";
-import { blogPostingJsonLd } from "./article-schema";
+import { articleJsonLd } from "./article-schema";
 
 const article = (overrides: Partial<TArticle>): TArticle => ({
 	slug: "guide",
@@ -20,13 +21,15 @@ const article = (overrides: Partial<TArticle>): TArticle => ({
 	...overrides,
 });
 
+const PAGE_URL = absoluteUrl("/blog/guide");
+
 describe("articleListingMetadata", (): void => {
 	it("titles the listing Articles and hides filtered views from indexing", (): void => {
 		expect(articleListingMetadata(false)).toEqual({
 			title: "Articles",
 			description:
 				"Practical perspectives on software, AI, business systems and digital transformation, from the Weaveward team.",
-			alternates: { canonical: "/blog" },
+			alternates: pageAlternates("/blog"),
 		});
 		expect(articleListingMetadata(true).robots).toEqual({
 			index: false,
@@ -36,7 +39,7 @@ describe("articleListingMetadata", (): void => {
 });
 
 describe("articleMetadata", (): void => {
-	it("prefers the SEO fields and shares the article image", (): void => {
+	it("prefers the SEO fields, shares the article image and links its Markdown twin", (): void => {
 		const metadata = articleMetadata(
 			article({
 				metaTitle: "SEO title",
@@ -45,7 +48,10 @@ describe("articleMetadata", (): void => {
 			}),
 		);
 		expect(metadata.title).toBe("SEO title");
-		expect(metadata.alternates).toEqual({ canonical: "/blog/guide" });
+		expect(metadata.alternates).toMatchObject({
+			canonical: "/blog/guide",
+			types: { "text/markdown": "/blog/guide.md" },
+		});
 		expect(metadata.openGraph).toMatchObject({
 			type: "article",
 			siteName: site.name,
@@ -57,21 +63,67 @@ describe("articleMetadata", (): void => {
 	});
 });
 
-describe("blogPostingJsonLd", (): void => {
-	it("describes the article as a BlogPosting by the organisation", (): void => {
-		expect(
-			blogPostingJsonLd(article({ thumbnail: "/editorial/data.png" })),
-		).toEqual({
-			"@context": "https://schema.org",
-			"@type": "BlogPosting",
-			headline: "Guide",
-			description: "Excerpt",
-			datePublished: "2026-02-03",
-			dateModified: "2026-02-10",
-			mainEntityOfPage: absoluteUrl("/blog/guide"),
-			author: { "@type": "Organization", name: site.name, url: site.url },
-			publisher: { "@type": "Organization", name: site.name, url: site.url },
-			image: absoluteUrl("/editorial/data.png"),
-		});
+describe("articleJsonLd", (): void => {
+	it("describes the page, the BlogPosting by the organisation and its visible FAQ", (): void => {
+		const graph = articleJsonLd(
+			article({
+				thumbnail: "/editorial/data.png",
+				tags: ["data", "ai"],
+				wordCount: 900,
+				faq: [{ question: "Why?", answer: "Because." }],
+			}),
+		);
+		expect(graph["@context"]).toBe("https://schema.org");
+		expect(graph["@graph"]).toEqual([
+			expect.objectContaining({
+				"@type": "WebPage",
+				"@id": `${PAGE_URL}#webpage`,
+				breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
+				primaryImageOfPage: {
+					"@type": "ImageObject",
+					url: absoluteUrl("/editorial/data.png"),
+				},
+				mainEntity: { "@id": `${PAGE_URL}#article` },
+			}),
+			{
+				"@type": "BlogPosting",
+				"@id": `${PAGE_URL}#article`,
+				headline: "Guide",
+				description: "Excerpt",
+				url: PAGE_URL,
+				mainEntityOfPage: { "@id": `${PAGE_URL}#webpage` },
+				inLanguage: "en",
+				author: {
+					"@type": "Organization",
+					"@id": absoluteUrl("/#organization"),
+					name: site.name,
+					url: site.url,
+				},
+				publisher: { "@id": absoluteUrl("/#organization") },
+				articleSection: "Data",
+				datePublished: "2026-02-03T00:00:00+07:00",
+				dateModified: "2026-02-10T00:00:00+07:00",
+				image: absoluteUrl("/editorial/data.png"),
+				keywords: "data, ai",
+				wordCount: 900,
+			},
+			{
+				"@type": "FAQPage",
+				"@id": `${PAGE_URL}#faq`,
+				url: PAGE_URL,
+				mainEntity: [
+					{
+						"@type": "Question",
+						name: "Why?",
+						acceptedAnswer: { "@type": "Answer", text: "Because." },
+					},
+				],
+			},
+		]);
+	});
+
+	it("omits the FAQ page when the article has no FAQ section", (): void => {
+		const nodes = articleJsonLd(article({}))["@graph"] as readonly unknown[];
+		expect(nodes).toHaveLength(2);
 	});
 });

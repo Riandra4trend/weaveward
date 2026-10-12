@@ -1,7 +1,12 @@
 import { industries } from "@/content/industries";
 import { services } from "@/content/services";
 import type { TCaseStudy } from "@/content/types";
-import { INDUSTRY_MESSAGE, SEO_MESSAGE, SERVICE_MESSAGE, WORK_MESSAGE } from "@/messages";
+import {
+	INDUSTRY_MESSAGE,
+	SEO_MESSAGE,
+	SERVICE_MESSAGE,
+	WORK_MESSAGE,
+} from "@/messages";
 import { ROUTE } from "@/shared/routes";
 import { A } from "@mobily/ts-belt";
 import type { TMarkdownDocument } from "./document";

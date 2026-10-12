@@ -39,37 +39,26 @@ export const llmsFullText = (input: TLlmsFullInput): string => {
 		renderMarkdownSection(aboutMarkdown(), ENTRY_LEVEL),
 		renderMarkdownSection(contactMarkdown(), ENTRY_LEVEL),
 		heading(GROUP_LEVEL, LLMS.SECTION_SERVICES),
-		...A.map(
-			services,
-			(service: TService): string =>
-				renderMarkdownSection(serviceMarkdown(service, studies), ENTRY_LEVEL),
+		...A.map(services, (service: TService): string =>
+			renderMarkdownSection(serviceMarkdown(service, studies), ENTRY_LEVEL),
 		),
 		heading(GROUP_LEVEL, LLMS.SECTION_INDUSTRIES),
-		...A.map(
-			industries,
-			(industry: TIndustry): string =>
-				renderMarkdownSection(
-					industryMarkdown(industry, studies),
-					ENTRY_LEVEL,
-				),
+		...A.map(industries, (industry: TIndustry): string =>
+			renderMarkdownSection(industryMarkdown(industry, studies), ENTRY_LEVEL),
 		),
 		heading(GROUP_LEVEL, LLMS.SECTION_CASE_STUDIES),
-		...A.map(
-			input.studies,
-			(source: TCaseStudySource): string =>
-				renderMarkdownSection(
-					caseStudyMarkdown(source.study, source.markdown),
-					ENTRY_LEVEL,
-				),
+		...A.map(input.studies, (source: TCaseStudySource): string =>
+			renderMarkdownSection(
+				caseStudyMarkdown(source.study, source.markdown),
+				ENTRY_LEVEL,
+			),
 		),
 		heading(GROUP_LEVEL, LLMS.SECTION_ARTICLES),
-		...A.map(
-			input.articles,
-			(source: TArticleSource): string =>
-				renderMarkdownSection(
-					articleMarkdown(source.article, source.markdown),
-					ENTRY_LEVEL,
-				),
+		...A.map(input.articles, (source: TArticleSource): string =>
+			renderMarkdownSection(
+				articleMarkdown(source.article, source.markdown),
+				ENTRY_LEVEL,
+			),
 		),
 	])}${TRAILING_NEWLINE}`;
 };

@@ -29,13 +29,11 @@ const EMPTY = "";
 const segmentText = (segment: TLegalSegment): string =>
 	match(segment)
 		.with(P.string, (text: string): string => text)
-		.with(
-			{ kind: LEGAL_SEGMENT_KIND.LINK },
-			(linked): string => link(linked.label, absoluteUrl(linked.href)),
+		.with({ kind: LEGAL_SEGMENT_KIND.LINK }, (linked): string =>
+			link(linked.label, absoluteUrl(linked.href)),
 		)
-		.with(
-			{ kind: LEGAL_SEGMENT_KIND.EMAIL },
-			(email): string => mailLink(email.address),
+		.with({ kind: LEGAL_SEGMENT_KIND.EMAIL }, (email): string =>
+			mailLink(email.address),
 		)
 		.exhaustive();
 

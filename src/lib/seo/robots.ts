@@ -36,9 +36,6 @@ export const robotsRule = (userAgent: string): TRobotsRule => ({
 });
 
 export const robotsFile = (): MetadataRoute.Robots => ({
-	rules: [
-		robotsRule(ALL_USER_AGENTS),
-		...A.map(NAMED_CRAWLERS, robotsRule),
-	],
+	rules: [robotsRule(ALL_USER_AGENTS), ...A.map(NAMED_CRAWLERS, robotsRule)],
 	sitemap: [absoluteUrl(ROUTE.SITEMAP), absoluteUrl(ROUTE.RSS)],
 });

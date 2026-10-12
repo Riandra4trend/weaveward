@@ -41,10 +41,7 @@ export const getArticleSummaries = async (): Promise<
 		return PRERENDERED_ARTICLES;
 	}
 	const published = A.map(publishedCmsEntries(overrides), cmsArticleSummary);
-	return A.sort(
-		[...keptOriginals(overrides), ...published],
-		byNewestThenTitle,
-	);
+	return A.sort([...keptOriginals(overrides), ...published], byNewestThenTitle);
 };
 
 export const getArticle = async (slug: string): Promise<TArticle | undefined> =>

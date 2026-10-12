@@ -181,6 +181,6 @@ A rollback moves all traffic to an earlier Worker version within seconds. Withou
 2. `npm run build:cloudflare` with `NEXT_PUBLIC_SITE_URL` set as in step 4
 3. `npm run deploy:cloudflare` from an interactive terminal
 4. `curl.exe -s https://weaveward.com/health` shows the new version
-5. `npm run indexnow` to tell Bing and the other IndexNow engines about changed URLs ([seo.md](seo.md))
+5. `npm run indexnow` to check the planned submission, then `npm run indexnow -- --apply` to tell Bing and the other IndexNow engines about changed URLs ([seo.md](seo.md))
 
 Run the bootstrap again only when a secret changes (with `--overwrite-secrets`) or a new migration lands in `migrations/` (the bootstrap applies it, as does `npm run db:migrate:remote`). Run the zone script again after changing anything it manages, or to check that nobody changed those settings in the dashboard.

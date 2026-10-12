@@ -75,10 +75,7 @@ const DETAIL_TWIN = `${ROUTE.MARKDOWN}/:section/:slug`;
 const PAGE_TWIN = `${ROUTE.MARKDOWN}/:page`;
 const INDEX_TWIN = `${ROUTE.MARKDOWN}${PATH_SEPARATOR}${MARKDOWN_INDEX_SEGMENT}`;
 
-const API_MEDIA_SEGMENT = S.sliceToEnd(
-	ROUTE.API_CMS_MEDIA,
-	ROUTE.API.length,
-);
+const API_MEDIA_SEGMENT = S.sliceToEnd(ROUTE.API_CMS_MEDIA, ROUTE.API.length);
 const API_OUTSIDE_MEDIA_SOURCE = `${ROUTE.API}:path((?!${API_MEDIA_SEGMENT}).*)`;
 
 const ACCEPTS_MARKDOWN: RouteHas = {
@@ -92,9 +89,11 @@ const WWW_HOST: RouteHas = {
 	value: S.replaceByRe(`${WWW_PREFIX}${SITE_DOMAIN}`, DOT, ESCAPED_DOT),
 };
 
+const VARY_SEPARATOR = ", ";
+
 const VARY_ACCEPT: TResponseHeader = {
 	key: HTTP_HEADER.VARY,
-	value: VARY_ON.ACCEPT,
+	value: `${VARY_ON.ACCEPT}${VARY_SEPARATOR}${VARY_ON.NEXT_ROUTER}`,
 };
 
 const NOINDEX: TResponseHeader = {

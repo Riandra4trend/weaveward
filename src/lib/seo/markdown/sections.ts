@@ -43,13 +43,10 @@ export const titledSection = (
 	blocks([
 		heading(SECTION_LEVEL, title),
 		...A.flat(
-			A.map(
-				items,
-				(item: TTitledText): readonly string[] => [
-					heading(ITEM_LEVEL, item.title),
-					item.body,
-				],
-			),
+			A.map(items, (item: TTitledText): readonly string[] => [
+				heading(ITEM_LEVEL, item.title),
+				item.body,
+			]),
 		),
 	]);
 
@@ -122,15 +119,11 @@ export const technologySection = (): string =>
 		heading(SECTION_LEVEL, TECH_MESSAGE.TITLE),
 		TECH_MESSAGE.DESCRIPTION,
 		bulletList(
-			A.map(
-				TECH_GROUPS,
-				(group: TTechStackGroup): string =>
-					labelled(
-						strong(group.label),
-						commaList(
-							A.map(group.items, (item: TTechItem): string => item.name),
-						),
-					),
+			A.map(TECH_GROUPS, (group: TTechStackGroup): string =>
+				labelled(
+					strong(group.label),
+					commaList(A.map(group.items, (item: TTechItem): string => item.name)),
+				),
 			),
 		),
 		TECH_MESSAGE.EVIDENCE_NOTE,

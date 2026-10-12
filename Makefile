@@ -75,5 +75,5 @@ db-migrate-remote: ## Apply D1 migrations to the remote D1 database
 cms-setup: ## Generate local owner CMS credentials
 	$(NPM) run cms:setup
 
-indexnow: ## Submit every sitemap URL to IndexNow after a deploy
-	$(NPM) run indexnow
+indexnow: ## Plan (or with ARGS=--apply, submit) every sitemap URL to IndexNow after a deploy
+	$(NPM) run indexnow -- $(ARGS)

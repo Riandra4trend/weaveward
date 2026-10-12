@@ -43,11 +43,13 @@ export const getArticleSource = async (
 	slug: string,
 ): Promise<TArticleSource | undefined> => {
 	const overrides = await listCmsOverrides();
-	const published = A.find(
-		publishedCmsEntries(overrides),
-		(article: TCmsArticle): boolean => article.slug === slug,
+	const published = O.toUndefined(
+		A.find(
+			publishedCmsEntries(overrides),
+			(article: TCmsArticle): boolean => article.slug === slug,
+		),
 	);
-	if (O.isSome(published)) {
+	if (published) {
 		return {
 			article: cmsArticleSummary(published),
 			markdown: published.bodyMarkdown,
@@ -56,9 +58,11 @@ export const getArticleSource = async (
 	if (replacedSourceSlugs(overrides).has(slug)) {
 		return undefined;
 	}
-	const original = A.find(
-		PRERENDERED_ARTICLES,
-		(article: TArticle): boolean => article.slug === slug,
+	const original = O.toUndefined(
+		A.find(
+			PRERENDERED_ARTICLES,
+			(article: TArticle): boolean => article.slug === slug,
+		),
 	);
-	return O.isSome(original) ? repositorySource(original) : undefined;
+	return original ? repositorySource(original) : undefined;
 };

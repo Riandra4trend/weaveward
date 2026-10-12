@@ -60,11 +60,13 @@ export const sitemapEntries = (
 	...A.map(STATIC_PATHS, page),
 	legalPage(ROUTE.PRIVACY, privacyPolicy.updated),
 	legalPage(ROUTE.TERMS, termsOfUse.updated),
-	...A.map(services, (service: TService): TSitemapEntry =>
-		page(servicePath(service.slug)),
+	...A.map(
+		services,
+		(service: TService): TSitemapEntry => page(servicePath(service.slug)),
 	),
-	...A.map(industries, (industry: TIndustry): TSitemapEntry =>
-		page(industryPath(industry.slug)),
+	...A.map(
+		industries,
+		(industry: TIndustry): TSitemapEntry => page(industryPath(industry.slug)),
 	),
 	...A.map(studies, studyPage),
 	...A.map(articles, articlePage),

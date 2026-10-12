@@ -76,10 +76,7 @@ export const aboutMarkdown = (): TMarkdownDocument => ({
 	title: ABOUT_MESSAGE.META_TITLE,
 	summary: ABOUT_MESSAGE.META_DESCRIPTION,
 	lead: [
-		sentence([
-			ABOUT_MESSAGE.HERO_TITLE_FIRST,
-			ABOUT_MESSAGE.HERO_TITLE_SECOND,
-		]),
+		sentence([ABOUT_MESSAGE.HERO_TITLE_FIRST, ABOUT_MESSAGE.HERO_TITLE_SECOND]),
 		ABOUT_MESSAGE.HERO_DESCRIPTION,
 	],
 	facts: [],

@@ -46,8 +46,14 @@ describe("Markdown twin rewrites", (): void => {
 	it.each([
 		["/services/web-apps.md", "/md/services/web-apps"],
 		["/industries/retail.md", "/md/industries/retail"],
-		["/work/finly-personal-finance-split-bill-app.md", "/md/work/finly-personal-finance-split-bill-app"],
-		["/blog/what-is-digital-transformation-smes.md", "/md/blog/what-is-digital-transformation-smes"],
+		[
+			"/work/finly-personal-finance-split-bill-app.md",
+			"/md/work/finly-personal-finance-split-bill-app",
+		],
+		[
+			"/blog/what-is-digital-transformation-smes.md",
+			"/md/blog/what-is-digital-transformation-smes",
+		],
 		["/about.md", "/md/about"],
 		["/blog.md", "/md/blog"],
 		["/privacy.md", "/md/privacy"],
@@ -67,20 +73,28 @@ describe("Accept negotiation", (): void => {
 		["/", "/md/index"],
 		["/services", "/md/services"],
 		["/services/web-apps", "/md/services/web-apps"],
-		["/blog/what-is-digital-transformation-smes", "/md/blog/what-is-digital-transformation-smes"],
-	])("serves %s as Markdown when asked", async (path: string, twin: string): Promise<void> => {
-		expect((await probe(`${SITE}${path}`, MARKDOWN_ACCEPT)).rewrite).toBe(
-			`${SITE}${twin}`,
-		);
-	});
+		[
+			"/blog/what-is-digital-transformation-smes",
+			"/md/blog/what-is-digital-transformation-smes",
+		],
+	])(
+		"serves %s as Markdown when asked",
+		async (path: string, twin: string): Promise<void> => {
+			expect((await probe(`${SITE}${path}`, MARKDOWN_ACCEPT)).rewrite).toBe(
+				`${SITE}${twin}`,
+			);
+		},
+	);
 
 	it("keeps HTML for browsers and feeds, and varies on Accept", async (): Promise<void> => {
 		const html = await probe(`${SITE}/services/web-apps`, {
 			accept: "text/html",
 		});
 		expect(html.rewrite).toBeNull();
-		expect(html.vary).toBe("Accept");
-		expect((await probe(`${SITE}/`)).vary).toBe("Accept");
+		expect(html.vary).toBe(
+			"Accept, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+		);
+		expect((await probe(`${SITE}/`)).vary).toMatch(/^Accept, /);
 		expect(
 			(await probe(`${SITE}/blog/rss.xml`, MARKDOWN_ACCEPT)).rewrite,
 		).toBeNull();
@@ -106,9 +120,7 @@ describe("SEO redirects and headers", (): void => {
 		expect((await probe(`${SITE}/admin/login`)).robots).toBe(
 			"noindex, nofollow",
 		);
-		expect((await probe(`${SITE}/api/leads`)).robots).toBe(
-			"noindex, nofollow",
-		);
+		expect((await probe(`${SITE}/api/leads`)).robots).toBe("noindex, nofollow");
 		expect((await probe(`${SITE}/health`)).robots).toBe("noindex, nofollow");
 		expect((await probe(`${SITE}/contact/thank-you`)).robots).toBe("noindex");
 		expect((await probe(`${SITE}/api/cms-media/abc`)).robots).toBeNull();

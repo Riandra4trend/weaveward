@@ -9,7 +9,14 @@ import { SEO_MESSAGE } from "@/messages";
 import { servicePath } from "@/shared/routes";
 import { A, pipe } from "@mobily/ts-belt";
 import type { TMarkdownDocument } from "./document";
-import { blocks, bulletList, commaList, heading, labelled, strong } from "./format";
+import {
+	blocks,
+	bulletList,
+	commaList,
+	heading,
+	labelled,
+	strong,
+} from "./format";
 import {
 	faqSection,
 	relatedWorkSection,
@@ -23,10 +30,8 @@ const stackSection = (stack: readonly TTechGroup[]): string =>
 	blocks([
 		heading(SECTION_LEVEL, SEO_MESSAGE.MARKDOWN.HEADING_STACK),
 		bulletList(
-			A.map(
-				stack,
-				(group: TTechGroup): string =>
-					labelled(strong(group.group), commaList(group.items)),
+			A.map(stack, (group: TTechGroup): string =>
+				labelled(strong(group.group), commaList(group.items)),
 			),
 		),
 	]);

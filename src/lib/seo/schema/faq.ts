@@ -1,11 +1,7 @@
 import { absoluteUrl } from "@/content/site";
 import type { TFaq } from "@/content/types";
 import { A } from "@mobily/ts-belt";
-import {
-	SCHEMA_FRAGMENT,
-	SCHEMA_TYPE,
-	type TSchemaNode,
-} from "./constants";
+import { SCHEMA_FRAGMENT, SCHEMA_TYPE, type TSchemaNode } from "./constants";
 import { schemaId } from "./ids";
 
 const faqQuestion = (faq: TFaq): TSchemaNode => ({

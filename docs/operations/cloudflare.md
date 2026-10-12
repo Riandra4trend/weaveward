@@ -77,6 +77,8 @@ The Free plan allows 10 ms of CPU per request. Rendering a Next.js page can take
 
 That cache is read-only. A prerendered page changes only with the next deploy, so every page that shows CMS content renders on each request instead: the home page and service pages (which list articles), the insights library, every article with its category and tag pages, the sitemap and the feeds. They stay correct the moment the owner publishes, but each one spends real CPU. A new page that reads CMS data must also render on request (the existing ones call `connection()`), or it would keep serving its build-time copy.
 
+The machine-readable files follow the same split and are kept cheap. `robots.txt`, `llms.txt`, `llms-full.txt` and the Markdown twins of the home, about, contact, legal, service, industry and project pages are generated at build time (`force-static`) and cost almost nothing to serve. The sitemap, `/blog/rss.xml`, `/blog.md` and the article twins (`/blog/<slug>.md`) run on request but only read the build-time article list and the CMS overrides: they never render Markdown, and an article twin serves the article's original Markdown source. `/feed.json` is the one feed that sends full article HTML; it reuses the prerendered HTML and only renders the articles the owner published through the CMS, like the article pages do.
+
 How to tell whether the Free plan is enough:
 
 - Symptom: visitors see Cloudflare Error 1102 (Worker exceeded resource limits), or Workers Logs shows the `exceededCpu` outcome
@@ -85,9 +87,17 @@ How to tell whether the Free plan is enough:
 
 ## Markdown for Agents needs the Pro plan
 
-Cloudflare can convert HTML to Markdown at the edge when a client sends `Accept: text/markdown`, but only on Pro and higher plans. On Free the app does this itself: pages have Markdown twins at the same path plus `.md`, `/llms.txt` lists them, and every page carries JSON-LD in `<script type="application/ld+json">` for search engines and AI assistants.
+Cloudflare can convert HTML to Markdown at the edge when a client sends `Accept: text/markdown`, but only on Pro and higher plans. On Free the app does this itself: pages have Markdown twins at the same path plus `.md` (the home page is `/index.md`), a request for an HTML page that accepts `text/markdown` is rewritten to its twin, `/llms.txt` lists the twins, and every page carries JSON-LD in `<script type="application/ld+json">` for search engines and AI assistants ([seo.md](seo.md)).
 
 ## Headers
 
 - `public/_headers` applies only to static asset responses: `/_next/static/*` is cached for a year as immutable, and `/brand/*` for a day with a week of `stale-while-revalidate`
-- Pages and route handlers get their headers from `next.config.ts` (Content Security Policy, HSTS in production, frame and content-type protection) and from the route code, because `_headers` never applies to responses the Worker generates
+- Pages and route handlers get their headers from `next.config.ts` (Content Security Policy, HSTS in production, frame and content-type protection, `Vary: Accept` on pages with a Markdown twin, and `X-Robots-Tag` on `/admin`, `/api/`, `/health` and `/contact/thank-you`) and from the route code, because `_headers` never applies to responses the Worker generates
+- The Content Security Policy allows inline scripts because statically rendered Next.js pages need their inline hydration scripts; a nonce-based policy would force every page to render on request. Markdown is sanitised before it becomes HTML, which is what makes this baseline acceptable
+
+## Build settings in next.config.ts
+
+- Cache Components and Partial Prefetching stay disabled. In this Next.js version their cache cancellation can hang the Cloudflare `workerd` runtime ([Next.js issue #94880](https://github.com/vercel/next.js/issues/94880)), so pages use the older static and dynamic rendering model
+- The Turbopack rule sends only `globals.css` (the Tailwind entry) through `@tailwindcss/turbopack`. Rewriting every `*.module.css` file the same way removes its scoped class exports and breaks the page-specific layouts
+- `htmlLimitedBots` replaces the Next.js default list with the defaults plus the AI crawlers, so those crawlers always get the page metadata in `<head>` instead of streamed into `<body>`
+- A `www.weaveward.com` request that still reaches the Worker is redirected to the apex with a permanent redirect, as a second line behind the Cloudflare redirect rule, and `/articles` redirects to `/blog`

@@ -50,7 +50,7 @@ Every command is a `make` target that delegates to an npm script; on Windows wit
 | `make db-migrate-local` | `npm run db:migrate:local` | Applies D1 migrations to the local Wrangler database |
 | `make db-migrate-remote` | `npm run db:migrate:remote` | Applies D1 migrations to the remote database |
 | `make cms-setup` | `npm run cms:setup` | Creates local owner CMS credentials |
-| `make indexnow` | `npm run indexnow` | Submits the sitemap URLs to IndexNow after a deploy |
+| `make indexnow` | `npm run indexnow` | Plans an IndexNow submission of the sitemap URLs; add `-- --apply` to send it after a deploy |
 | `make cf-bootstrap` | `npm run cloudflare:bootstrap` | Plans (or with `--apply`, creates) the D1 database, remote migrations and Worker secrets |
 
 ## Quality checks
@@ -93,6 +93,8 @@ Each portfolio page uses a short project-name heading and a distinct 4:3 cover. 
 - `.env.local`: local configuration. Values beginning with `NEXT_PUBLIC_` are embedded at build time
 
 The content expansion and source-preservation evidence are in [the editorial audit](docs/seo-content-audit.md). New articles use their actual publication date, 12 October 2026; retrospective subjects are labelled rather than backdated. Search indexing and rankings are not guaranteed.
+
+For search engines and AI assistants the site publishes `robots.txt` with explicit groups for the main search and AI crawlers and a `Content-Signal` line, a sitemap with article dates and images, an RSS feed and a JSON Feed, `/llms.txt` and `/llms-full.txt`, a Markdown twin of every public page at its address plus `.md` (also served to requests that accept `text/markdown`), and a linked JSON-LD graph on every page. Repository content is rendered at build time so these stay within the Workers Free CPU budget. [The search and AI discovery guide](docs/operations/seo.md) explains each file, how to validate it and how to submit URLs to IndexNow.
 
 The site publishes `sales@`, `business@`, `partnership@` and `support@weaveward.com`; they must exist in Zoho Mail before launch ([email setup](docs/operations/email.md)). Privacy and terms pages are drafts requiring business and legal review.
 
@@ -178,7 +180,7 @@ Nothing in this repository logs in anywhere, so no Cloudflare resource, DNS reco
 - Run the bootstrap with `--apply`, the build and the first deploy from your own terminal
 - Sign up for Zoho Mail on the Forever Free plan, verify the domain, create the two mailboxes and the four role addresses, and turn on DKIM
 - Optionally create the Resend account and domain for website notifications, and a Turnstile widget
-- Verify the site in Google Search Console and Bing Webmaster Tools, submit the sitemap and feed, and set the IndexNow key
+- Verify the site in Google Search Console and Bing Webmaster Tools, submit the sitemap and feed, and run `npm run indexnow -- --apply` after the first deploy
 - Move to Workers Paid ($5 a month) if pages start failing with Error 1102
 
 ## Release evidence
