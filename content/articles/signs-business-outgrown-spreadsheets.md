@@ -64,10 +64,10 @@ If three or more of these sound familiar, especially signs 4, 6 and 9, the real 
 
 Spreadsheets feel free because nobody sends an invoice for them. The cost hides in hours and errors, and it is worth estimating before you compare it with the price of a system.
 
-1. Ask each person who maintains the critical files to log the hours they spend copying, checking and fixing data during one normal week.
-2. Multiply the weekly total by 52 and by each person's hourly cost, including salary and BPJS contributions.
-3. Add the cost of errors from the last few months: refunds, extra discounts, cancelled oversold orders and late-payment penalties.
-4. List the risks you cannot price exactly, such as a key person leaving or a data leak, as notes next to the number.
+1. Ask each person who maintains the critical files to log the hours they spend copying, checking and fixing data during one normal week
+2. Multiply the weekly total by 52 and by each person's hourly cost, including salary and BPJS contributions
+3. Add the cost of errors from the last few months: refunds, extra discounts, cancelled oversold orders and late-payment penalties
+4. List the risks you cannot price exactly, such as a key person leaving or a data leak, as notes next to the number
 
 As a hypothetical example, three admins who each spend six hours a week retyping data add up to 18 hours a week, or 936 hours a year, before a single error is counted. That figure gives you a fair baseline for judging any quote.
 
@@ -88,12 +88,12 @@ Many companies combine them: accounting in a ready-made product, a custom system
 
 The switch fails when it is treated as a file conversion. It succeeds when it is treated as a process change with a clear cut-off date.
 
-1. **List the spreadsheets that run the business.** Ask each team which files they open every day, who updates them and who relies on the output. Separate the critical few from the many personal files, and focus on the critical ones.
-2. **Map the process around each critical file.** Write down where the data comes from, which calculations happen, who approves what and where the results go. The spreadsheet is a symptom; the process is what the new system must support.
-3. **Clean and standardize the data.** Agree on one code per product, one ID per customer and consistent units. Removing duplicates before migration is far cheaper than after.
+1. **List the spreadsheets that run the business.** Ask each team which files they open every day, who updates them and who relies on the output. Separate the critical few from the many personal files, and focus on the critical ones
+2. **Map the process around each critical file.** Write down where the data comes from, which calculations happen, who approves what and where the results go. The spreadsheet is a symptom; the process is what the new system must support
+3. **Clean and standardize the data.** Agree on one code per product, one ID per customer and consistent units. Removing duplicates before migration is far cheaper than after
 4. **Start with the most painful process.** Move one process, such as order-to-invoice or stock movements, and give it a measurable target, for example "month-end report ready by the third working day." This is the same one-process-at-a-time approach described in our [SME digital transformation roadmap](/blog/what-is-digital-transformation-smes).
-5. **Run old and new side by side for a short, fixed period.** One or two weeks of parallel running catches gaps without letting the old file live forever. Set a cut-off date and make the spreadsheet read-only after it.
-6. **Train by role and keep exports.** Each role needs a short guide for its own tasks. Keep the option to export data to Excel, because analysts will still want it, and that is a healthy use of spreadsheets.
+5. **Run old and new side by side for a short, fixed period.** One or two weeks of parallel running catches gaps without letting the old file live forever. Set a cut-off date and make the spreadsheet read-only after it
+6. **Train by role and keep exports.** Each role needs a short guide for its own tasks. Keep the option to export data to Excel, because analysts will still want it, and that is a healthy use of spreadsheets
 
 If you are planning a custom build, our guide to [web app development cost](/blog/web-app-development-cost-2024) explains what drives the estimate and how to compare quotes.
 

@@ -1,9 +1,19 @@
-import { cmsAuthConfigured, cmsRequestCookie, verifyCmsSession } from "@/lib/cms-auth";
-import { cmsApi, cmsJson } from "@/lib/cms-http";
+import {
+	CMS_API_ROUTE,
+	cmsContext,
+	cmsJson,
+	cmsRoute,
+	cmsSessionState,
+} from "@/lib/cms";
+import { HTTP_STATUS } from "@/shared/http";
+
 export const dynamic = "force-dynamic";
-export async function GET(request: Request) {
-  return cmsApi(async () => {
-    const configured = cmsAuthConfigured();
-    return cmsJson({ configured, authenticated: configured && Boolean(await verifyCmsSession(cmsRequestCookie(request))) });
-  });
-}
+
+export const GET = async (request: Request): Promise<Response> => {
+	const context = cmsContext(CMS_API_ROUTE.SESSION, request);
+	return cmsRoute(
+		context,
+		async (): Promise<Response> =>
+			cmsJson(await cmsSessionState(request), HTTP_STATUS.OK, context),
+	);
+};

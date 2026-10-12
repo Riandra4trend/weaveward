@@ -64,23 +64,23 @@ If your project resembles one of these but must launch sooner, the usual answer 
 
 Delays rarely come from developers typing slowly. They come from waiting, rework and tasks nobody owned.
 
-1. **Long-lead admin tasks started too late.** Enrolling in the Apple Developer Program as an organization requires a D-U-N-S Number, which takes time to obtain if your company does not have one. Newer personal Google Play developer accounts must run a closed test with a minimum number of testers for at least 14 days before they can publish to production.
-2. **Partner onboarding.** Payment gateways typically ask for business documents such as your NIB, NPWP and deed of establishment before they activate a live account. Sending WhatsApp notifications at scale requires Meta business verification and approved message templates.
-3. **Regulatory registration.** Many apps that serve users in Indonesia must register as a private electronic system operator (PSE) with the Ministry of Communication and Digital Affairs (Komdigi). Put it in the plan from the start.
-4. **Integrations with unclear APIs.** An older POS, ERP or warehouse system without documentation can take weeks of investigation before the first working connection. Our guide to [API integration](/blog/api-integration-guide) explains what to check before you commit to a date.
-5. **Slow decisions and scope changes.** Each week a question waits for an answer is a week the team either waits or builds on assumptions.
-6. **Content that is not ready.** Product photos, prices, descriptions, terms and conditions and the privacy policy are often the last items delivered.
-7. **Store rejections.** Common reasons include missing demo login details for the reviewer, an incomplete account deletion feature and placeholder content. Each rejection adds a fix-and-resubmit cycle.
+1. **Long-lead admin tasks started too late.** Enrolling in the Apple Developer Program as an organization requires a D-U-N-S Number, which takes time to obtain if your company does not have one. Newer personal Google Play developer accounts must run a closed test with a minimum number of testers for at least 14 days before they can publish to production
+2. **Partner onboarding.** Payment gateways typically ask for business documents such as your NIB, NPWP and deed of establishment before they activate a live account. Sending WhatsApp notifications at scale requires Meta business verification and approved message templates
+3. **Regulatory registration.** Many apps that serve users in Indonesia must register as a private electronic system operator (PSE) with the Ministry of Communication and Digital Affairs (Komdigi). Put it in the plan from the start
+4. **Integrations with unclear APIs.** An older POS, ERP or warehouse system without documentation can take weeks of investigation before the first working connection. Our guide to [API integration](/blog/api-integration-guide) explains what to check before you commit to a date
+5. **Slow decisions and scope changes.** Each week a question waits for an answer is a week the team either waits or builds on assumptions
+6. **Content that is not ready.** Product photos, prices, descriptions, terms and conditions and the privacy policy are often the last items delivered
+7. **Store rejections.** Common reasons include missing demo login details for the reviewer, an incomplete account deletion feature and placeholder content. Each rejection adds a fix-and-resubmit cycle
 
 ## How to shorten the schedule without cutting corners
 
-1. **Cut the first release to one core journey.** Launch what users need on day one and keep a written list of what comes next.
-2. **Start admin tasks in week one.** Developer accounts, payment gateway onboarding, WhatsApp verification and PSE registration can run in parallel with design.
-3. **Choose cross-platform when it fits.** One shared codebase for Android and iOS usually shortens delivery. Our comparison of [Flutter, React Native and native development](/blog/native-vs-cross-platform-apps) explains when it does not.
-4. **Use proven services.** Authentication, push notifications, maps and crash reporting are available as services, and building your own rarely helps a first release.
-5. **Name one decision-maker.** Give one person the authority to approve designs and answer questions within two working days.
-6. **Hold a demo every sprint.** Seeing working software every two weeks catches misunderstandings while they are still cheap to fix.
-7. **Test on the phones your customers use.** Entry-level Android devices behave differently from the flagship phones on the team's desks.
+1. **Cut the first release to one core journey.** Launch what users need on day one and keep a written list of what comes next
+2. **Start admin tasks in week one.** Developer accounts, payment gateway onboarding, WhatsApp verification and PSE registration can run in parallel with design
+3. **Choose cross-platform when it fits.** One shared codebase for Android and iOS usually shortens delivery. Our comparison of [Flutter, React Native and native development](/blog/native-vs-cross-platform-apps) explains when it does not
+4. **Use proven services.** Authentication, push notifications, maps and crash reporting are available as services, and building your own rarely helps a first release
+5. **Name one decision-maker.** Give one person the authority to approve designs and answer questions within two working days
+6. **Hold a demo every sprint.** Seeing working software every two weeks catches misunderstandings while they are still cheap to fix
+7. **Test on the phones your customers use.** Entry-level Android devices behave differently from the flagship phones on the team's desks
 
 Time and money move together, so read this alongside our breakdown of [mobile app development cost](/blog/mobile-app-development-cost) when you plan the budget.
 

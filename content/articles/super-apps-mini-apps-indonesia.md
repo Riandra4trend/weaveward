@@ -26,10 +26,10 @@ A mini app is a lightweight application that runs inside a host app. It is usual
 
 Super apps grew out of conditions that most businesses cannot copy:
 
-- **Daily frequency.** Transport and food delivery are used many times a week, which keeps the app on the home screen.
-- **A trusted wallet.** Once customers store a balance or link a payment method, every new service becomes a one-tap purchase.
-- **Scale on every side.** Millions of riders, drivers and merchants make each added service viable.
-- **Phone constraints.** Many customers use entry-level Android phones with limited storage, so one app that does many things beats ten separate apps.
+- **Daily frequency.** Transport and food delivery are used many times a week, which keeps the app on the home screen
+- **A trusted wallet.** Once customers store a balance or link a payment method, every new service becomes a one-tap purchase
+- **Scale on every side.** Millions of riders, drivers and merchants make each added service viable
+- **Phone constraints.** Many customers use entry-level Android phones with limited storage, so one app that does many things beats ten separate apps
 
 That last point matters for every business. Before you ask customers to install your app, ask whether they have a reason to keep it.
 
@@ -93,11 +93,11 @@ Keep the install size small, cache what customers need most, and design for patc
 
 ## Mistakes to avoid when copying the playbook
 
-1. **Bundling features nobody asked for.** Adding news, games and a social feed to a loyalty app does not create a habit. It dilutes the one reason people opened the app.
-2. **Forcing an install for a one-time task.** Asking event visitors or one-off buyers to download an app loses many of them at the first step. A web flow serves them better.
-3. **Merging customer data without a legal basis.** Indonesia's Personal Data Protection Law (Law No. 27 of 2022, known as UU PDP) is fully in force since its transition period ended in October 2024. Sharing customer data across brands or group companies needs a lawful basis, such as consent, and a clear notice of how the data will be used.
-4. **Underestimating operations.** Every new service needs people behind it: customer support, merchant onboarding, refunds and content updates. Plan staffing together with features.
-5. **Budgeting only for the build.** A modular app is a product that needs ongoing work. Our guide to [what you are really paying for in mobile app development](/blog/mobile-app-development-cost) explains the costs that continue after launch.
+1. **Bundling features nobody asked for.** Adding news, games and a social feed to a loyalty app does not create a habit. It dilutes the one reason people opened the app
+2. **Forcing an install for a one-time task.** Asking event visitors or one-off buyers to download an app loses many of them at the first step. A web flow serves them better
+3. **Merging customer data without a legal basis.** Indonesia's Personal Data Protection Law (Law No. 27 of 2022, known as UU PDP) is fully in force since its transition period ended in October 2024. Sharing customer data across brands or group companies needs a lawful basis, such as consent, and a clear notice of how the data will be used
+4. **Underestimating operations.** Every new service needs people behind it: customer support, merchant onboarding, refunds and content updates. Plan staffing together with features
+5. **Budgeting only for the build.** A modular app is a product that needs ongoing work. Our guide to [what you are really paying for in mobile app development](/blog/mobile-app-development-cost) explains the costs that continue after launch
 
 ## How Weaveward can build this for you
 

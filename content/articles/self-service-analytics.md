@@ -56,12 +56,12 @@ Every certified metric has one owner who approves changes. When someone disagree
 
 Common options include Power BI, Tableau, Looker, Looker Studio, Metabase and Apache Superset, and some teams simply connect spreadsheets to the warehouse. Compare them against your situation rather than feature lists:
 
-- **Licensing model.** Per-user pricing that looks cheap for a pilot can grow quickly as viewers are added. Check creator vs viewer pricing and capacity-based options.
-- **Connectors.** Native connections to your warehouse, ERP, marketplaces and spreadsheets.
-- **Governance features.** Certified datasets, row-level security, usage monitoring and version control.
-- **Hosting and data location.** Whether data leaves your environment, and where it is processed.
-- **Learning curve.** What your power users can learn in a few training sessions.
-- **Mobile viewing.** Store and field managers often check numbers on their phones.
+- **Licensing model.** Per-user pricing that looks cheap for a pilot can grow quickly as viewers are added. Check creator vs viewer pricing and capacity-based options
+- **Connectors.** Native connections to your warehouse, ERP, marketplaces and spreadsheets
+- **Governance features.** Certified datasets, row-level security, usage monitoring and version control
+- **Hosting and data location.** Whether data leaves your environment, and where it is processed
+- **Learning curve.** What your power users can learn in a few training sessions
+- **Mobile viewing.** Store and field managers often check numbers on their phones
 
 We compare the leading options in [Power BI vs Tableau vs custom dashboards](/blog/power-bi-vs-tableau-vs-custom-dashboards).
 
@@ -73,20 +73,20 @@ Many BI tools now include AI assistants that turn a typed question into a query,
 
 Freedom without guardrails produces conflicting reports and data leaks. Put these in place before opening access:
 
-- **Row-level security.** Branch managers see their branch, sales reps see their own customers, and regional heads see their region.
-- **Personal data minimization.** Remove or mask customer phone numbers, NIK and home addresses in self-service datasets unless a role truly needs them. Under Indonesia's Personal Data Protection Law (Law No. 27 of 2022), access to personal data should match the purpose of processing.
-- **Certified vs sandbox content.** Mark official dashboards and datasets clearly. Personal experiments stay in a sandbox and are not presented as official numbers.
-- **Freshness labels.** Show when data was last updated, such as "Data as of 06:00 WIB", so nobody mistakes yesterday's figures for live ones.
-- **Usage reviews.** Check which dashboards people actually open, and archive the rest to prevent dashboard sprawl.
+- **Row-level security.** Branch managers see their branch, sales reps see their own customers, and regional heads see their region
+- **Personal data minimization.** Remove or mask customer phone numbers, NIK and home addresses in self-service datasets unless a role truly needs them. Under Indonesia's Personal Data Protection Law (Law No. 27 of 2022), access to personal data should match the purpose of processing
+- **Certified vs sandbox content.** Mark official dashboards and datasets clearly. Personal experiments stay in a sandbox and are not presented as official numbers
+- **Freshness labels.** Show when data was last updated, such as "Data as of 06:00 WIB", so nobody mistakes yesterday's figures for live ones
+- **Usage reviews.** Check which dashboards people actually open, and archive the rest to prevent dashboard sprawl
 
 ## A 90-day rollout plan
 
 The schedule below is a planning example for one department, assuming a warehouse with sales data already exists. Adjust it to your starting point.
 
-1. **Weeks 1 to 3: define and certify.** Choose one domain, such as sales. Agree on 10 to 15 core metrics with their owners, build the certified dataset and configure row-level security.
-2. **Weeks 4 to 6: train champions.** Pick one or two power users per team. Train them on the tool and the metric dictionary, using material in Bahasa Indonesia, and hold weekly office hours.
-3. **Weeks 7 to 9: open access.** Give the department level 1 to 3 access. Log every question users could not answer; those gaps reveal missing data or unclear definitions.
-4. **Weeks 10 to 12: review and expand.** Review usage, retire duplicate reports, fix the gaps, then plan the next domain, such as inventory or finance.
+1. **Weeks 1 to 3: define and certify.** Choose one domain, such as sales. Agree on 10 to 15 core metrics with their owners, build the certified dataset and configure row-level security
+2. **Weeks 4 to 6: train champions.** Pick one or two power users per team. Train them on the tool and the metric dictionary, using material in Bahasa Indonesia, and hold weekly office hours
+3. **Weeks 7 to 9: open access.** Give the department level 1 to 3 access. Log every question users could not answer; those gaps reveal missing data or unclear definitions
+4. **Weeks 10 to 12: review and expand.** Review usage, retire duplicate reports, fix the gaps, then plan the next domain, such as inventory or finance
 
 Track a few signals to judge progress: the number of ad hoc report requests reaching the data team, how many people use certified dashboards each week, and how often numbers are disputed in meetings. If disputes do not fall, revisit the definitions before adding more users. Our article on [data-driven decision making](/blog/data-driven-decision-making) covers the habits that turn those numbers into action.
 

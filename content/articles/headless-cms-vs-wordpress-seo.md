@@ -20,10 +20,10 @@ This guide explains what actually affects SEO, where each option is strong and w
 
 Before comparing platforms, separate the factors a CMS influences from those it does not.
 
-- **Crawlable HTML.** Search engines need the content and links in the HTML. Google can render JavaScript, but rendering may be delayed, and other crawlers and link preview bots handle it less reliably. Pages rendered on the server or generated in advance avoid that risk.
-- **Page experience.** Core Web Vitals measure loading (Largest Contentful Paint, good at 2.5 seconds or less), responsiveness (Interaction to Next Paint, good at 200 milliseconds or less, which replaced First Input Delay in March 2024) and visual stability (Cumulative Layout Shift, good at 0.1 or less). Our [Core Web Vitals guide](/blog/core-web-vitals-explained) explains each one.
-- **Technical controls.** Titles, meta descriptions, canonical tags, XML sitemaps, robots rules, structured data, redirects and hreflang tags for Indonesian and English versions.
-- **Content and links.** Useful, original content, a sensible internal linking structure and links from other sites. No CMS writes good articles for you.
+- **Crawlable HTML.** Search engines need the content and links in the HTML. Google can render JavaScript, but rendering may be delayed, and other crawlers and link preview bots handle it less reliably. Pages rendered on the server or generated in advance avoid that risk
+- **Page experience.** Core Web Vitals measure loading (Largest Contentful Paint, good at 2.5 seconds or less), responsiveness (Interaction to Next Paint, good at 200 milliseconds or less, which replaced First Input Delay in March 2024) and visual stability (Cumulative Layout Shift, good at 0.1 or less). Our [Core Web Vitals guide](/blog/core-web-vitals-explained) explains each one
+- **Technical controls.** Titles, meta descriptions, canonical tags, XML sitemaps, robots rules, structured data, redirects and hreflang tags for Indonesian and English versions
+- **Content and links.** Useful, original content, a sensible internal linking structure and links from other sites. No CMS writes good articles for you
 
 ## WordPress for SEO: strengths and weak spots
 
@@ -72,17 +72,17 @@ A front end that renders content only in the browser brings back the crawling ri
 
 ### Choose WordPress when
 
-- Your site is mainly a company profile, blog or content hub.
-- A small marketing team publishes without in-house developers.
-- Budget is limited and standard features such as forms, multilingual plugins and SEO plugins cover your needs.
-- You commit to a lean theme, a short plugin list, managed hosting and regular updates.
+- Your site is mainly a company profile, blog or content hub
+- A small marketing team publishes without in-house developers
+- Budget is limited and standard features such as forms, multilingual plugins and SEO plugins cover your needs
+- You commit to a lean theme, a short plugin list, managed hosting and regular updates
 
 ### Choose a headless CMS when
 
-- The website is part of a larger product, such as a customer portal or an e-commerce front end.
-- The same content must reach a website, an app and other channels.
-- Page speed is a competitive factor, for example a catalog with thousands of product pages.
-- You have, or can retain, developers to maintain the front end.
+- The website is part of a larger product, such as a customer portal or an e-commerce front end
+- The same content must reach a website, an app and other channels
+- Page speed is a competitive factor, for example a catalog with thousands of product pages
+- You have, or can retain, developers to maintain the front end
 
 ### The middle ground
 
@@ -92,14 +92,14 @@ Headless WordPress keeps the familiar editor and many content plugins while a mo
 
 Whichever platform you pick, check these points before launch and again after any redesign. If you are moving from one platform to the other, our guide on [redesigning a website without losing SEO](/blog/website-redesign-without-losing-seo) covers the migration steps in detail.
 
-1. Every indexable page returns complete HTML without waiting for browser JavaScript.
-2. Core Web Vitals pass on mobile in the field data shown in Google Search Console, not only in lab tests.
-3. Each page has an editable title, meta description, canonical URL and social preview image.
-4. An XML sitemap updates automatically and is submitted in Search Console.
-5. A redirect map covers every changed URL with permanent (301) redirects.
-6. Structured data describes your organization, articles, products or business locations.
-7. Indonesian and English versions point to each other with hreflang tags.
-8. Images are compressed, sized correctly and served in modern formats such as WebP or AVIF.
+1. Every indexable page returns complete HTML without waiting for browser JavaScript
+2. Core Web Vitals pass on mobile in the field data shown in Google Search Console, not only in lab tests
+3. Each page has an editable title, meta description, canonical URL and social preview image
+4. An XML sitemap updates automatically and is submitted in Search Console
+5. A redirect map covers every changed URL with permanent (301) redirects
+6. Structured data describes your organization, articles, products or business locations
+7. Indonesian and English versions point to each other with hreflang tags
+8. Images are compressed, sized correctly and served in modern formats such as WebP or AVIF
 
 ## How Weaveward can build this for you
 

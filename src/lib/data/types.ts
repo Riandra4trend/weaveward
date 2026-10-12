@@ -1,151 +1,184 @@
-import type { ServiceSlug } from "@/content/types";
+import type { TServiceSlug } from "@/content/types";
+import type { TCmsArticleStatus } from "@/lib/cms/constants";
 
-// Shapes returned by the data layer (src/lib/data/*). UI components accept these
-// types, so both sides can be built independently.
+export type TArticleStatus = TCmsArticleStatus;
 
-/** Stored status. "Scheduled" is derived: published with a publish date in the future. */
-export type ArticleStatus = "draft" | "published";
-export type DisplayStatus = "draft" | "scheduled" | "published";
+export const DISPLAY_STATUS = {
+	DRAFT: "draft",
+	SCHEDULED: "scheduled",
+	PUBLISHED: "published",
+} as const;
 
-export type CategoryRef = { id: string; name: string; slug: string };
-export type Category = CategoryRef & { description: string | null; articleCount?: number };
-export type TagRef = { id: string; name: string; slug: string };
+export type TDisplayStatus =
+	(typeof DISPLAY_STATUS)[keyof typeof DISPLAY_STATUS];
 
-export type AuthorRef = {
-  id: string;
-  name: string;
-  title: string | null;
-  bio: string | null;
-  avatarUrl: string | null;
+export const LEAD_STATUS = {
+	NEW: "new",
+	CONTACTED: "contacted",
+	QUALIFIED: "qualified",
+	WON: "won",
+	LOST: "lost",
+} as const;
+
+export type TLeadStatus = (typeof LEAD_STATUS)[keyof typeof LEAD_STATUS];
+
+export const LEAD_STATUSES = [
+	LEAD_STATUS.NEW,
+	LEAD_STATUS.CONTACTED,
+	LEAD_STATUS.QUALIFIED,
+	LEAD_STATUS.WON,
+	LEAD_STATUS.LOST,
+] as const;
+
+export const USER_ROLE = {
+	ADMIN: "admin",
+	EDITOR: "editor",
+} as const;
+
+export type TUserRole = (typeof USER_ROLE)[keyof typeof USER_ROLE];
+
+export const USER_ROLES = [USER_ROLE.ADMIN, USER_ROLE.EDITOR] as const;
+
+export type TReference = {
+	id: string;
+	name: string;
 };
 
-export type ArticleSummary = {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  thumbnailUrl: string;
-  thumbnailAlt: string;
-  category: CategoryRef;
-  serviceSlug: ServiceSlug;
-  publishedAt: Date;
-  updatedAt: Date;
-  readingMinutes: number;
+export type TSlugReference = TReference & {
+	slug: string;
 };
 
-export type ArticleDetail = ArticleSummary & {
-  bodyMd: string;
-  tags: TagRef[];
-  author: AuthorRef;
-  ogImageUrl: string | null;
-  metaTitle: string | null;
-  metaDescription: string | null;
-  canonicalUrl: string | null;
-  noindex: boolean;
+export type TCategoryRef = TSlugReference;
+
+export type TCategory = TCategoryRef & {
+	description: string | null;
+	articleCount?: number;
 };
 
-/** Everything the admin editor loads and saves. */
-export type ArticleEditable = {
-  id: string;
-  title: string;
-  slug: string;
-  bodyMd: string;
-  excerpt: string;
-  thumbnailUrl: string;
-  thumbnailAlt: string;
-  ogImageUrl: string | null;
-  categoryId: string;
-  tagNames: string[];
-  authorId: string;
-  serviceSlug: ServiceSlug;
-  status: ArticleStatus;
-  publishedAt: Date | null;
-  metaTitle: string | null;
-  metaDescription: string | null;
-  canonicalUrl: string | null;
-  noindex: boolean;
-  createdAt: Date;
-  updatedAt: Date;
+export type TTagRef = TSlugReference;
+
+export type TAuthorRef = TReference & {
+	title: string | null;
+	bio: string | null;
+	avatarUrl: string | null;
 };
 
-export type AdminArticleRow = {
-  id: string;
-  title: string;
-  slug: string;
-  status: ArticleStatus;
-  displayStatus: DisplayStatus;
-  publishedAt: Date | null;
-  updatedAt: Date;
-  category: CategoryRef;
-  author: { id: string; name: string };
+export type TArticleSummary = {
+	id: string;
+	slug: string;
+	title: string;
+	excerpt: string;
+	thumbnailUrl: string;
+	thumbnailAlt: string;
+	category: TCategoryRef;
+	serviceSlug: TServiceSlug;
+	publishedAt: Date;
+	updatedAt: Date;
+	readingMinutes: number;
 };
 
-export type ContactPerson = {
-  id: string;
-  name: string;
-  role: string;
-  photoUrl: string | null;
-  whatsapp: string;
-  email: string;
-  officeHours: string;
+export type TArticleDetail = TArticleSummary & {
+	bodyMd: string;
+	tags: TTagRef[];
+	author: TAuthorRef;
+	ogImageUrl: string | null;
+	metaTitle: string | null;
+	metaDescription: string | null;
+	canonicalUrl: string | null;
+	noindex: boolean;
 };
 
-export const LEAD_STATUSES = ["new", "contacted", "qualified", "won", "lost"] as const;
-export type LeadStatus = (typeof LEAD_STATUSES)[number];
-
-export type Lead = {
-  id: string;
-  name: string;
-  company: string | null;
-  email: string;
-  whatsapp: string;
-  service: string;
-  budget: string | null;
-  message: string;
-  sourceUrl: string | null;
-  utm: Record<string, string> | null;
-  status: LeadStatus;
-  notes: string | null;
-  createdAt: Date;
-  updatedAt: Date;
+export type TArticleEditable = {
+	id: string;
+	title: string;
+	slug: string;
+	bodyMd: string;
+	excerpt: string;
+	thumbnailUrl: string;
+	thumbnailAlt: string;
+	ogImageUrl: string | null;
+	categoryId: string;
+	tagNames: string[];
+	authorId: string;
+	serviceSlug: TServiceSlug;
+	status: TArticleStatus;
+	publishedAt: Date | null;
+	metaTitle: string | null;
+	metaDescription: string | null;
+	canonicalUrl: string | null;
+	noindex: boolean;
+	createdAt: Date;
+	updatedAt: Date;
 };
 
-export const USER_ROLES = ["admin", "editor"] as const;
-export type UserRole = (typeof USER_ROLES)[number];
-
-export type SessionUser = {
-  id: string;
-  name: string;
-  email: string;
-  role: UserRole;
-  avatarUrl: string | null;
-  totpEnabled: boolean;
+export type TAdminArticleRow = {
+	id: string;
+	title: string;
+	slug: string;
+	status: TArticleStatus;
+	displayStatus: TDisplayStatus;
+	publishedAt: Date | null;
+	updatedAt: Date;
+	category: TCategoryRef;
+	author: TReference;
 };
 
-export type AdminUserRow = SessionUser & {
-  title: string | null;
-  canLogIn: boolean;
-  lockedUntil: Date | null;
-  lastLoginAt: Date | null;
-  createdAt: Date;
+export type TContactPerson = TReference & {
+	role: string;
+	photoUrl: string | null;
+	whatsapp: string;
+	email: string;
+	officeHours: string;
 };
 
-export type MediaItem = {
-  id: string;
-  url: string;
-  alt: string;
-  width: number;
-  height: number;
-  contentType: string;
-  size: number;
-  createdAt: Date;
-  uploadedBy: { id: string; name: string } | null;
+export type TLead = {
+	id: string;
+	name: string;
+	company: string | null;
+	email: string;
+	whatsapp: string;
+	service: string;
+	budget: string | null;
+	message: string;
+	sourceUrl: string | null;
+	utm: Record<string, string> | null;
+	status: TLeadStatus;
+	notes: string | null;
+	createdAt: Date;
+	updatedAt: Date;
 };
 
-export type Paginated<T> = {
-  items: T[];
-  total: number;
-  page: number;
-  perPage: number;
-  pageCount: number;
+export type TSessionUser = TReference & {
+	email: string;
+	role: TUserRole;
+	avatarUrl: string | null;
+	totpEnabled: boolean;
+};
+
+export type TAdminUserRow = TSessionUser & {
+	title: string | null;
+	canLogIn: boolean;
+	lockedUntil: Date | null;
+	lastLoginAt: Date | null;
+	createdAt: Date;
+};
+
+export type TMediaItem = {
+	id: string;
+	url: string;
+	alt: string;
+	width: number;
+	height: number;
+	contentType: string;
+	size: number;
+	createdAt: Date;
+	uploadedBy: TReference | null;
+};
+
+export type TPaginated<T> = {
+	items: T[];
+	total: number;
+	page: number;
+	perPage: number;
+	pageCount: number;
 };

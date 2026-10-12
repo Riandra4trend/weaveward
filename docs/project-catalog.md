@@ -57,10 +57,10 @@ The portfolio descriptions were checked against actual README files, package man
 
 Local audit records are retained in the ignored `.artifacts` directory:
 
-- `project-git-inventory.json`: exact folders, original remotes, visibility and preservation baseline.
-- `project-content-group-a.json` and `project-content-group-b.json`: implementation evidence, maturity and asset exclusions.
-- `prepared-publications.json`: prepared source commits and scan evidence for the five new application repositories.
-- `published-projects.json`: verified private repository URLs, `main` branches and exact pushed revisions for those five repositories.
-- `weaveward-staged-scan.json` and `published-weaveward.json`: reviewed website source and verified private publication.
+- `project-git-inventory.json`: exact folders, original remotes, visibility and preservation baseline
+- `project-content-group-a.json` and `project-content-group-b.json`: implementation evidence, maturity and asset exclusions
+- `prepared-publications.json`: prepared source commits and scan evidence for the five new application repositories
+- `published-projects.json`: verified private repository URLs, `main` branches and exact pushed revisions for those five repositories
+- `weaveward-staged-scan.json` and `published-weaveward.json`: reviewed website source and verified private publication
 
 These local reports, private source snapshots and credential-bearing material are not included in the public website bundle.

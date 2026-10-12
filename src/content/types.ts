@@ -1,113 +1,178 @@
+import { D } from "@mobily/ts-belt";
+
+export const SERVICE_SLUG = {
+	WEB_APPS: "web-apps",
+	MOBILE_APPS: "mobile-apps",
+	BUSINESS_SYSTEMS: "business-systems",
+	AI_SOLUTIONS: "ai-solutions",
+	DATA_ANALYTICS_DASHBOARDS: "data-analytics-dashboards",
+	COMPUTER_VISION: "computer-vision",
+	IT_CONSULTING: "it-consulting",
+	DEDICATED_DEVELOPMENT_TEAM: "dedicated-development-team",
+} as const;
+
+export type TServiceSlug = (typeof SERVICE_SLUG)[keyof typeof SERVICE_SLUG];
+
 export const SERVICE_SLUGS = [
-  "web-apps",
-  "mobile-apps",
-  "business-systems",
-  "ai-solutions",
-  "data-analytics-dashboards",
-  "computer-vision",
-  "it-consulting",
-  "dedicated-development-team",
+	SERVICE_SLUG.WEB_APPS,
+	SERVICE_SLUG.MOBILE_APPS,
+	SERVICE_SLUG.BUSINESS_SYSTEMS,
+	SERVICE_SLUG.AI_SOLUTIONS,
+	SERVICE_SLUG.DATA_ANALYTICS_DASHBOARDS,
+	SERVICE_SLUG.COMPUTER_VISION,
+	SERVICE_SLUG.IT_CONSULTING,
+	SERVICE_SLUG.DEDICATED_DEVELOPMENT_TEAM,
 ] as const;
-export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
+
+export const INDUSTRY_SLUG = {
+	RETAIL: "retail",
+	LOGISTICS: "logistics",
+	INSURANCE: "insurance",
+	MANUFACTURING: "manufacturing",
+	HEALTHCARE: "healthcare",
+	FOOD_BEVERAGE: "food-beverage",
+	EVENTS: "events",
+} as const;
+
+export type TIndustrySlug = (typeof INDUSTRY_SLUG)[keyof typeof INDUSTRY_SLUG];
 
 export const INDUSTRY_SLUGS = [
-  "retail",
-  "logistics",
-  "insurance",
-  "manufacturing",
-  "healthcare",
-  "food-beverage",
-  "events",
+	INDUSTRY_SLUG.RETAIL,
+	INDUSTRY_SLUG.LOGISTICS,
+	INDUSTRY_SLUG.INSURANCE,
+	INDUSTRY_SLUG.MANUFACTURING,
+	INDUSTRY_SLUG.HEALTHCARE,
+	INDUSTRY_SLUG.FOOD_BEVERAGE,
+	INDUSTRY_SLUG.EVENTS,
 ] as const;
-export type IndustrySlug = (typeof INDUSTRY_SLUGS)[number];
 
-export type IconName =
-  | "web"
-  | "mobile"
-  | "systems"
-  | "ai"
-  | "dashboard"
-  | "vision"
-  | "consulting"
-  | "team"
-  | "retail"
-  | "logistics"
-  | "insurance"
-  | "manufacturing"
-  | "healthcare"
-  | "food"
-  | "events";
+export const ICON_NAME = {
+	WEB: "web",
+	MOBILE: "mobile",
+	SYSTEMS: "systems",
+	AI: "ai",
+	DASHBOARD: "dashboard",
+	VISION: "vision",
+	CONSULTING: "consulting",
+	TEAM: "team",
+	RETAIL: "retail",
+	LOGISTICS: "logistics",
+	INSURANCE: "insurance",
+	MANUFACTURING: "manufacturing",
+	HEALTHCARE: "healthcare",
+	FOOD: "food",
+	EVENTS: "events",
+	CHAT: "chat",
+	MAIL: "mail",
+	CLOCK: "clock",
+} as const;
 
-export type TitledText = { title: string; body: string };
-export type Faq = { question: string; answer: string };
+export type TIconName = (typeof ICON_NAME)[keyof typeof ICON_NAME];
 
-export type Service = {
-  slug: ServiceSlug;
-  /** Short name used in navigation and cards, e.g. "Web apps". */
-  name: string;
-  /** H1 of the service page. */
-  headline: string;
-  /** 120 to 160 characters; card text and meta description. */
-  summary: string;
-  /** Hero paragraph under the H1. */
-  intro: string;
-  /** The problems buyers bring to us (3 to 5). */
-  problems: TitledText[];
-  /** What we build (4 to 6 concrete deliverables). */
-  deliverables: TitledText[];
-  /** Technology we use, grouped. */
-  stack: { group: string; items: string[] }[];
-  /** Real buyer questions for this service (4 to 6). */
-  faqs: Faq[];
-  industries: IndustrySlug[];
-  icon: IconName;
+export const CASE_STUDY_STATUS = {
+	PRODUCTION: "Production",
+	PILOT: "Pilot",
+	PROTOTYPE: "Prototype",
+	RESEARCH: "Research",
+} as const;
+
+export type TCaseStudyStatus =
+	(typeof CASE_STUDY_STATUS)[keyof typeof CASE_STUDY_STATUS];
+
+export const CASE_STUDY_STATUSES: readonly TCaseStudyStatus[] =
+	D.values(CASE_STUDY_STATUS);
+
+export type TTitledText = { title: string; body: string };
+
+export type TFaq = { question: string; answer: string };
+
+export type TTechGroup = { group: string; items: string[] };
+
+export type TService = {
+	slug: TServiceSlug;
+	name: string;
+	headline: string;
+	summary: string;
+	intro: string;
+	problems: TTitledText[];
+	deliverables: TTitledText[];
+	stack: TTechGroup[];
+	faqs: TFaq[];
+	industries: TIndustrySlug[];
+	icon: TIconName;
 };
 
-export type Industry = {
-  slug: IndustrySlug;
-  name: string;
-  headline: string;
-  /** 120 to 160 characters; card text and meta description. */
-  summary: string;
-  intro: string;
-  problems: TitledText[];
-  solutions: (TitledText & { service: ServiceSlug })[];
-  services: ServiceSlug[];
-  /** Blog tags whose articles are relevant to this industry. */
-  articleTags: string[];
-  icon: IconName;
+export type TIndustrySolution = TTitledText & { service: TServiceSlug };
+
+export type TIndustry = {
+	slug: TIndustrySlug;
+	name: string;
+	headline: string;
+	summary: string;
+	intro: string;
+	problems: TTitledText[];
+	solutions: TIndustrySolution[];
+	services: TServiceSlug[];
+	articleTags: string[];
+	icon: TIconName;
 };
 
-export type ProcessStep = {
-  title: string;
-  body: string;
-  /** What the client receives at the end of the step. */
-  outcome: string;
+export type TProcessStep = {
+	title: string;
+	body: string;
+	outcome: string;
 };
 
-export type CaseStudyStatus = "Production" | "Pilot" | "Prototype" | "Research";
+export type TGalleryImage = { src: string; alt: string; caption?: string };
 
-export type CaseStudy = {
-  slug: string;
-  title: string;
-  project: string;
-  summary: string;
-  client: string;
-  industry: string;
-  industrySlug?: IndustrySlug;
-  services: ServiceSlug[];
-  year: number;
-  status: CaseStudyStatus;
-  stack: string[];
-  cover?: string;
-  coverAlt?: string;
-  coverCaption?: string;
-  sharingImage?: string;
-  gallery: { src: string; alt: string; caption?: string }[];
-  results: { value: string; label: string }[];
-  featured: boolean;
-  order: number;
-  /** Rendered, sanitised HTML of the Markdown body. */
-  html: string;
-  toc: { id: string; text: string }[];
+export type TResult = { value: string; label: string };
+
+export type TTocItem = { id: string; text: string };
+
+export type TCaseStudy = {
+	slug: string;
+	title: string;
+	project: string;
+	summary: string;
+	client: string;
+	industry: string;
+	industrySlug?: TIndustrySlug;
+	services: TServiceSlug[];
+	year: number;
+	status: TCaseStudyStatus;
+	stack: string[];
+	cover?: string;
+	coverAlt?: string;
+	coverCaption?: string;
+	sharingImage?: string;
+	gallery: TGalleryImage[];
+	results: TResult[];
+	featured: boolean;
+	order: number;
+	html: string;
+	toc: TTocItem[];
+};
+
+export type TArticleSummary = {
+	slug: string;
+	title: string;
+	excerpt: string;
+	category: string;
+	categorySlug: string;
+	tags: string[];
+	service: string;
+	date: string;
+	updated: string;
+	thumbnail?: string;
+	thumbnailAlt?: string;
+	metaTitle?: string;
+	metaDescription?: string;
+};
+
+export type TArticle = TArticleSummary & {
+	readingMinutes: number;
+	html: string;
+	toc: TTocItem[];
+	faq?: TFaq[];
+	wordCount?: number;
 };

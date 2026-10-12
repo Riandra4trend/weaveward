@@ -20,13 +20,13 @@ This guide helps you decide which path fits, using questions you can answer abou
 
 Age alone is not a reason to modernize. A ten-year-old system that is stable, secure and rarely changed may be the cheapest software you own. Trouble starts when the system blocks the business or exposes it to risk. Common warning signs:
 
-- **Unsupported platforms.** The system runs on an operating system, database or language version that no longer receives security patches. Windows Server 2012 R2 left extended support in October 2023, CentOS 7 reached end of life in June 2024, PHP 7.4 stopped receiving security fixes in late 2022, and Windows 10 support ends on October 14, 2025.
-- **One person knows how it works.** The original developer left, and a single staff member is the only one who can fix month-end problems.
-- **Integration is painful.** Connecting to a marketplace, a payment gateway, QRIS settlement reports or your bank requires manual exports and retyping.
-- **Changes take too long.** A small request, like a new discount rule, takes weeks because nobody dares to touch the code.
-- **Data is trapped.** Records live in Microsoft Access files, FoxPro tables or a desktop database copied between branches.
-- **Browser dependencies.** An internal web app only works in Internet Explorer mode in Microsoft Edge.
-- **Regulatory changes hurt.** Each new tax or reporting requirement, such as the tax office's move to the Coretax system in 2025, needs another workaround.
+- **Unsupported platforms.** The system runs on an operating system, database or language version that no longer receives security patches. Windows Server 2012 R2 left extended support in October 2023, CentOS 7 reached end of life in June 2024, PHP 7.4 stopped receiving security fixes in late 2022, and Windows 10 support ends on October 14, 2025
+- **One person knows how it works.** The original developer left, and a single staff member is the only one who can fix month-end problems
+- **Integration is painful.** Connecting to a marketplace, a payment gateway, QRIS settlement reports or your bank requires manual exports and retyping
+- **Changes take too long.** A small request, like a new discount rule, takes weeks because nobody dares to touch the code
+- **Data is trapped.** Records live in Microsoft Access files, FoxPro tables or a desktop database copied between branches
+- **Browser dependencies.** An internal web app only works in Internet Explorer mode in Microsoft Edge
+- **Regulatory changes hurt.** Each new tax or reporting requirement, such as the tax office's move to the Coretax system in 2025, needs another workaround
 
 If two or three of these apply, modernization belongs on your roadmap. If only one applies, a targeted fix may be enough.
 
@@ -47,14 +47,14 @@ These options can be combined. A common sequence is to rehost first to remove ha
 
 Score the system on two questions. Does it still match how the business works? Can it be changed safely?
 
-- **Good fit, good health:** keep it, refactor the areas that change often, and add APIs for integration.
-- **Good fit, poor health:** the rules are right but the platform is fragile. Replatform if the code allows it; otherwise rebuild incrementally while preserving the logic.
-- **Poor fit, good health:** the code is fine but the process moved on. Extend it, or replace the modules that no longer fit.
-- **Poor fit, poor health:** rebuild or replace, starting with the parts that hurt most.
+- **Good fit, good health:** keep it, refactor the areas that change often, and add APIs for integration
+- **Good fit, poor health:** the rules are right but the platform is fragile. Replatform if the code allows it; otherwise rebuild incrementally while preserving the logic
+- **Poor fit, good health:** the code is fine but the process moved on. Extend it, or replace the modules that no longer fit
+- **Poor fit, poor health:** rebuild or replace, starting with the parts that hurt most
 
 To place your system honestly, answer these questions:
 
-1. Do you have the complete source code, and do you own it? Some older vendor contracts never transferred it.
+1. Do you have the complete source code, and do you own it? Some older vendor contracts never transferred it
 2. Can a developer build and run the system on a fresh machine using written instructions?
 3. Are there automated tests, or is every change tested by hand?
 4. Is the database schema documented, and is the data reasonably clean?
@@ -69,13 +69,13 @@ The strangler fig pattern, named by Martin Fowler, replaces a system gradually. 
 
 A practical sequence:
 
-1. **Map modules and data flows.** List what the system does, who uses each part and which data each part reads and writes.
-2. **Choose a first slice.** Pick something valuable with few dependencies, such as reporting, a customer portal or a mobile app for sales staff.
-3. **Build an API facade.** Expose the old system's data through an API, so new modules never read its database directly. Our [API integration guide](/blog/api-integration-guide) explains the patterns.
-4. **Keep data in sync.** Use scheduled sync or change data capture while both systems are live, with one system clearly owning each record.
-5. **Run in parallel and reconcile.** Compare outputs daily, such as invoice totals, stock balances or payroll results, until every difference is explained.
-6. **Switch over per module.** Move users to the new module with a written rollback plan.
-7. **Decommission.** Archive old data in a readable format and shut the old part down.
+1. **Map modules and data flows.** List what the system does, who uses each part and which data each part reads and writes
+2. **Choose a first slice.** Pick something valuable with few dependencies, such as reporting, a customer portal or a mobile app for sales staff
+3. **Build an API facade.** Expose the old system's data through an API, so new modules never read its database directly. Our [API integration guide](/blog/api-integration-guide) explains the patterns
+4. **Keep data in sync.** Use scheduled sync or change data capture while both systems are live, with one system clearly owning each record
+5. **Run in parallel and reconcile.** Compare outputs daily, such as invoice totals, stock balances or payroll results, until every difference is explained
+6. **Switch over per module.** Move users to the new module with a written rollback plan
+7. **Decommission.** Archive old data in a readable format and shut the old part down
 
 Plan cutovers around your business calendar. Avoid month-end and year-end closing, and for retail and distribution, the weeks before Lebaran. Each cutover also needs at least one full trial migration, with reconciliation reports signed off by the people who own the data. Where the new modules should run is a separate decision, covered in our comparison of [cloud vs on-premise](/blog/cloud-vs-on-premise).
 

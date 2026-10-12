@@ -1,14 +1,34 @@
-import { cmsRequestCookie, verifyCmsSession } from "@/lib/cms-auth";
-import { cmsApi, cmsJson, cmsPrivateHeaders } from "@/lib/cms-http";
-import { getCmsMedia } from "@/lib/cms-media";
-type Context = { params: Promise<{ id: string }> };
+import {
+	CMS_API_ROUTE,
+	cmsContext,
+	cmsMediaResponse,
+	cmsNotFound,
+	cmsRequestCookie,
+	cmsRoute,
+	getCmsMedia,
+	verifyCmsSession,
+} from "@/lib/cms";
+import { CMS_MESSAGE } from "@/messages";
+
+type TMediaSegment = {
+	params: Promise<{ id: string }>;
+};
+
 export const dynamic = "force-dynamic";
-export async function GET(request: Request, context: Context) {
-  return cmsApi(async () => {
-    const authenticated = Boolean(await verifyCmsSession(cmsRequestCookie(request)));
-    const media = await getCmsMedia((await context.params).id, authenticated);
-    if (!media) return cmsJson({ error: "Image not found." }, 404);
-    const visibilityHeaders = authenticated ? cmsPrivateHeaders : { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", Vary: "Cookie" };
-    return new Response(media.bytes.slice().buffer as ArrayBuffer, { headers: { ...visibilityHeaders, "Content-Type": media.mimeType, "Content-Length": String(media.bytes.length), "Content-Disposition": "inline" } });
-  });
-}
+
+export const GET = async (
+	request: Request,
+	segment: TMediaSegment,
+): Promise<Response> => {
+	const context = cmsContext(CMS_API_ROUTE.PUBLIC_MEDIA, request);
+	return cmsRoute(context, async (): Promise<Response> => {
+		const authenticated = Boolean(
+			await verifyCmsSession(cmsRequestCookie(request)),
+		);
+		const media = await getCmsMedia((await segment.params).id, authenticated);
+		if (!media) {
+			throw cmsNotFound(CMS_MESSAGE.ERROR.IMAGE_NOT_FOUND);
+		}
+		return cmsMediaResponse(media, authenticated);
+	});
+};

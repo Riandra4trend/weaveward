@@ -37,12 +37,12 @@ Most projects do not train from scratch. They start from a model pre-trained on 
 
 ## From idea to working model in six steps
 
-1. **Define the decision and the classes.** "Detect helmets" is vague. "Alert the supervisor when a person in the scaffolding zone has no helmet for more than 10 seconds" is buildable. Decide the classes, such as person, helmet and safety vest, and agree on what counts as a mistake.
-2. **Collect images from the real cameras.** Use the actual camera positions, lenses and lighting, across times of day and weather. Images from the internet look different from your CCTV feed.
-3. **Label consistently.** Draw boxes in an annotation tool such as CVAT or Label Studio, following written rules for partly hidden objects, reflections and people far away. Inconsistent labels limit accuracy more than the choice of model does.
-4. **Fine-tune a pre-trained model.** Choose the model size based on the hardware it will run on, not on leaderboard rankings.
-5. **Evaluate on images the model has never seen,** ideally from different days and cameras than the training set.
-6. **Set thresholds based on the cost of each error type,** then test the full system, including the counting or alert rules, on recorded video.
+1. **Define the decision and the classes.** "Detect helmets" is vague. "Alert the supervisor when a person in the scaffolding zone has no helmet for more than 10 seconds" is buildable. Decide the classes, such as person, helmet and safety vest, and agree on what counts as a mistake
+2. **Collect images from the real cameras.** Use the actual camera positions, lenses and lighting, across times of day and weather. Images from the internet look different from your CCTV feed
+3. **Label consistently.** Draw boxes in an annotation tool such as CVAT or Label Studio, following written rules for partly hidden objects, reflections and people far away. Inconsistent labels limit accuracy more than the choice of model does
+4. **Fine-tune a pre-trained model.** Choose the model size based on the hardware it will run on, not on leaderboard rankings
+5. **Evaluate on images the model has never seen,** ideally from different days and cameras than the training set
+6. **Set thresholds based on the cost of each error type,** then test the full system, including the counting or alert rules, on recorded video
 
 ### How much data do you need?
 
@@ -50,10 +50,10 @@ There is no universal number. When fine-tuning a pre-trained model, a feasibilit
 
 ### Reading the metrics
 
-- **Precision:** of all the boxes the model drew, how many were correct.
-- **Recall:** of all the real objects in the images, how many the model found.
-- **IoU (intersection over union):** how much a predicted box overlaps the true box. A detection usually counts as correct above a threshold such as 0.5.
-- **mAP (mean average precision):** a single score across classes and thresholds, useful for comparing models but hard to connect to business impact.
+- **Precision:** of all the boxes the model drew, how many were correct
+- **Recall:** of all the real objects in the images, how many the model found
+- **IoU (intersection over union):** how much a predicted box overlaps the true box. A detection usually counts as correct above a threshold such as 0.5
+- **mAP (mean average precision):** a single score across classes and thresholds, useful for comparing models but hard to connect to business impact
 
 Translate metrics into business terms before you sign off. In a safety system, a missed violation (low recall) may be worse than a false alarm. In a system that bills customers per detected item, a false detection (low precision) costs money directly. The confidence threshold you choose moves the balance between the two, so set it with the people who live with the consequences.
 
@@ -100,11 +100,11 @@ Cameras capture people, and images of identifiable people are personal data unde
 
 Good practice keeps both risk and cost down:
 
-- Detect only what you need. Counting helmets does not require knowing who wears them.
-- Process video at the edge where possible, and store results rather than footage.
-- Set retention periods for recordings and snapshots, and delete on schedule.
-- Put up clear notices where cameras analyze people.
-- Limit who can view raw video, and log that access.
+- Detect only what you need. Counting helmets does not require knowing who wears them
+- Process video at the edge where possible, and store results rather than footage
+- Set retention periods for recordings and snapshots, and delete on schedule
+- Put up clear notices where cameras analyze people
+- Limit who can view raw video, and log that access
 
 ## How Weaveward can build this for you
 

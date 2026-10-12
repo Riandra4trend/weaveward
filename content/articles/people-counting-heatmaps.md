@@ -45,10 +45,10 @@ For most retail chains, the practical choice is between dedicated entrance senso
 
 A video pipeline for counting has four stages:
 
-1. **Detection.** A model finds each person in every frame. Our guide to [object detection](/blog/object-detection-explained) explains how these models are trained and deployed.
-2. **Tracking.** A tracker links detections across frames, so each person keeps one temporary ID while they move.
-3. **Rules.** Virtual lines and zones turn tracks into events: an entry when a track crosses the door line inward, a dwell event when it stays in a zone longer than a set time.
-4. **Aggregation.** Events are summed into 15-minute or hourly counts and sent to a dashboard, usually without storing the video itself.
+1. **Detection.** A model finds each person in every frame. Our guide to [object detection](/blog/object-detection-explained) explains how these models are trained and deployed
+2. **Tracking.** A tracker links detections across frames, so each person keeps one temporary ID while they move
+3. **Rules.** Virtual lines and zones turn tracks into events: an entry when a track crosses the door line inward, a dwell event when it stays in a zone longer than a set time
+4. **Aggregation.** Events are summed into 15-minute or hourly counts and sent to a dashboard, usually without storing the video itself
 
 ### Camera placement decides accuracy
 
@@ -56,10 +56,10 @@ At the entrance, a camera mounted overhead or at a steep angle sees people from 
 
 ### Where counts go wrong
 
-- **Staff counted as customers.** Exclude staff with a separate staff entrance, uniform recognition or by subtracting known staff movements.
-- **Lingering at the door.** People who stop in the doorway or step in and out can be double counted unless the rules require a full crossing.
-- **Children and strollers.** Decide whether children count as visitors, then test that rule.
-- **Changing light.** Evening light, reflections and infrared night mode all change what the model sees.
+- **Staff counted as customers.** Exclude staff with a separate staff entrance, uniform recognition or by subtracting known staff movements
+- **Lingering at the door.** People who stop in the doorway or step in and out can be double counted unless the rules require a full crossing
+- **Children and strollers.** Decide whether children count as visitors, then test that rule
+- **Changing light.** Evening light, reflections and infrared night mode all change what the model sees
 
 For heatmaps, the camera's perspective distorts distance, so the image must be mapped to a floor plan. Calibrate each camera against known points on the floor, or the heatmap will exaggerate activity near the camera.
 
@@ -67,11 +67,11 @@ For heatmaps, the camera's perspective distorts distance, so the image must be m
 
 Do not accept a vendor's accuracy figure without testing it in your own stores. A simple validation process:
 
-1. Record sample video at different times: a quiet weekday morning, a weekend peak and an evening under artificial light. If your pilot runs during Ramadan, include the hours after iftar, when shopping patterns often change.
-2. Have two people count entries and exits manually from the recordings, then resolve their differences.
-3. Compare system counts with the manual counts for entries and exits separately.
-4. Agree on acceptance thresholds per entrance in your contract, before rollout.
-5. Re-validate after any layout change, camera move or firmware update.
+1. Record sample video at different times: a quiet weekday morning, a weekend peak and an evening under artificial light. If your pilot runs during Ramadan, include the hours after iftar, when shopping patterns often change
+2. Have two people count entries and exits manually from the recordings, then resolve their differences
+3. Compare system counts with the manual counts for entries and exits separately
+4. Agree on acceptance thresholds per entrance in your contract, before rollout
+5. Re-validate after any layout change, camera move or firmware update
 
 A system that is slightly but consistently low is still useful for trends. A system whose error swings between busy and quiet hours will mislead every comparison you make, so check accuracy at peak times, not only on average.
 
@@ -79,11 +79,11 @@ A system that is slightly but consistently low is still useful for trends. A sys
 
 Video of shoppers can be personal data under Indonesia's Personal Data Protection Law (Law No. 27 of 2022, or UU PDP). Counting does not need to know who anyone is, so design the system that way:
 
-- Process video on-site or on edge devices, and send only counts and anonymous track data to the cloud.
+- Process video on-site or on edge devices, and send only counts and anonymous track data to the cloud
 - Do not use face recognition for traffic counting. It adds risk without improving the count. The trade-offs differ for uses like attendance, which we cover in [face recognition for attendance](/blog/face-recognition-attendance).
-- Keep raw footage only as long as your security policy requires, and restrict who can view it.
-- Put up clear notices that the area is monitored by cameras, and state the purpose.
-- Sign data processing agreements with any vendor that handles footage.
+- Keep raw footage only as long as your security policy requires, and restrict who can view it
+- Put up clear notices that the area is monitored by cameras, and state the purpose
+- Sign data processing agreements with any vendor that handles footage
 
 UU PDP requires a data protection impact assessment for processing with high potential risk, and systematic monitoring can fall into that category. Ask your legal team whether your setup qualifies; our guide to [UU PDP compliance](/blog/uu-pdp-compliance-apps) covers the wider obligations.
 
@@ -92,10 +92,10 @@ UU PDP requires a data protection impact assessment for processing with high pot
 Counts become valuable when they sit next to sales and staffing data. Useful questions to answer first:
 
 - **Staffing.** Do cashier and floor staff schedules match hourly traffic, especially on weekends and around end-of-month paydays?
-- **Conversion.** Which hours have high traffic but low conversion? That pattern often points to staffing, stock or queue problems worth investigating.
-- **Campaigns.** Did a promotion bring more visitors, or did it convert the same visitors better? Compare against similar stores that did not run it.
+- **Conversion.** Which hours have high traffic but low conversion? That pattern often points to staffing, stock or queue problems worth investigating
+- **Campaigns.** Did a promotion bring more visitors, or did it convert the same visitors better? Compare against similar stores that did not run it
 - **Layout.** After moving a category, did dwell time in that zone change?
-- **Store comparison.** Conversion is a fairer way to compare stores of different sizes than sales alone.
+- **Store comparison.** Conversion is a fairer way to compare stores of different sizes than sales alone
 
 Put these into a daily view for store managers and a weekly view for regional heads, rather than another report nobody opens. Our guide to [KPI dashboards for executives](/blog/kpi-dashboards-for-executives) shows how to decide what each level sees. For more retail use cases, visit our [retail industry page](/industries/retail).
 

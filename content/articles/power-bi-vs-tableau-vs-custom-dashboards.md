@@ -32,42 +32,42 @@ If you are still deciding whether you need a dashboard at all, start with our ex
 
 ### Strengths
 
-- **Low entry price.** At the time of writing, Microsoft lists Power BI Pro at USD 10 per user per month, and Power BI Desktop is free to download for building reports locally.
-- **Familiar to Excel users.** Power Query is the same data preparation engine found in Excel, so finance teams often feel at home quickly.
-- **Fits the Microsoft stack.** Reports can be shared in Teams, and access follows the same Microsoft accounts your staff already use.
-- **Large community.** Training material, templates and freelancers are easy to find in Indonesia and abroad.
+- **Low entry price.** At the time of writing, Microsoft lists Power BI Pro at USD 10 per user per month, and Power BI Desktop is free to download for building reports locally
+- **Familiar to Excel users.** Power Query is the same data preparation engine found in Excel, so finance teams often feel at home quickly
+- **Fits the Microsoft stack.** Reports can be shared in Teams, and access follows the same Microsoft accounts your staff already use
+- **Large community.** Training material, templates and freelancers are easy to find in Indonesia and abroad
 
 ### Catches
 
-- **Desktop authoring is Windows-only.** Mac users need a virtual machine or must rely on web editing, which has fewer features.
-- **DAX is easy to start and hard to master.** Complex measures, such as year-on-year growth by branch with returns excluded, need someone who truly understands how filters flow through the model.
-- **Viewers need licenses too.** Everyone who views shared reports needs a paid license unless the content runs on a large enough capacity-based plan. Sharing a sales dashboard with hundreds of outlet staff gets expensive.
-- **Licensing keeps moving.** Microsoft is folding Power BI into its broader Microsoft Fabric platform, so check current terms before you commit to a multi-year plan.
+- **Desktop authoring is Windows-only.** Mac users need a virtual machine or must rely on web editing, which has fewer features
+- **DAX is easy to start and hard to master.** Complex measures, such as year-on-year growth by branch with returns excluded, need someone who truly understands how filters flow through the model
+- **Viewers need licenses too.** Everyone who views shared reports needs a paid license unless the content runs on a large enough capacity-based plan. Sharing a sales dashboard with hundreds of outlet staff gets expensive
+- **Licensing keeps moving.** Microsoft is folding Power BI into its broader Microsoft Fabric platform, so check current terms before you commit to a multi-year plan
 
 ## Tableau: where it shines and where it pinches
 
 ### Strengths
 
-- **Visual exploration.** Analysts can drag fields onto a canvas and follow a question wherever it leads, which suits teams asking new questions every week.
-- **Cross-platform authoring.** Tableau Desktop runs on both Windows and macOS.
-- **Design flexibility.** Fine control over layout and visual detail, plus level-of-detail expressions for tricky aggregations.
-- **Salesforce connection.** Companies running Salesforce CRM get a natural path to analyze that data.
+- **Visual exploration.** Analysts can drag fields onto a canvas and follow a question wherever it leads, which suits teams asking new questions every week
+- **Cross-platform authoring.** Tableau Desktop runs on both Windows and macOS
+- **Design flexibility.** Fine control over layout and visual detail, plus level-of-detail expressions for tricky aggregations
+- **Salesforce connection.** Companies running Salesforce CRM get a natural path to analyze that data
 
 ### Catches
 
-- **Higher cost per user.** Tableau prices by role, and a Creator license costs several times a Power BI Pro license. Viewer licenses still add up for large audiences.
-- **Data preparation is separate.** Tableau Prep handles cleaning, which means another tool to learn and schedule.
-- **Administration takes real time.** Projects, permissions and extract refresh schedules on Tableau Cloud or Tableau Server need an owner.
-- **Tableau Public is public.** It is free, but anything published there is visible to anyone, so never use it for company data.
+- **Higher cost per user.** Tableau prices by role, and a Creator license costs several times a Power BI Pro license. Viewer licenses still add up for large audiences
+- **Data preparation is separate.** Tableau Prep handles cleaning, which means another tool to learn and schedule
+- **Administration takes real time.** Projects, permissions and extract refresh schedules on Tableau Cloud or Tableau Server need an owner
+- **Tableau Public is public.** It is free, but anything published there is visible to anyone, so never use it for company data
 
 ## Custom dashboards: when building beats buying
 
 A custom dashboard is a web application built for your data and your users, either coded from scratch with charting libraries or assembled on an open-source BI tool. It is the right choice in four situations:
 
-1. **The audience is outside your company.** Distributors, franchisees, clients and suppliers should see their own numbers under your brand, without per-viewer licenses for hundreds of accounts.
-2. **The dashboard is part of a product.** A logistics company showing shipment performance to customers inside its portal needs dashboards that look and behave like the rest of the portal.
-3. **The workflow needs actions.** Approving a purchase order from a chart, setting monthly targets or sending a WhatsApp reminder from an overdue list goes beyond what BI tools are designed for. They are built mainly for reading data.
-4. **Field use on phones.** Sales staff on patchy mobile connections need light pages with only the numbers that matter to them.
+1. **The audience is outside your company.** Distributors, franchisees, clients and suppliers should see their own numbers under your brand, without per-viewer licenses for hundreds of accounts
+2. **The dashboard is part of a product.** A logistics company showing shipment performance to customers inside its portal needs dashboards that look and behave like the rest of the portal
+3. **The workflow needs actions.** Approving a purchase order from a chart, setting monthly targets or sending a WhatsApp reminder from an overdue list goes beyond what BI tools are designed for. They are built mainly for reading data
+4. **Field use on phones.** Sales staff on patchy mobile connections need light pages with only the numbers that matter to them
 
 Open-source tools such as Apache Superset and Metabase sit in the middle. They can be self-hosted without per-viewer license fees, and they suit teams comfortable with SQL. You still pay for hosting, setup and upkeep.
 
@@ -75,11 +75,11 @@ The catches are real. You pay for development upfront, maintenance becomes your 
 
 ## How to choose in five steps
 
-1. **List your audiences and count viewers.** Management, branch managers, analysts and external partners have different needs. Many Power BI vs Tableau debates end at this step, because licensing cost follows the audience size.
-2. **Inventory your data sources.** Accounting software such as Accurate or Jurnal, your POS, marketplace exports from Tokopedia and Shopee, spreadsheets and any ERP. Check which have connectors and which need a central database first.
-3. **Agree on the decisions and KPIs before the tool.** A dashboard is only useful if it answers questions someone acts on; our guide to [data-driven decision making](/blog/data-driven-decision-making) shows how to pick them.
-4. **Build the same three reports in each candidate, with your own data.** Power BI Desktop is free and Tableau offers a trial. Demo data hides the problems you will actually face.
-5. **Compare three-year cost and governance.** Multiply licenses by viewers by 36 months, then add development, data preparation, training and admin time. Check single sign-on, row-level security so each branch sees only its own data, and where the data is stored, which our [cloud vs on-premise guide](/blog/cloud-vs-on-premise) covers.
+1. **List your audiences and count viewers.** Management, branch managers, analysts and external partners have different needs. Many Power BI vs Tableau debates end at this step, because licensing cost follows the audience size
+2. **Inventory your data sources.** Accounting software such as Accurate or Jurnal, your POS, marketplace exports from Tokopedia and Shopee, spreadsheets and any ERP. Check which have connectors and which need a central database first
+3. **Agree on the decisions and KPIs before the tool.** A dashboard is only useful if it answers questions someone acts on; our guide to [data-driven decision making](/blog/data-driven-decision-making) shows how to pick them
+4. **Build the same three reports in each candidate, with your own data.** Power BI Desktop is free and Tableau offers a trial. Demo data hides the problems you will actually face
+5. **Compare three-year cost and governance.** Multiply licenses by viewers by 36 months, then add development, data preparation, training and admin time. Check single sign-on, row-level security so each branch sees only its own data, and where the data is stored, which our [cloud vs on-premise guide](/blog/cloud-vs-on-premise) covers
 
 This summary can shorten the discussion:
 

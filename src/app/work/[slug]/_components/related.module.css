@@ -1,0 +1,8 @@
+.header { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 30px; }
+.header h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.04em; }
+.header :global(.text-link) { font-size: 14px; }
+.header :global(.eyebrow) { font-size: 12px; }
+
+@media (max-width: 640px) {
+  .header { align-items: start; flex-direction: column; }
+}

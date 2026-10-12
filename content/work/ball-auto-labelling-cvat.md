@@ -29,20 +29,26 @@ This prototype explores a more focused pre-labelling workflow. The goal is to su
 
 The original work is a custom detector adapter and its integration tooling:
 
-- **Full-frame detection.** A pretrained Ultralytics YOLO model supplies person and sports-ball detections.
-- **A ball-focused tiled pass.** Overlapping crops let the detector inspect smaller regions before mapping the resulting boxes back to full-frame coordinates.
-- **Duplicate suppression.** Class-aware non-maximum suppression merges detections from both passes. An optional configuration can limit the number of retained ball suggestions.
-- **CVAT-compatible output.** The adapter returns rectangles, labels, and confidence scores in the format expected by CVAT's serverless detector integration.
-- **Deployment configuration.** A Nuclio function definition and PowerShell helpers describe the GPU container and local CVAT serverless setup.
-- **Comparison tooling.** A bake-off script can compare input sizes and tiling configurations on sampled frames, recording timings and detection overlays for review.
+- **Full-frame detection.** A pretrained Ultralytics YOLO model supplies person and sports-ball detections
+- **A ball-focused tiled pass.** Overlapping crops let the detector inspect smaller regions before mapping the resulting boxes back to full-frame coordinates
+- **Duplicate suppression.** Class-aware non-maximum suppression merges detections from both passes. An optional configuration can limit the number of retained ball suggestions
+- **CVAT-compatible output.** The adapter returns rectangles, labels, and confidence scores in the format expected by CVAT's serverless detector integration
+- **Deployment configuration.** A Nuclio function definition and PowerShell helpers describe the GPU container and local CVAT serverless setup
+- **Comparison tooling.** A bake-off script can compare input sizes and tiling configurations on sampled frames, recording timings and detection overlays for review
 
 The detector proposes annotations. A human annotator can accept, adjust, or delete those boxes.
 
 ## How it works
 
+### CVAT and a Nuclio handler
+
 CVAT Community supplies the third-party annotation and review platform. The custom Nuclio handler decodes an image request and passes it to the detector with the chosen threshold.
 
+### Full-frame and crop passes
+
 The full-frame pass and ball-only crop passes share the same model handler. Crop detections are translated into the original image coordinate system, combined with the full-frame detections, and reduced to a merged set of boxes before the response is returned.
+
+### A pretrained model
 
 The implementation uses a pretrained model; it does not demonstrate a newly trained football model, player identification, long-term tracking, or ball-action understanding.
 
@@ -56,6 +62,6 @@ No accuracy, recall, speed improvement, or annotation-time reduction is claimed.
 
 [CVAT Community](https://github.com/cvat-ai/cvat) is an upstream open-source product by the CVAT project. Weaveward's work described here is the custom detection adapter, tiling and merge workflow, and integration tooling. CVAT and the pretrained model are third-party components.
 
-## How this approach applies to your business
+## Where this fits
 
 A useful annotation pipeline meets the people and tools already doing the work. We build [computer vision](/services/computer-vision) workflows around your images, camera conditions, and review process. [Talk to our team](/contact) about a pilot for your own data.

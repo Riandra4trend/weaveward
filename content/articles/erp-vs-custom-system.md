@@ -24,9 +24,9 @@ A custom system is software designed around your process and built by your own d
 
 In practice there are three options, not two:
 
-- **ERP with configuration only.** You adapt your process to the product's standard flow.
-- **ERP with customization.** A partner modifies the product, and every modification must be retested at each upgrade.
-- **ERP core plus custom applications.** The ERP keeps the books, and separate applications, connected through APIs, handle the work specific to you.
+- **ERP with configuration only.** You adapt your process to the product's standard flow
+- **ERP with customization.** A partner modifies the product, and every modification must be retested at each upgrade
+- **ERP core plus custom applications.** The ERP keeps the books, and separate applications, connected through APIs, handle the work specific to you
 
 How the three options compare:
 
@@ -88,30 +88,30 @@ Before you commit to this pattern, confirm that the ERP edition you are buying e
 
 Whatever you pick, test these local requirements early. This is where generic products most often fall short.
 
-- **e-Faktur and tax reporting.** VAT-registered businesses (PKP) issue tax invoices through e-Faktur, the system run by the Directorate General of Taxes (DJP). Ask whether the system produces the import file e-Faktur expects or integrates through an authorized tax application provider (PJAP), and how quickly it is updated when DJP changes its formats.
-- **Payroll rules.** If HR is in scope, check BPJS Kesehatan and BPJS Ketenagakerjaan contributions and PPh 21 withholding, including the average effective rate (TER) scheme that applies from January 2024.
-- **Multi-currency.** Importers who buy in US dollars and sell in Rupiah need correct exchange rate handling, including realized and unrealized exchange gains and losses.
-- **Language and devices.** Warehouse and field staff may need Bahasa Indonesia screens and an interface that works well on an Android phone.
-- **Personal data.** Indonesia's Personal Data Protection Law (Law No. 27 of 2022, UU PDP) covers customer and employee data, and its two-year transition period ends in October 2024. Ask where data is hosted, who can access it and how access is logged. Regulated sectors such as banking and insurance may have extra rules on data location.
-- **Local support.** Check that the partner can visit your site and responds within your working hours.
+- **e-Faktur and tax reporting.** VAT-registered businesses (PKP) issue tax invoices through e-Faktur, the system run by the Directorate General of Taxes (DJP). Ask whether the system produces the import file e-Faktur expects or integrates through an authorized tax application provider (PJAP), and how quickly it is updated when DJP changes its formats
+- **Payroll rules.** If HR is in scope, check BPJS Kesehatan and BPJS Ketenagakerjaan contributions and PPh 21 withholding, including the average effective rate (TER) scheme that applies from January 2024
+- **Multi-currency.** Importers who buy in US dollars and sell in Rupiah need correct exchange rate handling, including realized and unrealized exchange gains and losses
+- **Language and devices.** Warehouse and field staff may need Bahasa Indonesia screens and an interface that works well on an Android phone
+- **Personal data.** Indonesia's Personal Data Protection Law (Law No. 27 of 2022, UU PDP) covers customer and employee data, and its two-year transition period ends in October 2024. Ask where data is hosted, who can access it and how access is logged. Regulated sectors such as banking and insurance may have extra rules on data location
+- **Local support.** Check that the partner can visit your site and responds within your working hours
 
 ## How to decide in weeks instead of months
 
 You can run this comparison with your own team:
 
-1. **List your core processes** (order to cash, procure to pay, production, stock, payroll) and mark each one "standard" or "differentiating." Be strict: most processes are standard.
+1. **List your core processes** (order to cash, procure to pay, production, stock, payroll) and mark each one "standard" or "differentiating." Be strict: most processes are standard
 2. **Write 8 to 12 real scenarios** with actual examples, such as "partial delivery, remainder back-ordered, one tax invoice per shipment" or "dealer-specific price with a volume discount."
-3. **Ask two or three ERP partners to run those scenarios** with your data, and note which ones need customization.
-4. **Ask a software house to estimate the custom pieces and integrations** for the scenarios the ERP cannot handle cleanly.
-5. **Build a five-year cost table** for each option using the cost items above, with the assumptions written next to each number.
-6. **Check data readiness.** Count duplicate customers, inconsistent item codes and missing prices. This drives migration effort more than record counts do.
+3. **Ask two or three ERP partners to run those scenarios** with your data, and note which ones need customization
+4. **Ask a software house to estimate the custom pieces and integrations** for the scenarios the ERP cannot handle cleanly
+5. **Build a five-year cost table** for each option using the cost items above, with the assumptions written next to each number
+6. **Check data readiness.** Count duplicate customers, inconsistent item codes and missing prices. This drives migration effort more than record counts do
 
 Watch for these warning signs along the way:
 
-- The plan is to customize the ERP until it looks like your current spreadsheets. If you recognize yourself in [10 signs your business has outgrown spreadsheets](/blog/signs-business-outgrown-spreadsheets), the goal is a better process, not a copy of the old one.
-- Someone proposes building accounting, tax and general ledger logic from scratch. Tax rules change, and every change becomes your maintenance task.
-- Nobody inside the company has the time or authority to own the project.
-- The decision is made from a slide deck before anyone has seen your scenarios running.
+- The plan is to customize the ERP until it looks like your current spreadsheets. If you recognize yourself in [10 signs your business has outgrown spreadsheets](/blog/signs-business-outgrown-spreadsheets), the goal is a better process, not a copy of the old one
+- Someone proposes building accounting, tax and general ledger logic from scratch. Tax rules change, and every change becomes your maintenance task
+- Nobody inside the company has the time or authority to own the project
+- The decision is made from a slide deck before anyone has seen your scenarios running
 
 ## FAQ
 

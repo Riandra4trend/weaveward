@@ -26,12 +26,12 @@ Write each rule in business language. Where possible, give concrete input and ex
 
 For that approval story, an initial checklist might be:
 
-- A manager can view requests assigned to their department, including the quoted amount and attachments.
-- A manager within the configured approval limit can approve a pending request, and the system records their identity and time.
-- The requester cannot approve their own request, even by calling the API directly.
-- Editing the supplier or amount returns the request to review and preserves the earlier decision in history.
-- Two simultaneous approval attempts produce one effective transition, with the second user seeing the current state.
-- A failed save does not display a success message or create a purchase order.
+- A manager can view requests assigned to their department, including the quoted amount and attachments
+- A manager within the configured approval limit can approve a pending request, and the system records their identity and time
+- The requester cannot approve their own request, even by calling the API directly
+- Editing the supplier or amount returns the request to review and preserves the earlier decision in history
+- Two simultaneous approval attempts produce one effective transition, with the second user seeing the current state
+- A failed save does not display a success message or create a purchase order
 
 These criteria define behavior without dictating a specific database or front-end framework. Developers can choose the implementation while testers retain an independent way to assess it.
 

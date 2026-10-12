@@ -35,20 +35,20 @@ Both lists below are real. The question is which side weighs more for your proje
 
 ### Advantages
 
-- **Faster start.** You skip a recruitment cycle that can take months for senior roles, and work can begin once the scope is agreed.
-- **A complete skill set.** A small project still needs UI/UX design, back-end, front-end or mobile, testing and cloud setup. One or two hires rarely cover all of that.
-- **Flexible capacity.** You can scale the team down after launch instead of carrying full payroll for a quieter maintenance phase.
-- **Established process.** A mature vendor brings code review, automated testing and deployment pipelines that a first in-house team would have to build from scratch.
-- **Lower hiring risk.** A wrong hire is slow and costly to unwind under Indonesian employment rules, while a vendor relationship ends under the terms of a commercial contract.
+- **Faster start.** You skip a recruitment cycle that can take months for senior roles, and work can begin once the scope is agreed
+- **A complete skill set.** A small project still needs UI/UX design, back-end, front-end or mobile, testing and cloud setup. One or two hires rarely cover all of that
+- **Flexible capacity.** You can scale the team down after launch instead of carrying full payroll for a quieter maintenance phase
+- **Established process.** A mature vendor brings code review, automated testing and deployment pipelines that a first in-house team would have to build from scratch
+- **Lower hiring risk.** A wrong hire is slow and costly to unwind under Indonesian employment rules, while a vendor relationship ends under the terms of a commercial contract
 
 ### Disadvantages
 
-- **Less control over daily priorities.** The vendor balances your project against its other clients.
-- **Knowledge leaves with the vendor.** Unless it is written down, the understanding of why the system works the way it does stays with people you do not employ.
-- **Misaligned incentives.** Under fixed price, the vendor gains by doing less. Under hourly billing, the vendor gains by taking longer. Neither is dishonest by default, but the contract shapes behavior.
-- **Communication overhead.** Every question takes a message, a meeting or a ticket instead of a quick chat at the next desk.
-- **Lock-in.** Proprietary frameworks, or accounts registered in the vendor's name, make switching painful.
-- **The team that pitches is not always the team that delivers.** Ask who will actually work on your project and put key names in the contract.
+- **Less control over daily priorities.** The vendor balances your project against its other clients
+- **Knowledge leaves with the vendor.** Unless it is written down, the understanding of why the system works the way it does stays with people you do not employ
+- **Misaligned incentives.** Under fixed price, the vendor gains by doing less. Under hourly billing, the vendor gains by taking longer. Neither is dishonest by default, but the contract shapes behavior
+- **Communication overhead.** Every question takes a message, a meeting or a ticket instead of a quick chat at the next desk
+- **Lock-in.** Proprietary frameworks, or accounts registered in the vendor's name, make switching painful
+- **The team that pitches is not always the team that delivers.** Ask who will actually work on your project and put key names in the contract
 
 ## The hidden costs nobody puts in the quote
 
@@ -72,12 +72,12 @@ Ask whether quotes include PPN (VAT) and how withholding tax on services (PPh 23
 
 Comparing a vendor's quote with a developer's monthly salary is the most common mistake in this decision. A fairer comparison takes a few steps:
 
-1. **List the roles the project needs,** for example a product owner, a UI/UX designer, two or three developers, a tester and part-time cloud support.
-2. **Cost the in-house option in full:** salaries, BPJS Kesehatan and BPJS Ketenagakerjaan contributions, THR, laptops and software licenses, recruitment fees, and the months before new hires become productive.
-3. **Add turnover.** Replacing a developer who resigns means another recruitment cycle and lost knowledge in the middle of the project.
-4. **Cost the outsourced option in full:** vendor fees plus your oversight time, third-party services and post-launch maintenance.
-5. **Compare over two to three years,** not only the build phase, because that is when maintenance and new features show the real difference.
-6. **Consider a mix.** A common pattern is to outsource the first build while hiring a technical lead who will own the product and later grow a small internal team.
+1. **List the roles the project needs,** for example a product owner, a UI/UX designer, two or three developers, a tester and part-time cloud support
+2. **Cost the in-house option in full:** salaries, BPJS Kesehatan and BPJS Ketenagakerjaan contributions, THR, laptops and software licenses, recruitment fees, and the months before new hires become productive
+3. **Add turnover.** Replacing a developer who resigns means another recruitment cycle and lost knowledge in the middle of the project
+4. **Cost the outsourced option in full:** vendor fees plus your oversight time, third-party services and post-launch maintenance
+5. **Compare over two to three years,** not only the build phase, because that is when maintenance and new features show the real difference
+6. **Consider a mix.** A common pattern is to outsource the first build while hiring a technical lead who will own the product and later grow a small internal team
 
 Good inputs make every option cheaper. A clear [software requirements document](/blog/software-requirements-document-template) shortens estimates and reduces change requests, and our cost guide for [web app development](/blog/web-app-development-cost-2024) explains how effort and rates combine into a quote.
 

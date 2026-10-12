@@ -1,0 +1,14 @@
+.disclosure { border-top: 1px solid var(--border); padding-top: 14px; }
+.summary { display: inline-flex; align-items: center; gap: 10px; padding: 4px 0; list-style: none; color: var(--brand-ink); font-size: 15px; font-weight: 600; cursor: pointer; }
+.summary::-webkit-details-marker { display: none; }
+.summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.summary:focus-visible { border-radius: var(--radius-sm, 6px); }
+.icon { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-soft); flex-shrink: 0; }
+.icon::before, .icon::after { content: ""; position: absolute; top: 50%; left: 50%; width: 8px; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); transition: transform .2s; }
+.icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.disclosure[open] .icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.content { padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .icon::before, .icon::after { transition: none; }
+}

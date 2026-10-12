@@ -1,0 +1,55 @@
+export const HOME_MESSAGE = {
+	HERO_EYEBROW: "Software, woven around your business",
+	HERO_TITLE_FIRST: "Good ideas.",
+	HERO_TITLE_SECOND: "Connected systems.",
+	HERO_TITLE_HIGHLIGHT: "Real possibilities.",
+	HERO_DESCRIPTION:
+		"We build web apps, mobile products, and AI that connect the moving parts of your business. Thoughtfully designed. Built to work together.",
+	HERO_PRIMARY_CTA: "Let’s build something",
+	HERO_SECONDARY_CTA: "Explore our work",
+	HERO_CAPTION: "Built for businesses in Indonesia. Ready for what’s next.",
+	VISUAL_HEADER: "CONNECTED BY DESIGN",
+	VISUAL_PLUS: "+",
+	VISUAL_CHIP_BUSINESS: "Your business",
+	VISUAL_CHIP_POSSIBILITIES: "Connected possibilities",
+	VISUAL_FOOTER: "HUMAN IDEAS × ENGINEERED SYSTEMS",
+	VISUAL_MARK: "W / w",
+	CAPABILITY_KICKER: "FROM THE FIRST IDEA TO THE EVERYDAY WORK",
+	CAPABILITIES: [
+		"Digital products",
+		"Business systems",
+		"Applied AI",
+		"Data & insight",
+	],
+	SERVICES_EYEBROW: "What we do",
+	SERVICES_TITLE: "The right technology.\nFor the way you work.",
+	SERVICES_DESCRIPTION:
+		"Start with a business need. Bring together the tools, people, and information to solve it.",
+	SERVICES_LINK: "Explore all services",
+	SERVICE_CARD_LINK: "Explore service",
+	SERVICE_PROMPT_EYEBROW: "Start with the problem",
+	SERVICE_PROMPT_TITLE: "Not sure what you need yet?",
+	SERVICE_PROMPT_DESCRIPTION:
+		"Tell us what is slowing you down. We can work out the next step together.",
+	SERVICE_PROMPT_LINK: "Talk to our team",
+	WORK_EYEBROW: "Selected work",
+	WORK_TITLE: "A closer look at\nwhat we’re building.",
+	WORK_DESCRIPTION:
+		"Explore our internal products and prototypes, with the details behind the design and engineering.",
+	WORK_LINK: "View all projects",
+	PROCESS_EYEBROW: "How we work",
+	PROCESS_TITLE: "Clarity at every step.",
+	PROCESS_DESCRIPTION:
+		"A shared understanding of the problem. A clear plan. Working software you can see, try, and improve.",
+	PROCESS_ASIDE_FIRST: "FROM DISCOVERY",
+	PROCESS_ASIDE_SECOND: "TO DELIVERY",
+	INDUSTRIES_EYEBROW: "Built around your world",
+	INDUSTRIES_TITLE: "Different industries.\nConnected challenges.",
+	INDUSTRIES_DESCRIPTION:
+		"From a shop floor to a delivery route, good software starts with understanding how the business runs.",
+	ARTICLES_EYEBROW: "Articles & insights",
+	ARTICLES_TITLE: "Make your next move\na more informed one.",
+	ARTICLES_DESCRIPTION:
+		"Practical perspectives on software, AI, and the decisions behind a digital business.",
+	ARTICLES_LINK: "Read our articles",
+} as const;

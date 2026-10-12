@@ -22,23 +22,23 @@ One red flag on its own can be noise. Two or three together, lasting more than a
 
 ### Delivery signals
 
-- No working demo in the last four weeks, only screenshots or slides.
-- Features reported as "90% done" for more than a month.
-- Releases go straight to production because there is no staging environment.
-- Fixed bugs keep coming back, and fixing one thing breaks another.
+- No working demo in the last four weeks, only screenshots or slides
+- Features reported as "90% done" for more than a month
+- Releases go straight to production because there is no staging environment
+- Fixed bugs keep coming back, and fixing one thing breaks another
 
 ### Team and communication signals
 
-- Your contact person relays messages but cannot answer technical questions.
-- Key developers have left, and one remaining person holds all the knowledge.
-- Status reports describe activity, such as hours and meetings, instead of features you accepted.
-- Bad news arrives only after a deadline has passed.
+- Your contact person relays messages but cannot answer technical questions
+- Key developers have left, and one remaining person holds all the knowledge
+- Status reports describe activity, such as hours and meetings, instead of features you accepted
+- Bad news arrives only after a deadline has passed
 
 ### Control signals
 
-- You have no access to the source code repository, the cloud account or the domain.
-- There are no written acceptance criteria, and scope changes are agreed in WhatsApp chats without a record.
-- Payments are tied to calendar dates rather than accepted deliverables.
+- You have no access to the source code repository, the cloud account or the domain
+- There are no written acceptance criteria, and scope changes are agreed in WhatsApp chats without a record
+- Payments are tied to calendar dates rather than accepted deliverables
 
 Each flag points to a likely cause and a concrete first move:
 
@@ -56,12 +56,12 @@ Many of these trace back to how the project was set up. Our list of [questions t
 
 A rescue has a clear order. Skipping the assessment and jumping straight to "let's rebuild" or "let's add more developers" is how a second failure starts.
 
-1. **Stabilize.** Pause new feature work. Secure the assets: source code with full history, cloud and hosting accounts, domain and DNS, app store accounts, database backups and credentials for third-party services such as your payment gateway or the WhatsApp Business Platform. Make sure all of them sit in accounts your company controls.
-2. **Assess independently.** Have someone outside the delivery team review code structure, test coverage, security, dependencies, infrastructure and the deployment process, then compare what exists against the original requirements. As a rough planning estimate, assuming a mid-size web or mobile application and full access, this takes about one to three weeks.
-3. **Re-scope.** Define the smallest release that delivers real business value and move everything else to later phases. Our [MVP guide](/blog/mvp-guide-launch-in-90-days) explains how to cut scope without cutting value.
-4. **Choose the path.** Decide whether to continue, repair or rebuild, using the table below.
-5. **Re-plan in short cycles.** Work in two-week iterations, each ending with a demo on staging and written acceptance by your team.
-6. **Rebuild governance.** Keep one backlog, one change request log, a weekly demo and a monthly steering meeting. Measure progress in accepted features and open critical bugs, not hours spent.
+1. **Stabilize.** Pause new feature work. Secure the assets: source code with full history, cloud and hosting accounts, domain and DNS, app store accounts, database backups and credentials for third-party services such as your payment gateway or the WhatsApp Business Platform. Make sure all of them sit in accounts your company controls
+2. **Assess independently.** Have someone outside the delivery team review code structure, test coverage, security, dependencies, infrastructure and the deployment process, then compare what exists against the original requirements. As a rough planning estimate, assuming a mid-size web or mobile application and full access, this takes about one to three weeks
+3. **Re-scope.** Define the smallest release that delivers real business value and move everything else to later phases. Our [MVP guide](/blog/mvp-guide-launch-in-90-days) explains how to cut scope without cutting value
+4. **Choose the path.** Decide whether to continue, repair or rebuild, using the table below
+5. **Re-plan in short cycles.** Work in two-week iterations, each ending with a demo on staging and written acceptance by your team
+6. **Rebuild governance.** Keep one backlog, one change request log, a weekly demo and a monthly steering meeting. Measure progress in accepted features and open critical bugs, not hours spent
 
 ### Continue, repair or rebuild?
 

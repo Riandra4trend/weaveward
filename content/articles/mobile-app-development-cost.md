@@ -59,12 +59,12 @@ An app with one type of user is far simpler than one serving customers, couriers
 
 You do not need to be technical to produce a first estimate that is good enough for budgeting. The method below mirrors what a careful vendor does internally, and writing it down gives you the start of a [software requirements document](/blog/software-requirements-document-template).
 
-1. **List the user roles:** customer, courier, outlet admin, finance and so on.
-2. **List the screens per role** and count them: login, home, product list, cart, checkout, order history.
-3. **List every integration** and every existing system the app must talk to.
-4. **Mark the hard features:** offline mode, real-time tracking, payments, camera, complex reports.
-5. **Ask for effort per block in person-weeks,** not just a total price.
-6. **Multiply by the blended rate and add contingency** for unknowns.
+1. **List the user roles:** customer, courier, outlet admin, finance and so on
+2. **List the screens per role** and count them: login, home, product list, cart, checkout, order history
+3. **List every integration** and every existing system the app must talk to
+4. **Mark the hard features:** offline mode, real-time tracking, payments, camera, complex reports
+5. **Ask for effort per block in person-weeks,** not just a total price
+6. **Multiply by the blended rate and add contingency** for unknowns
 
 Here is the arithmetic for a hypothetical ordering app for a bakery chain with three outlets: a Flutter app for customers, an admin web panel, QRIS and e-wallet payments through a gateway, and WhatsApp order notifications. Every figure is an assumption chosen to illustrate the method, not a quote.
 
@@ -104,7 +104,7 @@ Maintenance is not optional. Apple and Google ship major OS versions every year,
 Before comparing totals, check that each quote answers the same questions:
 
 - Is effort broken down by block, with assumptions written down?
-- Who owns the source code, designs and store accounts? Your company should.
+- Who owns the source code, designs and store accounts? Your company should
 - Which devices and OS versions are covered by testing?
 - Is the admin panel included, and what exactly can it do?
 - What happens after launch: warranty period, response times, monthly cost?

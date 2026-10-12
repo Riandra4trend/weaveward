@@ -32,10 +32,10 @@ A dashboard is the visible part of a small data system. Understanding the parts 
 
 ### The four layers behind every dashboard
 
-1. **Sources:** the systems where data is created, such as POS, accounting, marketplace seller centers, payment gateway reports, HR and the spreadsheets that still hold important data.
-2. **Pipeline:** scheduled jobs that extract, clean and combine data, for example matching marketplace orders to the products in your own catalog.
-3. **Model:** one place where each metric is defined once, such as what counts as net sales or an active customer, so every chart uses the same logic.
-4. **Presentation:** the charts, tables, filters and alerts, plus the access rules that decide who sees what.
+1. **Sources:** the systems where data is created, such as POS, accounting, marketplace seller centers, payment gateway reports, HR and the spreadsheets that still hold important data
+2. **Pipeline:** scheduled jobs that extract, clean and combine data, for example matching marketplace orders to the products in your own catalog
+3. **Model:** one place where each metric is defined once, such as what counts as net sales or an active customer, so every chart uses the same logic
+4. **Presentation:** the charts, tables, filters and alerts, plus the access rules that decide who sees what
 
 A dashboard built only at layer four, by pasting exports into a charting tool, looks finished on day one and goes stale by day ten.
 
@@ -88,13 +88,13 @@ Expect most of the effort to go into connecting sources, cleaning data and agree
 
 ## How to build a dashboard people actually use
 
-1. **Start from decisions, not data.** Ask each role which questions they need answered every week and what they would do differently with the answer. A metric that changes no decision does not belong on the main screen.
-2. **Write down every metric definition.** Does net sales subtract returns, discounts and marketplace fees? Is a customer active after one purchase in 30 days or in 90? Agree on the answers with finance and use the same definitions everywhere.
-3. **Fix data at the source.** Duplicate customers, inconsistent product codes and missing branch names produce numbers nobody trusts. Clean the master data before automating anything.
-4. **Design for the screen people really use.** Owners often check from a phone, warehouses from a wall screen and analysts from a laptop. Keep each view to a handful of key numbers, with detail one click away.
-5. **Show context with every number.** A figure without a target, the previous period or the same month last year invites the wrong conclusion.
-6. **Show when the data was last updated.** A timestamp such as "refreshed 07:00" prevents arguments about stale numbers and exposes broken pipelines quickly.
-7. **Give each metric an owner.** Someone must be responsible for each number's definition and quality, and the team should review the dashboard together at least once a month.
+1. **Start from decisions, not data.** Ask each role which questions they need answered every week and what they would do differently with the answer. A metric that changes no decision does not belong on the main screen
+2. **Write down every metric definition.** Does net sales subtract returns, discounts and marketplace fees? Is a customer active after one purchase in 30 days or in 90? Agree on the answers with finance and use the same definitions everywhere
+3. **Fix data at the source.** Duplicate customers, inconsistent product codes and missing branch names produce numbers nobody trusts. Clean the master data before automating anything
+4. **Design for the screen people really use.** Owners often check from a phone, warehouses from a wall screen and analysts from a laptop. Keep each view to a handful of key numbers, with detail one click away
+5. **Show context with every number.** A figure without a target, the previous period or the same month last year invites the wrong conclusion
+6. **Show when the data was last updated.** A timestamp such as "refreshed 07:00" prevents arguments about stale numbers and exposes broken pipelines quickly
+7. **Give each metric an owner.** Someone must be responsible for each number's definition and quality, and the team should review the dashboard together at least once a month
 
 ### Why dashboards get ignored
 

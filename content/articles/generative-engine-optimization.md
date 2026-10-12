@@ -23,9 +23,9 @@ Most AI search experiences follow the same broad pattern. The system turns the u
 That pattern has four practical consequences:
 
 1. **If you are not indexed, you cannot be cited.** Google states that a page must be indexed and eligible to appear with a snippet to show as a link in AI Overviews or AI Mode, with no additional technical requirements. Crawlability comes first, so start with our [technical SEO checklist](/blog/technical-seo-checklist).
-2. **Passages matter more than pages.** Retrieval picks paragraphs. A page that answers a question clearly in two sentences under a relevant heading is easier to use than one that buries the answer in marketing copy.
-3. **Corroboration matters.** When several independent sources agree on a fact about you, an AI system has more reason to repeat it.
-4. **Specifics beat adjectives.** "We build warehouse apps that work offline for logistics companies in Java and Sumatra" can be quoted. "We deliver innovative solutions" cannot.
+2. **Passages matter more than pages.** Retrieval picks paragraphs. A page that answers a question clearly in two sentences under a relevant heading is easier to use than one that buries the answer in marketing copy
+3. **Corroboration matters.** When several independent sources agree on a fact about you, an AI system has more reason to repeat it
+4. **Specifics beat adjectives.** "We build warehouse apps that work offline for logistics companies in Java and Sumatra" can be quoted. "We deliver innovative solutions" cannot
 
 ## SEO and GEO side by side
 
@@ -64,11 +64,11 @@ Indonesian buyers search in Bahasa Indonesia, in English and in a mix of both. I
 
 Your own site is one source among many. AI systems also draw on industry publications, news coverage, review platforms, partner listings and community discussions. Practical ways to build that presence:
 
-- Ask satisfied clients for reviews on platforms they already use, such as your Google Business Profile, and reply to reviews professionally.
-- Publish project write-ups only with client permission, and make them specific about the problem, the approach and the result.
-- Make sure partner pages list you accurately, such as technology vendors you are certified with or platforms you integrate with.
-- Contribute expert commentary to industry media and associations in your sector.
-- Speak at events, and check that the event page describes your company correctly.
+- Ask satisfied clients for reviews on platforms they already use, such as your Google Business Profile, and reply to reviews professionally
+- Publish project write-ups only with client permission, and make them specific about the problem, the approach and the result
+- Make sure partner pages list you accurately, such as technology vendors you are certified with or platforms you integrate with
+- Contribute expert commentary to industry media and associations in your sector
+- Speak at events, and check that the event page describes your company correctly
 
 Avoid shortcuts. Fake reviews, paid placements disguised as editorial and mass-produced articles create risk without lasting benefit. Google's spam policies, updated in March 2024, explicitly target scaled content abuse: large volumes of low-value pages made mainly to manipulate search results.
 
@@ -76,11 +76,11 @@ Avoid shortcuts. Fake reviews, paid placements disguised as editorial and mass-p
 
 Rankings do not show whether AI assistants mention you, so build a simple measurement routine:
 
-1. **Create a prompt panel.** Write 20 to 30 questions your buyers actually ask, in Bahasa Indonesia and English, such as "software house for inventory systems in Jakarta" or "berapa biaya membuat aplikasi kasir".
-2. **Run it monthly** across the assistants your buyers use. Record whether you are mentioned, whether you are cited with a link and whether the description is accurate.
-3. **Track AI referrals** in Google Analytics by grouping sources such as chatgpt.com, perplexity.ai, copilot.microsoft.com and gemini.google.com.
-4. **Watch Search Console and branded search.** Google counts traffic from its AI features within the overall Web totals of the Performance report, without a separate breakdown, so look for trends rather than exact attribution.
-5. **Ask new leads how they found you,** with "AI assistant" as an explicit option in your contact form.
+1. **Create a prompt panel.** Write 20 to 30 questions your buyers actually ask, in Bahasa Indonesia and English, such as "software house for inventory systems in Jakarta" or "berapa biaya membuat aplikasi kasir"
+2. **Run it monthly** across the assistants your buyers use. Record whether you are mentioned, whether you are cited with a link and whether the description is accurate
+3. **Track AI referrals** in Google Analytics by grouping sources such as chatgpt.com, perplexity.ai, copilot.microsoft.com and gemini.google.com
+4. **Watch Search Console and branded search.** Google counts traffic from its AI features within the overall Web totals of the Performance report, without a separate breakdown, so look for trends rather than exact attribution
+5. **Ask new leads how they found you,** with "AI assistant" as an explicit option in your contact form
 
 Answers vary between runs and between users, so look for patterns across months, not single results.
 

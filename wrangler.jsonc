@@ -8,6 +8,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // The apex is the canonical host. www.weaveward.com is redirected to it by a
+  // Cloudflare redirect rule (scripts/cloudflare/zone-setup.mts), not by this Worker.
+  "routes": [
+    { "pattern": "weaveward.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
   "services": [
     { "binding": "WORKER_SELF_REFERENCE", "service": "weaveward" }
   ],
@@ -15,10 +21,23 @@
     {
       "binding": "LEADS_DB",
       "database_name": "weaveward-leads",
-      // Local-only placeholder. Replace with the actual D1 ID before deployment.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // All zeros means the database is not provisioned yet. scripts/cloudflare/bootstrap.mts
+      // creates it and writes the real ID here (docs/operations/deployment.md).
+      "database_id": "1f81a397-2e14-4445-b79e-6afbfa0d2584",
       "migrations_dir": "migrations"
     }
   ],
-  "observability": { "enabled": false }
+  // Non-secret runtime values only. Secrets are Worker secrets, and NEXT_PUBLIC_*
+  // values are fixed at build time (docs/operations/credentials.md).
+  "vars": {
+    "LOG_LEVEL": "info"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  }
 }

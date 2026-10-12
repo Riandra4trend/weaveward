@@ -1,0 +1,17 @@
+.panel { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); border: 1px solid var(--border); border-radius: var(--radius-lg, 16px); background: var(--surface); overflow: hidden; }
+.aside { display: grid; align-content: start; gap: 22px; padding: 28px 26px; border-right: 1px solid var(--border); background: linear-gradient(165deg, var(--brand-soft), var(--bg-subtle) 70%); }
+.badge { display: inline-flex; align-items: center; gap: 12px; margin: 0; color: var(--fg); font-size: clamp(26px, 2.5vw, 32px); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; }
+.badgeDot { flex-shrink: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 5px rgb(0 102 251 / .16); }
+.ladder { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ladder li { position: relative; padding-left: 24px; color: var(--fg-muted); font-size: 14px; font-weight: 550; line-height: 1.4; }
+.ladder li::before { content: ""; position: absolute; top: 50%; left: 3px; width: 10px; height: 10px; border: 2px solid var(--border-strong); border-radius: 50%; background: var(--surface); transform: translateY(-50%); box-sizing: border-box; }
+.ladder li + li::after { content: ""; position: absolute; top: -14px; left: 7px; width: 2px; height: 18px; background: var(--border-strong); }
+.ladder .current { color: var(--fg); font-weight: 700; }
+.ladder .current::before { border-color: var(--brand); background: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.body { display: grid; align-content: start; gap: 18px; padding: 28px 32px 30px; }
+
+@media (max-width: 760px) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .aside { border-right: 0; border-bottom: 1px solid var(--border); padding: 22px 20px; gap: 18px; }
+  .body { padding: 22px 20px 24px; }
+}

@@ -56,11 +56,11 @@ Whichever you pick, plan for yearly upkeep. Apple and Google release major opera
 
 Native development costs more because most features are built twice. It is still the right choice when:
 
-- The camera, Bluetooth, NFC, sensors or background location are central to the app, not occasional extras.
-- You need home screen widgets, smartwatch apps or deep operating system integrations, which require native code even inside cross-platform apps.
-- Performance is the product: heavy graphics, real-time audio or video processing, or augmented reality.
-- The app mainly targets one platform, such as an iPhone-only service for a premium customer segment.
-- You already employ experienced Swift or Kotlin developers who will maintain it.
+- The camera, Bluetooth, NFC, sensors or background location are central to the app, not occasional extras
+- You need home screen widgets, smartwatch apps or deep operating system integrations, which require native code even inside cross-platform apps
+- Performance is the product: heavy graphics, real-time audio or video processing, or augmented reality
+- The app mainly targets one platform, such as an iPhone-only service for a premium customer segment
+- You already employ experienced Swift or Kotlin developers who will maintain it
 
 A common middle path is to build the app in Flutter or React Native and write native modules only for the one or two features that need them. Our breakdown of [what drives development cost](/blog/web-app-development-cost-2024) applies to mobile too: device features and integrations, more than screen count, are what move the estimate.
 
@@ -86,7 +86,7 @@ Sales and delivery staff outside big cities often work with weak or patchy signa
 
 Answer these questions with your team or vendor before anyone writes code:
 
-1. Which devices do your users really have? Pull the data from website analytics or customer records rather than guessing.
+1. Which devices do your users really have? Pull the data from website analytics or customer records rather than guessing
 2. Which device features are must-haves, and do mature packages exist for them in each framework?
 3. Who will maintain the app in two years, and which languages do they know?
 4. Do you also need a web version, and how much could it share with the app?

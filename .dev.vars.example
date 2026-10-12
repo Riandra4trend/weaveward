@@ -1,7 +1,14 @@
 NEXTJS_ENV=development
-# Local Workers preview only. Replace this before public deployment.
+# Local Workers preview only (npm run preview:cloudflare). Values here override the
+# "vars" in wrangler.jsonc during the preview and never reach production.
+LOG_LEVEL=debug
+# Replace this with any long random string. Production uses its own Worker secret.
 LEAD_IP_SALT=local-workers-preview-only-change-before-launch
-# Add the same optional email / Turnstile secrets listed in .env.example.
+# NEXT_PUBLIC_* values are build-time; set them for npm run build:cloudflare, not here.
+# Production builds use NEXT_PUBLIC_SITE_URL=https://weaveward.com.
+# Add the same optional email / Turnstile secrets listed in .env.example to test them,
+# for example LEAD_NOTIFICATION_EMAIL=sales@weaveward.com and
+# LEAD_EMAIL_FROM="Weaveward <website@send.weaveward.com>" with a Resend test key.
 # To use the owner CMS, add the actual generated CMS_PASSWORD_HASH and
 # CMS_SESSION_SECRET as private local values. See docs/cms.md; hashes in
 # .dev.vars must not retain the dollar-sign escaping used by .env.local.
