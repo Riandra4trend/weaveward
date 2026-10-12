@@ -1,0 +1,17 @@
+export { ABOUT_MESSAGE } from "./about/message";
+export { APP_MESSAGE } from "./app/message";
+export { ARTICLE_MESSAGE } from "./article/message";
+export { CMS_MESSAGE } from "./cms/message";
+export { CONTACT_MESSAGE } from "./contact/message";
+export { ERROR_MESSAGE } from "./error/message";
+export { FOOTER_MESSAGE } from "./footer/message";
+export { HOME_MESSAGE } from "./home/message";
+export { INDUSTRY_MESSAGE } from "./industry/message";
+export { LEAD_MESSAGE } from "./lead/message";
+export { LEGAL_MESSAGE } from "./legal/message";
+export { NAV_MESSAGE } from "./nav/message";
+export { NOT_FOUND_MESSAGE } from "./not-found/message";
+export { SEO_MESSAGE } from "./seo/message";
+export { SERVICE_MESSAGE } from "./service/message";
+export { TECH_MESSAGE } from "./tech/message";
+export { WORK_MESSAGE } from "./work/message";

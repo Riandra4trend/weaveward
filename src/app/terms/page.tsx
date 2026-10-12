@@ -1,11 +1,36 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Breadcrumbs, StructuredData } from "@/components/site-ui";
-import { graph, webPage } from "@/lib/structured-data";
-import { site } from "@/content/site";
+import type { FC, ReactElement } from "react";
+import { JsonLd } from "@/components/json-ld";
+import { LegalPage } from "@/components/legal/legal-page";
+import { termsOfUse } from "@/content/legal/terms";
+import { pageAlternates } from "@/lib/seo/alternates";
+import { legalJsonLd } from "@/lib/seo/schema/pages";
+import { LEGAL_MESSAGE } from "@/messages";
+import { ROUTE } from "@/shared/routes";
 
-export const metadata: Metadata = { title: "Terms of use", description: "Terms for using the Weaveward company website and submitting a project enquiry.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = {
+	title: LEGAL_MESSAGE.TERMS_TITLE,
+	description: LEGAL_MESSAGE.TERMS_DESCRIPTION,
+	alternates: pageAlternates(ROUTE.TERMS),
+};
 
-export default function TermsPage() {
-  return <><section className="page-hero"><div className="container"><StructuredData data={graph(webPage("/terms", { type: "WebPage", name: String(metadata.title), description: String(metadata.description) }))} /><Breadcrumbs path="/terms" items={[{ label: "Home", href: "/" }, { label: "Terms of use" }]} /><p className="eyebrow">THE WEBSITE</p><h1>Terms of use</h1><p className="hero-description">A few practical terms for exploring our work and getting in touch.</p></div></section><section className="section"><article className="container legal-copy" style={{ maxWidth: 820 }}><p className="muted">Last updated: 11 October 2026. Draft for business review before public launch.</p><h2>About this website</h2><p>This website introduces {site.legalName}, our services, project portfolio, and articles. The content is provided for general information. A project enquiry starts a conversation and does not create a contract or a commitment to deliver work.</p><h2>Project agreements</h2><p>Scope, fees, delivery dates, acceptance criteria, intellectual property, confidentiality, support, and other project obligations are agreed separately in writing. Estimates or examples on this website do not replace that agreement.</p><h2>Acceptable use</h2><p>Please use the website lawfully and provide accurate information when contacting us. Do not submit malicious content, impersonate another person, interfere with the service, or attempt to access restricted systems or private enquiry data.</p><h2>Content and project examples</h2><p>Website content and brand assets belong to their respective owners. You may link to publicly available pages and share short extracts with attribution, subject to applicable rights. Client, project, and technology names remain the property of their respective owners.</p><p>Portfolio descriptions refer to the stated project scope and stage. Results from one project do not guarantee the same outcome for another business.</p><h2>Third-party links</h2><p>External links, including WhatsApp, email services, and technology references, are provided for convenience. Their availability and handling of your information are governed by those services.</p><h2>Availability and information</h2><p>We may update the website and correct errors as the company and its services evolve. The website does not promise uninterrupted availability or that general articles are suitable for a particular business decision.</p><h2>Your information</h2><p>Our <Link href="/privacy">privacy policy</Link> explains how the website handles project enquiries. Please avoid sharing confidential or sensitive information until a suitable project agreement is in place.</p><h2>Contact and changes</h2><p>For questions about these terms, use the <Link href="/contact">contact page</Link>. These draft terms should be reviewed against the company&apos;s registered identity and applicable law before public launch.</p></article></section></>;
-}
+const TermsPage: FC = (): ReactElement => (
+	<>
+		<JsonLd
+			data={legalJsonLd({
+				path: ROUTE.TERMS,
+				name: LEGAL_MESSAGE.TERMS_TITLE,
+				description: LEGAL_MESSAGE.TERMS_DESCRIPTION,
+			})}
+		/>
+		<LegalPage
+			path={ROUTE.TERMS}
+			eyebrow={LEGAL_MESSAGE.TERMS_EYEBROW}
+			title={LEGAL_MESSAGE.TERMS_TITLE}
+			description={LEGAL_MESSAGE.TERMS_INTRO}
+			policy={termsOfUse}
+		/>
+	</>
+);
+
+export default TermsPage;

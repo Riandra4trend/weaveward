@@ -74,14 +74,14 @@ Multimodal language models deserve a specific warning. They read messy layouts s
 
 A dependable document pipeline looks much the same regardless of the model inside it:
 
-1. **Capture.** Collect documents from an email inbox, an upload portal, a scanner or messages forwarded from WhatsApp, and convert them into a consistent image or PDF format.
-2. **Pre-process.** Straighten skewed pages, crop backgrounds, reduce noise and split PDFs that contain several documents.
-3. **Classify.** Decide what each document is: invoice, tax invoice, delivery note, KTP or something else.
-4. **Extract.** Pull out fields and tables, each with a confidence score.
-5. **Validate.** Apply business rules such as totals, NIK structure, supplier matching and duplicate checks.
-6. **Review.** Send low-confidence fields and rule failures to a review screen that shows the image next to the extracted value, so a person can confirm or correct it in seconds.
-7. **Export.** Post clean data to your accounting system, ERP or CRM through an [API integration](/blog/api-integration-guide), keeping a link to the original image for audit.
-8. **Learn.** Save every correction. Corrections become test data and, where useful, training data.
+1. **Capture.** Collect documents from an email inbox, an upload portal, a scanner or messages forwarded from WhatsApp, and convert them into a consistent image or PDF format
+2. **Pre-process.** Straighten skewed pages, crop backgrounds, reduce noise and split PDFs that contain several documents
+3. **Classify.** Decide what each document is: invoice, tax invoice, delivery note, KTP or something else
+4. **Extract.** Pull out fields and tables, each with a confidence score
+5. **Validate.** Apply business rules such as totals, NIK structure, supplier matching and duplicate checks
+6. **Review.** Send low-confidence fields and rule failures to a review screen that shows the image next to the extracted value, so a person can confirm or correct it in seconds
+7. **Export.** Post clean data to your accounting system, ERP or CRM through an [API integration](/blog/api-integration-guide), keeping a link to the original image for audit
+8. **Learn.** Save every correction. Corrections become test data and, where useful, training data
 
 The same pattern sits behind [AI claims processing for insurers](/blog/ai-insurance-claims-processing), where claim forms, receipts and medical documents are read, validated and routed to adjusters.
 

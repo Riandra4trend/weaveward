@@ -44,10 +44,10 @@ Collect information in small steps across several sessions: a phone number at ch
 
 Phone-number sign-in is familiar to Indonesian users, and many apps now send one-time passwords over WhatsApp as well as SMS. Small details decide whether this step works:
 
-- Accept both 08xx and +62 8xx formats and normalize them in the background.
-- Show a resend timer, and offer a second channel if the first OTP does not arrive.
-- Use OTP autofill: the SMS Retriever API on Android and one-time code autofill on iOS save users from switching apps.
-- Rate-limit OTP requests and budget for message costs, which grow with every resend.
+- Accept both 08xx and +62 8xx formats and normalize them in the background
+- Show a resend timer, and offer a second channel if the first OTP does not arrive
+- Use OTP autofill: the SMS Retriever API on Android and one-time code autofill on iOS save users from switching apps
+- Rate-limit OTP requests and budget for message costs, which grow with every resend
 
 ### 4. Social and email sign-in
 
@@ -67,12 +67,12 @@ Welcome carousels are easy to build and easy to skip. Contextual hints, helpful 
 
 ## Details that matter for Indonesian users
 
-- **Device and network limits.** Many users run entry-level Android phones with limited storage and prepaid data. Keep the app size and first-launch downloads small, cache content, and let every onboarding step retry gracefully on a weak connection.
-- **Language and tone.** Choose between formal "Anda" and casual "kamu" early and use it consistently in screens, notifications and customer service replies. Write the Bahasa Indonesia copy natively rather than translating it from English.
-- **Identity verification.** Regulated financial apps must verify identity, usually with an e-KTP photo and a selfie. Treat KYC as its own resumable flow, explain why each item is needed and show progress, so a user interrupted by a phone call can continue later.
-- **Consent.** Indonesia's Personal Data Protection Law (Law No. 27 of 2022, or UU PDP) expects consent to be clear and tied to specific purposes. Separate required consent from optional marketing consent, and never pre-tick the optional box. Our guide to [UU PDP compliance for apps](/blog/uu-pdp-compliance-apps) explains the wider obligations.
-- **Account deletion.** Both Apple and Google require apps that let users create an account to also offer a way to delete it. Build this into the account model from the start.
-- **Returning users.** People change phones and reinstall apps. Make it easy to log in on a new device and restore points, vouchers and order history.
+- **Device and network limits.** Many users run entry-level Android phones with limited storage and prepaid data. Keep the app size and first-launch downloads small, cache content, and let every onboarding step retry gracefully on a weak connection
+- **Language and tone.** Choose between formal "Anda" and casual "kamu" early and use it consistently in screens, notifications and customer service replies. Write the Bahasa Indonesia copy natively rather than translating it from English
+- **Identity verification.** Regulated financial apps must verify identity, usually with an e-KTP photo and a selfie. Treat KYC as its own resumable flow, explain why each item is needed and show progress, so a user interrupted by a phone call can continue later
+- **Consent.** Indonesia's Personal Data Protection Law (Law No. 27 of 2022, or UU PDP) expects consent to be clear and tied to specific purposes. Separate required consent from optional marketing consent, and never pre-tick the optional box. Our guide to [UU PDP compliance for apps](/blog/uu-pdp-compliance-apps) explains the wider obligations
+- **Account deletion.** Both Apple and Google require apps that let users create an account to also offer a way to delete it. Build this into the account model from the start
+- **Returning users.** People change phones and reinstall apps. Make it easy to log in on a new device and restore points, vouchers and order history
 
 ## Measure onboarding as a funnel
 
@@ -92,12 +92,12 @@ Analytics events fall under your privacy obligations too. Collect what you need 
 
 ## Common onboarding mistakes to avoid
 
-- Forcing account creation before users see any value.
-- Long welcome carousels that cannot be skipped.
-- Asking for every permission at first launch.
-- OTP screens without a resend timer or a fallback channel.
-- KYC flows that lose progress when the app is closed.
-- Tutorials that break or mislead after the interface changes.
+- Forcing account creation before users see any value
+- Long welcome carousels that cannot be skipped
+- Asking for every permission at first launch
+- OTP screens without a resend timer or a fallback channel
+- KYC flows that lose progress when the app is closed
+- Tutorials that break or mislead after the interface changes
 - Treating onboarding as finished at launch. It is a funnel to keep improving, a point we expand on in our guide to [mobile app maintenance after launch](/blog/mobile-app-maintenance).
 
 ## How Weaveward can build this for you

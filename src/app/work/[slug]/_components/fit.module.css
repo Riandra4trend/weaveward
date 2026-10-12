@@ -1,0 +1,25 @@
+.fit { display: grid; gap: 24px; justify-items: start; }
+.fit > .lead { max-width: 760px; font-size: 17px; color: var(--fg-muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.cards > li { min-width: 0; display: flex; }
+.card { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md, 10px); background: var(--surface); color: var(--fg); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.card:hover { border-color: rgb(0 102 251 / .45); box-shadow: var(--shadow-lg, 0 12px 32px -8px rgb(14 23 38 / .18), 0 4px 10px -4px rgb(14 23 38 / .08)); transform: translateY(-1px); }
+.cardIcon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--radius-md, 10px); background: var(--brand-soft); }
+.cardIcon :global(.service-icon) { width: 26px; height: 26px; }
+.cardText { display: grid; gap: 2px; min-width: 0; }
+.cardKind { color: var(--fg-subtle); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.cardName { color: var(--fg); font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.card .cardArrow { flex-shrink: 0; width: 18px; height: 18px; margin-left: auto; color: var(--brand); }
+.card:hover .cardArrow { transform: translateX(3px); }
+.fit > .contact { margin-top: 4px; font-size: 14px; }
+.contactLabel { display: inline-block; }
+.contactLabel::first-letter { text-transform: uppercase; }
+
+@media (max-width: 640px) {
+  .fit > .lead { font-size: 16px; }
+  .fit > .contact { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card .cardArrow { transition: none; }
+  .card:hover { transform: none; }
+}

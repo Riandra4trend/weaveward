@@ -20,12 +20,12 @@ This guide explains how each layer works, how it connects to your POS, payments 
 
 From the guest's side, ordering should feel quicker than waving for a waiter, and it should never require an app download. A typical flow looks like this:
 
-1. **Scan.** The guest scans a QR code that encodes the outlet and table number. The menu opens in the phone browser as a lightweight web app.
-2. **Browse.** Categories, photos and prices appear, with tax and service charge clearly labeled. Sold-out items are hidden or marked.
-3. **Customize.** Modifiers such as spice level, sugar level, extra toppings or "no ice" are picked from fixed options rather than typed as free text, so the kitchen reads them the same way every time.
-4. **Submit.** The order reaches the kitchen with the table number attached. Guests can add items later to the same table bill.
-5. **Pay.** Depending on your model, the guest pays immediately with QRIS or another method, or pays at the cashier at the end.
-6. **Track.** The guest sees the status (received, being prepared, served) and can call staff from the same page.
+1. **Scan.** The guest scans a QR code that encodes the outlet and table number. The menu opens in the phone browser as a lightweight web app
+2. **Browse.** Categories, photos and prices appear, with tax and service charge clearly labeled. Sold-out items are hidden or marked
+3. **Customize.** Modifiers such as spice level, sugar level, extra toppings or "no ice" are picked from fixed options rather than typed as free text, so the kitchen reads them the same way every time
+4. **Submit.** The order reaches the kitchen with the table number attached. Guests can add items later to the same table bill
+5. **Pay.** Depending on your model, the guest pays immediately with QRIS or another method, or pays at the cashier at the end
+6. **Track.** The guest sees the status (received, being prepared, served) and can call staff from the same page
 
 ### Pay first or open bill?
 
@@ -49,11 +49,11 @@ A kitchen display system replaces paper tickets with screens at each station. Wh
 
 Features that matter in a real kitchen:
 
-- **Ticket timers** that change color as an order ages, so the head cook sees which tables have waited too long.
-- **Bump and recall.** Cooks mark items as done with a tap or a bump bar, and can recall a ticket bumped by mistake.
-- **All-day counts** that show how many portions of each item are pending across all tickets, which helps with batch cooking.
-- **An expo screen** at the pass that shows when every item for a table is ready, so dishes go out together.
-- **A sold-out switch.** When the kitchen runs out of an item, one tap hides it from the QR menu and the POS at the same time.
+- **Ticket timers** that change color as an order ages, so the head cook sees which tables have waited too long
+- **Bump and recall.** Cooks mark items as done with a tap or a bump bar, and can recall a ticket bumped by mistake
+- **All-day counts** that show how many portions of each item are pending across all tickets, which helps with batch cooking
+- **An expo screen** at the pass that shows when every item for a table is ready, so dishes go out together
+- **A sold-out switch.** When the kitchen runs out of an item, one tap hides it from the QR menu and the POS at the same time
 
 ### Hardware and outages
 
@@ -115,17 +115,17 @@ A practical middle path is to keep a proven POS for cashiering and bookkeeping, 
 
 ### A rollout plan that protects service
 
-1. **Clean the menu data first:** names, photos, prices, modifiers, tax settings and station mapping for every item.
-2. **Pilot one outlet** during ordinary weeks, not right before a peak such as the Ramadan iftar season or year-end holidays.
-3. **Train staff on exceptions:** voids, moving orders between tables, split bills, refunds and sold-out items.
-4. **Measure before and after:** ticket times, order errors, average order value and table turnover.
-5. **Adjust, then expand** outlet by outlet, with a short launch checklist for each one.
+1. **Clean the menu data first:** names, photos, prices, modifiers, tax settings and station mapping for every item
+2. **Pilot one outlet** during ordinary weeks, not right before a peak such as the Ramadan iftar season or year-end holidays
+3. **Train staff on exceptions:** voids, moving orders between tables, split bills, refunds and sold-out items
+4. **Measure before and after:** ticket times, order errors, average order value and table turnover
+5. **Adjust, then expand** outlet by outlet, with a short launch checklist for each one
 
 ### Pitfalls to avoid
 
 - Menu pages full of uncompressed photos that load slowly on mobile data. Speed matters here as much as on any website; see our explainer on [Core Web Vitals](/blog/core-web-vitals-explained).
-- Forcing guests to register or install an app before they can order.
-- Collecting phone numbers for receipts or promotions without clear consent, which conflicts with Law No. 27 of 2022 on Personal Data Protection (UU PDP). Our article on [UU PDP compliance for apps](/blog/uu-pdp-compliance-apps) explains the obligations.
+- Forcing guests to register or install an app before they can order
+- Collecting phone numbers for receipts or promotions without clear consent, which conflicts with Law No. 27 of 2022 on Personal Data Protection (UU PDP). Our article on [UU PDP compliance for apps](/blog/uu-pdp-compliance-apps) explains the obligations
 
 ## How Weaveward can build this for you
 

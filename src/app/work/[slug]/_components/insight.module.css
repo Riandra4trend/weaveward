@@ -1,0 +1,6 @@
+.insight { position: relative; display: grid; gap: 16px; padding: 26px 30px 26px 34px; border: 1px solid var(--border); border-radius: var(--radius-lg, 16px); background: var(--bg-subtle); overflow: hidden; }
+.insight::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: linear-gradient(180deg, var(--brand), var(--cyan)); }
+
+@media (max-width: 640px) {
+  .insight { padding: 22px 20px 22px 24px; }
+}

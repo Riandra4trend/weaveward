@@ -18,11 +18,11 @@ This guide explains what these systems detect, the four ways to capture shelf im
 
 ## What a shelf monitoring system detects
 
-- **Out-of-stock gaps.** Empty facings where a product should be. This is the most valuable signal and the easiest to detect, because an empty space looks very different from a product.
-- **Low stock.** Only one or two units left, or a facing that looks full but has nothing behind the front row. Shelf depth is hard to judge from one camera angle, so treat this as an estimate.
-- **Planogram compliance.** Whether the right products sit in the agreed positions with the agreed number of facings. Brand principals often pay for promotional displays and want proof that the display is in place, so compliance reports are useful to both retailer and supplier.
-- **Price label mismatches.** Reading shelf labels with OCR and comparing them with the POS price, so a promo price that ended last week does not stay on the shelf.
-- **Misplaced items.** Products put back on the wrong shelf by shoppers, or a competitor's product sitting in a paid display.
+- **Out-of-stock gaps.** Empty facings where a product should be. This is the most valuable signal and the easiest to detect, because an empty space looks very different from a product
+- **Low stock.** Only one or two units left, or a facing that looks full but has nothing behind the front row. Shelf depth is hard to judge from one camera angle, so treat this as an estimate
+- **Planogram compliance.** Whether the right products sit in the agreed positions with the agreed number of facings. Brand principals often pay for promotional displays and want proof that the display is in place, so compliance reports are useful to both retailer and supplier
+- **Price label mismatches.** Reading shelf labels with OCR and comparing them with the POS price, so a promo price that ended last week does not stay on the shelf
+- **Misplaced items.** Products put back on the wrong shelf by shoppers, or a competitor's product sitting in a paid display
 
 ### The phantom inventory problem
 
@@ -45,12 +45,12 @@ There is also a camera-free first step. If an item that normally sells every hou
 
 ## How the computer vision pipeline works
 
-1. **Capture** images from cameras or the staff app, tagged with store, aisle and bay.
-2. **Check quality.** Reject blurred, dark or glare-heavy images and ask staff to retake them while they are still at the shelf.
-3. **Detect shelves and products.** An object detection model finds shelf rows, individual products, price labels and empty spaces. Our explainer on [object detection](/blog/object-detection-explained) covers how these models are trained and deployed.
-4. **Recognize each product** at SKU level by comparing it with reference images.
-5. **Compare with the expected layout,** taken from a planogram or from how the bay looked when fully stocked.
-6. **Raise alerts** with a photo crop, product name, location and suggested action.
+1. **Capture** images from cameras or the staff app, tagged with store, aisle and bay
+2. **Check quality.** Reject blurred, dark or glare-heavy images and ask staff to retake them while they are still at the shelf
+3. **Detect shelves and products.** An object detection model finds shelf rows, individual products, price labels and empty spaces. Our explainer on [object detection](/blog/object-detection-explained) covers how these models are trained and deployed
+4. **Recognize each product** at SKU level by comparing it with reference images
+5. **Compare with the expected layout,** taken from a planogram or from how the bay looked when fully stocked
+6. **Raise alerts** with a photo crop, product name, location and suggested action
 
 ### Why product recognition is the hard part
 
@@ -68,10 +68,10 @@ Whichever you choose, shoppers will appear in some frames. Blur faces, keep rete
 
 Detection without action changes nothing. Decide these points before the first camera goes up:
 
-- **Who receives alerts:** the staff member responsible for that aisle, through a simple mobile app, not a busy group chat where alerts get buried.
-- **How alerts are prioritized:** by sales velocity and margin, so a gap in a best-selling item comes before a slow mover.
-- **How alerts close:** staff mark them as fixed, optionally with a photo, or flag "no stock in backroom", which escalates to purchasing.
-- **What managers see:** a dashboard of open gaps, time to fix and repeat problem items by store and category.
+- **Who receives alerts:** the staff member responsible for that aisle, through a simple mobile app, not a busy group chat where alerts get buried
+- **How alerts are prioritized:** by sales velocity and margin, so a gap in a best-selling item comes before a slow mover
+- **How alerts close:** staff mark them as fixed, optionally with a photo, or flag "no stock in backroom", which escalates to purchasing
+- **What managers see:** a dashboard of open gaps, time to fix and repeat problem items by store and category
 
 Measure outcomes, not just detections: on-shelf availability from periodic manual audits, average time from alert to fix, and the share of alerts that turned out to be false.
 
@@ -79,12 +79,12 @@ Measure outcomes, not just detections: on-shelf availability from periodic manua
 
 A pilot should answer two questions: is detection accurate enough in your stores, and does replenishment actually get faster?
 
-1. **Choose 2 to 5 stores and 1 to 3 categories,** ideally fast-moving categories where gaps hurt sales.
-2. **Measure a baseline** with manual shelf audits at fixed times for two weeks.
-3. **Install capture and collect reference images** for every SKU in the pilot categories.
+1. **Choose 2 to 5 stores and 1 to 3 categories,** ideally fast-moving categories where gaps hurt sales
+2. **Measure a baseline** with manual shelf audits at fixed times for two weeks
+3. **Install capture and collect reference images** for every SKU in the pilot categories
 4. **Measure detection accuracy** against manual audits: precision (alerts that were real gaps) and recall (real gaps the system found), as explained in our guide to [evaluating AI accuracy](/blog/evaluate-ai-accuracy-before-deployment).
-5. **Measure the operational change:** time to fix and on-shelf availability compared with the baseline.
-6. **Decide** whether to expand, adjust the capture method, or stop.
+5. **Measure the operational change:** time to fix and on-shelf availability compared with the baseline
+6. **Decide** whether to expand, adjust the capture method, or stop
 
 As a rough planning range, assuming access to the pilot stores and clean product master data, a pilot of this shape takes about 8 to 12 weeks from site survey to decision. The main drivers of that range are hardware installation and collecting reference images, rather than model training.
 

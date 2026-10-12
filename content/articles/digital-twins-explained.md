@@ -72,12 +72,12 @@ When every pump, fan coil unit and fire extinguisher has a location in the model
 
 Whatever the asset, a working twin has six layers:
 
-1. **Data sources.** Programmable logic controllers (PLCs), SCADA systems, sensors and meters in a factory, or the building management system (BMS) in a building. Business systems such as ERP and maintenance software add orders, batches and work orders.
-2. **Connectivity.** An edge gateway reads data through industrial protocols such as OPC UA and Modbus in factories, or BACnet in buildings, and forwards it securely, often over MQTT. Older machines without a digital interface may need retrofit sensors.
-3. **A data platform.** A time-series database stores readings with accurate timestamps, while an asset model records what each reading belongs to: which sensor, on which machine, on which line. Our [data warehouse guide](/blog/data-warehouse-beginners-guide) explains how this history can join business data for reporting.
-4. **The model itself.** An asset hierarchy, a 2D layout or a 3D model, depending on what users need to see.
-5. **Analytics and rules.** Thresholds, OEE calculations, anomaly detection and, later, simulation.
-6. **Interfaces and actions.** Dashboards, alerts, work orders and, only once the team trusts the data, controlled write-back to equipment.
+1. **Data sources.** Programmable logic controllers (PLCs), SCADA systems, sensors and meters in a factory, or the building management system (BMS) in a building. Business systems such as ERP and maintenance software add orders, batches and work orders
+2. **Connectivity.** An edge gateway reads data through industrial protocols such as OPC UA and Modbus in factories, or BACnet in buildings, and forwards it securely, often over MQTT. Older machines without a digital interface may need retrofit sensors
+3. **A data platform.** A time-series database stores readings with accurate timestamps, while an asset model records what each reading belongs to: which sensor, on which machine, on which line. Our [data warehouse guide](/blog/data-warehouse-beginners-guide) explains how this history can join business data for reporting
+4. **The model itself.** An asset hierarchy, a 2D layout or a 3D model, depending on what users need to see
+5. **Analytics and rules.** Thresholds, OEE calculations, anomaly detection and, later, simulation
+6. **Interfaces and actions.** Dashboards, alerts, work orders and, only once the team trusts the data, controlled write-back to equipment
 
 ### Where it should run
 
@@ -87,20 +87,20 @@ Factory data often stays on site for latency and security reasons, with summarie
 
 The projects that deliver value usually start with one problem, not with a model of the whole site.
 
-1. **Pick one problem with a measurable cost.** Unplanned downtime on one line, scrap on one product, or cooling energy in one building.
-2. **List the data you already have.** Many machines and BMS controllers already produce data that nobody collects.
-3. **Fill only the gaps that matter.** Add sensors where the chosen problem needs them, not everywhere.
-4. **Build the data foundation.** Reliable collection, timestamps and asset context come before visuals.
-5. **Deliver one view people use daily.** A line status screen for supervisors or an energy view for the facility manager, with alerts.
-6. **Measure against a baseline.** Compare downtime, scrap or energy use with the months before the pilot.
-7. **Expand deliberately.** Add lines, buildings or use cases once the first one proves useful.
+1. **Pick one problem with a measurable cost.** Unplanned downtime on one line, scrap on one product, or cooling energy in one building
+2. **List the data you already have.** Many machines and BMS controllers already produce data that nobody collects
+3. **Fill only the gaps that matter.** Add sensors where the chosen problem needs them, not everywhere
+4. **Build the data foundation.** Reliable collection, timestamps and asset context come before visuals
+5. **Deliver one view people use daily.** A line status screen for supervisors or an energy view for the facility manager, with alerts
+6. **Measure against a baseline.** Compare downtime, scrap or energy use with the months before the pilot
+7. **Expand deliberately.** Add lines, buildings or use cases once the first one proves useful
 
 ### Pitfalls to avoid
 
-- **Starting with the 3D model.** An impressive visual fed by unreliable data loses the floor team's trust quickly.
-- **Ignoring data quality.** Missing timestamps, wrong units and unlabeled sensors make every later analysis doubtful.
-- **No owner in operations.** Someone outside IT must own the twin and act on what it shows.
-- **Data you cannot take with you.** Make sure you can export your data and asset model if you change platforms later.
+- **Starting with the 3D model.** An impressive visual fed by unreliable data loses the floor team's trust quickly
+- **Ignoring data quality.** Missing timestamps, wrong units and unlabeled sensors make every later analysis doubtful
+- **No owner in operations.** Someone outside IT must own the twin and act on what it shows
+- **Data you cannot take with you.** Make sure you can export your data and asset model if you change platforms later
 
 ### Questions to ask a vendor
 

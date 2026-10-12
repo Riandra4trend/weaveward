@@ -33,19 +33,19 @@ Most businesses get the best return at the second and third levels. If you alrea
 
 A good candidate task has most of these traits:
 
-- **It has several steps across systems.** For example: read a request, check the ERP, update the order system and notify the customer.
-- **The rules can be written down.** If two experienced staff would handle the same case differently, settle the rule before automating it.
-- **Inputs arrive as language.** WhatsApp messages, emails, PDFs and voice notes are where language models add something that classic automation cannot.
-- **Volume is meaningful.** Dozens of cases a week justify the build; three a month do not.
-- **Mistakes are recoverable.** A wrong order note can be fixed. A wrong payment to a supplier is much harder to reverse.
+- **It has several steps across systems.** For example: read a request, check the ERP, update the order system and notify the customer
+- **The rules can be written down.** If two experienced staff would handle the same case differently, settle the rule before automating it
+- **Inputs arrive as language.** WhatsApp messages, emails, PDFs and voice notes are where language models add something that classic automation cannot
+- **Volume is meaningful.** Dozens of cases a week justify the build; three a month do not
+- **Mistakes are recoverable.** A wrong order note can be fixed. A wrong payment to a supplier is much harder to reverse
 
 Examples that often fit Indonesian businesses:
 
-1. Order changes and delivery questions arriving through WhatsApp or marketplace chat.
-2. Purchase requests prepared from a branch manager's message, matched against approved suppliers and budget.
-3. Supplier invoices matched to purchase orders and goods receipts, with differences routed to finance.
-4. Appointment rescheduling for clinics, workshops or field service teams.
-5. Payment reminders for overdue invoices, drafted by the agent and approved by a person before sending.
+1. Order changes and delivery questions arriving through WhatsApp or marketplace chat
+2. Purchase requests prepared from a branch manager's message, matched against approved suppliers and budget
+3. Supplier invoices matched to purchase orders and goods receipts, with differences routed to finance
+4. Appointment rescheduling for clinics, workshops or field service teams
+5. Payment reminders for overdue invoices, drafted by the agent and approved by a person before sending
 
 Poor candidates include price negotiations, credit decisions without a clear policy, and regulated decisions where an auditor will ask who decided and why. And if a task is purely rule-based with structured inputs, such as routing an approval when an amount exceeds a limit, ordinary [workflow automation](/blog/workflow-automation) is cheaper and more predictable than an agent.
 
@@ -73,13 +73,13 @@ Log every tool call with its inputs, outputs and a short summary of why the agen
 
 ## Building an agent step by step
 
-1. **Map the current process.** Sit with the staff who do the work. Record each step, system, decision and exception, using real cases from the past month.
-2. **Pick one bounded workflow.** One channel, one task type, one set of systems.
-3. **Build and test the tools first.** Make each API call reliable and permission-limited before any AI is involved.
-4. **Collect test cases.** Gather 50 to 100 real requests, including messy ones: typos, mixed Indonesian and English, missing order numbers and frustrated customers.
-5. **Run in shadow mode.** The agent proposes actions; staff approve or correct them. Track how often it gets each step right.
-6. **Grant autonomy one action at a time.** Once a step is reliably correct in shadow mode, let the agent perform it directly, while keeping approval for high-impact steps.
-7. **Monitor and review weekly.** Watch completion rates, handoff reasons, cost per task and customer complaints.
+1. **Map the current process.** Sit with the staff who do the work. Record each step, system, decision and exception, using real cases from the past month
+2. **Pick one bounded workflow.** One channel, one task type, one set of systems
+3. **Build and test the tools first.** Make each API call reliable and permission-limited before any AI is involved
+4. **Collect test cases.** Gather 50 to 100 real requests, including messy ones: typos, mixed Indonesian and English, missing order numbers and frustrated customers
+5. **Run in shadow mode.** The agent proposes actions; staff approve or correct them. Track how often it gets each step right
+6. **Grant autonomy one action at a time.** Once a step is reliably correct in shadow mode, let the agent perform it directly, while keeping approval for high-impact steps
+7. **Monitor and review weekly.** Watch completion rates, handoff reasons, cost per task and customer complaints
 
 As a rough planning assumption rather than a quote, one well-scoped workflow touching two or three systems that already have APIs often needs 6 to 12 weeks to reach a supervised pilot. Systems without APIs, or processes nobody has documented, push that timeline out.
 

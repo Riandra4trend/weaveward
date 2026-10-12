@@ -91,11 +91,11 @@ For planning, we suggest reserving 15 to 20 percent of the initial build cost pe
 
 Most confusion about price disappears when every vendor answers the same brief in the same format.
 
-1. **Write a short scope document.** Describe the problem, the user roles, the main workflows from start to finish, the integrations and the data to migrate. A few pages in plain language beat a list of fifty feature names. If you are not sure which process deserves an app first, the roadmap in our [guide to digital transformation for SMEs](/blog/what-is-digital-transformation-smes) helps you choose.
-2. **Ask for a breakdown, not a single number.** Request effort per feature or module, the team composition and the assumptions behind the estimate.
-3. **Ask what is excluded.** Design, testing, deployment, data migration, training, documentation, warranty and third-party fees are common gaps that return later as change requests.
-4. **Agree on the pricing model.** Fixed price suits a clear, stable scope; time and materials suits work you expect to adjust. Either way, tie payments to working, demonstrated features.
-5. **Phase the scope.** Launch the smallest version that delivers value, then fund the next phase from what you learn. Our comparison of [custom software vs off-the-shelf](/blog/custom-software-vs-off-the-shelf) can help you decide which parts should not be built at all.
+1. **Write a short scope document.** Describe the problem, the user roles, the main workflows from start to finish, the integrations and the data to migrate. A few pages in plain language beat a list of fifty feature names. If you are not sure which process deserves an app first, the roadmap in our [guide to digital transformation for SMEs](/blog/what-is-digital-transformation-smes) helps you choose
+2. **Ask for a breakdown, not a single number.** Request effort per feature or module, the team composition and the assumptions behind the estimate
+3. **Ask what is excluded.** Design, testing, deployment, data migration, training, documentation, warranty and third-party fees are common gaps that return later as change requests
+4. **Agree on the pricing model.** Fixed price suits a clear, stable scope; time and materials suits work you expect to adjust. Either way, tie payments to working, demonstrated features
+5. **Phase the scope.** Launch the smallest version that delivers value, then fund the next phase from what you learn. Our comparison of [custom software vs off-the-shelf](/blog/custom-software-vs-off-the-shelf) can help you decide which parts should not be built at all
 
 You can also lower cost without lowering quality: use a proven component library for internal screens, rely on managed services for login, storage and email, keep early reports simple with spreadsheet exports, and make one person on your side available to answer questions quickly. Waiting for decisions is paid time too.
 

@@ -1,0 +1,60 @@
+export const CMS_ERROR_MESSAGE = {
+	INVALID_ID: "Invalid article identifier.",
+	ID_MISMATCH: "Article identifiers do not match.",
+	CREATE_WITH_ID: "Create a new article without an identifier.",
+	ARTICLE_NOT_FOUND: "Article not found.",
+	SAVE_CONFLICT: "This article has changed. Reload it before saving.",
+	DELETE_CONFLICT: "This article has changed. Reload it before deleting.",
+	NEW_VERSION_ZERO: "A new article must start at version zero.",
+	VERSION_REQUIRED: "Supply the article version before deleting.",
+	SLUG_LOCKED:
+		"Published article slugs cannot change. Create a separate article for a new URL.",
+	SLUG_LOCKED_FIELD: "This URL is fixed after publication.",
+	SLUG_SEEDED:
+		"That slug belongs to an existing article. Open that article to edit it.",
+	SLUG_IN_USE: "That article slug is already in use.",
+	SLUG_FORMAT: "Use lowercase letters, numbers and single hyphens.",
+	ARTICLE_EXISTS: "That article or slug already exists. Reload before saving.",
+	FIELDS_INVALID: "Please check the article fields.",
+	THUMBNAIL_MISSING: "Choose an existing site image or upload an image first.",
+	THUMBNAIL_MISSING_FIELD:
+		"This image is not available in the site assets or CMS uploads.",
+	THUMBNAIL_UNSAFE: "Use a local image or an uploaded CMS image.",
+	THUMBNAIL_UNSAFE_FIELD: "Only safe local image paths are supported.",
+	THUMBNAIL_ALT_REQUIRED: "Describe the thumbnail for accessibility.",
+	THUMBNAIL_ALT_FIELD: "Add a thumbnail description.",
+	ACTIVE_HTML: "Active HTML is not permitted in article Markdown.",
+	ACTIVE_HTML_FIELD: "Remove scripts, embedded HTML and event handlers.",
+	UNSAFE_URL: "Unsafe URL schemes are not permitted.",
+	UNSAFE_HTML_URL_FIELD: "Remove unsafe links from raw HTML.",
+	UNSAFE_LINK_FIELD: "Use local paths or HTTPS links.",
+	EXTERNAL_IMAGE: "Upload the image or use a local site image path.",
+	EXTERNAL_IMAGE_FIELD:
+		"External Markdown images are not supported. Upload your image and use its /api/cms-media/ URL, or use a local site image.",
+	NOT_CONFIGURED:
+		"CMS is not configured. Run the owner setup before signing in.",
+	SIGN_IN_REQUIRED: "Sign in to manage articles.",
+	PASSWORD_REQUIRED: "Enter your owner password.",
+	INCORRECT_PASSWORD: "Incorrect password.",
+	RATE_LIMITED: "Too many sign-in attempts. Try again in 15 minutes.",
+	CLIENT_ADDRESS_UNAVAILABLE: "The trusted client address is unavailable.",
+	FOREIGN_ORIGIN: "Submit this request from the CMS website.",
+	PREVIEW_REQUIRED: "Enter article Markdown to preview.",
+	UPLOAD_FORMAT: "Upload a PNG, JPEG or WebP image using multipart form data.",
+	UPLOAD_UNREADABLE: "The image upload could not be read.",
+	UPLOAD_ONE_FILE: "Choose one image file.",
+	UPLOAD_TOO_LARGE_D1:
+		"This host accepts images up to 1.9 MB. Choose a smaller image.",
+	UPLOAD_TOO_LARGE_LOCAL:
+		"This host accepts images up to 5 MB. Choose a smaller image.",
+	UPLOAD_INVALID_IMAGE:
+		"The file is not a valid PNG, JPEG or WebP image. SVG and HTML are not supported.",
+	IMAGE_NOT_FOUND: "Image not found.",
+	UNAVAILABLE: "CMS is temporarily unavailable. Check its storage and setup.",
+	RUNTIME_UNAVAILABLE: "CMS runtime is unavailable.",
+	STORAGE_UNREADABLE: "CMS storage could not be read.",
+	STORAGE_INVALID: "CMS storage is invalid.",
+	DATABASE_UNAVAILABLE:
+		"CMS storage is unavailable. Check the database migration.",
+	DATABASE_NOT_CONFIGURED: "CMS database is not configured.",
+} as const;

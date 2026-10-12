@@ -1,0 +1,93 @@
+export const CONTACT_MESSAGE = {
+	META_TITLE: "Contact",
+	META_DESCRIPTION:
+		"Discuss your next web app, mobile app, business system or AI project with Weaveward. Tell us your challenge and start a practical conversation.",
+	BREADCRUMB: "Contact",
+	HERO_EYEBROW: "LET'S BUILD SOMETHING USEFUL",
+	HERO_TITLE: "Your next chapter\nstarts with a conversation.",
+	HERO_DESCRIPTION:
+		"A clear idea, a messy workflow, or a big question. Wherever you are starting, we are ready to listen.",
+	CARD_BADGE: "PROJECT CONSULTATION",
+	AVATAR_MARK: "W",
+	AVATAR_ACCENT: "w",
+	CARD_INTRO:
+		"Good software starts with understanding your business. Tell us what is slowing you down, and we can explore what comes next.",
+	WHATSAPP_CHAT: "Chat on WhatsApp",
+	OFFICE_HOURS: "Office hours",
+	NEXT_STEPS_EYEBROW: "WHAT HAPPENS NEXT",
+	STEP_UNDERSTAND_TITLE: "We understand the challenge.",
+	STEP_UNDERSTAND_BODY:
+		"Your enquiry gives us a useful starting point for the conversation.",
+	STEP_APPROACH_TITLE: "We find the right approach.",
+	STEP_APPROACH_BODY:
+		"We discuss priorities, constraints, and a sensible first step.",
+	STEP_WAY_FORWARD_TITLE: "You get a clear way forward.",
+	STEP_WAY_FORWARD_BODY: "We align on the scope before moving into a proposal.",
+	OFFICE_TITLE: "Visit our office",
+	OFFICE_MAP_LINK: "Open in Google Maps",
+	EXPLORE_PROMPT: "Still exploring?",
+	EXPLORE_LINK: "See what we build",
+	CHANNELS_EYEBROW: "DIRECT EMAIL",
+	CHANNELS_TITLE: "Email us directly",
+	CHANNELS_DESCRIPTION:
+		"Prefer to write? Choose the address that best fits your request.",
+	ARROW_EXTERNAL: "↗",
+	ARROW_FORWARD: "→",
+	FULL_STOP: ".",
+	FORM_TITLE: "Tell us what you have in mind.",
+	FORM_DESCRIPTION:
+		"Start with the challenge. We will work out the right approach together.",
+	REQUIRED_MARK: "*",
+	OPTIONAL: "optional",
+	NAME_LABEL: "Your name",
+	NAME_PLACEHOLDER: "How should we call you?",
+	COMPANY_LABEL: "Company",
+	COMPANY_PLACEHOLDER: "Your team or business",
+	EMAIL_LABEL: "Email address",
+	EMAIL_PLACEHOLDER: "you@company.com",
+	WHATSAPP_LABEL: "WhatsApp number",
+	WHATSAPP_PLACEHOLDER: "+62 812 3456 7890",
+	SERVICE_LABEL: "What do you need?",
+	SERVICE_PLACEHOLDER: "Choose a service",
+	SERVICE_OTHER: "Not sure yet / Other",
+	BUDGET_LABEL: "Budget range",
+	BUDGET_PLACEHOLDER: "Select a range (IDR)",
+	BUDGET_UNDER_25M: "Under Rp25 million",
+	BUDGET_25M_TO_75M: "Rp25–75 million",
+	BUDGET_75M_TO_150M: "Rp75–150 million",
+	BUDGET_150M_PLUS: "Rp150 million+",
+	BUDGET_NOT_SURE: "Let's discuss",
+	MESSAGE_LABEL: "A little about your project",
+	MESSAGE_PLACEHOLDER:
+		"What are you trying to improve or build? Tell us about your goals, current challenges, and any timeline you have in mind.",
+	MESSAGE_HINT:
+		"A few sentences is enough. Please keep passwords and sensitive business data out of this form.",
+	HONEYPOT_LABEL: "Leave this field empty",
+	CONSENT_BEFORE_LINK:
+		"I agree that Weaveward may contact me about this enquiry and handle my details as described in the",
+	PRIVACY_LINK: "privacy policy",
+	SUBMIT: "Send project enquiry",
+	SUBMITTING: "Saving your enquiry…",
+	FORM_NOTE:
+		"Required fields are marked with *. Your enquiry is saved for our team to review.",
+	NOSCRIPT:
+		"Please enable JavaScript to submit this form, or use one of the direct contact options.",
+	TURNSTILE_UNAVAILABLE:
+		"The security check could not load. Please refresh or use another contact option.",
+	SAVE_FAILED: "We could not save your enquiry. Please try again.",
+	CONNECTION_FAILED: "We could not connect. Please try again.",
+	ERROR_REFERENCE: "Reference:",
+	THANK_YOU_META_TITLE: "Enquiry saved",
+	BACK_HOME: "Back to home",
+	CONTACT_TEAM: "Contact our team",
+	PRIVACY_QUESTION: "Questions about your information? Read our",
+	RECEIPT_EMPTY_EYEBROW: "LET'S START A CONVERSATION",
+	RECEIPT_EMPTY_TITLE: "Have a project\nin mind?",
+	RECEIPT_EMPTY_DESCRIPTION:
+		"Use the contact form to tell us about your project. After a successful submission, we will show your enquiry receipt here.",
+	RECEIPT_EYEBROW: "ENQUIRY SAVED",
+	RECEIPT_TITLE: "Thank you for\nstarting the conversation.",
+	RECEIPT_DESCRIPTION:
+		"Your project enquiry has been saved for the Weaveward team to review. We will use the contact details you provided to discuss the next step.",
+	RECEIPT_REFERENCE: "Your reference:",
+} as const;

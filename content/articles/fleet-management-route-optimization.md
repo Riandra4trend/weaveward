@@ -58,12 +58,12 @@ Static planning builds tomorrow's routes tonight from confirmed orders. Dynamic 
 
 A route plan is a forecast. Fleet management records what actually happened and what it cost. These modules are worth considering, roughly in the order most operations need them:
 
-1. **Driver app with electronic proof of delivery (ePOD).** Stops in sequence, a handoff to the navigation app, photo and signature capture, reasons for failed drops and cash on delivery (COD) collected. It must work offline, because signal drops in basements, loading docks and rural roads.
-2. **GPS tracking and geofences.** Live position, trip history and alerts when a vehicle stops too long or leaves its area. A hardware tracker is harder to switch off than a driver's phone.
-3. **Customer notifications.** An ETA message on WhatsApp lets the receiver prepare space and payment, which cuts wasted visits.
-4. **Trip costing and settlement.** Planned versus actual kilometers, tolls and fuel per trip, uang jalan settlement and driver incentives per drop or per trip (ritase).
-5. **Fuel and maintenance.** Fuel logs compared against distance, service schedules by kilometer, and reminders for STNK renewals and KIR roadworthiness tests.
-6. **Reporting.** Cost per drop, on-time rate and vehicle utilization by depot, ideally in the same [business intelligence dashboard](/blog/business-intelligence-dashboard) your managers already use.
+1. **Driver app with electronic proof of delivery (ePOD).** Stops in sequence, a handoff to the navigation app, photo and signature capture, reasons for failed drops and cash on delivery (COD) collected. It must work offline, because signal drops in basements, loading docks and rural roads
+2. **GPS tracking and geofences.** Live position, trip history and alerts when a vehicle stops too long or leaves its area. A hardware tracker is harder to switch off than a driver's phone
+3. **Customer notifications.** An ETA message on WhatsApp lets the receiver prepare space and payment, which cuts wasted visits
+4. **Trip costing and settlement.** Planned versus actual kilometers, tolls and fuel per trip, uang jalan settlement and driver incentives per drop or per trip (ritase)
+5. **Fuel and maintenance.** Fuel logs compared against distance, service schedules by kilometer, and reminders for STNK renewals and KIR roadworthiness tests
+6. **Reporting.** Cost per drop, on-time rate and vehicle utilization by depot, ideally in the same [business intelligence dashboard](/blog/business-intelligence-dashboard) your managers already use
 
 Routing is only as good as the orders feeding it. Orders should flow automatically from your sales system, ERP or marketplace accounts through a proper [API integration](/blog/api-integration-guide), and stock should be confirmed by your [inventory management system](/blog/inventory-management-system-features) before routes are built. Planning a route for goods that are not in the warehouse is a common and avoidable source of failed drops.
 
@@ -83,23 +83,23 @@ A fleet of a dozen vans doing standard drops is usually well served by a subscri
 
 Run a structured pilot instead of trusting a demo. A practical sequence:
 
-1. **Pick one depot** and gather two to four weeks of historical orders, vehicle lists and actual trip records.
-2. **Fix addresses first.** Indonesian addresses with RT/RW numbers and landmarks such as "behind the mosque" often geocode poorly. Ask drivers to capture a GPS pin at each customer during their next visit and store it permanently.
-3. **Measure real service times** from GPS stop durations instead of assuming five minutes per stop.
-4. **Replay history.** Re-plan past days in the software and compare kilometers, vehicles used and driver hours with what actually happened.
-5. **Run a live pilot** with part of the fleet for three to four weeks and compare planned against actual every day.
-6. **Agree on the scorecard up front.** Decide with operations and finance how savings are counted, for example cost per drop and on-time rate, before the pilot starts.
-7. **Roll out depot by depot,** fixing data issues as each one goes live.
+1. **Pick one depot** and gather two to four weeks of historical orders, vehicle lists and actual trip records
+2. **Fix addresses first.** Indonesian addresses with RT/RW numbers and landmarks such as "behind the mosque" often geocode poorly. Ask drivers to capture a GPS pin at each customer during their next visit and store it permanently
+3. **Measure real service times** from GPS stop durations instead of assuming five minutes per stop
+4. **Replay history.** Re-plan past days in the software and compare kilometers, vehicles used and driver hours with what actually happened
+5. **Run a live pilot** with part of the fleet for three to four weeks and compare planned against actual every day
+6. **Agree on the scorecard up front.** Decide with operations and finance how savings are counted, for example cost per drop and on-time rate, before the pilot starts
+7. **Roll out depot by depot,** fixing data issues as each one goes live
 
 As a rough planning range, assuming orders already live in a digital system and the depot runs up to 20 vehicles, a pilot like this takes 6 to 10 weeks, and much of that time goes into address and data cleanup rather than software.
 
 ## Pitfalls that quietly erase the savings
 
-- **Drivers ignore the plan.** Involve senior drivers early, explain the sequence and let them record reasons for deviations. Their local knowledge often reveals rules the system is missing.
-- **Optimizing kilometers only.** The shortest route that misses receiving windows creates repeat visits and unhappy customers.
-- **Unrealistic service times.** Plans that assume fast unloading at busy stores overrun every afternoon, and drivers stop trusting them.
-- **No feedback loop.** Actual travel and stop times should flow back into the planning parameters every month.
-- **Treating it as an IT project.** The dispatcher's job changes from building routes to handling exceptions, and that change needs training and time.
+- **Drivers ignore the plan.** Involve senior drivers early, explain the sequence and let them record reasons for deviations. Their local knowledge often reveals rules the system is missing
+- **Optimizing kilometers only.** The shortest route that misses receiving windows creates repeat visits and unhappy customers
+- **Unrealistic service times.** Plans that assume fast unloading at busy stores overrun every afternoon, and drivers stop trusting them
+- **No feedback loop.** Actual travel and stop times should flow back into the planning parameters every month
+- **Treating it as an IT project.** The dispatcher's job changes from building routes to handling exceptions, and that change needs training and time
 
 ## How Weaveward can build this for you
 

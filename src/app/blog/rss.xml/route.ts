@@ -1,4 +1,10 @@
-import { getArticles } from "@/lib/content";
-import { site, absoluteUrl } from "@/content/site";
-const escape = (value: string) => value.replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c]!));
-export async function GET() { const articles = await getArticles(); return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Weaveward Articles</title><link>${escape(absoluteUrl("/blog"))}</link><description>${escape(site.description)}</description><language>en</language>${articles.map(a => `<item><title>${escape(a.title)}</title><link>${escape(absoluteUrl(`/blog/${a.slug}`))}</link><guid>${escape(absoluteUrl(`/blog/${a.slug}`))}</guid><description>${escape(a.excerpt)}</description><pubDate>${new Date(a.date).toUTCString()}</pubDate></item>`).join("")}</channel></rss>`, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } }); }
+import { getArticleSummaries } from "@/lib/content";
+import { handleRoute, requestContext } from "@/lib/http";
+import { ROUTE } from "@/shared/routes";
+import { rssResponse } from "../_utils/rss-feed";
+
+export const GET = async (request: Request): Promise<Response> =>
+	handleRoute(
+		requestContext(ROUTE.RSS, request),
+		async (): Promise<Response> => rssResponse(await getArticleSummaries()),
+	);

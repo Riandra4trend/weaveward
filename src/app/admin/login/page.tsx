@@ -1,10 +1,17 @@
-import AdminLogin from "../login-form";
-import { connection } from "next/server";
 import { redirect } from "next/navigation";
-import { getAdminState } from "@/lib/cms-auth";
+import { connection } from "next/server";
+import type { FC, ReactElement } from "react";
+import { getAdminState } from "@/lib/cms";
+import { ROUTE } from "@/shared/routes";
+import { LoginForm } from "./_components/login-form";
 
-export default async function LoginPage() {
-  await connection();
-  if ((await getAdminState()).authenticated) redirect("/admin");
-  return <AdminLogin />;
-}
+const LoginPage: FC = async (): Promise<ReactElement> => {
+	await connection();
+	const state = await getAdminState();
+	if (state.authenticated) {
+		redirect(ROUTE.ADMIN);
+	}
+	return <LoginForm />;
+};
+
+export default LoginPage;

@@ -1,12 +1,31 @@
-import { cmsCookieHeader, loginCms } from "@/lib/cms-auth";
-import { cmsApi, cmsJson, readCmsJson, requireCmsOrigin } from "@/lib/cms-http";
-import { CmsError } from "@/lib/cms-model";
-export async function POST(request: Request) {
-  return cmsApi(async () => {
-    requireCmsOrigin(request);
-    const body = await readCmsJson(request, 4096) as { password?: unknown };
-    if (!body || typeof body.password !== "string" || body.password.length < 1 || body.password.length > 256) throw new CmsError(400, "Enter your owner password.");
-    const session = await loginCms(request, body.password);
-    return cmsJson({ authenticated: true, expiresAt: session.expiresAt }, 200, { "Set-Cookie": cmsCookieHeader(session.token) });
-  });
-}
+import {
+	CMS_API_ROUTE,
+	CMS_HEADER,
+	CMS_SMALL_BODY_BYTES,
+	cmsContext,
+	cmsJson,
+	cmsRoute,
+	cmsSessionCookie,
+	loginCms,
+	parseCmsPassword,
+	requireCmsOrigin,
+} from "@/lib/cms";
+import { readJsonBody } from "@/lib/http";
+import { HTTP_STATUS } from "@/shared/http";
+
+export const POST = async (request: Request): Promise<Response> => {
+	const context = cmsContext(CMS_API_ROUTE.LOGIN, request);
+	return cmsRoute(context, async (): Promise<Response> => {
+		requireCmsOrigin(request);
+		const password = parseCmsPassword(
+			await readJsonBody(request, CMS_SMALL_BODY_BYTES),
+		);
+		const session = await loginCms(request, password, context);
+		return cmsJson(
+			{ authenticated: true, expiresAt: session.expiresAt },
+			HTTP_STATUS.OK,
+			context,
+			{ [CMS_HEADER.SET_COOKIE]: cmsSessionCookie(session.token) },
+		);
+	});
+};

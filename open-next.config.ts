@@ -1,5 +1,9 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
-// Company/content pages are rebuilt from repository files. No remote ISR cache
-// is needed for this release. Add R2 + a tag cache when a live CMS is introduced.
-export default defineCloudflareConfig();
+const openNextConfig = defineCloudflareConfig({
+	incrementalCache: staticAssetsIncrementalCache,
+	enableCacheInterception: true,
+});
+
+export default openNextConfig;

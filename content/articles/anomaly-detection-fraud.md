@@ -75,14 +75,14 @@ Regulated financial institutions also have anti-money-laundering obligations und
 
 ## Building it step by step
 
-1. **Pick one loss scenario with a business owner,** for example refund abuse in outlets, owned by the head of retail operations. A narrow scope gives a clear measure of success.
-2. **Assemble and check the data.** Missing cashier IDs, inconsistent outlet codes and duplicated records create false anomalies, so fix them first. Our guide on [data quality](/blog/data-quality-dashboards) covers the usual problems.
-3. **Write baseline rules** with the people who know the process. They deliver early value and a benchmark for any model.
-4. **Add statistical or machine learning scoring** for the patterns rules cannot express.
-5. **Backtest on history.** Run the system over the past 6 to 12 months and check whether known incidents would have been caught, and how many alerts per day it would have produced.
-6. **Run in shadow mode** for a few weeks: generate alerts and review a sample, but take no action yet.
-7. **Go live with a review queue and a dashboard** that shows open alerts, outcomes and trends per outlet or department.
-8. **Monitor and retrain.** Behavior changes, and so does fraud once people notice the controls. Review performance monthly.
+1. **Pick one loss scenario with a business owner,** for example refund abuse in outlets, owned by the head of retail operations. A narrow scope gives a clear measure of success
+2. **Assemble and check the data.** Missing cashier IDs, inconsistent outlet codes and duplicated records create false anomalies, so fix them first. Our guide on [data quality](/blog/data-quality-dashboards) covers the usual problems
+3. **Write baseline rules** with the people who know the process. They deliver early value and a benchmark for any model
+4. **Add statistical or machine learning scoring** for the patterns rules cannot express
+5. **Backtest on history.** Run the system over the past 6 to 12 months and check whether known incidents would have been caught, and how many alerts per day it would have produced
+6. **Run in shadow mode** for a few weeks: generate alerts and review a sample, but take no action yet
+7. **Go live with a review queue and a dashboard** that shows open alerts, outcomes and trends per outlet or department
+8. **Monitor and retrain.** Behavior changes, and so does fraud once people notice the controls. Review performance monthly
 
 ## How to tell whether it works
 

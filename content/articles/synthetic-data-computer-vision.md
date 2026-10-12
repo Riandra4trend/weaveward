@@ -65,11 +65,11 @@ Image generation models produce realistic variations quickly, but they do not al
 
 A synthetic data computer vision pipeline is only as good as its real-world test. Build that test before you generate a single image.
 
-1. **Collect a real test set from the target cameras.** Use the same cameras, angles and conditions as production. Include as many real examples of the rare class as you can find, even if that is only a few dozen.
-2. **Never train on it.** Keep it away from training and from tuning decisions, or your scores will flatter you.
-3. **Compare three models.** Train one on real data only, one on synthetic data only and one on the mix. If the mix does not beat real-only on the real test set, the synthetic data is not helping, however good it looks.
-4. **Break results down.** Report precision and recall per class and per condition, such as day versus night or dry versus rain. An average hides exactly the cases synthetic data was meant to fix.
-5. **Run in shadow mode.** Let the model watch live video for one to two weeks without triggering alerts, then review what it flagged and what it missed.
+1. **Collect a real test set from the target cameras.** Use the same cameras, angles and conditions as production. Include as many real examples of the rare class as you can find, even if that is only a few dozen
+2. **Never train on it.** Keep it away from training and from tuning decisions, or your scores will flatter you
+3. **Compare three models.** Train one on real data only, one on synthetic data only and one on the mix. If the mix does not beat real-only on the real test set, the synthetic data is not helping, however good it looks
+4. **Break results down.** Report precision and recall per class and per condition, such as day versus night or dry versus rain. An average hides exactly the cases synthetic data was meant to fix
+5. **Run in shadow mode.** Let the model watch live video for one to two weeks without triggering alerts, then review what it flagged and what it missed
 
 Our guide on [how to evaluate AI accuracy before you deploy it](/blog/evaluate-ai-accuracy-before-deployment) goes deeper into metrics and acceptance thresholds.
 
@@ -86,11 +86,11 @@ Models are good at finding easy signals. If every pasted defect has a slightly s
 A pilot should answer one question: does synthetic data improve performance on a specific failure that matters? Keep it that narrow.
 
 1. **Name the failure.** For example, "the model misses torn seals on the night shift" or "the model confuses local helmet types", a common gap in [PPE detection on work sites](/blog/ppe-detection-safety-monitoring).
-2. **Build the real test set** for that failure, as described above.
-3. **Pick the cheapest method that covers the gap.** Try augmentation first, then compositing, then rendering or generation.
-4. **Generate a small first batch,** train, and evaluate on real data before scaling up.
-5. **Inspect the errors** and adjust randomization ranges, distractors and labeling rules.
-6. **Feed real hard examples back.** Every false alarm and miss from shadow mode becomes a labeled real example for the next round.
+2. **Build the real test set** for that failure, as described above
+3. **Pick the cheapest method that covers the gap.** Try augmentation first, then compositing, then rendering or generation
+4. **Generate a small first batch,** train, and evaluate on real data before scaling up
+5. **Inspect the errors** and adjust randomization ranges, distractors and labeling rules
+6. **Feed real hard examples back.** Every false alarm and miss from shadow mode becomes a labeled real example for the next round
 
 ### A hypothetical example
 

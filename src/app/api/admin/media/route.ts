@@ -1,6 +1,20 @@
-import { requireCmsAuth } from "@/lib/cms-auth";
-import { cmsApi, cmsJson, requireCmsOrigin } from "@/lib/cms-http";
-import { uploadCmsMedia } from "@/lib/cms-media";
-export async function POST(request: Request) {
-  return cmsApi(async () => { requireCmsOrigin(request); await requireCmsAuth(request); return cmsJson(await uploadCmsMedia(request), 201); });
-}
+import {
+	CMS_API_ROUTE,
+	cmsContext,
+	cmsJson,
+	cmsRoute,
+	requireCmsAuth,
+	requireCmsOrigin,
+	uploadCmsMedia,
+} from "@/lib/cms";
+import { HTTP_STATUS } from "@/shared/http";
+
+export const POST = async (request: Request): Promise<Response> => {
+	const context = cmsContext(CMS_API_ROUTE.MEDIA, request);
+	return cmsRoute(context, async (): Promise<Response> => {
+		requireCmsOrigin(request);
+		await requireCmsAuth(request, context);
+		const upload = await uploadCmsMedia(request, context);
+		return cmsJson(upload, HTTP_STATUS.CREATED, context);
+	});
+};

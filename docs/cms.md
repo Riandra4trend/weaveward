@@ -15,8 +15,8 @@ The helper writes missing private variables in the ignored `.env.local` and save
 
 Private settings:
 
-- `CMS_PASSWORD_HASH`: `pbkdf2-sha256$100000$<base64url salt>$<base64url digest>`; generated with a random 16-byte salt and SHA-256.
-- `CMS_SESSION_SECRET`: a separate random secret, at least 32 characters.
+- `CMS_PASSWORD_HASH`: `pbkdf2-sha256$100000$<base64url salt>$<base64url digest>`; generated with a random 16-byte salt and SHA-256
+- `CMS_SESSION_SECRET`: a separate random secret, at least 32 characters
 - `CMS_DATA_DIR`: optional absolute local storage directory; defaults to `.data/cms`.
 - `TRUST_PROXY=true`: only when a trusted Node reverse proxy replaces `x-forwarded-for`. Otherwise local sign-ins share a conservative rate-limit bucket. Cloudflare uses `cf-connecting-ip`.
 

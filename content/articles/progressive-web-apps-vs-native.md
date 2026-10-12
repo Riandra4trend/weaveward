@@ -22,9 +22,9 @@ A progressive web app (PWA) is a website built to behave like an app. It runs in
 
 Three pieces make it work:
 
-- **HTTPS**, which browsers require before they enable app-like features.
-- **A web app manifest**, a small file that tells the phone the app's name, icon, colors and how it should open.
-- **A service worker**, a script that sits between the app and the network. It can cache screens and data so the app loads quickly and keeps working offline, and it receives push messages.
+- **HTTPS**, which browsers require before they enable app-like features
+- **A web app manifest**, a small file that tells the phone the app's name, icon, colors and how it should open
+- **A service worker**, a script that sits between the app and the network. It can cache screens and data so the app loads quickly and keeps working offline, and it receives push messages
 
 "Progressive" refers to progressive enhancement. On a modern Android phone, users get installation, offline use and push. On an older browser, they still get a working website.
 
@@ -48,11 +48,11 @@ PWA pages can be indexed like any other website, so your product and service pag
 
 ## Where native apps still win
 
-- **iPhone limitations.** iPhone browsers show no automatic install prompt; users must open the Share menu and choose Add to Home Screen. Push notifications work on iOS 16.4 and later, but only after the user has added the app to the home screen.
-- **Hardware access.** Bluetooth receipt printers, NFC and some sensors are unavailable in the browser or limited to Chrome on Android. Web Bluetooth and Web NFC do not work on iPhone.
-- **Background work.** A web app cannot reliably track a driver's location or sync large amounts of data while it is closed. Delivery, field service and attendance apps that depend on this need a native or cross-platform app.
-- **Heavy processing.** Real-time video effects, 3D, games and intensive camera features usually run better as native code.
-- **App store presence.** Some customers look for you in Google Play or the App Store, and a store listing brings ratings and reassurance. A PWA can be listed in Google Play through a Trusted Web Activity, but Apple's review guidelines reject apps that are little more than a repackaged website.
+- **iPhone limitations.** iPhone browsers show no automatic install prompt; users must open the Share menu and choose Add to Home Screen. Push notifications work on iOS 16.4 and later, but only after the user has added the app to the home screen
+- **Hardware access.** Bluetooth receipt printers, NFC and some sensors are unavailable in the browser or limited to Chrome on Android. Web Bluetooth and Web NFC do not work on iPhone
+- **Background work.** A web app cannot reliably track a driver's location or sync large amounts of data while it is closed. Delivery, field service and attendance apps that depend on this need a native or cross-platform app
+- **Heavy processing.** Real-time video effects, 3D, games and intensive camera features usually run better as native code
+- **App store presence.** Some customers look for you in Google Play or the App Store, and a store listing brings ratings and reassurance. A PWA can be listed in Google Play through a Trusted Web Activity, but Apple's review guidelines reject apps that are little more than a repackaged website
 
 If you do need native features, our comparison of [native vs cross-platform apps](/blog/native-vs-cross-platform-apps) explains when Flutter or React Native can cover Android and iPhone with one codebase.
 
@@ -75,18 +75,18 @@ Start with the side-by-side view:
 
 Then answer these five questions:
 
-1. **Where do users come from?** If most arrive from links, QR codes and search, a PWA meets them where they already are. If they come from store searches or an existing app user base, native has the edge.
-2. **How often will they use it?** A tool people open every day justifies an install. Occasional use, such as ordering once a month or checking an invoice, rarely does.
-3. **Which device features are essential?** List them, then test each one on both Android and iPhone browsers before committing.
-4. **How important is push on iPhone?** If revenue depends on promotional notifications to iPhone users, native or cross-platform is the safer choice.
-5. **What can you afford to maintain?** One web codebase is cheaper to keep healthy than two native apps. Our breakdown of [what drives web app development cost](/blog/web-app-development-cost-2024) shows where the money goes.
+1. **Where do users come from?** If most arrive from links, QR codes and search, a PWA meets them where they already are. If they come from store searches or an existing app user base, native has the edge
+2. **How often will they use it?** A tool people open every day justifies an install. Occasional use, such as ordering once a month or checking an invoice, rarely does
+3. **Which device features are essential?** List them, then test each one on both Android and iPhone browsers before committing
+4. **How important is push on iPhone?** If revenue depends on promotional notifications to iPhone users, native or cross-platform is the safer choice
+5. **What can you afford to maintain?** One web codebase is cheaper to keep healthy than two native apps. Our breakdown of [what drives web app development cost](/blog/web-app-development-cost-2024) shows where the money goes
 
 To make this concrete, here is how the answers often play out in hypothetical cases:
 
-- **Restaurant table ordering with QRIS payment:** a PWA or plain web app. Few diners will install an app for one meal.
-- **Reseller ordering portal used weekly:** a PWA, with a Google Play listing added later if resellers ask for it.
-- **Field sales app that prints receipts on a Bluetooth printer and works offline in poor signal areas:** native or cross-platform.
-- **Driver app with background GPS tracking:** native or cross-platform.
+- **Restaurant table ordering with QRIS payment:** a PWA or plain web app. Few diners will install an app for one meal
+- **Reseller ordering portal used weekly:** a PWA, with a Google Play listing added later if resellers ask for it
+- **Field sales app that prints receipts on a Bluetooth printer and works offline in poor signal areas:** native or cross-platform
+- **Driver app with background GPS tracking:** native or cross-platform
 
 Starting with a PWA does not lock you in. If the product proves itself, you can list it in Google Play or build native apps for the features that need them while the web app keeps serving everyone else. This matches the approach in our [MVP guide](/blog/mvp-guide-launch-in-90-days): validate the core flow cheaply, then invest where real usage justifies it.
 

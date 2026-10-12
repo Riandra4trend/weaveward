@@ -46,12 +46,12 @@ A system designed and built around your process, by an in-house team or a softwa
 
 Off-the-shelf usually wins when most of these statements are true:
 
-- The process works the same way in most companies in your industry, such as bookkeeping, payroll, basic invoicing or email.
-- The rules change often and the vendor tracks them for you, as with tax reporting and BPJS calculations.
-- You need something working this month, not next quarter.
-- Your team is small, and the per-user subscription stays affordable at the size you expect to reach.
-- The product covers most of your must-have requirements without workarounds.
-- Nobody inside the company could own a custom system after launch.
+- The process works the same way in most companies in your industry, such as bookkeeping, payroll, basic invoicing or email
+- The rules change often and the vendor tracks them for you, as with tax reporting and BPJS calculations
+- You need something working this month, not next quarter
+- Your team is small, and the per-user subscription stays affordable at the size you expect to reach
+- The product covers most of your must-have requirements without workarounds
+- Nobody inside the company could own a custom system after launch
 
 A typical example is a 20-person trading company that needs accounting, payroll with BPJS deductions and tax invoice data for e-Faktur. There is little competitive advantage in custom accounting, and a mature local product will usually do that job better than a new build.
 
@@ -59,12 +59,12 @@ A typical example is a 20-person trading company that needs accounting, payroll 
 
 Custom software earns its cost when several of these apply:
 
-- The process is how you compete: tiered pricing for resellers, a unique dispatch or production flow, or a customer experience that competitors cannot copy by subscribing to the same app.
-- Your team runs on workarounds: exporting from one tool, fixing data in Excel, importing into another.
-- Subscription costs grow with every new user, outlet or warehouse, and the three-year total is approaching the cost of a build.
-- You need several channels in one flow: WhatsApp orders, Tokopedia and Shopee orders, QRIS or virtual account payments and your accounting software.
-- You need control over where data is stored and who can see it, for example to meet obligations under Indonesia's Personal Data Protection Law (UU PDP).
-- Products for your niche are missing, designed around another country's rules, or hard for field staff to use in Bahasa Indonesia.
+- The process is how you compete: tiered pricing for resellers, a unique dispatch or production flow, or a customer experience that competitors cannot copy by subscribing to the same app
+- Your team runs on workarounds: exporting from one tool, fixing data in Excel, importing into another
+- Subscription costs grow with every new user, outlet or warehouse, and the three-year total is approaching the cost of a build
+- You need several channels in one flow: WhatsApp orders, Tokopedia and Shopee orders, QRIS or virtual account payments and your accounting software
+- You need control over where data is stored and who can see it, for example to meet obligations under Indonesia's Personal Data Protection Law (UU PDP)
+- Products for your niche are missing, designed around another country's rules, or hard for field staff to use in Bahasa Indonesia
 
 Consider a distributor whose sales team visits hundreds of shops with tiered prices, credit limits and route plans. A generic CRM covers part of it, but a custom ordering app that checks each shop's credit limit and pushes confirmed orders straight to the warehouse can remove a whole layer of manual checking.
 
@@ -72,10 +72,10 @@ Consider a distributor whose sales team visits hundreds of shops with tiered pri
 
 You do not have to choose one approach for the whole company. A practical pattern is to buy the parts of the business that work like everyone else's, build the parts that do not, and connect them.
 
-1. Keep a proven off-the-shelf product as the system of record for accounting and tax.
-2. Build a custom layer for the operational core, such as order management, field sales or production scheduling.
-3. Connect the two so confirmed orders create invoices automatically and payments flow back without retyping.
-4. Put reporting on top of both, so management sees one set of numbers.
+1. Keep a proven off-the-shelf product as the system of record for accounting and tax
+2. Build a custom layer for the operational core, such as order management, field sales or production scheduling
+3. Connect the two so confirmed orders create invoices automatically and payments flow back without retyping
+4. Put reporting on top of both, so management sees one set of numbers
 
 Before committing, check that every off-the-shelf product you keep has a documented API or a reliable import and export. A product that locks your data inside is the most expensive kind of cheap.
 

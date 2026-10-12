@@ -62,11 +62,11 @@ Hand over when the customer asks for a person, when the bot is unsure, when the 
 
 ### Step 5: Set guardrails
 
-- Answer only from approved content and live data; otherwise say so and offer a person.
-- Never promise refunds, discounts or compensation. Route those decisions to staff.
-- Never guess prices, stock or delivery dates.
-- Ask only for the data you need, and mask sensitive fields in logs.
-- Log every answer so it can be reviewed.
+- Answer only from approved content and live data; otherwise say so and offer a person
+- Never promise refunds, discounts or compensation. Route those decisions to staff
+- Never guess prices, stock or delivery dates
+- Ask only for the data you need, and mask sensitive fields in logs
+- Log every answer so it can be reviewed
 
 This matters legally as well as commercially. In February 2024, a Canadian tribunal held Air Canada responsible for a refund policy that its website chatbot had described incorrectly. Customers treat what your bot says as your company's word.
 
@@ -84,10 +84,10 @@ Indonesian customer messages are informal and full of shorthand: "kak," "min," "
 
 Chat transcripts contain personal data such as names, phone numbers and addresses, and sometimes health or financial details. Indonesia's Personal Data Protection Law (Law No. 27 of 2022, UU PDP) applies, and its two-year transition period ends in October 2024. Practical steps:
 
-- Tell customers they are talking to an automated assistant.
-- Define how long transcripts are kept and who can read them.
-- Treat health and financial data as specific personal data with stricter handling.
-- Check where your AI provider processes data, because UU PDP sets conditions for transfers outside Indonesia.
+- Tell customers they are talking to an automated assistant
+- Define how long transcripts are kept and who can read them
+- Treat health and financial data as specific personal data with stricter handling
+- Check where your AI provider processes data, because UU PDP sets conditions for transfers outside Indonesia
 
 ## What to measure and what drives the cost
 

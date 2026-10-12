@@ -1,0 +1,108 @@
+import { A, D } from "@mobily/ts-belt";
+
+export const CRAWLER = {
+	GOOGLEBOT: "Googlebot",
+	BINGBOT: "Bingbot",
+	APPLEBOT: "Applebot",
+	APPLEBOT_EXTENDED: "Applebot-Extended",
+	GOOGLE_EXTENDED: "Google-Extended",
+	GPTBOT: "GPTBot",
+	OAI_SEARCHBOT: "OAI-SearchBot",
+	CHATGPT_USER: "ChatGPT-User",
+	CLAUDEBOT: "ClaudeBot",
+	CLAUDE_SEARCHBOT: "Claude-SearchBot",
+	CLAUDE_USER: "Claude-User",
+	PERPLEXITYBOT: "PerplexityBot",
+	PERPLEXITY_USER: "Perplexity-User",
+	AMAZONBOT: "Amazonbot",
+	DUCKASSISTBOT: "DuckAssistBot",
+	META_EXTERNALAGENT: "meta-externalagent",
+	MISTRALAI_USER: "MistralAI-User",
+	CCBOT: "CCBot",
+} as const;
+
+export type TCrawler = (typeof CRAWLER)[keyof typeof CRAWLER];
+
+export const NAMED_CRAWLERS: readonly TCrawler[] = [
+	CRAWLER.GOOGLEBOT,
+	CRAWLER.BINGBOT,
+	CRAWLER.APPLEBOT,
+	CRAWLER.APPLEBOT_EXTENDED,
+	CRAWLER.GOOGLE_EXTENDED,
+	CRAWLER.GPTBOT,
+	CRAWLER.OAI_SEARCHBOT,
+	CRAWLER.CHATGPT_USER,
+	CRAWLER.CLAUDEBOT,
+	CRAWLER.CLAUDE_SEARCHBOT,
+	CRAWLER.CLAUDE_USER,
+	CRAWLER.PERPLEXITYBOT,
+	CRAWLER.PERPLEXITY_USER,
+	CRAWLER.AMAZONBOT,
+	CRAWLER.DUCKASSISTBOT,
+	CRAWLER.META_EXTERNALAGENT,
+	CRAWLER.MISTRALAI_USER,
+	CRAWLER.CCBOT,
+];
+
+const HTML_LIMITED_AGENT_PATTERN = {
+	GOOGLE_SUFFIXED: "[\\w-]+-Google",
+	GOOGLE_PREFIXED: "Google-[\\w-]+",
+	MEDIAPARTNERS_GOOGLE: "Mediapartners-Google",
+	ADSBOT_GOOGLE: "AdsBot-Google",
+	GOOGLE_PAGE_RENDERER: "Google-PageRenderer",
+	GOOGLE_WEB_LIGHT: "googleweblight",
+	CHROME_LIGHTHOUSE: "Chrome-Lighthouse",
+	BING_PREVIEW: "BingPreview",
+	SLURP: "Slurp",
+	DUCKDUCKBOT: "DuckDuckBot",
+	BAIDU: "baiduspider",
+	YANDEX: "yandex",
+	SOGOU: "sogou",
+	BITLY: "bitlybot",
+	TUMBLR: "tumblr",
+	VK_SHARE: "vkShare",
+	QUORA: "quora link preview",
+	REDDIT: "redditbot",
+	INTERNET_ARCHIVE: "ia_archiver",
+	FACEBOOK: "facebookexternalhit",
+	FACEBOOK_CATALOG: "facebookcatalog",
+	TWITTERBOT: "Twitterbot",
+	LINKEDIN: "LinkedInBot",
+	SLACKBOT: "Slackbot",
+	DISCORDBOT: "Discordbot",
+	WHATSAPP: "WhatsApp",
+	SKYPE: "SkypeUriPreview",
+	YETI: "Yeti",
+	MISTRALAI: "MistralAI",
+} as const;
+
+const HTML_LIMITED_CRAWLERS: readonly TCrawler[] = [
+	CRAWLER.GOOGLEBOT,
+	CRAWLER.BINGBOT,
+	CRAWLER.APPLEBOT,
+	CRAWLER.GOOGLE_EXTENDED,
+	CRAWLER.GPTBOT,
+	CRAWLER.OAI_SEARCHBOT,
+	CRAWLER.CHATGPT_USER,
+	CRAWLER.CLAUDEBOT,
+	CRAWLER.CLAUDE_SEARCHBOT,
+	CRAWLER.CLAUDE_USER,
+	CRAWLER.PERPLEXITYBOT,
+	CRAWLER.PERPLEXITY_USER,
+	CRAWLER.AMAZONBOT,
+	CRAWLER.DUCKASSISTBOT,
+	CRAWLER.META_EXTERNALAGENT,
+	CRAWLER.CCBOT,
+];
+
+const ALTERNATION = "|";
+
+const CASE_INSENSITIVE = "i";
+
+export const HTML_LIMITED_BOTS: RegExp = new RegExp(
+	A.join(
+		[...HTML_LIMITED_CRAWLERS, ...D.values(HTML_LIMITED_AGENT_PATTERN)],
+		ALTERNATION,
+	),
+	CASE_INSENSITIVE,
+);

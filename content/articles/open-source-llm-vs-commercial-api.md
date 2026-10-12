@@ -71,13 +71,13 @@ Self-hosting means someone must choose inference software, size GPU servers, mon
 
 A two-week evaluation with your own data tells you more than months of reading model announcements.
 
-1. **Collect real examples.** Gather 50 to 200 anonymized examples of the actual task, such as customer questions, contracts or tickets, including the difficult ones.
-2. **Define what good looks like.** Write criteria for correctness, format, tone, refusal behavior and acceptable response time.
-3. **Shortlist candidates.** Pick two or three commercial models and two or three open-weight models in sizes you could realistically host.
-4. **Keep the setup identical.** Use the same prompts and, if the task relies on company documents, the same [retrieval augmented generation](/blog/what-is-rag) pipeline for every model.
-5. **Review blind.** Ask people who know the work to score outputs without knowing which model produced them.
-6. **Price it at real volume.** Calculate the monthly cost at expected and peak usage, including the hours needed to operate a self-hosted option.
-7. **Repeat when things change.** Re-run the same test set when a provider releases a new version or when you consider switching.
+1. **Collect real examples.** Gather 50 to 200 anonymized examples of the actual task, such as customer questions, contracts or tickets, including the difficult ones
+2. **Define what good looks like.** Write criteria for correctness, format, tone, refusal behavior and acceptable response time
+3. **Shortlist candidates.** Pick two or three commercial models and two or three open-weight models in sizes you could realistically host
+4. **Keep the setup identical.** Use the same prompts and, if the task relies on company documents, the same [retrieval augmented generation](/blog/what-is-rag) pipeline for every model
+5. **Review blind.** Ask people who know the work to score outputs without knowing which model produced them
+6. **Price it at real volume.** Calculate the monthly cost at expected and peak usage, including the hours needed to operate a self-hosted option
+7. **Repeat when things change.** Re-run the same test set when a provider releases a new version or when you consider switching
 
 ## Why many companies end up with a hybrid setup
 
@@ -87,10 +87,10 @@ Prepare for that from day one with a thin model gateway between your application
 
 ### Mistakes to avoid
 
-- **Buying GPU infrastructure before proving the use case.** Hardware bought for a pilot that never reaches production is an expensive lesson.
-- **Choosing from leaderboards.** Public benchmarks rarely reflect your documents, your customers' language or your output format.
-- **Sending raw personal data.** Mask or remove identifiers unless the task truly needs them.
-- **Treating prompts as untested text.** Version prompts and evaluation sets alongside the application code.
+- **Buying GPU infrastructure before proving the use case.** Hardware bought for a pilot that never reaches production is an expensive lesson
+- **Choosing from leaderboards.** Public benchmarks rarely reflect your documents, your customers' language or your output format
+- **Sending raw personal data.** Mask or remove identifiers unless the task truly needs them
+- **Treating prompts as untested text.** Version prompts and evaluation sets alongside the application code
 
 ## How Weaveward can build this for you
 

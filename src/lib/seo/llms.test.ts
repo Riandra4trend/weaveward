@@ -1,0 +1,90 @@
+import { absoluteUrl } from "@/content/site";
+import {
+	caseStudySources,
+	PRERENDERED_ARTICLES,
+	PRERENDERED_CASE_STUDIES,
+	repositoryArticleSources,
+} from "@/lib/content";
+import { A } from "@mobily/ts-belt";
+import { describe, expect, it } from "vitest";
+import { LLMS_ARTICLE_LIMIT, llmsText } from "./llms";
+import { llmsFullText } from "./llms-full";
+
+const EM_DASH = String.fromCodePoint(0x2014);
+
+const text = llmsText(PRERENDERED_ARTICLES, PRERENDERED_CASE_STUDIES);
+
+const section = (name: string): string => {
+	const start = text.indexOf(`\n## ${name}\n`);
+	const end = text.indexOf("\n## ", start + 1);
+	return text.slice(start, end === -1 ? undefined : end);
+};
+
+const entries = (name: string): number =>
+	(section(name).match(/^- \[[^\]]+\]\([^)]+\)/gm) ?? []).length;
+
+describe("llmsText", (): void => {
+	it("follows llmstxt.org: H1, summary blockquote, then H2 file lists", (): void => {
+		expect(text.startsWith("# Weaveward\n\n> ")).toBe(true);
+		expect(text).toContain("Indonesia");
+		for (const email of [
+			"business@weaveward.com",
+			"sales@weaveward.com",
+			"partnership@weaveward.com",
+			"support@weaveward.com",
+		]) {
+			expect(text).toContain(email);
+		}
+		expect(text.match(/^## .+$/gm)).toEqual([
+			"## Company",
+			"## Services",
+			"## Industries",
+			"## Case studies",
+			"## Technology",
+			"## Articles",
+			"## Machine-readable resources",
+			"## Optional",
+		]);
+	});
+
+	it("lists every page with its Markdown twin", (): void => {
+		expect(entries("Services")).toBe(8);
+		expect(entries("Industries")).toBe(7);
+		expect(entries("Case studies")).toBe(12);
+		expect(entries("Articles")).toBe(LLMS_ARTICLE_LIMIT);
+		expect(entries("Optional")).toBe(
+			A.length(PRERENDERED_ARTICLES) - LLMS_ARTICLE_LIMIT + 2,
+		);
+		expect(text).toContain(`- [Home](${absoluteUrl("/index.md")}): `);
+		expect(text).toContain(`(${absoluteUrl("/services/web-apps.md")}): `);
+		expect(section("Case studies")).toMatch(
+			/\.md\): (Production|Pilot|Prototype|Research), \d{4}\. /,
+		);
+		expect(text).toContain(`[llms-full.txt](${absoluteUrl("/llms-full.txt")})`);
+		expect(text).toContain(`(${absoluteUrl("/feed.json")})`);
+		expect(text).toContain(`(${absoluteUrl("/privacy.md")})`);
+		expect(text).not.toContain(EM_DASH);
+	});
+});
+
+describe("llmsFullText", (): void => {
+	it("joins the overview, services, industries, studies and articles", (): void => {
+		const full = llmsFullText({
+			studies: caseStudySources(),
+			articles: repositoryArticleSources(),
+		});
+		expect(full.startsWith("# Weaveward\n\n> ")).toBe(true);
+		expect(full.match(/^# /gm)).toHaveLength(1);
+		expect(
+			full.match(/^## (Company|Services|Industries|Case studies|Articles)$/gm),
+		).toHaveLength(5);
+		expect(full).toContain("### Web apps");
+		expect(full).toContain("### Retail Solutions");
+		expect(full).toContain(
+			`- URL: ${absoluteUrl(`/blog/${PRERENDERED_ARTICLES[0].slug}`)}`,
+		);
+		expect(full.match(/^- Published: /gm)).toHaveLength(
+			A.length(PRERENDERED_ARTICLES),
+		);
+	});
+});

@@ -20,9 +20,9 @@ The roadmap below is written for owners and managers of Indonesian businesses wi
 
 These words get mixed up, and the difference matters for planning.
 
-- **Digitization** converts information into digital form: scanning invoices, typing a price list into a spreadsheet.
-- **Digitalization** changes how work is done using digital tools: an order from WhatsApp is entered once and automatically updates stock and the invoice.
-- **Digital transformation** changes the business itself, such as new channels, new services or a new business model.
+- **Digitization** converts information into digital form: scanning invoices, typing a price list into a spreadsheet
+- **Digitalization** changes how work is done using digital tools: an order from WhatsApp is entered once and automatically updates stock and the invoice
+- **Digital transformation** changes the business itself, such as new channels, new services or a new business model
 
 This roadmap is about digitalization, the practical middle layer. If you want the bigger picture, our guide to [digital transformation for SMEs](/blog/what-is-digital-transformation-smes) explains how the three connect.
 
@@ -40,11 +40,11 @@ Spend a week writing down every step from a customer's first message to the mone
 
 Before buying any system, make sure the business owns its digital basics:
 
-- Email on your own domain, and WhatsApp Business, marketplace and social media accounts registered to company contacts, not to one employee's personal number.
-- A shared drive with folders and access rights, instead of important files on personal laptops.
-- A password manager and two-factor authentication on email, banking and marketplace accounts.
-- Automatic backups of key files and records.
-- Business documents such as NPWP and NIB ready, since payment gateways and official marketplace stores usually ask for them.
+- Email on your own domain, and WhatsApp Business, marketplace and social media accounts registered to company contacts, not to one employee's personal number
+- A shared drive with folders and access rights, instead of important files on personal laptops
+- A password manager and two-factor authentication on email, banking and marketplace accounts
+- Automatic backups of key files and records
+- Business documents such as NPWP and NIB ready, since payment gateways and official marketplace stores usually ask for them
 
 **Done when:** no single person's departure could lock the business out of its own accounts.
 
@@ -52,10 +52,10 @@ Before buying any system, make sure the business owns its digital basics:
 
 Meet customers where they already buy, and make payment easy to confirm:
 
-- QRIS at the counter, so one printed code accepts payments from many banking and e-wallet apps.
-- Payment links or virtual accounts for remote orders, so payments match orders automatically instead of staff checking screenshots of transfer receipts, which are easy to fake.
-- WhatsApp Business features such as a catalog, quick replies and chat labels to keep orders organized.
-- A presence on Tokopedia and Shopee, or on GoFood, GrabFood and ShopeeFood for food businesses, if your customers are there.
+- QRIS at the counter, so one printed code accepts payments from many banking and e-wallet apps
+- Payment links or virtual accounts for remote orders, so payments match orders automatically instead of staff checking screenshots of transfer receipts, which are easy to fake
+- WhatsApp Business features such as a catalog, quick replies and chat labels to keep orders organized
+- A presence on Tokopedia and Shopee, or on GoFood, GrabFood and ShopeeFood for food businesses, if your customers are there
 
 **Done when:** every sale is recorded somewhere other than a chat, and nobody confirms payment from a screenshot.
 
@@ -97,12 +97,12 @@ The pace depends on how much attention the owner and staff can give, not on the 
 
 ## Mistakes that stall small-business digitalization
 
-- **Buying software before mapping the process.** The tool then defines your process by accident.
-- **Too many tools that do not talk to each other.** Five apps with five copies of your product list is not progress.
-- **No owner.** Each tool needs one person responsible for its data, users and settings.
-- **Skipping training.** Staff fall back to the notebook if the new way is slower for them. Train with real examples from their daily work.
-- **Ignoring customer data rules.** Customer names, phone numbers and addresses are personal data under Law No. 27 of 2022 on Personal Data Protection (UU PDP), whose two-year transition period ends in October 2024. Limit who can see that data and keep only what you need.
-- **Treating it as a one-off project.** The roadmap repeats: map, fix, measure, choose again.
+- **Buying software before mapping the process.** The tool then defines your process by accident
+- **Too many tools that do not talk to each other.** Five apps with five copies of your product list is not progress
+- **No owner.** Each tool needs one person responsible for its data, users and settings
+- **Skipping training.** Staff fall back to the notebook if the new way is slower for them. Train with real examples from their daily work
+- **Ignoring customer data rules.** Customer names, phone numbers and addresses are personal data under Law No. 27 of 2022 on Personal Data Protection (UU PDP), whose two-year transition period ends in October 2024. Limit who can see that data and keep only what you need
+- **Treating it as a one-off project.** The roadmap repeats: map, fix, measure, choose again
 
 If you are not sure whether you are ready for Step 4 yet, our list of [signs your business has outgrown spreadsheets](/blog/signs-business-outgrown-spreadsheets) is a useful self-check.
 
@@ -110,12 +110,12 @@ If you are not sure whether you are ready for Step 4 yet, our list of [signs you
 
 Small-business digitalization costs come from a few predictable drivers:
 
-- **Subscriptions,** usually per user, per outlet or per month.
-- **Payment fees** per transaction for QRIS, e-wallets, cards and virtual accounts.
-- **Hardware** such as tablets, receipt printers and barcode scanners.
-- **One-time setup and data migration,** including cleaning product and customer lists.
-- **Staff time** for training and running two systems in parallel.
-- **Custom integrations,** only where off-the-shelf connections do not exist.
+- **Subscriptions,** usually per user, per outlet or per month
+- **Payment fees** per transaction for QRIS, e-wallets, cards and virtual accounts
+- **Hardware** such as tablets, receipt printers and barcode scanners
+- **One-time setup and data migration,** including cleaning product and customer lists
+- **Staff time** for training and running two systems in parallel
+- **Custom integrations,** only where off-the-shelf connections do not exist
 
 Prefer monthly subscriptions you can cancel while you learn what you really need. Spend on custom development only where your process is a genuine advantage or where the available tools cannot connect.
 

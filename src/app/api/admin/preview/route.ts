@@ -1,13 +1,24 @@
-import { requireCmsAuth } from "@/lib/cms-auth";
-import { cmsApi, cmsJson, readCmsJson, requireCmsOrigin } from "@/lib/cms-http";
-import { CmsError, validateCmsMarkdown } from "@/lib/cms-model";
-import { renderMarkdown } from "@/lib/markdown/render";
-export async function POST(request: Request) {
-  return cmsApi(async () => {
-    requireCmsOrigin(request); await requireCmsAuth(request);
-    const body = await readCmsJson(request) as { bodyMarkdown?: unknown };
-    if (!body || typeof body.bodyMarkdown !== "string" || body.bodyMarkdown.length > 150_000) throw new CmsError(400, "Enter article Markdown to preview.");
-    validateCmsMarkdown(body.bodyMarkdown); const { html, toc } = await renderMarkdown(body.bodyMarkdown);
-    return cmsJson({ html, toc });
-  });
-}
+import {
+	CMS_API_ROUTE,
+	CMS_BODY_BYTES,
+	cmsContext,
+	cmsJson,
+	cmsRoute,
+	previewCmsMarkdown,
+	requireCmsAuth,
+	requireCmsOrigin,
+} from "@/lib/cms";
+import { readJsonBody } from "@/lib/http";
+import { HTTP_STATUS } from "@/shared/http";
+
+export const POST = async (request: Request): Promise<Response> => {
+	const context = cmsContext(CMS_API_ROUTE.PREVIEW, request);
+	return cmsRoute(context, async (): Promise<Response> => {
+		requireCmsOrigin(request);
+		await requireCmsAuth(request, context);
+		const preview = await previewCmsMarkdown(
+			await readJsonBody(request, CMS_BODY_BYTES),
+		);
+		return cmsJson(preview, HTTP_STATUS.OK, context);
+	});
+};

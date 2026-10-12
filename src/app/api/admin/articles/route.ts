@@ -1,10 +1,39 @@
-import { listCmsArticles, saveCmsArticle } from "@/lib/cms";
-import { requireCmsAuth } from "@/lib/cms-auth";
-import { cmsApi, cmsJson, readCmsJson, requireCmsOrigin } from "@/lib/cms-http";
+import {
+	CMS_API_ROUTE,
+	CMS_BODY_BYTES,
+	cmsContext,
+	cmsJson,
+	cmsRoute,
+	listCmsArticles,
+	requireCmsAuth,
+	requireCmsOrigin,
+	saveCmsArticle,
+	type TCmsArticleBody,
+	type TCmsArticlesBody,
+} from "@/lib/cms";
+import { readJsonBody } from "@/lib/http";
+import { HTTP_STATUS } from "@/shared/http";
+
 export const dynamic = "force-dynamic";
-export async function GET(request: Request) {
-  return cmsApi(async () => { await requireCmsAuth(request); return cmsJson({ articles: await listCmsArticles() }); });
-}
-export async function POST(request: Request) {
-  return cmsApi(async () => { requireCmsOrigin(request); await requireCmsAuth(request); return cmsJson({ article: await saveCmsArticle(await readCmsJson(request)) }, 201); });
-}
+
+export const GET = async (request: Request): Promise<Response> => {
+	const context = cmsContext(CMS_API_ROUTE.ARTICLES, request);
+	return cmsRoute(context, async (): Promise<Response> => {
+		await requireCmsAuth(request, context);
+		const body: TCmsArticlesBody = { articles: await listCmsArticles() };
+		return cmsJson(body, HTTP_STATUS.OK, context);
+	});
+};
+
+export const POST = async (request: Request): Promise<Response> => {
+	const context = cmsContext(CMS_API_ROUTE.ARTICLES, request);
+	return cmsRoute(context, async (): Promise<Response> => {
+		requireCmsOrigin(request);
+		await requireCmsAuth(request, context);
+		const input = await readJsonBody(request, CMS_BODY_BYTES);
+		const body: TCmsArticleBody = {
+			article: await saveCmsArticle(input, undefined, context),
+		};
+		return cmsJson(body, HTTP_STATUS.CREATED, context);
+	});
+};

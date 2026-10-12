@@ -62,28 +62,28 @@ Indonesia's Personal Data Protection Law (Law No. 27 of 2022, UU PDP) has applie
 
 Two governance issues deserve attention this year:
 
-- **Shadow AI.** Staff paste customer lists, contracts or photos of ID cards into public chatbots on personal accounts. Banning AI rarely works. Providing approved tools with clear rules works better.
-- **Data quality as the bottleneck.** An AI assistant that answers from messy data gives confident wrong answers. The work described in our article on [why dashboards mislead](/blog/data-quality-dashboards), meaning shared definitions, clear ownership and validation, is now a prerequisite for AI, not only for reporting.
+- **Shadow AI.** Staff paste customer lists, contracts or photos of ID cards into public chatbots on personal accounts. Banning AI rarely works. Providing approved tools with clear rules works better
+- **Data quality as the bottleneck.** An AI assistant that answers from messy data gives confident wrong answers. The work described in our article on [why dashboards mislead](/blog/data-quality-dashboards), meaning shared definitions, clear ownership and validation, is now a prerequisite for AI, not only for reporting
 
 ## Costs and infrastructure: spend like an operator
 
 Per-token prices for a given level of model capability fell through 2024 and 2025, but total bills can still rise as teams find more uses. Most commercial AI APIs list their prices in US dollars, so Rupiah budgets also move with the exchange rate. Three habits help:
 
-1. **Match the model to the task.** Classifying a message or extracting fields from a form rarely needs the largest model. Smaller commercial models or open-weight models can be cheaper and, when self-hosted, keep data inside your environment. Our comparison of [open-source LLMs and commercial APIs](/blog/open-source-llm-vs-commercial-api) explains the trade-offs.
-2. **Measure cost per task, not cost per month.** Cost per processed invoice or per resolved ticket can be compared directly with the manual cost it replaces.
-3. **Decide where data lives.** Several major cloud providers operate regions in Jakarta, which helps when data residency, latency or customer contracts call for local hosting.
+1. **Match the model to the task.** Classifying a message or extracting fields from a form rarely needs the largest model. Smaller commercial models or open-weight models can be cheaper and, when self-hosted, keep data inside your environment. Our comparison of [open-source LLMs and commercial APIs](/blog/open-source-llm-vs-commercial-api) explains the trade-offs
+2. **Measure cost per task, not cost per month.** Cost per processed invoice or per resolved ticket can be compared directly with the manual cost it replaces
+3. **Decide where data lives.** Several major cloud providers operate regions in Jakarta, which helps when data residency, latency or customer contracts call for local hosting
 
 Before approving any AI budget, decide how you will measure the return. The framework in [how to measure ROI on a digital transformation project](/blog/digital-transformation-roi) applies directly to AI pilots.
 
 ## A 90-day plan for the first quarter of 2026
 
-1. **Map current AI use.** Ask each department which AI tools they already use, on which accounts and with what data.
-2. **Publish a one-page AI policy.** List approved tools, data that must never be entered (ID numbers, health data, customer lists) and when output needs human review.
-3. **Choose one workflow for a supervised pilot.** Good candidates are repetitive, rule-based and measurable, such as invoice entry, quotation drafts or customer message triage. Record the current time and error rate before you start.
-4. **Check the data and integration path.** Confirm where the data for that workflow lives, who owns it and whether the system has an API.
-5. **Review your website for AI-era search.** Fix crawl and indexing issues first, then make sure service, location and contact facts are clear and consistent.
-6. **Set an AI budget with alerts.** Track cost per task from day one.
-7. **Run a UU PDP check on the pilot.** Confirm the legal basis for processing, the vendor's data terms and how you would respond to a breach.
+1. **Map current AI use.** Ask each department which AI tools they already use, on which accounts and with what data
+2. **Publish a one-page AI policy.** List approved tools, data that must never be entered (ID numbers, health data, customer lists) and when output needs human review
+3. **Choose one workflow for a supervised pilot.** Good candidates are repetitive, rule-based and measurable, such as invoice entry, quotation drafts or customer message triage. Record the current time and error rate before you start
+4. **Check the data and integration path.** Confirm where the data for that workflow lives, who owns it and whether the system has an API
+5. **Review your website for AI-era search.** Fix crawl and indexing issues first, then make sure service, location and contact facts are clear and consistent
+6. **Set an AI budget with alerts.** Track cost per task from day one
+7. **Run a UU PDP check on the pilot.** Confirm the legal basis for processing, the vendor's data terms and how you would respond to a breach
 
 By the end of March you should have one pilot with measured results, a policy your staff actually follow and a clearer view of where AI belongs in your next budget cycle.
 

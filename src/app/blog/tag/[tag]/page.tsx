@@ -1,15 +1,27 @@
-import { notFound, redirect } from "next/navigation";
 import { getArticles } from "@/lib/content";
+import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import type { FC, ReactElement } from "react";
+import { ARTICLE_QUERY } from "../../_constants/article-query";
+import { articleFilterPath } from "../../_utils/article-query";
+import { matchingTag } from "../../_utils/article-selection";
+
+type TTagParams = {
+	tag: string;
+};
+
+type TTagPageProps = {
+	params: Promise<TTagParams>;
+};
 
 export const dynamicParams = true;
 
-function slugify(value: string) { return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+const TagPage: FC<TTagPageProps> = async (props): Promise<ReactElement> => {
+	await connection();
+	const params = await props.params;
+	const tag = matchingTag(await getArticles(), params.tag);
+	if (!tag) notFound();
+	redirect(articleFilterPath(ARTICLE_QUERY.TAG, tag));
+};
 
-export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
-  await connection();
-  const { tag } = await params;
-  const match = (await getArticles()).flatMap((article) => article.tags).find((value) => slugify(value) === tag || value.toLowerCase() === tag.toLowerCase());
-  if (!match) notFound();
-  redirect(`/blog?tag=${encodeURIComponent(match)}`);
-}
+export default TagPage;

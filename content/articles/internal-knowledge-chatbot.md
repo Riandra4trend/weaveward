@@ -40,13 +40,13 @@ Document preparation decides most of the answer quality. A chatbot built on thre
 
 Work through this checklist for the pilot scope:
 
-- **Inventory the sources.** Shared drives, Google Drive, SharePoint, email attachments and files that only circulate in WhatsApp groups.
-- **Remove duplicates and outdated versions.** Keep one current version per topic and archive the rest outside the index.
-- **Assign an owner per document set.** Someone in HR owns HR answers. Without an owner, nobody fixes wrong answers.
-- **Add metadata.** Department, effective date, version and confidentiality level. The bot can then show the effective date in every answer.
-- **Handle scanned files.** Scanned PDFs need OCR first; our guide to [OCR and document AI](/blog/ocr-document-ai-automation) explains the options.
-- **Convert tables and diagrams.** Price tables in Excel and flowcharts saved as images need special parsing, or a short text version written by the owner.
-- **Test the language mix.** If documents are in Bahasa Indonesia and English, test retrieval with questions in both, including the mixed phrasing people actually type.
+- **Inventory the sources.** Shared drives, Google Drive, SharePoint, email attachments and files that only circulate in WhatsApp groups
+- **Remove duplicates and outdated versions.** Keep one current version per topic and archive the rest outside the index
+- **Assign an owner per document set.** Someone in HR owns HR answers. Without an owner, nobody fixes wrong answers
+- **Add metadata.** Department, effective date, version and confidentiality level. The bot can then show the effective date in every answer
+- **Handle scanned files.** Scanned PDFs need OCR first; our guide to [OCR and document AI](/blog/ocr-document-ai-automation) explains the options
+- **Convert tables and diagrams.** Price tables in Excel and flowcharts saved as images need special parsing, or a short text version written by the owner
+- **Test the language mix.** If documents are in Bahasa Indonesia and English, test retrieval with questions in both, including the mixed phrasing people actually type
 
 ## Step 2: Design access control from day one
 
@@ -62,14 +62,14 @@ Where the model runs is part of the same decision. Commercial AI APIs are quick 
 
 A production chatbot has more moving parts than a demo. A typical pipeline looks like this:
 
-1. **Connectors** pull files from Google Drive, SharePoint or a document system and detect changes.
-2. **Parsing and OCR** turn PDFs, Word files, spreadsheets and scans into clean text with headings preserved.
-3. **Chunking** splits documents along their structure, such as one SOP step or one policy article per passage, rather than at arbitrary character counts.
-4. **Indexing** stores each passage as an embedding vector, for example in PostgreSQL with the pgvector extension or a managed vector database, together with its metadata and permissions.
-5. **Hybrid search** combines vector search with keyword search. Keyword matching matters for product codes, SKU numbers and references like "Pasal 12" that semantic search can blur.
-6. **Re-ranking** reorders the top results so the most relevant passages reach the model.
-7. **Answer generation** uses a prompt that requires citations, forbids guessing and tells the model to say when the documents do not cover the question.
-8. **Feedback capture** records a thumbs up or down with an optional reason, so document owners see which answers fail.
+1. **Connectors** pull files from Google Drive, SharePoint or a document system and detect changes
+2. **Parsing and OCR** turn PDFs, Word files, spreadsheets and scans into clean text with headings preserved
+3. **Chunking** splits documents along their structure, such as one SOP step or one policy article per passage, rather than at arbitrary character counts
+4. **Indexing** stores each passage as an embedding vector, for example in PostgreSQL with the pgvector extension or a managed vector database, together with its metadata and permissions
+5. **Hybrid search** combines vector search with keyword search. Keyword matching matters for product codes, SKU numbers and references like "Pasal 12" that semantic search can blur
+6. **Re-ranking** reorders the top results so the most relevant passages reach the model
+7. **Answer generation** uses a prompt that requires citations, forbids guessing and tells the model to say when the documents do not cover the question
+8. **Feedback capture** records a thumbs up or down with an optional reason, so document owners see which answers fail
 
 Put the bot where people already ask questions: Microsoft Teams, Google Chat, Slack or a simple intranet page. WhatsApp is possible through the WhatsApp Business Platform, but messages then pass through Meta's infrastructure, so weigh that against the sensitivity of your documents.
 
@@ -97,11 +97,11 @@ As a rough planning range, assuming one department, a few hundred reasonably cle
 
 Watch for these pitfalls:
 
-- Indexing the whole shared drive at once instead of a curated scope.
-- No document owner, so wrong answers never get fixed.
-- No "I don't know" behavior, which invites confident guesses.
-- Permissions added after the demo instead of designed in.
-- Measuring success by the number of chats rather than questions resolved without escalation.
+- Indexing the whole shared drive at once instead of a curated scope
+- No document owner, so wrong answers never get fixed
+- No "I don't know" behavior, which invites confident guesses
+- Permissions added after the demo instead of designed in
+- Measuring success by the number of chats rather than questions resolved without escalation
 
 ## How Weaveward can build this for you
 

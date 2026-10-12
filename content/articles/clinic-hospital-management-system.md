@@ -52,11 +52,11 @@ If you serve JKN patients, your system needs to work with BPJS Kesehatan's servi
 
 Health data is specific personal data under Indonesia's Personal Data Protection Law (Law No. 27 of 2022), which raises expectations for security and lawful processing. In practice that means:
 
-- Role-based access, so a cashier sees the bill but not clinical notes.
-- An audit trail of who viewed or changed each record.
-- Consent records for uses such as WhatsApp reminders.
-- Encrypted backups that you have actually tested restoring.
-- A downtime procedure with paper forms for when the internet or power fails.
+- Role-based access, so a cashier sees the bill but not clinical notes
+- An audit trail of who viewed or changed each record
+- Consent records for uses such as WhatsApp reminders
+- Encrypted backups that you have actually tested restoring
+- A downtime procedure with paper forms for when the internet or power fails
 
 Our guide to [UU PDP compliance for apps](/blog/uu-pdp-compliance-apps) covers the wider obligations.
 
@@ -75,13 +75,13 @@ Do not forget the back office. Doctor schedules, fee shares and staff attendance
 
 ## Rolling it out without stopping the clinic
 
-1. **Walk the floor.** Follow a set of real patient journeys and note where waiting and retyping happen. This becomes the baseline you measure against.
-2. **Define the must-haves.** Regulatory items (electronic records, SATUSEHAT, BPJS bridging) plus the two or three bottlenecks you most want to fix.
-3. **Clean master data early.** Patient records, the drug and supply master, tariffs per payer and doctor schedules. Migration is usually harder than expected.
-4. **Phase the rollout.** Registration and queueing first, then the medical record, then pharmacy and billing, then analytics. If you serve JKN patients, BPJS bridging has to work on go-live day.
-5. **Train by role, with a super user on every shift.** Doctors need different training from cashiers.
-6. **Support go-live on site.** Expect slower service for the first days and plan staffing for it.
-7. **Track a few metrics.** Waiting time per stage, consultation time, claim rejections and no-show rates.
+1. **Walk the floor.** Follow a set of real patient journeys and note where waiting and retyping happen. This becomes the baseline you measure against
+2. **Define the must-haves.** Regulatory items (electronic records, SATUSEHAT, BPJS bridging) plus the two or three bottlenecks you most want to fix
+3. **Clean master data early.** Patient records, the drug and supply master, tariffs per payer and doctor schedules. Migration is usually harder than expected
+4. **Phase the rollout.** Registration and queueing first, then the medical record, then pharmacy and billing, then analytics. If you serve JKN patients, BPJS bridging has to work on go-live day
+5. **Train by role, with a super user on every shift.** Doctors need different training from cashiers
+6. **Support go-live on site.** Expect slower service for the first days and plan staffing for it
+7. **Track a few metrics.** Waiting time per stage, consultation time, claim rejections and no-show rates
 
 As a rough planning range, configuring an existing product for a single clinic often takes 4 to 8 weeks including data migration and training. A custom system for a multi-branch group with BPJS and SATUSEHAT integration is more likely a project of 4 to 9 months. Both ranges assume clean master data and a clinical lead with time to make decisions.
 

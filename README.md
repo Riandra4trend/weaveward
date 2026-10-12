@@ -1,8 +1,12 @@
 # Weaveward company website
 
-Next.js App Router, React, TypeScript, and Tailwind CSS. The company profile includes home, eight services (including monthly Dedicated Development Teams), industries, twelve project studies, about, contact, and legal pages. The insights library preserves 39 existing articles and adds 72 practical guides, for 111 total. A protected owner CMS supports editing, thumbnail uploads, draft preview and immediate publishing.
+The Weaveward company website: Next.js 16 App Router, React 19, TypeScript and Tailwind CSS v4, deployed to Cloudflare Workers through OpenNext, with Cloudflare D1 for enquiries and the owner CMS. The company profile includes the home page, eight services (including monthly Dedicated Development Teams), seven industries, twelve project studies, about, contact and legal pages. The insights library preserves 39 existing articles and adds 72 practical guides, for 111 in total. A protected owner CMS edits articles, uploads thumbnails, previews drafts and publishes immediately.
+
+Before changing code, read [AGENTS.md](AGENTS.md) and the TypeScript conventions in `.claude/skills/ts-conventions/SKILL.md`. The Next.js version in this repository ships its own documentation in `node_modules/next/dist/docs/`; read the relevant guide before touching framework code.
 
 ## Run locally
+
+You need Node.js 24 (the version CI uses) and npm. Commands below are for PowerShell; where `make` is available, `make install` and `make dev` do the same.
 
 ```powershell
 npm ci
@@ -10,31 +14,89 @@ if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.exam
 npm run dev
 ```
 
-Open <http://localhost:3000>. Stop with `Ctrl+C`. Dependencies are already present in the current workspace; `npm ci` is needed on a fresh checkout. If port 3000 is occupied, Next.js may choose another port and print it in the terminal.
+Open <http://localhost:3000> and stop with `Ctrl+C`. If port 3000 is taken, Next.js picks another port and prints it. Never overwrite an existing `.env.local` with the example.
 
-For the article CMS, run `npm run cms:setup -- --generate`, then restart the development server and open <http://localhost:3000/admin>. The setup preserves existing private values and saves the generated owner password in the ignored `.data/admin-credentials.txt`; open that file locally. Do not overwrite an existing `.env.local` with the example. The current workspace is already configured. See [the CMS guide](docs/cms.md) for storage, authentication, publishing and Cloudflare setup.
+`.env.example` sets `NEXT_PUBLIC_SITE_URL=https://weaveward.com`, which also works for local development: canonical links simply point at production. If you change it to `http://localhost:3000` while working, change it back (or remove it) before a production build, because `NEXT_PUBLIC_*` values are compiled in.
 
-For a production Node server:
+For the article CMS, run `npm run cms:setup -- --generate`, restart the development server and open <http://localhost:3000/admin>. The setup keeps existing private values and saves the generated owner password in the ignored `.data/admin-credentials.txt`. [The CMS guide](docs/cms.md) covers storage, authentication, publishing and Cloudflare.
+
+For a production Node server, run `npm run build` and then `npm start`.
+
+## Commands
+
+Every command is a `make` target that delegates to an npm script; on Windows without `make`, use the npm column. `make help` lists the targets.
+
+| make | npm | What it does |
+|---|---|---|
+| `make install` | `npm ci` | Installs dependencies from the lockfile |
+| `make dev` | `npm run dev` | Runs the site on port 3000 |
+| `make build` | `npm run build` | Production Next.js build |
+| `make start` | `npm start` | Serves the production build on port 3000 |
+| `make content` | `npm run content` | Regenerates `src/content/generated.json` from `content/` |
+| `make check` | `npm run check` | Biome format and lint check |
+| `make lint` | `npm run lint` | Biome lint only |
+| `make format` | `npm run format` | Biome formatting, written in place |
+| `make typecheck` | `npm run typecheck` | TypeScript without emitting |
+| `make test` | `npm test` | Vitest unit tests (`src/**/*.test.ts`) |
+| `make test-content` | `npm run test:content` | Audits every internal link in the generated content |
+| `make test-browser` | `npm run test:browser` | Browser smoke tests against `BASE_URL` |
+| `make test-ui` | `npm run test:ui` | Accessibility and layout checks against `BASE_URL` |
+| `make test-cms-browser` | `npm run test:cms-browser` | Owner CMS browser checks against a local server |
+| `make ci` | The five commands under Quality checks | Everything CI runs |
+| `make cf-build` | `npm run build:cloudflare` | Builds the Cloudflare Worker with OpenNext |
+| `make cf-preview` | `npm run preview:cloudflare` | Runs the built Worker locally |
+| `make cf-deploy` | `npm run deploy:cloudflare` | Deploys the built Worker; run it in an interactive terminal |
+| `make cf-zone` | `npm run cloudflare:zone` | Plans (or with `--apply`, applies) the Cloudflare zone, AI crawler, redirect and email DNS settings |
+| `make db-migrate-local` | `npm run db:migrate:local` | Applies D1 migrations to the local Wrangler database |
+| `make db-migrate-remote` | `npm run db:migrate:remote` | Applies D1 migrations to the remote database |
+| `make cms-setup` | `npm run cms:setup` | Creates local owner CMS credentials |
+| `make indexnow` | `npm run indexnow` | Plans an IndexNow submission of the sitemap URLs; add `-- --apply` to send it after a deploy |
+| `make cf-bootstrap` | `npm run cloudflare:bootstrap` | Plans (or with `--apply`, creates) the D1 database, remote migrations and Worker secrets |
+
+## Quality checks
+
+Run what CI runs before pushing: `make ci`, or on Windows:
 
 ```powershell
+npm run check
+npm run typecheck
+npm test
+npm run test:content
 npm run build
-npm start
 ```
 
-The Next.js version in this repository includes its documentation in `node_modules/next/dist/docs/`. Read the relevant guide before modifying framework code, as required by `AGENTS.md`.
+- Biome formats and lints the TypeScript sources and scripts; `npm run format` fixes formatting
+- TypeScript checks the whole project, scripts included
+- Vitest runs the unit tests in `src/**/*.test.ts`; `npm run test:watch` keeps them running while you work
+- The content audit checks every internal link across services, industries, studies and articles
+- lefthook runs Biome, the typecheck and the unit tests before every push
+
+The browser checks need a running server (`npm run dev`, or `npm run build` then `npm start`) and use the installed Microsoft Edge:
+
+```powershell
+npm run test:browser
+npm run test:ui
+npm run test:cms-browser
+```
+
+They default to `http://localhost:3000`; set `$env:BASE_URL = 'http://localhost:3001'` first for another port, or `$env:BASE_URL = 'https://weaveward.com'` to run the browser and UI checks against production. The CMS browser check is restricted to a local host, uses the ignored owner credential file and removes its synthetic article afterwards. The optional `RUN_CONTACT_FIXTURE=1` UI test saves and removes one synthetic enquiry: run it only against an unconfigured local Node development server using the default `.data/leads` directory, with email delivery and Turnstile disabled. Automated accessibility results supplement manual visual review.
 
 ## Company facts and content
 
-The project inventory and GitHub publication record are documented in [the project catalog](docs/project-catalog.md). The portfolio includes eleven local owned projects/integrations and IT Skill Meter as a credited prior team collaboration. Upstream CVAT is a dependency of the custom auto-labelling integration, not claimed as our product.
+The project inventory and GitHub publication record are documented in [the project catalog](docs/project-catalog.md). The portfolio includes eleven local owned projects and integrations and IT Skill Meter as a credited prior team collaboration. Upstream CVAT is a dependency of the custom auto-labelling integration, not claimed as our product.
 
 Each portfolio page uses a short project-name heading and a distinct 4:3 cover. Displayed PNG exports keep typography consistent; editable native SVG compositions remain available. Retail uses a reviewed synthetic simulator scene, Weaveward uses an actual local homepage capture, and the remaining covers are honest project-specific illustrations. Finly's synthetic receipts and Retail's other simulator scenes remain in their evidence galleries. Regenerate covers with `node scripts/generate-project-previews.mjs`, then `node --import tsx scripts/generate-content.mts`. Category illustrations can be regenerated with `node scripts/generate-editorial-art.mjs`.
 
-- `src/content/site.ts`: company identity, address, social profiles, contact person, and office hours. Blank phone/email/address fields hide their corresponding buttons and address; no client or contact facts are fabricated.
-- `content/work`: existing project descriptions. Only publish client identities, claims, and images you are authorised to use.
-- `content/articles`: 111 source articles. Repository changes need a content generation/build step. Owner CMS changes are durable runtime overrides and publish immediately without rebuilding; drafts and deleted overrides hide their corresponding source articles.
-- `.env.local`: local configuration. Public values beginning with `NEXT_PUBLIC_` are embedded **at build time**.
+- `src/content/site.ts`: company identity, the four public contact addresses, address, social profiles, contact person and office hours. Blank phone, email or address fields hide their buttons; no client or contact facts are fabricated
+- `content/work`: the twelve project studies. Only publish client identities, claims and images you are authorised to use
+- `content/articles`: the 111 source articles. Repository changes need a content generation or build step. Owner CMS changes are durable runtime overrides and publish immediately without rebuilding; drafts and deleted overrides hide their source articles
+- `.env.local`: local configuration. Values beginning with `NEXT_PUBLIC_` are embedded at build time
 
-Before a public launch, set `NEXT_PUBLIC_SITE_URL` to the real HTTPS domain, and configure actual company contact details. Privacy and terms pages are drafts requiring business/legal review.
+The content expansion and source-preservation evidence are in [the editorial audit](docs/seo-content-audit.md). At the owner’s request, the 72 guides written on 12 October 2026 carry publication dates spread between 8 January 2024 and 7 October 2026 (one per day, never earlier than the sources they cite); their `updated` date remains 12 October 2026, when they were last edited. Search indexing and rankings are not guaranteed.
+
+For search engines and AI assistants the site publishes `robots.txt` with explicit groups for the main search and AI crawlers and a `Content-Signal` line, a sitemap with article dates and images, an RSS feed and a JSON Feed, `/llms.txt` and `/llms-full.txt`, a Markdown twin of every public page at its address plus `.md` (also served to requests that accept `text/markdown`), and a linked JSON-LD graph on every page. Repository content is rendered at build time so these stay within the Workers Free CPU budget. [The search and AI discovery guide](docs/operations/seo.md) explains each file, how to validate it and how to submit URLs to IndexNow.
+
+The site publishes `sales@`, `business@`, `partnership@` and `support@weaveward.com`; they must exist in Zoho Mail before launch ([email setup](docs/operations/email.md)). Privacy and terms pages are drafts requiring business and legal review.
 
 ## Contact form and saved leads
 
@@ -42,9 +104,7 @@ Before a public launch, set `NEXT_PUBLIC_SITE_URL` to the real HTTPS domain, and
 
 With normal `next dev` or `next start`, enquiries are saved in **`.data/leads/<reference>.json`**. This is durable across restarts, private to the server, and excluded from Git. `LEADS_DATA_DIR` can point to another persistent private directory. The filesystem implementation supports a single Node server process; use D1 or another shared database when scaling to multiple processes or hosts. Do not use ephemeral serverless filesystems for production leads.
 
-By default, the local Node development server shares one rate-limit bucket because the request API does not expose a trusted socket address. `TRUST_PROXY=true` enables `x-forwarded-for` only for deployments behind a trusted reverse proxy that replaces this header. Never trust client-supplied forwarding headers directly.
-
-In Node production, lead capture requires both a private `LEAD_IP_SALT` and `TRUST_PROXY=true` behind that correctly configured reverse proxy. Without these the endpoint returns service unavailable instead of weakening the production rate limit. The unconfigured development server remains usable locally.
+By default, the local Node development server shares one rate-limit bucket because the request API does not expose a trusted socket address. `TRUST_PROXY=true` enables `x-forwarded-for` only for deployments behind a trusted reverse proxy that replaces this header. Never trust client-supplied forwarding headers directly. In Node production, lead capture requires both a private `LEAD_IP_SALT` and `TRUST_PROXY=true` behind that correctly configured reverse proxy; without them the endpoint returns service unavailable instead of weakening the rate limit.
 
 Review local enquiries in PowerShell:
 
@@ -54,27 +114,36 @@ Get-ChildItem .data/leads/*.json | ForEach-Object {
 } | Select-Object id, name, company, email, service, createdAt
 ```
 
-Restrict directory access and backups to the responsible team. For a verified deletion request, remove that enquiry's exact JSON file and handle retained backups according to the business's agreed retention policy. No public endpoint exposes lead records. An authenticated lead inbox, CSV export, scheduled retention cleanup, and automatic backups are outside this release.
+Restrict directory access and backups to the responsible team. For a verified deletion request, remove that enquiry's exact JSON file and handle retained backups according to the agreed retention policy. No public endpoint exposes lead records. An authenticated lead inbox, CSV export, scheduled retention cleanup and automatic backups are outside this release.
+
+On Cloudflare, enquiries live in D1. Inspect them in the Cloudflare D1 console or with an authorised `npx wrangler d1 execute LEADS_DB --remote` query against `weaveward_leads`. Leads are stored as JSON in `payload_json`; `id`, `status`, `created_at` (milliseconds) and `ip_hash` are separate columns. Deletion must match a verified exact enquiry ID.
 
 ### Optional email and bot protection
 
-Set all three variables to enable Resend notification and prospect acknowledgement emails:
+Set all three variables to send a notification to the team and an acknowledgement to the visitor through Resend:
 
 ```dotenv
 RESEND_API_KEY=your-private-api-key
-LEAD_EMAIL_FROM=Weaveward <enquiries@your-verified-domain>
-LEAD_NOTIFICATION_EMAIL=your-team-inbox
+LEAD_EMAIL_FROM="Weaveward <website@send.weaveward.com>"
+LEAD_NOTIFICATION_EMAIL=sales@weaveward.com
 ```
 
-Use a verified sender domain. The API saves the enquiry before attempting email delivery. Without configuration, or if the provider fails, the enquiry remains saved and the success page says only that it has been saved. Delivery is not guaranteed and there is no retry queue; review lead storage independently.
+The sender domain `send.weaveward.com` must be verified in Resend; [the email guide](docs/operations/email.md) has the DNS records. The API saves the enquiry before attempting email delivery. Without configuration, or if the provider fails, the enquiry remains saved and the success page says only that it has been saved. Delivery is not guaranteed and there is no retry queue.
 
-To enable Turnstile, set both `NEXT_PUBLIC_TURNSTILE_SITE_KEY` before building and the server-side `TURNSTILE_SECRET_KEY`. With neither configured, honeypot and rate limiting still work. A partial configuration returns service unavailable. A configured secret rejects submissions without a successful `contact` action token.
+To enable Turnstile, set both `NEXT_PUBLIC_TURNSTILE_SITE_KEY` before building and the server-side `TURNSTILE_SECRET_KEY`. With neither configured, the honeypot and rate limiting still work. A partial configuration returns service unavailable.
 
-## Cloudflare Workers preparation
+## Deploying to Cloudflare
 
-The repository includes the installed `@opennextjs/cloudflare` adapter, `open-next.config.ts`, `wrangler.jsonc`, and D1 migrations for leads and the owner CMS. This uses Workers, not a static Pages export. No Cloudflare account or resource is created by a normal application build.
+The site runs as one Cloudflare Worker built by OpenNext, on the apex custom domain `https://weaveward.com`, with D1 for enquiries and the CMS, Workers static assets for files and prerendered pages, and Workers Logs. `www.weaveward.com` redirects to the apex at Cloudflare's edge. [The deployment runbook](docs/operations/deployment.md) is the full procedure; in short:
 
-Local Workers preview:
+1. Put `weaveward.com` on Cloudflare: nothing to do if it was bought through Cloudflare Registrar, otherwise add the site and change the nameservers at the registrar
+2. `npx wrangler login`, signing in with Google as `riandradiva18@gmail.com`
+3. `npm run cloudflare:bootstrap`, then again with `--apply`: creates the D1 database, writes its ID into `wrangler.jsonc`, applies the migrations and uploads the Worker secrets
+4. `npm run build:cloudflare` with `NEXT_PUBLIC_SITE_URL=https://weaveward.com`
+5. `npm run deploy:cloudflare` from an interactive terminal
+6. `npm run cloudflare:zone`, then `npm run cloudflare:zone -- --apply`, with a scoped API token: SSL/TLS, the AI crawler policy, the `www` redirect and the Zoho email DNS
+
+To preview the Worker locally with local D1 state in `.wrangler/state`:
 
 ```powershell
 if (-not (Test-Path -LiteralPath .dev.vars)) { Copy-Item -LiteralPath .dev.vars.example -Destination .dev.vars }
@@ -83,49 +152,37 @@ npm run build:cloudflare
 npm run preview:cloudflare
 ```
 
-The preview uses durable local Wrangler D1 state in `.wrangler/state`, separate from normal Node JSON storage. To use that same local D1 from `next dev`, set `USE_CLOUDFLARE_BINDINGS=1` and restart Next.js. Apply the migration first. `.dev.vars` holds local Workers secrets and is excluded from Git.
+To use that same local D1 from `next dev`, set `USE_CLOUDFLARE_BINDINGS=1` and restart Next.js. `.dev.vars` holds local Workers secrets and is excluded from Git.
 
-Before deploying in your own Cloudflare account:
+Adapter notes:
 
-1. Create a D1 database named `weaveward-leads`. Replace the **local-only all-zero database ID** in `wrangler.jsonc` with its real ID.
-2. Apply `npm run db:migrate:remote` to that database.
-3. Set a long random `LEAD_IP_SALT` as a Worker secret. Configure the owner CMS's generated `CMS_PASSWORD_HASH` and `CMS_SESSION_SECRET` as private Worker secrets. Add optional Resend and Turnstile secrets if used. Production lead capture fails closed without the D1 binding and IP salt; CMS access fails closed without its credentials and storage.
-4. Set the real public domain/contact values in the build environment and rebuild with `npm run build:cloudflare`.
-5. After reviewing the build, deploy with `npm run deploy:cloudflare` and configure the custom domain/HTTPS in Cloudflare.
+- OpenNext is pinned to 1.20.10. The `postinstall` and `prebuild:cloudflare` hooks apply a guarded, idempotent patch so Next.js 16.4's real `preview-props.json` manifest is included in the Worker ([the patch details](docs/cloudflare-adapter-patch.md)), and a second one so Node can import ts-belt's ESM entry
+- `open-next.config.ts` uses OpenNext's static assets incremental cache with cache interception: prerendered pages are served from static assets without rendering, which keeps CPU time low on the Workers Free plan. Pages that show CMS content render on each request, so publishing needs no rebuild ([the Cloudflare notes](docs/operations/cloudflare.md))
+- Cache Components and Partial Prefetching remain disabled, because this version's cache cancellation can hang the Cloudflare runtime ([Next.js issue #94880](https://github.com/vercel/next.js/issues/94880))
 
-For example, `npx wrangler secret put LEAD_IP_SALT` securely prompts for the secret. Do not place secrets in committed configuration files. To inspect D1 leads, use the Cloudflare D1 console or an authorised `wrangler d1 execute LEADS_DB --remote` query against `weaveward_leads`. Leads are stored as JSON in `payload_json`; `id`, `status`, `created_at` (milliseconds), and `ip_hash` are separate columns. Deletion must match a verified exact enquiry ID. Configure a retention process and backup strategy before accepting production data.
+## Operations
 
-Project and industry content is generated at build time. Public articles, article collections, related insights, sitemap and RSS read current CMS publication state at request time. Publishing, editing and unpublishing take effect without a rebuild; no remote incremental cache is required for this workflow. Private Node CMS storage supports one server process; use the D1 backend for Workers or multiple instances.
+| Document | Covers |
+|---|---|
+| [docs/operations/deployment.md](docs/operations/deployment.md) | From this repository to a live site, verification and rollback |
+| [docs/operations/cloudflare.md](docs/operations/cloudflare.md) | Zone settings, the AI crawler policy, Free plan limits and the CPU budget |
+| [docs/operations/email.md](docs/operations/email.md) | Zoho Mail for the six addresses, and Resend for website notifications |
+| [docs/operations/credentials.md](docs/operations/credentials.md) | Every login and secret, where it lives and how to rotate it |
+| [docs/operations/logging.md](docs/operations/logging.md) | Structured logs, Workers Logs, redaction and request IDs |
+| [docs/operations/seo.md](docs/operations/seo.md) | Search Console, Bing Webmaster Tools, IndexNow and AI crawler checks |
 
-Cache Components and Partial Prefetching remain disabled. This version's cache cancellation can hang the Cloudflare runtime; repository content uses normal build generation or explicit request-time rendering. See [Next.js issue #94880](https://github.com/vercel/next.js/issues/94880).
+## What still needs the owner
 
-OpenNext is pinned to 1.20.10. The automatic `postinstall` and `prebuild:cloudflare` hooks apply a guarded, idempotent compatibility patch so Next.js 16.4's real `preview-props.json` manifest is included in the Worker. See [the patch details](docs/cloudflare-adapter-patch.md). Review and remove that temporary patch when upgrading to an adapter version containing the upstream fix.
+Nothing in this repository logs in anywhere, so no Cloudflare resource, DNS record, Worker secret, mailbox or deployment exists yet, and nothing has been checked against the live domain. These steps need you:
 
-Configuration references: [OpenNext setup](https://opennext.js.org/cloudflare/get-started), [Cloudflare bindings](https://opennext.js.org/cloudflare/bindings), [Cloudflare OpenNext guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/), and [D1 database API](https://developers.cloudflare.com/d1/worker-api/d1-database/).
+- Confirm where `weaveward.com` was bought. Unless it was Cloudflare Registrar, turn DNSSEC off and set Cloudflare's nameservers at the registrar
+- Sign in with `npx wrangler login` and to the Cloudflare dashboard, both with Google as `riandradiva18@gmail.com`, and create the scoped API token the zone script needs
+- Run the bootstrap with `--apply`, the build and the first deploy from your own terminal
+- Sign up for Zoho Mail on the Forever Free plan, verify the domain, create the two mailboxes and the four role addresses, and turn on DKIM
+- Optionally create the Resend account and domain for website notifications, and a Turnstile widget
+- Verify the site in Google Search Console and Bing Webmaster Tools, submit the sitemap and feed, and run `npm run indexnow -- --apply` after the first deploy
+- Move to Workers Paid ($5 a month) if pages start failing with Error 1102
 
-Verified locally on 12 October 2026: the final Cloudflare build, deployment dry run, production Node browser checks and real local Workers/D1 CMS workflow passed. The build generated 51 pages plus request-time article routes; the compressed Worker was approximately 2.24 MiB. All twelve case routes and covers work, and all 111 source article pages passed desktop/mobile checks. See [release validation](docs/release-validation.md) for the checks, evidence and limits. Account resources, real production secrets, email delivery and a public deployment remain unconfigured.
+## Release evidence
 
-## Verification
-
-```powershell
-npm run lint
-npm run test:leads
-npm run test:cms
-npm run typecheck
-npm run test:content
-npm run build
-```
-
-With a local server running, browser and accessibility checks use installed Microsoft Edge:
-
-```powershell
-npm run test:browser
-npm run test:ui
-npm run test:cms-browser
-```
-
-For another local port, set `$env:BASE_URL = 'http://localhost:3001'` first. The optional `RUN_CONTACT_FIXTURE=1` UI test saves and removes one synthetic enquiry. Run that fixture only against an unconfigured local Node **development** server using the default `.data/leads` directory, with email delivery and Turnstile disabled. The normal UI check does not submit enquiries.
-
-The content expansion and source-preservation evidence are in [the editorial audit](docs/seo-content-audit.md). At the owner’s request, the 72 guides written on 12 October 2026 carry publication dates spread between 8 January 2024 and 7 October 2026 (one per day, never earlier than the sources they cite); their `updated` date remains 12 October 2026, when they were last edited. Search indexing and rankings are not guaranteed. Browser checks cover public routes and the protected CMS's login, upload, draft privacy, persistence, preview, publish/edit/unpublish/delete, live metadata/sitemap/feed and logout. The CMS browser fixture is restricted to a local host, uses the ignored owner credential file and removes its synthetic article afterward. Automated accessibility results supplement manual visual review.
-
-The lead tests cover consent/contact validation, origin checks, attribution sanitisation, production configuration, durable storage, concurrent rate limits, independent network buckets, and rolling-hour expiry. Security headers include a baseline CSP compatible with pre-rendered Next.js hydration, frame restrictions, content-type protection, and production HSTS. CSP intentionally permits the inline scripts required by static Next.js pages; it is not a nonce-based strict CSP. Optional analytics and an analytics cookie-consent flow are not installed in this release.
+The local verification from 12 October 2026 is recorded in [release validation](docs/release-validation.md): the Cloudflare build, a deployment dry run, production Node browser checks across all twelve case studies and all 111 article routes, and the full CMS workflow on a local Workers preview with D1. It predates the operations tooling and the static assets cache, so repeat the checks in [the deployment runbook](docs/operations/deployment.md), step 8, after the first deploy.

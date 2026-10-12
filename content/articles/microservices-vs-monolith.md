@@ -59,12 +59,12 @@ The third kind of scale is how often you can safely ship changes. A monolith wit
 
 Microservices move complexity from the code into the network and into operations. Before agreeing to them, make sure the plan accounts for these:
 
-- **Distributed data.** Each service owns its data, so you lose simple joins and transactions. A customer order that touches payment, stock and loyalty points needs a saga: a sequence of local steps with compensating actions when something fails halfway.
-- **Network failure handling.** Calls time out, get retried and occasionally arrive twice. Payment webhooks must be idempotent, so a duplicate notification does not mark an order paid twice or ship it twice.
-- **Observability.** You need centralized logs, metrics and distributed tracing to follow one request across services. Without them, a slow checkout becomes a guessing game.
-- **A deployment platform.** Container orchestration, service discovery, secrets management and a pipeline per service. Someone must own this platform, and in a small team that is a senior developer's time taken away from features.
-- **Local development and testing.** Running many services on a laptop, managing API contracts between them and testing them together all take effort.
-- **Infrastructure bills.** More running services, load balancers, managed queues and monitoring tools raise the monthly cloud bill, often before traffic justifies it.
+- **Distributed data.** Each service owns its data, so you lose simple joins and transactions. A customer order that touches payment, stock and loyalty points needs a saga: a sequence of local steps with compensating actions when something fails halfway
+- **Network failure handling.** Calls time out, get retried and occasionally arrive twice. Payment webhooks must be idempotent, so a duplicate notification does not mark an order paid twice or ship it twice
+- **Observability.** You need centralized logs, metrics and distributed tracing to follow one request across services. Without them, a slow checkout becomes a guessing game
+- **A deployment platform.** Container orchestration, service discovery, secrets management and a pipeline per service. Someone must own this platform, and in a small team that is a senior developer's time taken away from features
+- **Local development and testing.** Running many services on a laptop, managing API contracts between them and testing them together all take effort
+- **Infrastructure bills.** More running services, load balancers, managed queues and monitoring tools raise the monthly cloud bill, often before traffic justifies it
 
 These costs are not theoretical. In 2023, Amazon's Prime Video engineering team published a widely discussed post describing how they moved an audio and video monitoring workload from distributed components into a single application, mainly to cut cost and remove scaling limits. The lesson is not that microservices are wrong, but that the right boundaries depend on the workload.
 
@@ -74,19 +74,19 @@ Use these lists when your team or a vendor proposes microservices.
 
 **Good reasons to extract a service:**
 
-- Several teams are blocked by a shared release cycle, and the code already has clear module boundaries.
-- One component has very different load, such as search or a pricing engine, and scaling the whole application for it is wasteful.
-- One component needs stricter reliability or security isolation, for example payment processing.
-- A component needs a different technology for a sound reason, such as a Python service running machine learning models next to a PHP or Java core.
-- Integrations with marketplaces such as Tokopedia and Shopee, payment gateways or logistics partners have their own rate limits and outages. Isolating them keeps a partner's downtime from blocking your core system, although a background worker inside the monolith often achieves this first. Our [API integration guide](/blog/api-integration-guide) covers the retry and queuing patterns involved.
-- You already run centralized logging, monitoring and automated deployments reliably.
+- Several teams are blocked by a shared release cycle, and the code already has clear module boundaries
+- One component has very different load, such as search or a pricing engine, and scaling the whole application for it is wasteful
+- One component needs stricter reliability or security isolation, for example payment processing
+- A component needs a different technology for a sound reason, such as a Python service running machine learning models next to a PHP or Java core
+- Integrations with marketplaces such as Tokopedia and Shopee, payment gateways or logistics partners have their own rate limits and outages. Isolating them keeps a partner's downtime from blocking your core system, although a background worker inside the monolith often achieves this first. Our [API integration guide](/blog/api-integration-guide) covers the retry and queuing patterns involved
+- You already run centralized logging, monitoring and automated deployments reliably
 
 **Weak reasons:**
 
 - "Large tech companies use microservices."
 - "We might have millions of users someday."
-- "The code is messy, so we will rewrite it as microservices." A messy monolith tends to become messy microservices, now with network calls in between.
-- A vendor proposes microservices for a first version built by one small team.
+- "The code is messy, so we will rewrite it as microservices." A messy monolith tends to become messy microservices, now with network calls in between
+- A vendor proposes microservices for a first version built by one small team
 
 Hosting is a related decision. The trade-offs in our comparison of [cloud vs on-premise](/blog/cloud-vs-on-premise) apply to both architectures, but microservices lean heavily on managed platform services, which makes on-premise operation harder for a small IT team.
 
@@ -94,12 +94,12 @@ Hosting is a related decision. The trade-offs in our comparison of [cloud vs on-
 
 If you run a monolith that is getting hard to change, a full rewrite is rarely the answer. The safer approach is incremental, and it pays off whether or not you end up with microservices.
 
-1. **Map the business domains.** List the main capabilities, such as sales orders, inventory, purchasing, invoicing and HR, and the data each one owns. This is the same exercise as a [legacy system modernization](/blog/legacy-system-modernization) assessment.
-2. **Enforce module boundaries inside the monolith.** Move code into modules, forbid direct access to another module's tables, and route calls through defined interfaces. Automated architecture tests can enforce the rule.
-3. **Separate data ownership.** Give each module its own schema, and remove cross-module joins from transactional code. Reporting can still read across modules through a reporting database or warehouse.
-4. **Add observability now.** Structured logs, metrics and tracing help the monolith today and are a prerequisite for any service later.
-5. **Extract one service with the strangler fig pattern.** Put a routing layer in front, send a small share of traffic for one capability to the new service, compare results, then shift the rest gradually.
-6. **Review before extracting the next one.** If the first service did not reduce release conflicts or scaling costs, stop and keep the rest as a modular monolith.
+1. **Map the business domains.** List the main capabilities, such as sales orders, inventory, purchasing, invoicing and HR, and the data each one owns. This is the same exercise as a [legacy system modernization](/blog/legacy-system-modernization) assessment
+2. **Enforce module boundaries inside the monolith.** Move code into modules, forbid direct access to another module's tables, and route calls through defined interfaces. Automated architecture tests can enforce the rule
+3. **Separate data ownership.** Give each module its own schema, and remove cross-module joins from transactional code. Reporting can still read across modules through a reporting database or warehouse
+4. **Add observability now.** Structured logs, metrics and tracing help the monolith today and are a prerequisite for any service later
+5. **Extract one service with the strangler fig pattern.** Put a routing layer in front, send a small share of traffic for one capability to the new service, compare results, then shift the rest gradually
+6. **Review before extracting the next one.** If the first service did not reduce release conflicts or scaling costs, stop and keep the rest as a modular monolith
 
 Stock is a good example of why boundaries matter. When inventory is changed by sales, purchasing and warehouse transfers, it needs one clear owner and well-defined events, as described in our guide to [multi-warehouse inventory sync](/blog/multi-warehouse-inventory-sync). That design work is valuable whichever architecture you choose.
 

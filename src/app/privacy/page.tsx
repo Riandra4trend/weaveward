@@ -1,11 +1,36 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Breadcrumbs, StructuredData } from "@/components/site-ui";
-import { graph, webPage } from "@/lib/structured-data";
-import { site } from "@/content/site";
+import type { FC, ReactElement } from "react";
+import { JsonLd } from "@/components/json-ld";
+import { LegalPage } from "@/components/legal/legal-page";
+import { privacyPolicy } from "@/content/legal/privacy";
+import { pageAlternates } from "@/lib/seo/alternates";
+import { legalJsonLd } from "@/lib/seo/schema/pages";
+import { LEGAL_MESSAGE } from "@/messages";
+import { ROUTE } from "@/shared/routes";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "How Weaveward handles contact enquiries and information submitted through this website.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = {
+	title: LEGAL_MESSAGE.PRIVACY_TITLE,
+	description: LEGAL_MESSAGE.PRIVACY_DESCRIPTION,
+	alternates: pageAlternates(ROUTE.PRIVACY),
+};
 
-export default function PrivacyPage() {
-  return <><section className="page-hero"><div className="container"><StructuredData data={graph(webPage("/privacy", { type: "WebPage", name: String(metadata.title), description: String(metadata.description) }))} /><Breadcrumbs path="/privacy" items={[{ label: "Home", href: "/" }, { label: "Privacy policy" }]} /><p className="eyebrow">YOUR INFORMATION</p><h1>Privacy policy</h1><p className="hero-description">How we handle the information you share when starting a conversation with Weaveward.</p></div></section><section className="section"><article className="container legal-copy" style={{ maxWidth: 820 }}><p className="muted">Last updated: 11 October 2026. Draft for business review before public launch.</p><h2>Who handles your information</h2><p>{site.legalName} handles project enquiries submitted through this website. You can contact our team through the <Link href="/contact">contact page</Link>{site.contactDefaults.email ? <> or at <a href={`mailto:${site.contactDefaults.email}`}>{site.contactDefaults.email}</a></> : null}.</p><h2>What we collect</h2><p>The enquiry form collects your name, email address, WhatsApp number, selected service, project message, and consent to be contacted. Company and budget are optional. We also save the submission time, the page used to submit the enquiry, and any campaign tags present in that page&apos;s URL.</p><p>We store a hash of the submitting network address to limit repeated submissions. We do not keep the raw address in the lead record. A hashed address can still be personal information; we treat it as such.</p><h2>Why we use it</h2><p>We use this information to review your enquiry, discuss your project, and reduce automated or repeated submissions. Submitting the form does not subscribe you to marketing emails. Please do not include passwords, payment details, health records, or other sensitive information.</p><h2>Storage and service providers</h2><p>Enquiries are stored in the website&apos;s private lead storage. The deployed website can use Cloudflare D1. If email delivery is enabled, Resend processes the information needed to notify our team and send an acknowledgement. Cloudflare Turnstile may process security information when the security check is enabled. These providers may process data outside your country.</p><p>Direct WhatsApp or email links open the service you choose, which operates under its own privacy policy.</p><h2>Cookies and analytics</h2><p>This version of the website does not install advertising or optional analytics cookies. After a successful submission, your browser temporarily keeps the enquiry reference in session storage to display a receipt; your contact details are not stored there. The security check, when enabled, may use storage needed to prevent abuse. If optional analytics is introduced, this policy and any required consent controls should be updated first.</p><h2>Access, corrections, and deletion</h2><p>You can ask us to review, correct, or delete your enquiry through the <Link href="/contact">contact page</Link>. Use the email address associated with the original enquiry so we can verify the request. We may ask for further information to prevent unauthorised access or deletion.</p><h2>Retention and security</h2><p>Enquiries should be retained only while needed for a project conversation, follow-up, or a documented legal obligation. The business must finalise its retention schedule and deletion process before public launch. Access to lead storage should be restricted to the people responsible for handling enquiries.</p><p>We use server-side validation, submission limits, and access-restricted storage. No online system can guarantee absolute security.</p><h2>Policy changes</h2><p>We will update this page if the website&apos;s data handling changes. This draft describes the current implementation and requires business and legal review before launch.</p></article></section></>;
-}
+const PrivacyPage: FC = (): ReactElement => (
+	<>
+		<JsonLd
+			data={legalJsonLd({
+				path: ROUTE.PRIVACY,
+				name: LEGAL_MESSAGE.PRIVACY_TITLE,
+				description: LEGAL_MESSAGE.PRIVACY_DESCRIPTION,
+			})}
+		/>
+		<LegalPage
+			path={ROUTE.PRIVACY}
+			eyebrow={LEGAL_MESSAGE.PRIVACY_EYEBROW}
+			title={LEGAL_MESSAGE.PRIVACY_TITLE}
+			description={LEGAL_MESSAGE.PRIVACY_INTRO}
+			policy={privacyPolicy}
+		/>
+	</>
+);
+
+export default PrivacyPage;

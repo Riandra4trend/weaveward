@@ -22,11 +22,11 @@ In a small company, the founder knows where every number comes from. Growth brea
 
 The symptoms are familiar:
 
-- Two dashboards show different figures for the same metric, and both are "correct" by their own definition.
-- Customer lists with names and WhatsApp numbers are exported and passed around in chat groups.
-- Former employees still have access to shared drives or the BI tool months after they left.
-- Nobody knows which table or spreadsheet feeds a report, so nobody dares to change anything.
-- A supplier's bank account number changes in the system, and nobody can tell who changed it.
+- Two dashboards show different figures for the same metric, and both are "correct" by their own definition
+- Customer lists with names and WhatsApp numbers are exported and passed around in chat groups
+- Former employees still have access to shared drives or the BI tool months after they left
+- Nobody knows which table or spreadsheet feeds a report, so nobody dares to change anything
+- A supplier's bank account number changes in the system, and nobody can tell who changed it
 
 Few of these are technology failures. They come from missing decisions about responsibility. The technical side of bad numbers is covered in our article on [why dashboards mislead and how to fix data quality](/blog/data-quality-dashboards); governance is the layer above it that makes those fixes stick.
 
@@ -76,10 +76,10 @@ Access rules protect you from leaks, fraud and honest mistakes. The principle is
 
 ### Classify data into four levels
 
-1. **Public**: website prices, published product content, press materials.
-2. **Internal**: operational reports, stock levels, SOPs.
-3. **Confidential**: margins, supplier contracts, payroll totals, business plans.
-4. **Restricted**: personal data, especially what UU PDP calls specific personal data, such as health information, biometric data, personal financial data and children's data.
+1. **Public**: website prices, published product content, press materials
+2. **Internal**: operational reports, stock levels, SOPs
+3. **Confidential**: margins, supplier contracts, payroll totals, business plans
+4. **Restricted**: personal data, especially what UU PDP calls specific personal data, such as health information, biometric data, personal financial data and children's data
 
 Each level gets a default rule. Restricted data, for example, is masked in dashboards unless a role needs it, cannot be exported without the owner's approval and never goes into consumer AI chatbots.
 
@@ -93,11 +93,11 @@ Treat export as a separate permission from viewing. Many leaks start with a legi
 
 Access drifts unless someone owns the routine:
 
-- HR tells IT and the data owners on the day someone joins, changes role or leaves.
-- Access is removed on the last working day, including BI tools, shared drives and SaaS admin panels.
-- Shared logins, such as one marketplace account used by five people, are replaced with individual accounts wherever the platform allows it.
-- Single sign-on is switched on for core tools when your plan supports it.
-- A quarterly review lists everyone with restricted access, and each owner confirms or revokes every grant.
+- HR tells IT and the data owners on the day someone joins, changes role or leaves
+- Access is removed on the last working day, including BI tools, shared drives and SaaS admin panels
+- Shared logins, such as one marketplace account used by five people, are replaced with individual accounts wherever the platform allows it
+- Single sign-on is switched on for core tools when your plan supports it
+- A quarterly review lists everyone with restricted access, and each owner confirms or revokes every grant
 
 ## Audit: proving what happened
 
@@ -123,19 +123,19 @@ Logs nobody reads protect nobody. Put two reviews on the calendar: a monthly loo
 
 As a rough planning estimate, assuming one owner per business domain who can give a few hours a week and a small IT or data team doing the setup, a growing company can put a working baseline in place in about three months. Groups with several legal entities or many legacy systems should plan for longer.
 
-1. **Weeks 1 to 2, inventory.** List the systems, spreadsheets and recurring exports that matter. Identify critical data elements and name owners and stewards.
-2. **Weeks 3 to 4, classify and map.** Tag each dataset with a classification level and record where personal data is collected, stored and shared. This doubles as the start of your UU PDP processing records.
-3. **Weeks 5 to 8, fix access.** Define roles, apply row-level security, remove orphan accounts and separate export rights from viewing rights. Turn on audit logging wherever it is available.
-4. **Weeks 7 to 10, define metrics and checks.** Write the glossary for your top 15 metrics and add automated checks for critical data elements, such as duplicate customers or missing tax IDs.
-5. **Weeks 11 to 12, review and repeat.** Run the first access review, test a leaver scenario end to end, write a one-page incident procedure and book the recurring reviews.
+1. **Weeks 1 to 2, inventory.** List the systems, spreadsheets and recurring exports that matter. Identify critical data elements and name owners and stewards
+2. **Weeks 3 to 4, classify and map.** Tag each dataset with a classification level and record where personal data is collected, stored and shared. This doubles as the start of your UU PDP processing records
+3. **Weeks 5 to 8, fix access.** Define roles, apply row-level security, remove orphan accounts and separate export rights from viewing rights. Turn on audit logging wherever it is available
+4. **Weeks 7 to 10, define metrics and checks.** Write the glossary for your top 15 metrics and add automated checks for critical data elements, such as duplicate customers or missing tax IDs
+5. **Weeks 11 to 12, review and repeat.** Run the first access review, test a leaver scenario end to end, write a one-page incident procedure and book the recurring reviews
 
 ### Pitfalls that stall governance
 
-- **Buying a catalog tool first.** Catalog software helps once owners exist. Before that, it becomes an empty directory.
-- **Writing a policy nobody reads.** Five rules enforced in your tools do more than a 40-page document in a shared folder.
-- **Letting IT own everything.** IT implements; business owners decide.
-- **Ignoring spreadsheets and chat.** Exports in WhatsApp groups and personal drives are often where restricted data actually leaks.
-- **Treating governance as a one-time project.** Without recurring reviews, access and definitions drift back to where they started.
+- **Buying a catalog tool first.** Catalog software helps once owners exist. Before that, it becomes an empty directory
+- **Writing a policy nobody reads.** Five rules enforced in your tools do more than a 40-page document in a shared folder
+- **Letting IT own everything.** IT implements; business owners decide
+- **Ignoring spreadsheets and chat.** Exports in WhatsApp groups and personal drives are often where restricted data actually leaks
+- **Treating governance as a one-time project.** Without recurring reviews, access and definitions drift back to where they started
 
 ## How Weaveward can build this for you
 

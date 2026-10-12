@@ -73,12 +73,12 @@ If you already have a server room, capable staff and a predictable workload, own
 
 Generic comparisons are usually written for markets with uniform connectivity and different regulations. In Indonesia, check these points as well:
 
-- **Connectivity varies by location.** Fiber is common in Jabodetabek and large cities, but plantations, ports, mines and many regional towns have slower or less stable links. Design for your weakest site with a backup connection, such as a second ISP or a 4G router, or with an app that works offline.
-- **Power needs planning.** On-premise servers need a UPS and, in many areas, a generator, both of which add cost and maintenance.
-- **Local cloud regions exist.** AWS and Google Cloud both operate regions in Jakarta, and Alibaba Cloud has data centers in Indonesia, alongside local providers. Hosting in the country keeps latency low for local users.
-- **Data location rules depend on who you are.** Government Regulation No. 71 of 2019 (PP 71/2019) allows private-scope electronic system operators to store data outside Indonesia, while public-scope operators generally must keep it in the country. Financial services face additional OJK requirements, so check with your compliance team.
-- **Personal data rules are tightening.** Law No. 27 of 2022 on Personal Data Protection (UU PDP) sets conditions for transferring personal data abroad, such as adequate protection in the destination country or appropriate safeguards. Its two-year transition period ends in October 2024, so new systems should be designed for it now.
-- **Currency risk is real.** Many global providers bill in US dollars, so your monthly cost moves with the Rupiah exchange rate unless you buy through a local partner that bills in Rupiah.
+- **Connectivity varies by location.** Fiber is common in Jabodetabek and large cities, but plantations, ports, mines and many regional towns have slower or less stable links. Design for your weakest site with a backup connection, such as a second ISP or a 4G router, or with an app that works offline
+- **Power needs planning.** On-premise servers need a UPS and, in many areas, a generator, both of which add cost and maintenance
+- **Local cloud regions exist.** AWS and Google Cloud both operate regions in Jakarta, and Alibaba Cloud has data centers in Indonesia, alongside local providers. Hosting in the country keeps latency low for local users
+- **Data location rules depend on who you are.** Government Regulation No. 71 of 2019 (PP 71/2019) allows private-scope electronic system operators to store data outside Indonesia, while public-scope operators generally must keep it in the country. Financial services face additional OJK requirements, so check with your compliance team
+- **Personal data rules are tightening.** Law No. 27 of 2022 on Personal Data Protection (UU PDP) sets conditions for transferring personal data abroad, such as adequate protection in the destination country or appropriate safeguards. Its two-year transition period ends in October 2024, so new systems should be designed for it now
+- **Currency risk is real.** Many global providers bill in US dollars, so your monthly cost moves with the Rupiah exchange rate unless you buy through a local partner that bills in Rupiah
 
 ## Hybrid setups that work well
 
