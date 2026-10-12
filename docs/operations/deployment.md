@@ -184,3 +184,32 @@ A rollback moves all traffic to an earlier Worker version within seconds. Withou
 5. `npm run indexnow` to check the planned submission, then `npm run indexnow -- --apply` to tell Bing and the other IndexNow engines about changed URLs ([seo.md](seo.md))
 
 Run the bootstrap again only when a secret changes (with `--overwrite-secrets`) or a new migration lands in `migrations/` (the bootstrap applies it, as does `npm run db:migrate:remote`). Run the zone script again after changing anything it manages, or to check that nobody changed those settings in the dashboard.
+
+## Workers Builds
+
+The Worker is also connected to GitHub through Workers Builds (Workers & Pages > weaveward > Settings > Build). Its settings must match this OpenNext project:
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build:cloudflare` |
+| Non-production branch deploy command | `npx wrangler preview` |
+
+`npm run build` runs only `next build`. It never creates `.open-next/worker.js`, so any Wrangler deploy command that follows stops with "The entry-point file at .open-next/worker.js was not found".
+
+`wrangler preview` does not inherit the production bindings. It refuses to run without the `previews` block in `wrangler.jsonc`, which gives branch Previews:
+
+- The separate D1 database `weaveward-leads-preview` (APAC), so a branch never reads or writes production leads or CMS records
+- `LOG_LEVEL` set to `debug`
+- No `WORKER_SELF_REFERENCE` service binding, because it would call the production Worker
+- No Worker secrets, so lead capture and CMS sign-in fail closed in a Preview
+
+A Preview has no URL until the owner chooses one: `"preview_urls": true` for a workers.dev address, or `"previews_enabled": true` on the custom domain route (applied by the next production deploy).
+
+A new migration must also reach the preview database. `wrangler d1 migrations apply` only reads the top-level `d1_databases`, so give it a temporary config that lists the preview database at the top level:
+
+```powershell
+@'
+{ "name": "weaveward-preview-migrations", "d1_databases": [{ "binding": "LEADS_DB", "database_name": "weaveward-leads-preview", "database_id": "c09ed54a-9c44-49bb-9c34-cdfa8c748ef3", "migrations_dir": "../migrations" }] }
+'@ | Set-Content -Encoding ascii .wrangler\preview-db.jsonc
+npx wrangler d1 migrations apply LEADS_DB --remote --config .wrangler\preview-db.jsonc
+```
