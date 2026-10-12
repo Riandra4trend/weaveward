@@ -1,7 +1,7 @@
 ---
 title: "Website Redesign SEO: Map URLs Before You Launch"
 slug: "website-redesign-without-losing-seo"
-date: "2026-10-12"
+date: "2024-07-04"
 updated: "2026-10-12"
 category: "Web Development"
 tags: ["website-redesign","seo-migration","redirects"]

@@ -1,7 +1,7 @@
 ---
 title: "Camera Analytics Pilot: Measure Real Operational Quality"
 slug: camera-analytics-pilot-plan
-date: 2026-10-12
+date: 2026-06-16
 updated: 2026-10-12
 category: "Computer Vision"
 tags: ["camera analytics", "computer vision pilots", "evaluation datasets"]

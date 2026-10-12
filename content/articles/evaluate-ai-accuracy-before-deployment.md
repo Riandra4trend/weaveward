@@ -1,7 +1,7 @@
 ---
 title: "Evaluate AI Accuracy Before Deployment: A Buyer Checklist"
 slug: evaluate-ai-accuracy-before-deployment
-date: 2026-10-12
+date: 2024-10-02
 updated: 2026-10-12
 category: "AI"
 tags: ["AI evaluation","acceptance tests","error analysis"]

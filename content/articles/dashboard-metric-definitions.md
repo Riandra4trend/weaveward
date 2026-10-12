@@ -1,7 +1,7 @@
 ---
 title: "Dashboard Metric Definitions: Agree Before You Chart"
 slug: "dashboard-metric-definitions"
-date: "2026-10-12"
+date: "2026-05-27"
 updated: "2026-10-12"
 category: "Data & Dashboards"
 tags: ["metric-definitions","business-intelligence","data-governance"]

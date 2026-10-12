@@ -1,7 +1,7 @@
 ---
 title: "Search Console Launch Checklist for Company Websites"
 slug: search-console-launch-checklist
-date: 2026-10-12
+date: 2025-07-02
 updated: 2026-10-12
 category: "Web Development"
 tags: ["search-console","website-launch","indexing"]

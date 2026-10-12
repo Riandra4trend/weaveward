@@ -1,7 +1,7 @@
 ---
 title: "Article Schema for Company Blogs: Keep Metadata Honest"
 slug: article-schema-company-blog
-date: 2026-10-12
+date: 2025-01-08
 updated: 2026-10-12
 category: "Web Development"
 tags: ["structured-data","article-schema","technical-seo"]

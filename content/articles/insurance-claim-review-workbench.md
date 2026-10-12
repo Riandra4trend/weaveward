@@ -1,7 +1,7 @@
 ---
 title: "Insurance Claim Review Workbench: Keep Evidence Visible"
 slug: insurance-claim-review-workbench
-date: 2026-10-12
+date: 2025-07-22
 updated: 2026-10-12
 category: "Industry Guides"
 tags: ["claims operations", "review workbench", "document workflows"]

@@ -1,7 +1,7 @@
 ---
 title: "Acceptance Criteria for Business Software: Useful Examples"
 slug: acceptance-criteria-business-software
-date: 2026-10-12
+date: 2026-09-03
 updated: 2026-10-12
 category: "Cost & Process"
 tags: ["acceptance criteria", "software testing", "business requirements"]

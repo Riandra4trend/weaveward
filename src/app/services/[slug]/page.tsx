@@ -3,11 +3,12 @@ import { connection } from "next/server";
 export const dynamicParams = false;
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Arrow, ArticleCard, Breadcrumbs, CtaBand, Icon, SectionHeading, WorkCard } from "@/components/site-ui";
+import { Arrow, ArticleCard, Breadcrumbs, CtaBand, Icon, SectionHeading, StructuredData, WorkCard } from "@/components/site-ui";
+import { graph, organizationId, webPage } from "@/lib/structured-data";
 import { industries } from "@/content/industries";
 import { processSteps } from "@/content/process";
 import { getService, services } from "@/content/services";
-import { absoluteUrl, site } from "@/content/site";
+import { absoluteUrl } from "@/content/site";
 import { sharedOpenGraph } from "@/content/metadata";
 import { getArticles, getCaseStudies } from "@/lib/content";
 
@@ -36,19 +37,19 @@ export default async function ServicePage({ params }: Props) {
   const relatedStudies = studies.filter((study) => study.services.includes(service.slug)).slice(0, 3);
   const relatedArticles = articles.filter((article) => article.service === service.slug).slice(0, 6);
   const relatedIndustries = industries.filter((industry) => service.industries.includes(industry.slug));
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "Service", name: service.name, description: service.summary, url: absoluteUrl(`/services/${service.slug}`), provider: { "@type": "Organization", name: site.name, url: site.url }, areaServed: { "@type": "Country", name: "Indonesia" } },
-      { "@type": "FAQPage", mainEntity: service.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
-    ],
-  };
+  const path = `/services/${service.slug}`;
+  const url = absoluteUrl(path);
+  const structuredData = graph(
+    webPage(path, { name: service.name, description: service.summary, about: { "@id": `${url}#service` }, mainEntity: { "@id": `${url}#service` } }),
+    { "@type": "Service", "@id": `${url}#service`, name: service.name, serviceType: service.name, description: service.summary, url, provider: { "@id": organizationId }, areaServed: { "@type": "Country", name: "Indonesia" }, mainEntityOfPage: { "@id": `${url}#webpage` } },
+    { "@type": "FAQPage", "@id": `${url}#faq`, url, mainEntity: service.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
+  );
   return (
     <div className="company-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <StructuredData data={structuredData} />
       <section className="page-hero">
         <div className="container">
-          <Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: service.name }]} />
+          <Breadcrumbs path={path} items={[{ label: "Services", href: "/services" }, { label: service.name }]} />
           <div className="hero-layout">
             <div className="hero-copy">
               <p className="eyebrow">{service.name}</p>

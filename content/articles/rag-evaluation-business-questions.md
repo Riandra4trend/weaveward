@@ -1,7 +1,7 @@
 ---
 title: "RAG Evaluation: Test the Questions Your Business Asks"
 slug: rag-evaluation-business-questions
-date: 2026-10-12
+date: 2025-11-06
 updated: 2026-10-12
 category: "AI"
 tags: ["RAG evaluation", "knowledge assistants", "AI testing"]

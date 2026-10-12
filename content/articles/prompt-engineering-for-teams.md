@@ -1,7 +1,7 @@
 ---
 title: "Prompt Engineering for Teams: Make Instructions Testable"
 slug: prompt-engineering-for-teams
-date: 2026-10-12
+date: 2025-05-15
 updated: 2026-10-12
 category: "AI"
 tags: ["prompt design","team workflows","evaluation examples"]

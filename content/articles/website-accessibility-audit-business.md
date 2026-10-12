@@ -1,7 +1,7 @@
 ---
 title: "Website Accessibility Audit: Check Real Visitor Tasks"
 slug: website-accessibility-audit-business
-date: 2026-10-12
+date: 2026-02-25
 updated: 2026-10-12
 category: "Web Development"
 tags: ["accessibility","website-audit","forms"]

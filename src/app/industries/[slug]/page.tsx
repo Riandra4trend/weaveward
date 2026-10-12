@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 export const dynamicParams = false;
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Arrow, Breadcrumbs, CtaBand, Icon, SectionHeading, WorkCard } from "@/components/site-ui";
+import { Arrow, Breadcrumbs, CtaBand, Icon, SectionHeading, StructuredData, WorkCard } from "@/components/site-ui";
+import { graph, webPage } from "@/lib/structured-data";
 import { getIndustry, industries } from "@/content/industries";
 import { getService } from "@/content/services";
 import { getCaseStudies } from "@/lib/content";
@@ -31,9 +32,10 @@ export default async function IndustryPage({ params }: Props) {
   const relatedStudies = (await getCaseStudies()).filter((study) => study.industrySlug === industry.slug).slice(0, 3);
   return (
     <div className="company-page">
+      <StructuredData data={graph(webPage(`/industries/${industry.slug}`, { name: `${industry.name} Solutions`, description: industry.summary, about: { "@type": "Thing", name: industry.name, description: industry.intro } }))} />
       <section className="page-hero">
         <div className="container">
-          <Breadcrumbs items={[{ label: "Industries", href: "/industries" }, { label: industry.name }]} />
+          <Breadcrumbs path={`/industries/${industry.slug}`} items={[{ label: "Industries", href: "/industries" }, { label: industry.name }]} />
           <div className="hero-layout">
             <div className="hero-copy">
               <p className="eyebrow">Solutions for {industry.name.toLowerCase()}</p>

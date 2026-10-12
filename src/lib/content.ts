@@ -16,6 +16,7 @@ export type Article = {
   service: string;
   date: string;
   updated: string;
+  words: number;
   readingMinutes: number;
   html: string;
   toc: { id: string; text: string }[];
@@ -120,7 +121,7 @@ export async function getArticles(): Promise<Article[]> {
     return {
       slug: article.slug, title: article.title, excerpt: article.excerpt,
       category: article.category, categorySlug: slugify(article.category), tags: article.tags, service: article.service,
-      date: article.date, updated: cmsPublicationDate(article.updatedAt), readingMinutes: rendered.readingMinutes,
+      date: article.date, updated: cmsPublicationDate(article.updatedAt), words: rendered.words, readingMinutes: rendered.readingMinutes,
       html: rendered.html, toc: rendered.toc, thumbnail: article.thumbnail || undefined,
       thumbnailAlt: article.thumbnailAlt || undefined, metaTitle: article.metaTitle || undefined,
       metaDescription: article.metaDescription || undefined,
@@ -153,6 +154,7 @@ async function loadArticles(): Promise<Article[]> {
       service: text(data.service),
       date: published,
       updated: date(data.updated) || published,
+      words: rendered.words,
       readingMinutes: rendered.readingMinutes,
       html: rendered.html,
       toc: rendered.toc,

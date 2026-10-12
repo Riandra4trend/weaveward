@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, CtaBand, Eyebrow, WorkCard } from "@/components/site-ui";
+import { Breadcrumbs, CtaBand, Eyebrow, StructuredData, WorkCard } from "@/components/site-ui";
+import { graph, webPage, itemList } from "@/lib/structured-data";
 import { getCaseStudies } from "@/lib/content";
 import WorkBrowser from "./work-browser";
 import styles from "./work.module.css";
@@ -15,7 +16,7 @@ export default async function WorkPage() {
   const capabilities = new Set(studies.flatMap((study) => study.services)).size;
   return <>
     <section className="page-hero"><div className="container">
-      <Breadcrumbs items={[{ label: "Our work" }]} />
+      <StructuredData data={graph(webPage("/work", { type: "CollectionPage", name: String(metadata.title), description: String(metadata.description), mainEntity: itemList("/work", studies.map((study) => ({ path: `/work/${study.slug}`, name: study.project }))) }))} /><Breadcrumbs path="/work" items={[{ label: "Our work" }]} />
       <div className={styles.intro}><Eyebrow>OUR WORK</Eyebrow><h1>Explore our work.</h1><p>From coaching plans to delivery routes, every project starts with a different problem. Explore the products, the decisions behind them, and their current stage.</p></div>
       <div className={styles.countLine}><span><strong>{studies.length}</strong> project studies</span><span><strong>{capabilities}</strong> capabilities in practice</span><span>Built for real business problems</span></div>
     </div></section>

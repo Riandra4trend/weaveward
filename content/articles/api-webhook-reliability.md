@@ -1,7 +1,7 @@
 ---
 title: "API Webhook Reliability: Handle Retries Without Duplicates"
 slug: api-webhook-reliability
-date: 2026-10-12
+date: 2024-04-23
 updated: 2026-10-12
 category: "Business Systems"
 tags: ["webhooks", "idempotency", "system integration"]

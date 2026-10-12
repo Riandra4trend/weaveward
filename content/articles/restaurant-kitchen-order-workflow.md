@@ -1,7 +1,7 @@
 ---
 title: "Restaurant Kitchen Workflows: Keep Orders in Context"
 slug: "restaurant-kitchen-order-workflow"
-date: "2026-10-12"
+date: "2025-10-09"
 updated: "2026-10-12"
 category: "Industry Guides"
 tags: ["restaurant-systems","kitchen-workflow","order-management"]

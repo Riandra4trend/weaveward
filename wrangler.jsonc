@@ -15,8 +15,8 @@
     {
       "binding": "LEADS_DB",
       "database_name": "weaveward-leads",
-      // Local-only placeholder. Replace with the actual D1 ID before deployment.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // The database_id is a unique identifier for your D1 database. You can find it in the D1 dashboard under the "Settings" tab of your database.
+      "database_id": "1f81a397-2e14-4445-b79e-6afbfa0d2584",
       "migrations_dir": "migrations"
     }
   ],

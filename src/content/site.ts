@@ -34,6 +34,14 @@ export const site = {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
     officeHours: "Monday to Friday, 09:00 to 17:00 WIB",
   },
+  // Public team inboxes, listed in the footer and the organisation schema.
+  email: "business@weaveward.com",
+  emails: [
+    { label: "New projects", contactType: "sales", address: "sales@weaveward.com" },
+    { label: "General business", contactType: "customer service", address: "business@weaveward.com" },
+    { label: "Partnerships", contactType: "partnerships", address: "partnership@weaveward.com" },
+    { label: "Client support", contactType: "technical support", address: "support@weaveward.com" },
+  ],
   whatsappMessage: "Hi Weaveward, I would like to discuss a project.",
 } as const;
 

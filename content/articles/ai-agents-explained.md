@@ -1,7 +1,7 @@
 ---
 title: "AI Agents Explained: Actions, Tools and Human Review"
 slug: ai-agents-explained
-date: 2026-10-12
+date: 2025-04-03
 updated: 2026-10-12
 category: "AI"
 tags: ["AI agents","tool permissions","human review"]

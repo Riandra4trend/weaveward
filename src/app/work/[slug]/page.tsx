@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Arrow, Breadcrumbs, CtaBand, Eyebrow, Icon, WorkCard } from "@/components/site-ui";
+import { Arrow, Breadcrumbs, CtaBand, Eyebrow, Icon, StructuredData, WorkCard } from "@/components/site-ui";
+import { absoluteUrl, site } from "@/content/site";
+import { graph, organizationId, webPage } from "@/lib/structured-data";
 import { getCaseStudies, getCaseStudy } from "@/lib/content";
 import { sharedOpenGraph } from "@/content/metadata";
 import styles from "../work.module.css";
@@ -25,9 +27,21 @@ export default async function WorkDetailPage({ params }: Props) {
   if (!study) notFound();
   const related = (await getCaseStudies()).filter((item) => item.slug !== study.slug).sort((a, b) => b.services.filter((service) => study.services.includes(service)).length - a.services.filter((service) => study.services.includes(service)).length).slice(0, 2);
   const landscapeGallery = study.slug === "retail-cctv-ai";
+  const path = `/work/${study.slug}`;
+  const url = absoluteUrl(path);
+  const structuredData = graph(
+    webPage(path, { name: study.project, description: study.summary, image: study.cover, mainEntity: { "@id": `${url}#creativework` } }),
+    {
+      "@type": "CreativeWork", "@id": `${url}#creativework`, name: study.project, headline: study.title, abstract: study.summary, description: study.summary, url, inLanguage: site.locale,
+      mainEntityOfPage: { "@id": `${url}#webpage` }, dateCreated: String(study.year), creator: { "@id": organizationId }, creativeWorkStatus: study.status,
+      about: { "@type": "SoftwareApplication", "@id": `${url}#software`, name: study.project, applicationCategory: "BusinessApplication" },
+      ...(study.cover ? { image: absoluteUrl(study.cover) } : {}), keywords: study.stack.join(", "),
+    },
+  );
   return <div className="work-detail">
+    <StructuredData data={structuredData} />
     <section className={`page-hero ${styles.detailHero}`}><div className="container">
-      <Breadcrumbs items={[{ label: "Our work", href: "/work" }, { label: study.project }]} />
+      <Breadcrumbs path={path} items={[{ label: "Our work", href: "/work" }, { label: study.project }]} />
       <div className={styles.heroGrid}>
         <div className={styles.heroCopy}>
           <div className={styles.heroTop}><Eyebrow>PROJECT STUDY</Eyebrow><span className={styles.status}>{study.status}</span></div>

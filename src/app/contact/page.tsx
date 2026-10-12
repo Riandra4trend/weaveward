@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, Icon } from "@/components/site-ui";
+import { Breadcrumbs, Icon, StructuredData } from "@/components/site-ui";
+import { graph, webPage, organizationId } from "@/lib/structured-data";
 import { formattedAddress, site, whatsappLink } from "@/content/site";
 import ContactForm from "./contact-form";
 import styles from "./contact.module.css";
@@ -17,7 +18,7 @@ export default function ContactPage() {
   const address = formattedAddress();
   return (
     <>
-      <section className="page-hero"><div className="container"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} /><p className="eyebrow">LET&apos;S BUILD SOMETHING USEFUL</p><h1>Your next chapter<br />starts with a conversation.</h1><p className="hero-description">A clear idea, a messy workflow, or a big question. Wherever you are starting, we are ready to listen.</p></div></section>
+      <section className="page-hero"><div className="container"><StructuredData data={graph(webPage("/contact", { type: "ContactPage", name: String(metadata.title), description: String(metadata.description), about: { "@id": organizationId } }))} /><Breadcrumbs path="/contact" items={[{ label: "Home", href: "/" }, { label: "Contact" }]} /><p className="eyebrow">LET&apos;S BUILD SOMETHING USEFUL</p><h1>Your next chapter<br />starts with a conversation.</h1><p className="hero-description">A clear idea, a messy workflow, or a big question. Wherever you are starting, we are ready to listen.</p></div></section>
       <section className={`section ${styles.contactSection}`}><div className={`container ${styles.layout}`}>
         <aside className={styles.aside}>
           <div className={styles.personCard}>

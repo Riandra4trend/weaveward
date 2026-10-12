@@ -1,7 +1,7 @@
 ---
 title: "Website Security Checklist for a Business Launch"
 slug: "website-security-checklist"
-date: "2026-10-12"
+date: "2025-06-25"
 updated: "2026-10-12"
 category: "Security & Cloud"
 tags: ["website-security","access-control","maintenance"]

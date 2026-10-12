@@ -1,0 +1,32 @@
+.marquee { position: relative; overflow: hidden; padding-block: 80px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 32px; margin-bottom: 44px; }
+.toggleInput { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.toggle { display: inline-flex; align-items: center; flex-shrink: 0; gap: 8px; min-height: 40px; margin-bottom: 4px; padding: 8px 16px 8px 13px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg-muted); font-size: 12px; font-weight: 600; line-height: 1.2; cursor: pointer; user-select: none; transition: background-color .2s, border-color .2s, color .2s; }
+.toggle:hover { border-color: var(--fg-subtle); color: var(--fg); }
+.toggleInput:focus-visible + .toggle { outline: 2px solid var(--brand-ring); outline-offset: 2px; }
+.toggleInput:checked + .toggle { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); }
+.pauseIcon, .playIcon { width: 14px; height: 14px; }
+.playIcon, .toggleInput:checked + .toggle .pauseIcon { display: none; }
+.toggleInput:checked + .toggle .playIcon { display: block; }
+.rows { display: grid; gap: 30px; }
+.row { display: grid; gap: 14px; min-width: 0; }
+.rowLabel { margin: 0; color: var(--fg-subtle); font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .13em; text-transform: uppercase; }
+.viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent); container-type: inline-size; }
+.track { display: flex; width: max-content; animation: tech-marquee-scroll 60s linear infinite; }
+.row:nth-child(2n) .track { animation-direction: reverse; }
+.row:hover .track, .row:focus-within .track { animation-play-state: paused; }
+.marquee:has(.toggleInput:checked) .track { animation-play-state: paused; }
+.list { display: flex; flex-shrink: 0; justify-content: space-around; gap: 12px; min-width: 100cqi; margin: 0; padding: 3px 6px; list-style: none; }
+.item { flex-shrink: 0; }
+@keyframes tech-marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 800px) {
+  .marquee { padding-block: 64px; }
+  .head { flex-direction: column; align-items: flex-start; margin-bottom: 36px; }
+  .rows { gap: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { display: block; width: auto; animation: none; }
+  .list { flex-wrap: wrap; justify-content: flex-start; min-width: 0; padding: 0; }
+  .duplicate, .toggleInput, .toggle { display: none; }
+  .viewport { overflow: visible; mask-image: none; }
+}

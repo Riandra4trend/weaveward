@@ -1,7 +1,7 @@
 ---
 title: "Edge AI for Computer Vision: Where Processing Should Run"
 slug: edge-ai-computer-vision
-date: 2026-10-12
+date: 2026-08-06
 updated: 2026-10-12
 category: "Computer Vision"
 tags: ["edge AI","vision deployment","device capacity"]

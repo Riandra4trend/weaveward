@@ -1,7 +1,7 @@
 ---
 title: "Mobile App Maintenance: Plan Releases Beyond Launch"
 slug: mobile-app-maintenance
-date: 2026-10-12
+date: 2025-01-16
 updated: 2026-10-12
 category: "Mobile Apps"
 tags: ["mobile maintenance","release planning","device testing"]

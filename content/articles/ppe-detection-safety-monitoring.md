@@ -1,7 +1,7 @@
 ---
 title: "PPE Detection: Design Alerts for Human Safety Review"
 slug: ppe-detection-safety-monitoring
-date: 2026-10-12
+date: 2024-12-11
 updated: 2026-10-12
 category: "Computer Vision"
 tags: ["PPE detection","safety alerts","vision evaluation"]

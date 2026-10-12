@@ -1,7 +1,7 @@
 ---
 title: "Software Requirements Template for Business Owners"
 slug: software-requirements-document-template
-date: 2026-10-12
+date: 2025-12-10
 updated: 2026-10-12
 category: "Cost & Process"
 tags: ["requirements template","acceptance criteria","project scope"]

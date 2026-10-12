@@ -1,7 +1,7 @@
 ---
 title: "Real-Time Dashboards: Define Freshness Before Architecture"
 slug: real-time-dashboards
-date: 2026-10-12
+date: 2025-06-17
 updated: 2026-10-12
 category: "Data & Dashboards"
 tags: ["real-time dashboards","freshness requirements","streaming data"]

@@ -1,7 +1,7 @@
 ---
 title: "UU PDP and App Design: Prepare the Technical Workstream"
 slug: uu-pdp-compliance-apps
-date: 2026-10-12
+date: 2024-06-06
 updated: 2026-10-12
 category: "Security & Cloud"
 tags: ["UU PDP","privacy engineering","data lifecycle"]

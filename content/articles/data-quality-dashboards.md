@@ -1,7 +1,7 @@
 ---
 title: "Data Quality Dashboards: Know When a Number Is Usable"
 slug: data-quality-dashboards
-date: 2026-10-12
+date: 2026-05-19
 updated: 2026-10-12
 category: "Data & Dashboards"
 tags: ["data quality","reconciliation","dashboard trust"]

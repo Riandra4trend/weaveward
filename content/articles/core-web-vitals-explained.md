@@ -1,7 +1,7 @@
 ---
 title: "Core Web Vitals Explained for Company Website Owners"
 slug: core-web-vitals-explained
-date: 2026-10-12
+date: 2024-03-19
 updated: 2026-10-12
 category: "Web Development"
 tags: ["Core Web Vitals","website performance","field data"]

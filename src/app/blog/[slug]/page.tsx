@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ArticleCard, Breadcrumbs, CtaBand, Eyebrow } from "@/components/site-ui";
+import { ArticleCard, Breadcrumbs, CtaBand, Eyebrow, StructuredData } from "@/components/site-ui";
+import { graph, organizationId, webPage } from "@/lib/structured-data";
 import { absoluteUrl, site } from "@/content/site";
 import { sharedOpenGraph } from "@/content/metadata";
 import { getArticle, getArticles } from "@/lib/content";
@@ -25,10 +26,22 @@ export default async function ArticlePage({ params }: Props) {
   if (!article) notFound();
   const related = (await getArticles()).filter((item) => item.slug !== article.slug).sort((a, b) => Number(b.categorySlug === article.categorySlug) - Number(a.categorySlug === article.categorySlug) || Number(b.service === article.service) - Number(a.service === article.service)).slice(0, 3);
   const published = article.date ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(article.date)) : null;
-  const schema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: article.title, description: article.excerpt, datePublished: article.date || undefined, dateModified: article.updated || undefined, mainEntityOfPage: absoluteUrl(`/blog/${article.slug}`), author: { "@type": "Organization", name: site.name, url: site.url }, publisher: { "@type": "Organization", name: site.name, url: site.url }, ...(article.thumbnail ? { image: absoluteUrl(article.thumbnail) } : {}) };
+  const path = `/blog/${article.slug}`;
+  const url = absoluteUrl(path);
+  // Publication dates are calendar days in Jakarta.
+  const instant = (day: string) => day ? `${day}T00:00:00+07:00` : undefined;
+  const schema = graph(
+    webPage(path, { name: article.metaTitle || article.title, description: article.metaDescription || article.excerpt, image: article.thumbnail, mainEntity: { "@id": `${url}#article` } }),
+    {
+      "@type": "BlogPosting", "@id": `${url}#article`, headline: article.title, description: article.excerpt, url, mainEntityOfPage: { "@id": `${url}#webpage` }, inLanguage: site.locale,
+      author: { "@type": "Organization", "@id": organizationId, name: site.name, url: site.url }, publisher: { "@id": organizationId }, articleSection: article.category,
+      datePublished: instant(article.date), dateModified: instant(article.updated || article.date), ...(article.thumbnail ? { image: absoluteUrl(article.thumbnail) } : {}),
+      keywords: article.tags.join(", "), wordCount: article.words,
+    },
+  );
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-    <section className="page-hero"><div className="container"><Breadcrumbs items={[{ label: "Insights", href: "/blog" }, { label: article.category, href: `/blog/category/${article.categorySlug}` }]} /><div className={styles.detailHeader}><Link href={`/blog/category/${article.categorySlug}`} className={styles.category}>{article.category}</Link><h1>{article.title}</h1><p className={styles.excerpt}>{article.excerpt}</p><div className={styles.byline}><span className={styles.author}><span className={styles.authorIcon}>w</span>Weaveward Team</span>{published && <time dateTime={article.date}>{published}</time>}<span>{article.readingMinutes} min read</span></div></div></div></section>
+    <StructuredData data={schema} />
+    <section className="page-hero"><div className="container"><Breadcrumbs path={path} items={[{ label: "Articles", href: "/blog" },{ label: article.category, href: `/blog/category/${article.categorySlug}` }]} /><div className={styles.detailHeader}><Link href={`/blog/category/${article.categorySlug}`} className={styles.category}>{article.category}</Link><h1>{article.title}</h1><p className={styles.excerpt}>{article.excerpt}</p><div className={styles.byline}><span className={styles.author}><span className={styles.authorIcon}>w</span>Weaveward Team</span>{published && <time dateTime={article.date}>{published}</time>}<span>{article.readingMinutes} min read</span></div></div></div></section>
     <section className="section"><div className="container"><div className={styles.articleGrid}><div>
       {article.thumbnail && <div className={styles.cover}><Image src={article.thumbnail} alt={article.thumbnailAlt || article.title} fill sizes="(max-width: 900px) 100vw, 720px" unoptimized priority /></div>}
       <article className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />

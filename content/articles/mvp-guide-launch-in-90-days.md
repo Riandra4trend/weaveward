@@ -1,7 +1,7 @@
 ---
 title: "A 90-Day MVP Plan: Set Scope Before Promising a Date"
 slug: mvp-guide-launch-in-90-days
-date: 2026-10-12
+date: 2025-04-24
 updated: 2026-10-12
 category: "Cost & Process"
 tags: ["MVP planning","90 day roadmap","scope control"]

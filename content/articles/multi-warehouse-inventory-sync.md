@@ -1,7 +1,7 @@
 ---
 title: "Multi-Warehouse Inventory Sync Without Double Counting"
 slug: multi-warehouse-inventory-sync
-date: 2026-10-12
+date: 2024-08-20
 updated: 2026-10-12
 category: "Business Systems"
 tags: ["warehouse sync","stock reconciliation","event ownership"]

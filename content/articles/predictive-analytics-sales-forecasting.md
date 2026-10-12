@@ -1,7 +1,7 @@
 ---
 title: "Sales Forecasting: Evaluate Predictions Before Using Them"
 slug: predictive-analytics-sales-forecasting
-date: 2026-10-12
+date: 2024-07-24
 updated: 2026-10-12
 category: "Data & Dashboards"
 tags: ["sales forecasting","time series","forecast evaluation"]

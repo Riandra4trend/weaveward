@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Arrow, Breadcrumbs, CtaBand, Icon, SectionHeading } from "@/components/site-ui";
+import { Arrow, Breadcrumbs, CtaBand, Icon, SectionHeading, StructuredData } from "@/components/site-ui";
+import { graph, webPage, itemList } from "@/lib/structured-data";
 import { processSteps } from "@/content/process";
 import { services } from "@/content/services";
 
@@ -15,7 +16,7 @@ export default function ServicesPage() {
     <div className="company-page">
       <section className="page-hero">
         <div className="container">
-          <Breadcrumbs items={[{ label: "Services" }]} />
+          <StructuredData data={graph(webPage("/services", { type: "CollectionPage", name: String(metadata.title), description: String(metadata.description), mainEntity: itemList("/services", services.map((service) => ({ path: `/services/${service.slug}`, name: service.name }))) }))} /><Breadcrumbs path="/services" items={[{ label: "Services" }]} />
           <div className="hero-layout">
             <div className="hero-copy">
               <p className="eyebrow">What we do</p>

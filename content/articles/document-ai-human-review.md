@@ -1,7 +1,7 @@
 ---
 title: "Document AI Human Review: Turn Extraction into Evidence"
 slug: document-ai-human-review
-date: 2026-10-12
+date: 2024-12-04
 updated: 2026-10-12
 category: "AI"
 tags: ["document AI", "human review", "extraction quality"]

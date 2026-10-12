@@ -1,7 +1,7 @@
 ---
 title: "Next.js for Business Websites: Buyer Trade-offs"
 slug: nextjs-for-business-websites
-date: 2026-10-12
+date: 2025-05-07
 updated: 2026-10-12
 category: "Web Development"
 tags: ["Next.js","company websites","hosting choices"]

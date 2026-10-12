@@ -1,7 +1,7 @@
 ---
 title: "Clinic Appointment Software: Design the Booking Workflow"
 slug: clinic-appointment-workflow-software
-date: 2026-10-12
+date: 2025-07-30
 updated: 2026-10-12
 category: "Industry Guides"
 tags: ["clinic administration", "appointment scheduling", "workflow design"]

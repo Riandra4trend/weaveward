@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Arrow, Breadcrumbs, CtaBand, Icon, SectionHeading } from "@/components/site-ui";
+import { Arrow, Breadcrumbs, CtaBand, Icon, SectionHeading, StructuredData } from "@/components/site-ui";
+import { graph, webPage, itemList } from "@/lib/structured-data";
 import { industries } from "@/content/industries";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function IndustriesPage() {
     <div className="company-page">
       <section className="page-hero">
         <div className="container">
-          <Breadcrumbs items={[{ label: "Industries" }]} />
+          <StructuredData data={graph(webPage("/industries", { type: "CollectionPage", name: String(metadata.title), description: String(metadata.description), mainEntity: itemList("/industries", industries.map((industry) => ({ path: `/industries/${industry.slug}`, name: industry.name }))) }))} /><Breadcrumbs path="/industries" items={[{ label: "Industries" }]} />
           <div className="hero-copy">
             <p className="eyebrow">Different businesses. Shared ambition.</p>
             <h1>Your industry.<br />Your way forward.</h1>

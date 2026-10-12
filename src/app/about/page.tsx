@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Arrow, Breadcrumbs, CtaBand, SectionHeading } from "@/components/site-ui";
+import { Arrow, Breadcrumbs, CtaBand, SectionHeading, StructuredData } from "@/components/site-ui";
+import { graph, webPage, organizationId } from "@/lib/structured-data";
+import { TechGrid } from "@/components/tech-grid";
 import { processSteps } from "@/content/process";
 
 export const metadata: Metadata = {
@@ -21,7 +23,7 @@ export default function AboutPage() {
     <div className="company-page">
       <section className="page-hero">
         <div className="container">
-          <Breadcrumbs items={[{ label: "About" }]} />
+          <StructuredData data={graph(webPage("/about", { type: "AboutPage", name: String(metadata.title), description: String(metadata.description), about: { "@id": organizationId } }))} /><Breadcrumbs path="/about" items={[{ label: "About" }]} />
           <div className="hero-layout">
             <div className="hero-copy">
               <p className="eyebrow">About Weaveward</p>
@@ -69,6 +71,13 @@ export default function AboutPage() {
         <div className="container split-layout">
           <SectionHeading eyebrow="A thoughtful working relationship" title="Close to the problem. Clear about the work." description="We work with you to understand your context, review the choices, and keep the project moving in an agreed direction." />
           <div className="detail-card"><h3>What you can expect</h3><ul className="plain-list"><li>A conversation about the business before the technology.</li><li>A scope with assumptions and responsibilities made clear.</li><li>Working software and designs you can review along the way.</li><li>A handover and next-step plan agreed before launch.</li></ul><Link href="/work" className="text-link">See our project work <Arrow /></Link></div>
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="container">
+          <SectionHeading eyebrow="Our toolbox" title="Tools we trust.\nAcross every layer." description="Languages, frameworks, clouds and AI models used across our projects." />
+          <TechGrid />
         </div>
       </section>
       <CtaBand title="Let's connect the right things." description="Tell us about your business and what you want to make possible. We will start there." />

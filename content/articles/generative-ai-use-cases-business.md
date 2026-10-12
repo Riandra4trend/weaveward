@@ -1,7 +1,7 @@
 ---
 title: "Generative AI Use Cases with Clear Business Boundaries"
 slug: generative-ai-use-cases-business
-date: 2026-10-12
+date: 2024-03-07
 updated: 2026-10-12
 category: "AI"
 tags: ["generative AI","use-case selection","workflow boundaries"]

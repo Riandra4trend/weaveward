@@ -1,7 +1,7 @@
 ---
 title: "Secure Contact Forms: Save Enquiries with Clear Consent"
 slug: secure-contact-form-lead-capture
-date: 2026-10-12
+date: 2025-05-27
 updated: 2026-10-12
 category: "Security & Cloud"
 tags: ["contact-forms","privacy","lead-capture"]

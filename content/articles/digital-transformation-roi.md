@@ -1,7 +1,7 @@
 ---
 title: "Digital Transformation ROI: Build a Defensible Business Case"
 slug: digital-transformation-roi
-date: 2026-10-12
+date: 2024-12-18
 updated: 2026-10-12
 category: "Digital Transformation"
 tags: ["business case","ROI","adoption planning"]
