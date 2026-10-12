@@ -1,8 +1,8 @@
 ---
-title: "Logistics Intelligent: delivery and stock planning"
+title: "Plan deliveries and stock around a changing day."
 slug: last-mile-delivery-fleet-optimization
 project: "Logistics Intelligent"
-summary: "A dispatch and supply-planning platform for delivery routes, fleet disruptions and retail replenishment across multiple warehouses."
+summary: "A dispatch and supply-planning prototype for delivery routes, fleet disruptions, and retail replenishment across multiple warehouses."
 client: "Internal product"
 industry: "Logistics"
 industrySlug: logistics
@@ -20,9 +20,9 @@ results:
 featured: false
 order: 50
 evidence: ["README.md", "docs/ARCHITECTURE.md", "backend/requirements.txt", "web/package.json", "web/src/App.tsx", "backend/app/api/planning.py", "backend/app/services/reopt.py", "backend/app/services/network/planning.py", "backend/app/services/network/procurement.py", "backend/app/services/network/stockout_risk.py", "driver_app/lib/src/data/outbox.dart", "driver_app/README.md"]
-cover: "/work/last-mile-delivery-fleet-optimization/interface-preview.svg"
-coverAlt: "Illustration of a logistics control tower with a route map and dispatch review; synthetic stops and fleet data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/last-mile-delivery-fleet-optimization/interface-preview.png"
+coverAlt: "Dispatch illustration with a five-stop example route and an urgent change awaiting review."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/last-mile-delivery-fleet-optimization/interface-preview.png"
 ---
 

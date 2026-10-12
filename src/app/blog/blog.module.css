@@ -17,6 +17,7 @@
 .empty h2 { font-size: 25px; margin-bottom: 12px; }
 .empty p { color: var(--fg-muted); font-size: 14px; line-height: 1.7; max-width: 490px; margin: 0 auto 25px; }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 48px; }
+.pageNumber { display: flex; align-items: center; gap: 8px; }.pageGap { color: var(--fg-subtle); font-size: 12px; }
 .pagination button { width: 39px; height: 39px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--fg-muted); cursor: pointer; font-size: 13px; }
 .pagination button[aria-current="page"] { color: white; background: var(--brand); border-color: var(--brand); }
 .pagination button:disabled { cursor: default; opacity: .35; }

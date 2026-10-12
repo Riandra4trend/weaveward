@@ -1,8 +1,8 @@
 ---
-title: "Connected coaching workspace for football academies"
+title: "One place for training, matches, and team context."
 slug: football-coach-ai
 project: "Football Coach AI"
-summary: "A football academy workspace connecting training, curriculum, matches, and team insights, with a source-grounded AI assistant and coach approval."
+summary: "An academy workspace connecting training plans, curriculum, matches, and team insights, with a source-grounded assistant and coach approval."
 client: "Internal product"
 industry: "Sports"
 services: [ai-solutions, web-apps, business-systems, data-analytics-dashboards]
@@ -13,9 +13,9 @@ results: []
 featured: false
 order: 50
 evidence: ["README.md", "docs/IMPLEMENTATION.md", "TECH_STACK.md", "apps/web/package.json", "services/api/go.mod", "services/api/internal/core/service.go", "services/api/internal/core/training.go", "services/api/internal/auth/policy.go", "services/api/internal/ai/service.go", "services/api/internal/ai/tools.go", "services/api/internal/ai/plan.go", "services/api/internal/knowledge/ingest.go", "services/api/internal/rag/chroma.go", "services/api/internal/curriculum/planner.go", "services/api/internal/curriculum/schedule.go", "services/api/internal/matches/service.go", "services/api/internal/analytics/service.go", "services/api/internal/calendar/calendar.go"]
-cover: "/work/football-coach-ai/interface-preview.svg"
-coverAlt: "Illustration of an academy dashboard with weekly training and a passing drill board; synthetic team data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/football-coach-ai/interface-preview.png"
+coverAlt: "Football coaching illustration with a passing drill on a pitch and three weekly training sessions awaiting coach review."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/football-coach-ai/interface-preview.png"
 ---
 

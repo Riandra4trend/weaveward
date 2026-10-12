@@ -4,6 +4,7 @@ import manifest from "@/content/generated.json";
 import { SERVICE_SLUGS, INDUSTRY_SLUGS, type CaseStudy, type CaseStudyStatus, type IndustrySlug, type ServiceSlug } from "@/content/types";
 import { site } from "@/content/site";
 import { renderMarkdown } from "@/lib/markdown/render";
+import { cmsPublicationDate, listCmsOverrides } from "@/lib/cms";
 
 export type Article = {
   slug: string;
@@ -20,6 +21,8 @@ export type Article = {
   toc: { id: string; text: string }[];
   thumbnail?: string;
   thumbnailAlt?: string;
+  metaTitle?: string;
+  metaDescription?: string;
 };
 
 type Document = { filename: string; data: Record<string, unknown>; content: string };
@@ -55,6 +58,10 @@ function existingAsset(value: unknown): string | undefined {
   const source = text(value);
   if (!source.startsWith("/") || source.startsWith("//") || source.includes("..")) return undefined;
   return localAssets.has(source) ? source : undefined;
+}
+
+function editorialCover(category: string): string | undefined {
+  return existingAsset(`/editorial/${slugify(category)}.png`) || existingAsset("/brand/social.png");
 }
 
 export async function getCaseStudies(): Promise<CaseStudy[]> {
@@ -104,7 +111,22 @@ export async function getCaseStudy(slug: string): Promise<CaseStudy | undefined>
 }
 
 export async function getArticles(): Promise<Article[]> {
-  return articlesPromise ??= loadArticles();
+  const [originals, overrides] = await Promise.all([articlesPromise ??= loadArticles(), listCmsOverrides()]);
+  if (!overrides.length) return originals;
+  const replaced = new Set(overrides.flatMap(override => override.sourceSlug ? [override.sourceSlug] : []));
+  const visible = overrides.filter(override => !override.deleted && override.article?.status === "published").map(override => override.article!);
+  const published = await Promise.all(visible.map(async article => {
+    const rendered = await renderMarkdown(article.bodyMarkdown, { siteUrl: site.url });
+    return {
+      slug: article.slug, title: article.title, excerpt: article.excerpt,
+      category: article.category, categorySlug: slugify(article.category), tags: article.tags, service: article.service,
+      date: article.date, updated: cmsPublicationDate(article.updatedAt), readingMinutes: rendered.readingMinutes,
+      html: rendered.html, toc: rendered.toc, thumbnail: article.thumbnail || undefined,
+      thumbnailAlt: article.thumbnailAlt || undefined, metaTitle: article.metaTitle || undefined,
+      metaDescription: article.metaDescription || undefined,
+    } satisfies Article;
+  }));
+  return [...originals.filter(article => !replaced.has(article.slug)), ...published].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
 
 async function loadArticles(): Promise<Article[]> {
@@ -134,8 +156,10 @@ async function loadArticles(): Promise<Article[]> {
       readingMinutes: rendered.readingMinutes,
       html: rendered.html,
       toc: rendered.toc,
-      thumbnail: existingAsset(data.thumbnail),
-      thumbnailAlt: text(data.thumbnailAlt) || undefined,
+      thumbnail: text(data.thumbnail) === "/brand/social.png" ? editorialCover(category) : existingAsset(data.thumbnail) || editorialCover(category),
+      thumbnailAlt: text(data.thumbnailAlt) || `Weaveward ${category.toLowerCase()} editorial illustration`,
+      metaTitle: text(data.metaTitle) || undefined,
+      metaDescription: text(data.metaDescription) || undefined,
     };
   }));
   return articles.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));

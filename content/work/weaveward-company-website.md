@@ -1,8 +1,8 @@
 ---
-title: "Weaveward: company website and enquiries"
+title: "A clearer path from capability to conversation."
 slug: weaveward-company-website
-project: "Weaveward company website"
-summary: "A responsive technology company website connecting clear service pages, relevant project evidence and a consent-based enquiry workflow."
+project: "Weaveward"
+summary: "A responsive company website connecting clear service pages, relevant project evidence, and a consent-based enquiry workflow."
 client: "Internal product"
 industry: "Technology and professional services"
 services: [web-apps, business-systems]
@@ -13,9 +13,9 @@ results: []
 featured: false
 order: 70
 evidence: ["README.md", "package.json", "src/app/page.tsx", "src/app/services/[slug]/page.tsx", "src/app/industries/[slug]/page.tsx", "src/app/work/[slug]/page.tsx", "src/app/contact/page.tsx", "src/app/api/leads/route.ts", "src/lib/leads.ts", "src/lib/content.ts", "scripts/generate-content.mts", "src/content/site.ts", "src/content/metadata.ts"]
-cover: "/work/weaveward-company-website/interface-preview.svg"
-coverAlt: "Weaveward company website interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/weaveward-company-website/interface-preview.png"
+coverAlt: "Actual locally captured Weaveward homepage with its service introduction and woven W brand visual."
+coverCaption: "Actual Weaveward homepage · Captured locally without visitor or enquiry data."
 sharingImage: "/work/weaveward-company-website/interface-preview.png"
 ---
 
@@ -29,12 +29,13 @@ Those questions need a coherent experience across desktop and mobile, with real 
 
 The Weaveward website brings the company profile and enquiry journey into one consistent design.
 
-- **Clear service discovery.** Seven service areas and industry pages connect business problems to concrete deliverables and related work.
+- **Clear service discovery.** Eight service areas, including monthly Dedicated Development Teams, and industry pages connect business problems to concrete deliverables and related work.
 - **Project evidence.** Portfolio pages explain each internal project's purpose, implementation and maturity, with transparent context around simulations and historical measurements.
 - **A consistent brand system.** Responsive navigation, typography, blue and cyan brand elements and reusable components keep the experience coherent across pages.
-- **Readable existing insights.** The established Markdown article library is reused with search, filters, readable detail pages and source-generated content.
+- **A growing insights library.** The established 39 Markdown articles are preserved, with 72 new practical guides, search, filters, category illustrations and readable detail pages.
+- **An owner publishing workspace.** A protected CMS supports Markdown editing, sanitized preview, thumbnail uploads, private drafts and immediate publication. Published changes appear in the blog, sitemap and RSS without rebuilding the website.
 - **Consent-based enquiries.** Server validation, request checks and rate limiting protect a contact workflow that stores an enquiry before showing its reference.
-- **A foundation for hosting.** Static content generation, canonical metadata, social previews, sitemap and RSS support discovery; the deployment preparation supports Node or Cloudflare Workers with durable lead storage.
+- **A foundation for hosting.** Canonical metadata, social previews, sitemap and RSS support discovery. Company and project content uses build generation, while articles publish at request time. Node or Cloudflare Workers can use durable lead and CMS storage.
 
 ## A useful enquiry receipt
 
@@ -46,7 +47,7 @@ Company contact details are controlled in one configuration source. Blank detail
 
 This is the internal company website implementation. It demonstrates the company pages, content workflow and lead-capture backend; it is not presented as a third-party client engagement.
 
-A public launch depends on the real company details, production domain, durable database configuration and owner review of the draft legal texts. An authenticated content-management system and lead inbox are outside this version. No traffic, conversion uplift or production deployment is claimed.
+A public launch depends on the real company details, production domain, durable database configuration and owner review of the draft legal texts. The owner CMS is implemented; an authenticated lead inbox is outside this version. No traffic, conversion uplift or public production deployment is claimed.
 
 ## Where this approach fits
 

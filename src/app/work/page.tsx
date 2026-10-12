@@ -16,11 +16,11 @@ export default async function WorkPage() {
   return <>
     <section className="page-hero"><div className="container">
       <Breadcrumbs items={[{ label: "Our work" }]} />
-      <div className={styles.intro}><Eyebrow>OUR WORK</Eyebrow><h1>Ideas made tangible.</h1><p>Explore the systems we build, the decisions behind them, and what we have tested. Practical work across software, AI, and computer vision.</p></div>
+      <div className={styles.intro}><Eyebrow>OUR WORK</Eyebrow><h1>Explore our work.</h1><p>From coaching plans to delivery routes, every project starts with a different problem. Explore the products, the decisions behind them, and their current stage.</p></div>
       <div className={styles.countLine}><span><strong>{studies.length}</strong> project studies</span><span><strong>{capabilities}</strong> capabilities in practice</span><span>Built for real business problems</span></div>
     </div></section>
     <section className="section"><div className="container">
-      <WorkBrowser items={studies.map((study) => ({ slug: study.slug, services: study.services, status: study.status, card: <WorkCard study={study} /> }))} />
+      <WorkBrowser items={studies.map((study) => ({ slug: study.slug, services: study.services, status: study.status, card: <WorkCard study={study} headingLevel={2} /> }))} />
       <p className={styles.disclosure}><strong>A clear view of progress.</strong> This collection includes our internal prototypes and a previous team collaboration. Each study identifies its context, implementation scope, and current stage. Interface illustrations use example data.</p>
     </div></section>
     <CtaBand title="Have a similar challenge?" description="Tell us what your team is trying to achieve. We will help identify a useful first step." />

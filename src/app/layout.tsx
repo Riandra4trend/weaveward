@@ -5,6 +5,7 @@ import { sharedOpenGraph } from "@/content/metadata";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StructuredData } from "@/components/site-ui";
+import SiteShell from "@/components/site-shell";
 import "./globals.css";
 
 const jakarta = localFont({ src: [
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
   openGraph: { type: "website", ...sharedOpenGraph }, twitter: { card: "summary_large_image" },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={jakarta.variable}><body><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><main id="main-content">{children}</main><SiteFooter /><StructuredData data={{ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, description: site.description, logo: `${site.url}/brand/mark.svg` }} /></body></html>;
+  return <html lang="en" className={jakarta.variable}><body><a href="#main-content" className="skip-link">Skip to content</a><SiteShell header={<SiteHeader />} footer={<SiteFooter />}>{children}</SiteShell><StructuredData data={{ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, description: site.description, logo: `${site.url}/brand/mark.svg` }} /></body></html>;
 }

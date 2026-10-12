@@ -1,8 +1,8 @@
 ---
-title: "Tiled ball detection and auto-annotation integration for CVAT"
+title: "Find the small ball. Keep annotations editable."
 slug: ball-auto-labelling-cvat
-project: "Ball Auto-Labelling for CVAT"
-summary: "A custom CVAT auto-annotation adapter combining full-frame detection and tiled inference for small footballs, with editable ball and person boxes."
+project: "CVAT Ball Auto-Labelling"
+summary: "A custom CVAT adapter combining full-frame and tiled inference for small footballs, producing editable ball and person annotations."
 client: "Internal product"
 industry: "Sports"
 services: [computer-vision, ai-solutions]
@@ -13,9 +13,9 @@ results: []
 featured: false
 order: 50
 evidence: ["functions/yolo-ball/model_handler.py", "functions/yolo-ball/main.py", "functions/yolo-ball/function-gpu.yaml", "bakeoff/bakeoff.py", "deploy-models.ps1", "start-cvat.ps1", "../cvat/README.md", "../cvat/LICENSE"]
-cover: "/work/ball-auto-labelling-cvat/interface-preview.svg"
-coverAlt: "Ball Auto-Labelling for CVAT interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/ball-auto-labelling-cvat/interface-preview.png"
+coverAlt: "Synthetic football pitch divided into inference tiles, with a ball box enlarged for annotation review."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/ball-auto-labelling-cvat/interface-preview.png"
 ---
 

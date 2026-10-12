@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { processSteps } from "@/content/process";
@@ -10,6 +11,7 @@ import { WeaveVisual } from "@/components/weave-visual";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
+  await connection();
   const [work, articles] = await Promise.all([getCaseStudies(), getArticles()]);
   const selectedWork = ["finly-personal-finance-split-bill-app", "motor-insurance-claim-triage", "spatial-digital-twin"]
     .map((slug) => work.find((item) => item.slug === slug)).filter((item) => item !== undefined);

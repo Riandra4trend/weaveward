@@ -1,8 +1,8 @@
 ---
-title: "Store & Workforce Vision: camera event insights"
+title: "Turn camera events into reviewable context."
 slug: retail-cctv-ai
 project: "Store & Workforce Vision"
-summary: "A privacy-aware store operations dashboard for occupancy, queues and zone events, with configurable alerts and reviewable evidence for managers."
+summary: "A privacy-aware store operations prototype for occupancy, queues, and zone events, with configurable alerts and manager review."
 client: "Internal product"
 industry: "Retail and cafe operations"
 industrySlug: retail
@@ -27,9 +27,9 @@ results: []
 featured: false
 order: 60
 evidence: ["README.md", "docs/architecture.md", "backend/pyproject.toml", "edge/pyproject.toml", "frontend/package.json", "contracts/cctv_contracts/demo.py", "edge/edge_agent/perception/phone.py", "edge/edge_agent/rules/engine.py", "edge/edge_agent/events/manager.py", "edge/edge_agent/media/privacy.py", "edge/edge_agent/media/blur.py", "backend/app/llm/gateway.py", "backend/app/api/events.py", "backend/app/api/analytics.py"]
-cover: "/work/retail-cctv-ai/interface-preview.svg"
-coverAlt: "Store & Workforce Vision interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/retail-cctv-ai/interface-preview.png"
+coverAlt: "Reviewed synthetic cafe occupancy scene with stylised blurred avatars, presented with illustrative event-review controls."
+coverCaption: "Project simulator scene with illustrative controls · Synthetic demo data."
 sharingImage: "/work/retail-cctv-ai/interface-preview.png"
 ---
 

@@ -1,8 +1,8 @@
 ---
-title: "Knowledge-grounded AI support with human handoff"
+title: "From a useful answer to a connected human handoff."
 slug: ai-customer-service-platform
-project: "AI Customer Service Platform"
-summary: "A customer-support demo connecting cited AI answers, policy-checked tools, human handoff, an agent CRM, and a versioned knowledge CMS."
+project: "AI Customer Service"
+summary: "A support demo connecting cited AI answers, policy-checked tools, human handoff, an agent CRM, and a versioned knowledge CMS."
 client: "Internal product"
 industry: "Retail and food delivery"
 industrySlug: retail
@@ -14,9 +14,9 @@ results: []
 featured: false
 order: 60
 evidence: ["README.md", "docs/ARCHITECTURE.md", "backend/pyproject.toml", "frontend/package.json", "backend/sample-data/README.md", "backend/app/api/chat.py", "backend/app/api/crm.py", "backend/app/api/cms.py", "backend/app/api/ops.py", "backend/app/api/shop.py", "backend/app/agent/runtime.py", "backend/app/agent/guards.py", "backend/app/agent/context.py", "backend/app/domain/", "backend/app/rag/", "frontend/src/app/router.tsx", "frontend/src/features/chat/ChatScreen.tsx", "frontend/src/features/orders/OrderDetailPage.tsx", "backend/tests/test_handoff.py", "backend/tests/test_policy.py", "backend/tests/test_security.py"]
-cover: "/work/ai-customer-service-platform/interface-preview.svg"
-coverAlt: "AI Customer Service Platform interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/ai-customer-service-platform/interface-preview.png"
+coverAlt: "Support illustration showing an example order question, an attached policy source, and a connected human handoff."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/ai-customer-service-platform/interface-preview.png"
 ---
 

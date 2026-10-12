@@ -1,8 +1,8 @@
 ---
-title: "Spatial Digital Twin: plan and compare spaces"
+title: "Explore a layout before moving a single chair."
 slug: spatial-digital-twin
 project: "Spatial Digital Twin"
-summary: "An editable 3D planning workspace for comparing room layouts, checking clearances and simulating queues before a physical space is rearranged."
+summary: "An editable 3D planning prototype for comparing room layouts, checking clearances, and simulating queues before a space is rearranged."
 client: "Internal product"
 industry: "Hospitality and retail"
 industrySlug: food-beverage
@@ -20,9 +20,9 @@ results:
 featured: false
 order: 50
 evidence: ["README.md", "docs/ARCHITECTURE.md", "docs/CAPTURE_BUNDLE.md", "backend/requirements.txt", "frontend/package.json", "capture_app/pubspec.yaml", "capture_app/README.md", "backend/app/pipeline/reconstruction/select.py", "backend/app/geometry/constraints.py", "backend/app/geometry/metrics.py", "backend/app/sim/engine.py", "backend/app/ai/nl_edit.py", "backend/app/optimizer/layout_opt.py", "backend/tests/test_api_scan.py"]
-cover: "/work/spatial-digital-twin/interface-preview.svg"
-coverAlt: "Spatial Digital Twin interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/spatial-digital-twin/interface-preview.png"
+coverAlt: "Isometric room-layout illustration with tables, chairs, and a highlighted walking route."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/spatial-digital-twin/interface-preview.png"
 ---
 

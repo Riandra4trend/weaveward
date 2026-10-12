@@ -44,14 +44,17 @@ try {
   await expect(page.getByLabel("What do you need?")).toHaveValue("dedicated-development-team");
   for (const slug of ["football-coach-ai", "finly-personal-finance-split-bill-app", "last-mile-delivery-fleet-optimization"]) {
     await page.goto(`${base}/work/${slug}`, { waitUntil: "load" });
-    await expect(page.locator('figure img').first()).toHaveAttribute("src", `/work/${slug}/interface-preview.svg`);
+    const manifest = JSON.parse(await fs.readFile("src/content/generated.json", "utf8"));
+    const cover = manifest.work.find(item => item.data.slug === slug).data.cover;
+    await expect(page.locator('figure img').first()).toHaveAttribute("src", cover);
     assert.equal(await page.getByText("Conceptual workflow illustration", { exact: true }).count(), 0);
-    assert.ok(await page.getByRole("link", { name: "View larger" }).isVisible());
-    assert.equal((await page.request.get(`${base}/work/${slug}/interface-preview.svg`)).status(), 200);
+    assert.ok(await page.getByRole("link", { name: "View larger", exact: true }).isVisible());
+    assert.equal((await page.request.get(`${base}${cover}`)).status(), 200);
   }
   for (const route of ["/services/web-apps", "/industries/retail", "/blog/what-is-digital-transformation-smes"]) {
     await page.goto(`${base}${route}`, { waitUntil: "load" });
-    assert.ok((await page.locator('meta[property="og:image"]').first().getAttribute("content")).endsWith("/brand/social.png"), `${route} needs the brand sharing image`);
+    const sharingImage = route.startsWith("/blog/") ? "/editorial/digital-transformation.png" : "/brand/social.png";
+    assert.ok((await page.locator('meta[property="og:image"]').first().getAttribute("content")).endsWith(sharingImage), `${route} needs its sharing image`);
     assert.equal(await page.locator('meta[property="og:site_name"]').getAttribute("content"), "Weaveward");
   }
   await page.goto(`${base}/blog?search=software`, { waitUntil: "load" });

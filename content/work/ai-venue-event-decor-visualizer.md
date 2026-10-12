@@ -1,8 +1,8 @@
 ---
-title: "Privacy-aware venue preview and event design tooling"
+title: "Plan a space. Explore a design direction."
 slug: ai-venue-event-decor-visualizer
-project: "AI Venue & Event Decor Visualizer"
-summary: "An event design prototype with privacy-aware venue capture, labeled AI preview workflows, and proposal tooling behind a bilingual app foundation."
+project: "Venue & Decor Visualizer"
+summary: "An event-design prototype with privacy-aware venue capture, labelled preview workflows, and proposal tooling behind a bilingual foundation."
 client: "Internal product"
 industry: "Events and weddings"
 industrySlug: events
@@ -20,9 +20,9 @@ results:
 featured: false
 order: 50
 evidence: ["docs/PRD.md", "docs/ARCHITECTURE.md", "docs/FOUNDATION_NOTES.md", "backend/pyproject.toml", "backend/requirements.txt", "backend/app/main.py", "backend/app/api/routers/venues.py", "backend/app/api/routers/previews.py", "backend/app/api/routers/events.py", "backend/app/api/routers/themes.py", "backend/app/api/routers/share.py", "backend/app/api/routers/quotes.py", "backend/app/api/routers/ar.py", "backend/app/ai/registry.py", "backend/app/ai/licenses.py", "frontend/package.json", "frontend/src/app/featureRegistry.ts", "frontend/src/features/auth/routes.tsx", "frontend/src/features/README.md"]
-cover: "/work/ai-venue-event-decor-visualizer/interface-preview.svg"
-coverAlt: "AI Venue & Event Decor Visualizer interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/ai-venue-event-decor-visualizer/interface-preview.png"
+coverAlt: "Original event-concept illustration with a decorated arch, round tables, and a coordinated colour palette."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/ai-venue-event-decor-visualizer/interface-preview.png"
 ---
 

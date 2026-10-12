@@ -1,8 +1,8 @@
 ---
-title: "Personal finance and split-bill app for Indonesian friend groups"
+title: "Everyday money. Shared bills. Clearer decisions."
 slug: finly-personal-finance-split-bill-app
 project: "Finly"
-summary: "A personal-finance MVP connecting receipt review, shared bills, realtime item claims, and traceable settlement workflows on a balanced ledger."
+summary: "A personal-finance MVP connecting receipt review, shared bills, realtime item claims, and traceable settlement on a balanced ledger."
 client: "Internal product"
 industry: "Finance"
 services: [mobile-apps, web-apps, ai-solutions]
@@ -35,9 +35,9 @@ results:
 featured: false
 order: 50
 evidence: ["README.md", "docs/PROGRESS.md", "docs/SPEC.md", "docs/DECISIONS.md", "docs/THREAT_MODEL.md", "docs/research/VERIFIED_FACTS.md", "package.json", "apps/mobile/package.json", "services/api/package.json", "packages/db/package.json", "packages/domain/package.json", "packages/domain/src/split.ts", "packages/db/src/sql.ts", "services/api/src/core/crypto.ts", "services/api/src/modules/receipts/vision.ts", "services/api/src/modules/receipts/image.ts", "services/api/src/modules/reminders/index.ts", "services/api/src/jobs/index.ts", "services/api/src/modules", "services/api/src/modules/receipts/fixtures/demo-receipts.ts"]
-cover: "/work/finly-personal-finance-split-bill-app/interface-preview.svg"
-coverAlt: "Illustration of a Finly balance dashboard and a mobile shared dinner bill; synthetic amounts and members."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/finly-personal-finance-split-bill-app/interface-preview.png"
+coverAlt: "Finly illustration showing a sample personal wallet beside an equally shared dinner bill."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/finly-personal-finance-split-bill-app/interface-preview.png"
 ---
 

@@ -1,8 +1,8 @@
 ---
-title: "IT Skill Meter: AI interview practice for technology careers"
+title: "Practice the interview. Learn from the feedback."
 slug: it-skill-meter-ai-interview-practice
 project: "IT Skill Meter"
-summary: "Practice technology interviews with role-specific AI questions, spoken answers, and feedback, built as an earlier Compfest team project."
+summary: "Role-specific interview practice with AI questions, spoken answers, and feedback, built as an earlier Compfest team collaboration."
 client: "Previous team project · Compfest Letsgo123"
 industry: "Education & careers"
 services: [ai-solutions, web-apps]
@@ -13,9 +13,9 @@ results: []
 featured: false
 order: 95
 evidence: ["https://github.com/compfest-letsgo123/it-skill-meter", "https://github.com/compfest-letsgo123/rag-it-skill-meter", "https://github.com/compfest-letsgo123/webcrawler-it-skill-meter"]
-cover: "/work/it-skill-meter-ai-interview-practice/interface-preview.svg"
-coverAlt: "IT Skill Meter interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/it-skill-meter-ai-interview-practice/interface-preview.png"
+coverAlt: "Interview-practice illustration with an example prompt, a spoken-answer waveform, and feedback themes."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/it-skill-meter-ai-interview-practice/interface-preview.png"
 ---
 

@@ -21,7 +21,7 @@ async function Library({ searchParams }: { searchParams: Promise<Query> }) {
 export default function BlogPage({ searchParams }: { searchParams: Promise<Query> }) {
   return <>
     <section className="page-hero"><div className="container"><Breadcrumbs items={[{ label: "Insights" }]} /><div className={styles.intro}><Eyebrow>WEAVEWARD INSIGHTS</Eyebrow><h1>Make your next move<br />an informed one.</h1><p>Practical thinking on software, AI, and the systems that help businesses work better. Written for the decisions you actually need to make.</p></div></div></section>
-    <section className="section"><div className="container"><Suspense fallback={<p className="muted">Loading insights…</p>}><Library searchParams={searchParams} /></Suspense></div></section>
+    <section className="section" id="article-library"><div className="container"><Suspense fallback={<p className="muted">Loading insights…</p>}><Library searchParams={searchParams} /></Suspense></div></section>
     <CtaBand title="An idea is a good place to start." description="If a topic here connects to a challenge in your business, let's discuss what a practical solution could look like." />
   </>;
 }

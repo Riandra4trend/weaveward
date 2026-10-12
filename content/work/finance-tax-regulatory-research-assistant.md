@@ -1,8 +1,8 @@
 ---
-title: "RAG Finance: regulatory research with sources"
+title: "Keep the sources close to the answer."
 slug: finance-tax-regulatory-research-assistant
 project: "RAG Finance"
-summary: "A finance and tax research assistant that searches Indonesian regulations and connects answers to article-level evidence, official sources and clear uncertainty."
+summary: "A finance and tax research assistant connecting Indonesian regulations to article-level evidence, official sources, and clear uncertainty."
 client: "Internal product"
 industry: "Finance and tax research"
 services: [ai-solutions, web-apps]
@@ -16,9 +16,9 @@ results:
 featured: false
 order: 50
 evidence: ["README.md", "backend/requirements.txt", "backend/requirements-local-ml.txt", "frontend/package.json", "backend/sources/registry.py", "backend/ingestion/pipeline.py", "backend/ingestion/chunking.py", "backend/retrieval/service.py", "backend/retrieval/planner.py", "backend/retrieval/amendments.py", "backend/rag/service.py", "backend/rag/citations.py"]
-cover: "/work/finance-tax-regulatory-research-assistant/interface-preview.svg"
-coverAlt: "RAG Finance interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/finance-tax-regulatory-research-assistant/interface-preview.png"
+coverAlt: "Regulatory research illustration pairing a sample answer with article-level citations and a source library."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/finance-tax-regulatory-research-assistant/interface-preview.png"
 ---
 

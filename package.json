@@ -20,6 +20,9 @@
     "prebuild": "node --import tsx scripts/generate-content.mts",
     "prebuild:cloudflare": "node scripts/patch-opennext.mjs && node --import tsx scripts/generate-content.mts",
     "test:ui": "node scripts/audit-ui.mjs",
+    "cms:setup": "node scripts/setup-cms.mjs",
+    "test:cms": "node --conditions=react-server --import tsx --test src/lib/cms.test.ts",
+    "test:cms-browser": "node scripts/cms-browser-smoke.mjs",
     "postinstall": "node scripts/patch-opennext.mjs"
   },
   "dependencies": {

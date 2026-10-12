@@ -2,3 +2,6 @@ NEXTJS_ENV=development
 # Local Workers preview only. Replace this before public deployment.
 LEAD_IP_SALT=local-workers-preview-only-change-before-launch
 # Add the same optional email / Turnstile secrets listed in .env.example.
+# To use the owner CMS, add the actual generated CMS_PASSWORD_HASH and
+# CMS_SESSION_SECRET as private local values. See docs/cms.md; hashes in
+# .dev.vars must not retain the dollar-sign escaping used by .env.local.

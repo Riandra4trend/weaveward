@@ -1,8 +1,8 @@
 ---
-title: "Claim Triage: insurance review with evidence"
+title: "Trace the evidence. Support the officer's decision."
 slug: motor-insurance-claim-triage
 project: "Claim Triage"
-summary: "An insurance review workspace that organises claim documents, checks policy and repair details, and gives officers recommendations they can trace to the evidence."
+summary: "An insurance review workspace linking claim documents, policy and repair checks, and traceable recommendations for a human officer."
 client: "Internal product"
 industry: "Insurance"
 industrySlug: insurance
@@ -20,9 +20,9 @@ results:
 featured: false
 order: 50
 evidence: ["README.md", "ml/README.md", "docs/architecture.md", "backend/pyproject.toml", "frontend/package.json", "frontend/src/App.tsx", "backend/app/pipeline/runner.py", "backend/app/rules/defaults.py", "backend/app/damage/detector.py", "backend/app/damage/costing.py", "backend/app/services/recommendation.py", "backend/app/services/decisions.py", "backend/app/llm/privacy.py"]
-cover: "/work/motor-insurance-claim-triage/interface-preview.svg"
-coverAlt: "Claim Triage interface illustration using synthetic demo data."
-coverCaption: "Interface illustration · Demo data. Not an application screenshot."
+cover: "/work/motor-insurance-claim-triage/interface-preview.png"
+coverAlt: "Claim-review illustration pairing an annotated example vehicle with document, policy, and officer-review checks."
+coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/motor-insurance-claim-triage/interface-preview.png"
 ---
 

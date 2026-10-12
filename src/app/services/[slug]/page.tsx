@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 export const dynamicParams = false;
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ServicePage({ params }: Props) {
+  await connection();
   const service = getService((await params).slug);
   if (!service) notFound();
   const [studies, articles] = await Promise.all([getCaseStudies(), getArticles()]);
