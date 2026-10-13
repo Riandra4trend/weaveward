@@ -33,6 +33,7 @@ Every command is a `make` target that delegates to an npm script; on Windows wit
 | `make build` | `npm run build` | Production Next.js build |
 | `make start` | `npm start` | Serves the production build on port 3000 |
 | `make content` | `npm run content` | Regenerates `src/content/generated.json` from `content/` |
+| `make portfolio-export` | `npm run portfolio:export` | Exports the company portfolio PDF, standalone HTML, and public PDF copy |
 | `make check` | `npm run check` | Biome format and lint check |
 | `make lint` | `npm run lint` | Biome lint only |
 | `make format` | `npm run format` | Biome formatting, written in place |
@@ -82,6 +83,8 @@ npm run test:cms-browser
 They default to `http://localhost:3000`; set `$env:BASE_URL = 'http://localhost:3001'` first for another port, or `$env:BASE_URL = 'https://weaveward.com'` to run the browser and UI checks against production. The CMS browser check is restricted to a local host, uses the ignored owner credential file and removes its synthetic article afterwards. The optional `RUN_CONTACT_FIXTURE=1` UI test saves and removes one synthetic enquiry: run it only against an unconfigured local Node development server using the default `.data/leads` directory, with email delivery and Turnstile disabled. Automated accessibility results supplement manual visual review.
 
 ## Company facts and content
+
+The [company portfolio PDF](docs/portfolio/README.md) is available at `/portfolio/Weaveward-Portfolio.pdf` after deployment. Its editable source and reference outputs stay in `docs/portfolio/`; `npm run portfolio:export` refreshes the public copy in `public/portfolio/` together with the reference PDF.
 
 The project inventory and GitHub publication record are documented in [the project catalog](docs/project-catalog.md). The portfolio includes eleven local owned projects and integrations and IT Skill Meter as a credited prior team collaboration. Upstream CVAT is a dependency of the custom auto-labelling integration, not claimed as our product.
 

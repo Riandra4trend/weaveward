@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
@@ -10,6 +10,8 @@ const previews = path.join(root, ".artifacts", "portfolio");
 const sourcePath = path.join(output, "portfolio.html");
 const standalonePath = path.join(output, "Weaveward-Portfolio.html");
 const pdfPath = path.join(output, "Weaveward-Portfolio.pdf");
+const publicOutput = path.join(root, "public", "portfolio");
+const publicPdfPath = path.join(publicOutput, "Weaveward-Portfolio.pdf");
 const mime = {
 	".png": "image/png",
 	".svg": "image/svg+xml",
@@ -123,7 +125,10 @@ try {
 			),
 		});
 	}
+	await mkdir(publicOutput, { recursive: true });
+	await copyFile(pdfPath, publicPdfPath);
 	console.log(`Portfolio exported: ${path.relative(root, pdfPath)}`);
+	console.log(`Public PDF copy: ${path.relative(root, publicPdfPath)}`);
 	console.log(
 		`Editable standalone edition: ${path.relative(root, standalonePath)}`,
 	);

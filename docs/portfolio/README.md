@@ -7,17 +7,18 @@ An English company portfolio designed for client introductions and project conve
 | File | Purpose |
 | --- | --- |
 | [Weaveward-Portfolio.pdf](Weaveward-Portfolio.pdf) | Finished PDF for sharing |
+| [Public PDF copy](../../public/portfolio/Weaveward-Portfolio.pdf) | Website asset served at `/portfolio/Weaveward-Portfolio.pdf` |
 | [Weaveward-Portfolio.html](Weaveward-Portfolio.html) | Self-contained browser edition with embedded assets, also usable offline |
 | [portfolio.html](portfolio.html) | Editable source using relative repository assets |
 | [Export script](../../scripts/export-portfolio.mjs) | Local PDF export and page-layout checks |
 
-The PDF is intentionally stored outside `public/`. Creating it does not publish it on the website.
+The editable source, self-contained HTML, and reference PDF stay in `docs/portfolio/`. The exporter also copies the finished PDF to `public/portfolio/Weaveward-Portfolio.pdf`. After building and deploying the site, this public copy is available at [weaveward.com/portfolio/Weaveward-Portfolio.pdf](https://weaveward.com/portfolio/Weaveward-Portfolio.pdf).
 
 ## Regenerate
 
 Run `make portfolio-export`, or on Windows `npm run portfolio:export`. The exporter uses the existing Playwright dependency and its installed Chromium browser. If the browser is missing, run `npx playwright install chromium` once. Exporting needs no running Next.js server, external fonts, network access, or new package dependency.
 
-The command rewrites the PDF and self-contained HTML edition. It checks font loading, all images, page count, and content boundaries, then saves ten page previews and `layout-audit.json` in the ignored `.artifacts/portfolio/` directory. Check previews visually after editing. Keep each page at its designed dimensions; browser print settings use A4 landscape, zero margins, and background graphics.
+The command rewrites the PDF and self-contained HTML edition, then refreshes the public PDF copy after a successful export. It checks font loading, all images, page count, and content boundaries, then saves ten page previews and `layout-audit.json` in the ignored `.artifacts/portfolio/` directory. Check previews visually after editing. Keep each page at its designed dimensions; browser print settings use A4 landscape, zero margins, and background graphics.
 
 If Chromium is already installed at a different path, set `PORTFOLIO_BROWSER_PATH` to that browser executable before running the command. The supplied PDF was exported with the existing local Chromium installation through this override.
 
