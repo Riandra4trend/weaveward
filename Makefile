@@ -1,6 +1,6 @@
 NPM := npm
 
-.PHONY: help install dev build start content check lint format typecheck test test-content \
+.PHONY: help install dev build start content portfolio-export check lint format typecheck test test-content \
 	test-browser test-ui test-cms-browser ci cf-build cf-preview cf-deploy cf-zone cf-bootstrap \
 	db-migrate-local db-migrate-remote cms-setup indexnow
 
@@ -21,6 +21,9 @@ start: ## Serve the production build on :3000
 
 content: ## Regenerate src/content/generated.json from the Markdown sources
 	$(NPM) run content
+
+portfolio-export: ## Export the company portfolio PDF and standalone HTML
+	$(NPM) run portfolio:export
 
 check: ## Biome check (format and lint)
 	$(NPM) run check
