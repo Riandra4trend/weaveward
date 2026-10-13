@@ -64,20 +64,34 @@ try {
 	await page.evaluate(() => document.fonts.ready);
 	const audit = await page.evaluate(() => {
 		const pages = [...document.querySelectorAll(".page")];
+		const describe = (node) => ({
+			page: pages.indexOf(node.closest(".page")) + 1,
+			element: node.tagName,
+			text: node.textContent.trim().slice(0, 100),
+		});
+		const lineCount = (node) => {
+			const range = document.createRange();
+			range.selectNodeContents(node);
+			const tops = [...range.getClientRects()].map((rect) =>
+				Math.round(rect.top),
+			);
+			return new Set(tops).size;
+		};
 		return {
 			pages: pages.length,
 			fontReady: document.fonts.check("16px Jakarta"),
 			brokenImages: [...document.images]
 				.filter((img) => !img.complete || img.naturalWidth === 0)
 				.map((img) => img.alt),
-			layoutIssues: pages.flatMap((sheet, index) => {
+			layoutIssues: pages.flatMap((sheet) => {
 				const bounds = sheet.getBoundingClientRect();
 				const footer = sheet.querySelector(".foot").getBoundingClientRect();
 				return [
 					...sheet.querySelectorAll(
-						"h1,h2,h3,h4,p,figure,.services,.work-grid,.library-grid,.tech-grid,.tech-bottom,.process-grid,.engagement,.founder-grid,.contact-grid,.closing-line,.cover-bottom",
+						"h1,h2,h3,h4,p,figure,dl,a,.services,.work-grid,.index-grid,.trio-grid,.trio,.stack-row,.tech-grid,.tech-bottom,.process-grid,.engagement,.founder-grid,.founder-projects,.recognition-strip,.contact-grid,.closing-line,.cover-bottom",
 					),
 				]
+					.filter((node) => !node.closest(".foot"))
 					.filter((node) => {
 						const rect = node.getBoundingClientRect();
 						return (
@@ -86,12 +100,27 @@ try {
 							rect.bottom > footer.top - 8
 						);
 					})
-					.map((node) => ({
-						page: index + 1,
-						element: node.tagName,
-						text: node.textContent.trim().slice(0, 100),
-					}));
+					.map(describe);
 			}),
+			wrapIssues: [
+				...document.querySelectorAll(
+					".project-meta span,.index-row h3,.index-row .meta,.stack-row span,.case-link,.foot > span",
+				),
+			]
+				.filter((node) => lineCount(node) > 1)
+				.map(describe),
+			orphanChips: [...document.querySelectorAll(".stack-row")]
+				.filter((row) => {
+					const tops = [...row.children].map((chip) =>
+						Math.round(chip.getBoundingClientRect().top),
+					);
+					const lastTop = Math.max(...tops);
+					return (
+						new Set(tops).size > 1 &&
+						tops.filter((top) => top === lastTop).length === 1
+					);
+				})
+				.map(describe),
 			links: [...document.querySelectorAll("a[href]")].length,
 		};
 	});
@@ -100,13 +129,23 @@ try {
 		JSON.stringify(audit, null, 2),
 	);
 	console.log(JSON.stringify(audit, null, 2));
-	assert.equal(audit.pages, 10);
+	assert.equal(audit.pages, 18);
 	assert.ok(audit.fontReady);
 	assert.deepEqual(audit.brokenImages, []);
 	assert.deepEqual(
 		audit.layoutIssues,
 		[],
 		"Content overlaps a footer or leaves its page",
+	);
+	assert.deepEqual(
+		audit.wrapIssues,
+		[],
+		"A label, chip or link wraps onto a second line",
+	);
+	assert.deepEqual(
+		audit.orphanChips,
+		[],
+		"A stack row leaves a single chip on its last line",
 	);
 	await page.pdf({
 		path: pdfPath,
