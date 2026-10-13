@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weaveward | Company Portfolio</title>
+  <meta name="description" content="Software and AI built around the way your business runs. A company portfolio with selected internal projects and founder background.">
+  <style>
+    @font-face { font-family: Jakarta; src: url('../../src/app/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; }
+    :root { --ink:#0e1726; --muted:#475467; --blue:#0066fb; --cyan:#0ecdeb; --paper:#f5f7fb; --line:#dce3ee; }
+    * { box-sizing:border-box; }
+    @page { size:A4 landscape; margin:0; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#dce3ee; font-family:Jakarta,Arial,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    a { color:inherit; text-decoration:none; }
+    p,h1,h2,h3,h4,figure { margin:0; }
+    .page { width:297mm; height:210mm; background:white; padding:42px 55px 57px; position:relative; overflow:hidden; break-after:page; }
+    .page:last-child { break-after:auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:31px; height:27px; }
+    .brand { display:flex; gap:9px; align-items:center; font-size:19px; font-weight:800; letter-spacing:-.8px; }
+    .brand img { width:35px; height:27px; }
+    .eyebrow { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+    .blue { color:var(--blue); }
+    .muted { color:var(--muted); }
+    .foot { position:absolute; left:55px; right:55px; bottom:24px; border-top:1px solid var(--line); padding-top:12px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:600; letter-spacing:.3px; color:#667389; }
+    .foot .folio { display:flex; gap:14px; align-items:center; }
+    .foot .folio b { color:var(--blue); }
+    h2 { font-size:37px; line-height:1.14; letter-spacing:-1.6px; font-weight:750; }
+    .intro { font-size:15px; line-height:1.65; color:var(--muted); max-width:690px; margin-top:14px; }
+    .title-row { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:26px; }
+    .title-row .aside { width:268px; font-size:12px; line-height:1.7; color:var(--muted); }
+    .dark { background:#0b1220; color:#fff; }
+    .dark .foot { color:#a9b3c4; border-color:#2a3549; }
+    .dark .foot .folio b { color:#54a0ff; }
+    .dark .muted,.dark .intro { color:#bec8d8; }
+    .cover { padding-top:46px; }
+    .cover .top { margin-bottom:68px; }
+    .cover h1 { font-size:65px; line-height:1.045; font-weight:750; letter-spacing:-3.4px; width:640px; margin:22px 0 22px; }
+    .cover h1 span { color:#57a3ff; }
+    .cover .lead { font-size:18px; line-height:1.7; max-width:470px; color:#bec8d8; }
+    .cover-art { position:absolute; width:530px; height:490px; right:-57px; top:117px; }
+    .cover-bottom { position:absolute; left:55px; right:55px; bottom:99px; display:flex; gap:45px; }
+    .cover-bottom div { border-top:1px solid #334158; padding-top:13px; width:200px; }
+    .cover-bottom .eyebrow { color:#97aac6; font-size:9px; letter-spacing:1.5px; }
+    .cover-bottom p { margin-top:7px; font-size:13px; }
+    .about-grid { display:grid; grid-template-columns:315px 1fr; gap:48px; margin-top:29px; }
+    .about-copy p { font-size:15px; line-height:1.75; color:var(--muted); margin-bottom:16px; }
+    .manifesto { margin-top:23px; padding:21px 23px; background:var(--ink); color:white; border-left:4px solid var(--blue); }
+    .manifesto strong { display:block; font-size:24px; line-height:1.32; letter-spacing:-.7px; }
+    .manifesto p { color:#bac8db; font-size:12px; margin:12px 0 0; line-height:1.7; }
+    .services { display:grid; grid-template-columns:1fr 1fr; gap:0 27px; }
+    .service { padding:14px 0 15px; border-top:1px solid var(--line); }
+    .service .n { font-size:10px; color:var(--blue); font-weight:700; }
+    .service h3 { font-size:16px; letter-spacing:-.4px; margin:5px 0 6px; }
+    .service p { font-size:12px; line-height:1.6; color:var(--muted); }
+    .work-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+    .work-card { border-top:2px solid var(--ink); padding-top:12px; }
+    .project-meta { display:flex; justify-content:space-between; margin-bottom:10px; font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); }
+    .work-card h3 { font-size:25px; letter-spacing:-1px; line-height:1.2; }
+    .work-card .tagline { font-size:13px; color:var(--blue); margin:6px 0 14px; font-weight:600; }
+    .project-image { display:block; width:100%; height:231px; object-fit:contain; background:var(--paper); border-radius:6px; }
+    figcaption { color:#667389; font-size:8px; line-height:1.5; margin:6px 0 12px; }
+    .work-card .blurb { font-size:13px; line-height:1.65; color:var(--muted); }
+    .features { font-size:11px; font-weight:600; line-height:1.6; margin-top:9px; }
+    .stage { font-size:10px; line-height:1.55; color:#667389; margin-top:10px; }
+    .case-link { display:inline-block; color:var(--blue); font-size:10px; font-weight:700; margin-top:9px; }
+    .note { color:#667389; font-size:10px; line-height:1.6; }
+    .library-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px 26px; }
+    .mini { border-top:1px solid var(--line); padding-top:12px; display:block; }
+    .mini img { display:block; width:100%; height:119px; object-fit:contain; background:var(--paper); border-radius:4px; }
+    .mini .category { margin:8px 0 4px; font-size:8px; letter-spacing:1px; text-transform:uppercase; color:var(--blue); font-weight:700; }
+    .mini h3 { font-size:17px; letter-spacing:-.5px; margin-bottom:7px; }
+    .mini p { font-size:11px; line-height:1.6; color:var(--muted); }
+    .library-note { margin-top:16px; border-top:1px solid var(--line); padding-top:9px; }
+    .tech-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px; margin-top:34px; }
+    .tech-col { border-top:2px solid #3a78d7; padding-top:17px; }
+    .tech-col .index { color:#65a8ff; font-size:10px; letter-spacing:1.5px; font-weight:700; }
+    .tech-col h3 { font-size:22px; letter-spacing:-.7px; margin:12px 0 9px; }
+    .tech-col p { font-size:12px; line-height:1.7; color:#bac8db; }
+    .tech-list { margin:22px 0; display:flex; flex-wrap:wrap; gap:8px; }
+    .tech-list span { font-size:11px; padding:8px 11px; border:1px solid #344158; border-radius:5px; color:#edf3fc; }
+    .evidence { border-top:1px solid #2a3549; padding-top:13px; font-size:10px; line-height:1.75; color:#a9b3c4; }
+    .evidence b { color:#edf3fc; }
+    .tech-bottom { margin-top:27px; border-top:1px solid #2a3549; padding-top:19px; display:grid; grid-template-columns:240px 1fr; gap:26px; }
+    .tech-bottom h4 { font-size:15px; }
+    .tech-bottom p { font-size:12px; line-height:1.75; color:#bac8db; }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:40px; }
+    .step { border-top:1px solid var(--line); padding-top:17px; }
+    .step .number { font-size:42px; font-weight:600; color:var(--blue); letter-spacing:-2px; line-height:1; }
+    .step h3 { font-size:22px; letter-spacing:-.8px; margin:20px 0 11px; }
+    .step p { font-size:13px; line-height:1.75; color:var(--muted); }
+    .step .outcome { font-size:11px; margin-top:20px; border-top:1px solid var(--line); padding-top:14px; color:var(--ink); }
+    .step .outcome b { display:block; font-size:9px; letter-spacing:1px; color:var(--blue); text-transform:uppercase; margin-bottom:5px; }
+    .engagement { margin-top:38px; background:var(--paper); padding:23px 26px; display:grid; grid-template-columns:1fr 1fr; gap:35px; }
+    .engagement h4 { font-size:16px; letter-spacing:-.3px; margin-bottom:9px; }
+    .engagement p { font-size:12px; line-height:1.75; color:var(--muted); }
+    .founder-grid { display:grid; grid-template-columns:370px 1fr; gap:48px; margin-top:31px; }
+    .founder-profile { padding:28px; background:var(--paper); border-top:4px solid var(--blue); }
+    .founder-profile .role { color:var(--blue); font-size:10px; letter-spacing:1.5px; font-weight:700; text-transform:uppercase; }
+    .founder-profile h3 { font-size:35px; letter-spacing:-1.4px; line-height:1.18; margin:13px 0 17px; }
+    .founder-profile p { color:var(--muted); font-size:13px; line-height:1.75; }
+    .education { border-top:1px solid var(--line); margin-top:22px; padding-top:16px; }
+    .education strong { font-size:13px; display:block; margin-bottom:5px; }
+    .education p { font-size:11px; line-height:1.7; }
+    .recognition { margin-top:23px; padding-top:16px; border-top:1px solid var(--line); }
+    .recognition .eyebrow { color:var(--blue); font-size:9px; }
+    .recognition p { margin-top:8px; font-size:11px; }
+    .experience { display:grid; gap:16px; }
+    .job { display:grid; grid-template-columns:88px 1fr; gap:17px; border-top:1px solid var(--line); padding-top:13px; }
+    .job .date { font-size:10px; font-weight:700; color:var(--blue); line-height:1.6; }
+    .job h4 { font-size:16px; letter-spacing:-.4px; }
+    .job .job-role { font-size:10px; font-weight:600; color:var(--muted); margin:4px 0 7px; }
+    .job p { font-size:11px; line-height:1.7; color:var(--muted); }
+    .founder-notes { margin-top:17px; font-size:9px; line-height:1.7; color:#667389; }
+    .closing .top { margin-bottom:69px; }
+    .closing h2 { font-size:66px; line-height:1.06; letter-spacing:-3.3px; max-width:770px; }
+    .closing h2 span { color:#57a3ff; }
+    .closing .intro { font-size:17px; max-width:560px; margin-top:23px; }
+    .contact-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:34px; margin-top:48px; }
+    .contact-col { border-top:1px solid #344158; padding-top:18px; }
+    .contact-col .eyebrow { font-size:9px; color:#9eb0cd; letter-spacing:1.5px; }
+    .contact-col a { display:block; font-size:15px; font-weight:600; margin-top:11px; }
+    .contact-col p { font-size:12px; color:#bac8db; line-height:1.7; margin-top:9px; }
+    .closing-line { margin-top:43px; display:flex; gap:12px; align-items:center; color:#c7d4e9; font-size:11px; }
+    .closing-line .dot { width:6px; height:6px; background:var(--cyan); border-radius:50%; }
+    .closing-art { position:absolute; right:-70px; bottom:85px; width:230px; height:180px; opacity:.1; }
+    @media screen { .page { margin:24px auto; box-shadow:0 12px 35px #0e172622; } }
+    @media print { body { background:white; } .page { margin:0; box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <section class="page dark cover" id="cover" aria-label="Cover">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">Company portfolio / 2026</span></header>
+    <svg class="cover-art" viewBox="0 0 560 500" fill="none" aria-hidden="true">
+      <defs><linearGradient id="thread" x1="50" y1="50" x2="510" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#0066fb"/><stop offset="1" stop-color="#0ecdeb"/></linearGradient></defs>
+      <g stroke="#253147" stroke-width="1"><path d="M50 0V500M150 0V500M250 0V500M350 0V500M450 0V500M550 0V500M0 50H560M0 150H560M0 250H560M0 350H560M0 450H560"/></g>
+      <g stroke="url(#thread)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M62 104L137 354L235 179L330 354L435 104"/><path d="M82 96L155 330L235 192L313 330L411 96"/><path d="M103 89L172 304L235 206L296 304L387 89"/>
+        <path d="M152 221L211 411L291 271L361 411L470 203"/><path d="M173 214L228 386L291 285L346 386L447 202"/><path d="M194 207L244 360L291 299L329 360L424 201"/>
+      </g><circle cx="435" cy="104" r="7" fill="#0ecdeb"/><circle cx="62" cy="104" r="7" fill="#0066fb"/>
+    </svg>
+    <div style="position:relative"><p class="eyebrow" style="color:#65a8ff">Software. AI. Connected by design.</p><h1>Different threads.<br>One direction.<br><span>Your business.</span></h1><p class="lead">We connect design, engineering, and business understanding to build useful software and AI.</p></div>
+    <div class="cover-bottom"><div><span class="eyebrow">What we build</span><p>Products &amp; business systems</p></div><div><span class="eyebrow">How we think</span><p>Practical. Connected. Human.</p></div><div><span class="eyebrow">Where we work</span><p>Built for businesses in Indonesia</p></div></div>
+    <footer class="foot"><a href="https://weaveward.com">weaveward.com</a><span class="folio">Company profile &amp; selected work <b>01 / 10</b></span></footer>
+  </section>
+
+  <section class="page" id="company" aria-label="Company and capabilities">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">01 / The company</span></header>
+    <h2>Technology that fits<br>the way your business runs.</h2>
+    <div class="about-grid">
+      <div class="about-copy"><p>Weaveward is an IT services company building web and mobile products, business systems, and applied AI for businesses in Indonesia.</p><p>We start with the work: the people, the decisions, and the information that need to connect. Then we design a practical way forward.</p><div class="manifesto"><strong>Design.<br>Engineering.<br>Business understanding.</strong><p>Different disciplines, brought together around one useful outcome.</p></div></div>
+      <div class="services">
+        <article class="service"><span class="n">01</span><h3>Web applications</h3><p>Customer experiences, portals, and connected web products</p></article>
+        <article class="service"><span class="n">02</span><h3>Mobile applications</h3><p>Mobile products built around everyday user workflows</p></article>
+        <article class="service"><span class="n">03</span><h3>Business systems</h3><p>Operational workspaces, approvals, and system integrations</p></article>
+        <article class="service"><span class="n">04</span><h3>AI solutions</h3><p>Grounded assistants, document workflows, and decision support</p></article>
+        <article class="service"><span class="n">05</span><h3>Data &amp; dashboards</h3><p>Reporting and analytics that make information easier to act on</p></article>
+        <article class="service"><span class="n">06</span><h3>Computer vision</h3><p>Image and camera workflows with review and privacy controls</p></article>
+        <article class="service"><span class="n">07</span><h3>IT consulting</h3><p>Requirements, architecture, system reviews, and practical roadmaps</p></article>
+        <article class="service"><span class="n">08</span><h3>Dedicated development</h3><p>Agreed monthly frontend, backend, mobile, and QA capacity</p></article>
+      </div>
+    </div>
+    <footer class="foot"><span>Understand the business. Connect the right things.</span><span class="folio">Company &amp; capabilities <b>02 / 10</b></span></footer>
+  </section>
+
+  <section class="page" id="products" aria-label="Selected work: digital products">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">02 / Selected work</span></header>
+    <div class="title-row"><h2>Everyday workflows.<br>Connected experiences.</h2><p class="aside">Selected internal products and prototypes. Each connects a practical problem to a reviewable workflow.</p></div>
+    <div class="work-grid">
+      <article class="work-card"><div class="project-meta"><span>Finance / Mobile &amp; web</span><span>Internal prototype</span></div><h3>Finly</h3><p class="tagline">Everyday money. Shared bills. Clearer decisions.</p><figure><img class="project-image" src="../../public/work/finly-personal-finance-split-bill-app/interface-preview.png" alt="Finly wallet and shared-bill interface illustration"><figcaption>Interface illustration with synthetic demo data</figcaption></figure><p class="blurb">Shared spending needs clear totals and a history people can trust. Finly connects receipt review, flexible bill splits, realtime item claims, and a balanced ledger.</p><p class="features">Receipt capture &amp; review / Live collaboration / Traceable settlement</p><p class="stage">MVP implemented. Native-device checks and production authentication remain open; payments are recorded, not executed.</p><a class="case-link" href="https://weaveward.com/work/finly-personal-finance-split-bill-app">Explore the case study &#8599;</a></article>
+      <article class="work-card"><div class="project-meta"><span>Customer support / Applied AI</span><span>Internal prototype</span></div><h3>AI Customer Service</h3><p class="tagline">From a grounded answer to a human handoff.</p><figure><img class="project-image" src="../../public/work/ai-customer-service-platform/interface-preview.png" alt="Support conversation and human handoff illustration"><figcaption>Interface illustration with synthetic demo data</figcaption></figure><p class="blurb">Useful support connects policy, order context, and human judgment. This demo brings cited AI answers, guarded actions, an agent CRM, and a knowledge CMS together.</p><p class="features">Cited answers / Policy-checked tools / Connected human handoff</p><p class="stage">Implemented demonstration using synthetic data. Commerce actions are simulated; live-provider validation is a separate step.</p><a class="case-link" href="https://weaveward.com/work/ai-customer-service-platform">Explore the case study &#8599;</a></article>
+    </div>
+    <footer class="foot"><span>Selected work / Digital products</span><span class="folio">Products &amp; customer experiences <b>03 / 10</b></span></footer>
+  </section>
+
+  <section class="page" id="vision" aria-label="Selected work: computer vision">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">02 / Selected work</span></header>
+    <div class="title-row"><h2>Make the physical<br>world easier to understand.</h2><p class="aside">Computer vision and visual planning, connected to the people who review and use the output.</p></div>
+    <div class="work-grid">
+      <article class="work-card"><div class="project-meta"><span>Retail / Computer vision</span><span>Internal prototype</span></div><h3>Store &amp; Workforce Vision</h3><p class="tagline">Camera events with context for manager review.</p><figure><img class="project-image" src="../../public/work/retail-cctv-ai/interface-preview.png" alt="Synthetic cafe simulator with illustrative event controls"><figcaption>Synthetic simulator scene with illustrative controls; no real CCTV footage</figcaption></figure><p class="blurb">Managers need useful events, not hours of viewing. This prototype connects occupancy, queues, and zone rules to reviewable alerts and aggregate reporting.</p><p class="features">Privacy masks / Blurred event media / Offline edge buffering</p><p class="stage">Exercised with a synthetic cafe simulator. Real-camera accuracy and deployment sizing require a controlled pilot.</p><a class="case-link" href="https://weaveward.com/work/retail-cctv-ai">Explore the case study &#8599;</a></article>
+      <article class="work-card"><div class="project-meta"><span>Events / Visual planning</span><span>Internal prototype</span></div><h3>Venue &amp; Decor Visualizer</h3><p class="tagline">A shared design direction, connected to the proposal.</p><figure><img class="project-image" src="../../public/work/ai-venue-event-decor-visualizer/interface-preview.png" alt="Event concept and colour palette illustration"><figcaption>Concept illustration with synthetic demo data</figcaption></figure><p class="blurb">An event concept needs visual clarity and practical detail. The backend connects venue capture, labelled AI previews, design review, and quotation tooling.</p><p class="features">Privacy-aware images / Preview provenance / Proposal calculations</p><p class="stage">Backend and frontend foundation implemented. Complete user journeys and device-tested AR remain in development.</p><a class="case-link" href="https://weaveward.com/work/ai-venue-event-decor-visualizer">Explore the case study &#8599;</a></article>
+    </div>
+    <footer class="foot"><span>Selected work / Vision &amp; visual planning</span><span class="folio">Physical spaces &amp; operational context <b>04 / 10</b></span></footer>
+  </section>
+
+  <section class="page" id="decisions" aria-label="Selected work: planning and research">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">02 / Selected work</span></header>
+    <div class="title-row"><h2>Complex decisions.<br>Clearer evidence.</h2><p class="aside">Planning and research tools that keep the reasoning, the sources, and the next action visible.</p></div>
+    <div class="work-grid">
+      <article class="work-card"><div class="project-meta"><span>Logistics / Optimization</span><span>Internal prototype</span></div><h3>Logistics Intelligent</h3><p class="tagline">Plan deliveries and stock around a changing day.</p><figure><img class="project-image" src="../../public/work/last-mile-delivery-fleet-optimization/interface-preview.png" alt="Dispatch map and route-change review illustration"><figcaption>Interface illustration with synthetic demo data</figcaption></figure><p class="blurb">A plan changes when orders, traffic, or vehicles change. This prototype connects route planning, dispatch exceptions, and multi-warehouse replenishment.</p><p class="features">Constraint-based routes / Approved changes / Driver workflow code</p><p class="stage">Evaluated on synthetic scenarios. Native driver workflows and external services need validation before a live pilot.</p><a class="case-link" href="https://weaveward.com/work/last-mile-delivery-fleet-optimization">Explore the case study &#8599;</a></article>
+      <article class="work-card"><div class="project-meta"><span>Finance &amp; tax / Knowledge AI</span><span>Internal prototype</span></div><h3>RAG Finance</h3><p class="tagline">Keep the sources close to the answer.</p><figure><img class="project-image" src="../../public/work/finance-tax-regulatory-research-assistant/interface-preview.png" alt="Research answer and article-level evidence illustration"><figcaption>Interface illustration with synthetic demo data</figcaption></figure><p class="blurb">Research is useful when its evidence can be checked. This assistant connects Indonesian regulations, hybrid search, article-level citations, and indexed amendments.</p><p class="features">Bilingual questions / Validated citations / Visible answer modes</p><p class="stage">Working internal prototype. Coverage depends on indexed documents; users review official sources and interpretation.</p><a class="case-link" href="https://weaveward.com/work/finance-tax-regulatory-research-assistant">Explore the case study &#8599;</a></article>
+    </div>
+    <footer class="foot"><span>Selected work / Decision support</span><span class="folio">Planning &amp; source-grounded research <b>05 / 10</b></span></footer>
+  </section>
+
+  <section class="page" id="more-work" aria-label="Additional projects">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">03 / Further explorations</span></header>
+    <div class="title-row"><h2>More threads.<br>The same considered approach.</h2><p class="aside">Additional engineering work across sports, insurance, spatial planning, and digital experiences.</p></div>
+    <div class="library-grid">
+      <a class="mini" href="https://weaveward.com/work/football-coach-ai"><img src="../../public/work/football-coach-ai/interface-preview.png" alt="Football training illustration"><div class="category">Sports / Internal prototype</div><h3>Football Coach AI</h3><p>Training, curriculum, and match context with a grounded assistant and coach approval</p></a>
+      <a class="mini" href="https://weaveward.com/work/motor-insurance-claim-triage"><img src="../../public/work/motor-insurance-claim-triage/interface-preview.png" alt="Insurance claim review illustration"><div class="category">Insurance / Internal prototype</div><h3>Claim Triage</h3><p>Document evidence, policy checks, and editable recommendations for a human officer</p></a>
+      <a class="mini" href="https://weaveward.com/work/spatial-digital-twin"><img src="../../public/work/spatial-digital-twin/interface-preview.png" alt="Editable room layout illustration"><div class="category">Spatial planning / Internal prototype</div><h3>Spatial Digital Twin</h3><p>Editable 3D layouts, clearance checks, and what-if simulations on demo spaces</p></a>
+      <a class="mini" href="https://weaveward.com/work/ball-auto-labelling-cvat"><img src="../../public/work/ball-auto-labelling-cvat/interface-preview.png" alt="Tiled detection illustration"><div class="category">Annotation / Integration prototype</div><h3>CVAT Ball Auto-Labelling</h3><p>Custom tiled detection and editable suggestions for the third-party CVAT platform</p></a>
+      <a class="mini" href="https://weaveward.com/work/weaveward-company-website"><img src="../../public/work/weaveward-company-website/interface-preview.png" alt="Actual locally captured Weaveward homepage"><div class="category">Company website / Internal project</div><h3>Weaveward Website</h3><p>Service discovery, an owner publishing CMS, and consent-based enquiry capture</p></a>
+      <a class="mini" href="https://weaveward.com/work/it-skill-meter-ai-interview-practice"><img src="../../public/work/it-skill-meter-ai-interview-practice/interface-preview.png" alt="Interview practice illustration"><div class="category">Education / Prior team project, 2024</div><h3>IT Skill Meter</h3><p>AI interview practice with spoken answers and feedback, built with Compfest Letsgo123</p></a>
+    </div>
+    <p class="note library-note">Visuals are illustrations with synthetic data, except the locally captured Weaveward homepage. IT Skill Meter is credited prior team work. CVAT is an upstream platform; the custom adapter is our contribution. Full scope and maturity notes appear in the linked studies.</p>
+    <footer class="foot"><span>Explore the complete project library at weaveward.com/work</span><span class="folio">Additional work <b>06 / 10</b></span></footer>
+  </section>
+
+  <section class="page dark" id="engineering" aria-label="Engineering and technology">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">04 / Engineering</span></header>
+    <h2>Choose the tools<br>around the work.</h2><p class="intro">A selected view of technologies used in our project catalog, connected to the problems they help solve.</p>
+    <div class="tech-grid">
+      <article class="tech-col"><div class="index">01 / PRODUCT ENGINEERING</div><h3>Interfaces &amp; services</h3><p>Web experiences, cross-platform mobile products, typed APIs, and connected operational workflows.</p><div class="tech-list"><span>TypeScript</span><span>React</span><span>Next.js</span><span>React Native</span><span>Expo</span><span>Flutter</span><span>Fastify</span><span>FastAPI</span><span>Go</span></div><div class="evidence"><b>In the work</b><br>Finly: Expo, React Native, Fastify<br>Football Coach AI: Next.js, Go<br>Logistics Intelligent: React, Flutter</div></article>
+      <article class="tech-col"><div class="index">02 / DATA &amp; INFRASTRUCTURE</div><h3>Connected foundations</h3><p>Operational records, spatial data, retrieval indexes, and deployment configurations that support the product.</p><div class="tech-list"><span>PostgreSQL</span><span>pgvector</span><span>PostGIS</span><span>SQLite</span><span>Drizzle</span><span>Docker</span><span>Cloudflare Workers</span><span>Cloudflare D1</span></div><div class="evidence"><b>In the work</b><br>RAG Finance: PostgreSQL, pgvector<br>Logistics Intelligent: PostGIS<br>Weaveward: Workers, D1</div></article>
+      <article class="tech-col"><div class="index">03 / APPLIED AI &amp; VISION</div><h3>Intelligence with context</h3><p>Grounded retrieval, model integrations, image processing, and optimization with reviewable outputs.</p><div class="tech-list"><span>Python</span><span>Gemini</span><span>OpenCV</span><span>ONNX Runtime</span><span>PyTorch</span><span>Ultralytics YOLO</span><span>Tesseract OCR</span><span>OR-Tools</span></div><div class="evidence"><b>In the work</b><br>AI Customer Service: Gemini<br>CVAT adapter: PyTorch, YOLO<br>Logistics Intelligent: OR-Tools</div></article>
+    </div>
+    <div class="tech-bottom"><h4>Human ideas.<br>Engineered systems.</h4><p>Our projects make permissions, evidence, and review part of the workflow. Tools are selected for scope, data needs, and operating constraints. Provider and device validation is planned around the actual deployment.</p></div>
+    <footer class="foot"><span>Technologies shown are tools used in the catalog, not partner endorsements</span><span class="folio">Technology &amp; implementation <b>07 / 10</b></span></footer>
+  </section>
+
+  <section class="page" id="process" aria-label="Working together">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">05 / Working together</span></header>
+    <h2>Shared direction.<br>Visible progress.</h2><p class="intro">A clear path from the first conversation to working software, with something useful to review at every stage.</p>
+    <div class="process-grid">
+      <article class="step"><div class="number">01</div><h3>Understand</h3><p>Map the workflow, listen to the people who use it, and agree on the problem worth solving.</p><div class="outcome"><b>What you get</b>A clear scope, priorities, and a practical plan</div></article>
+      <article class="step"><div class="number">02</div><h3>Design</h3><p>Turn the plan into user journeys, interface prototypes, and a technical approach you can review.</p><div class="outcome"><b>What you get</b>An agreed prototype and implementation roadmap</div></article>
+      <article class="step"><div class="number">03</div><h3>Build</h3><p>Develop in focused iterations, demonstrate working software, and test the important workflows.</p><div class="outcome"><b>What you get</b>A tested product with visible progress</div></article>
+      <article class="step"><div class="number">04</div><h3>Grow</h3><p>Prepare the release, hand over documentation, and plan improvements from real-use feedback.</p><div class="outcome"><b>What you get</b>A supported launch and a next-step roadmap</div></article>
+    </div>
+    <div class="engagement"><article><h4>Start with a defined project</h4><p>Bring a new idea, a manual workflow, or a system that needs improvement. We clarify the scope, assumptions, responsibilities, and handover together.</p></article><article><h4>Extend your team over time</h4><p>For an ongoing roadmap, agree on monthly development capacity and a working rhythm. You own the priorities; the team mix follows the work and availability.</p></article></div>
+    <footer class="foot"><span>Clear scope / Regular reviews / Working software / Agreed handover</span><span class="folio">Process &amp; engagement <b>08 / 10</b></span></footer>
+  </section>
+
+  <section class="page" id="founder" aria-label="Founder background">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">06 / Founder background</span></header>
+    <h2>Business understanding.<br>Hands-on AI engineering.</h2>
+    <div class="founder-grid">
+      <article class="founder-profile"><div class="role">Founder &amp; CEO</div><h3>Riandra<br>Diva Auzan</h3><p>AI engineer with experience across agentic AI, cloud applications, developer integrations, and enterprise data workflows.</p><div class="education"><strong>Bandung Institute of Technology</strong><p>B.Sc. in Information System and Technology<br>2021 to 2025 / GPA 3.58 of 4.00<br>Thesis focused on computer vision re-identification</p></div><div class="recognition"><div class="eyebrow">Leadership &amp; recognition</div><p>Bangkit capstone team lead: Top 5 of 700+ teams and IDR 140 million in incubation funding. Ganesha Award 2024.</p></div><a class="case-link" href="https://www.linkedin.com/in/riandradivaauzan/">View professional profile &#8599;</a></article>
+      <div><div class="experience">
+        <article class="job"><div class="date">From<br>Sep 2025</div><div><h4>MrScraper</h4><div class="job-role">AI Engineer / Full-time</div><p>Agentic data-extraction services on AWS, developer SDKs for TypeScript and Python, and n8n automation workflows.</p></div></article>
+        <article class="job"><div class="date">May to<br>Aug 2025</div><div><h4>IBM</h4><div class="job-role">Client Engineering Intern / AI &amp; Data</div><p>Enterprise AI integrations, Text-to-SQL and RAG workflows, PostgreSQL, ETL, and Kafka-based data architectures.</p></div></article>
+        <article class="job"><div class="date">Jan to<br>Jun 2025</div><div><h4>PT Telkom Indonesia</h4><div class="job-role">Data Scientist Intern / AI &amp; Data</div><p>End-to-end data pipelines, NLP and fraud-detection use cases, and research supporting customer-churn model selection.</p></div></article>
+        <article class="job"><div class="date">Jun to<br>Dec 2024</div><div><h4>PT Pupuk Indonesia</h4><div class="job-role">Data Scientist Intern / AI &amp; Data</div><p>Industrial anomaly-detection projects, telemetry data pipelines, and Python inference services with Snowflake and Dataiku.</p></div></article>
+      </div><p class="founder-notes">This is the founder's professional background, drawn from the two supplied CVs. The organizations above are prior or ongoing employers, not Weaveward clients or partners.</p></div>
+    </div>
+    <footer class="foot"><span>Applied AI / Cloud &amp; integration / Enterprise data / Product engineering</span><span class="folio">Founder profile <b>09 / 10</b></span></footer>
+  </section>
+
+  <section class="page dark closing" id="contact" aria-label="Contact Weaveward">
+    <header class="top"><a class="brand" href="https://weaveward.com"><img src="../../public/brand/mark.svg" alt="">weaveward</a><span class="eyebrow muted">07 / Start a conversation</span></header>
+    <h2>Let's connect<br>the right things.<br><span>Starting with your business.</span></h2><p class="intro">Tell us what you want to build, what is slowing you down, or what needs to work better. We will start there.</p>
+    <div class="contact-grid"><div class="contact-col"><div class="eyebrow">New projects</div><a href="mailto:sales@weaveward.com">sales@weaveward.com &#8599;</a><p>Project enquiries, estimates,<br>and discovery conversations</p></div><div class="contact-col"><div class="eyebrow">Business enquiries</div><a href="mailto:business@weaveward.com">business@weaveward.com &#8599;</a><p>Company information,<br>procurement, and documents</p></div><div class="contact-col"><div class="eyebrow">Partnerships</div><a href="mailto:partnership@weaveward.com">partnership@weaveward.com &#8599;</a><p>Technology, agency,<br>and referral partnerships</p></div></div>
+    <div class="closing-line"><span class="dot"></span><a href="https://weaveward.com/contact">weaveward.com/contact &#8599;</a><span>/</span><span>Indonesia</span><span>/</span><span>Monday to Friday, 09:00 to 17:00 WIB</span></div>
+    <svg class="closing-art" viewBox="0 0 60 44" fill="none" aria-hidden="true"><path d="m17 15 7 23 9-18 8 18 9-23" stroke="#0ecdeb" stroke-width="7" stroke-linejoin="round"/><path d="m5 5 9 27 10-22 10 22L44 5" stroke="#0066fb" stroke-width="8" stroke-linejoin="round"/></svg>
+    <footer class="foot"><a href="https://weaveward.com">weaveward.com</a><span class="folio">Software and AI, woven around your business <b>10 / 10</b></span></footer>
+  </section>
+</body>
+</html>
