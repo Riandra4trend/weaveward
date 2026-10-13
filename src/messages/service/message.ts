@@ -58,7 +58,7 @@ export const SERVICE_MESSAGE = {
 	WORK_EYEBROW: "Selected work",
 	WORK_TITLE: "See the thinking in practice.",
 	WORK_DESCRIPTION:
-		"Explore project approaches, their scope, and their documented status.",
+		"Explore project approaches, their scope, and the engineering behind them.",
 	WORK_LINK: "All projects",
 	FAQ_EYEBROW: "A few useful answers",
 	FAQ_TITLE: "Before we begin.",

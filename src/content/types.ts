@@ -1,4 +1,5 @@
 import { D } from "@mobily/ts-belt";
+import type { TDesignSwatch, TStackLayers } from "./case-study-types";
 
 export const SERVICE_SLUG = {
 	WEB_APPS: "web-apps",
@@ -74,6 +75,7 @@ export const CASE_STUDY_STATUS = {
 	PILOT: "Pilot",
 	PROTOTYPE: "Prototype",
 	RESEARCH: "Research",
+	CONCEPT: "Concept",
 } as const;
 
 export type TCaseStudyStatus =
@@ -141,6 +143,8 @@ export type TCaseStudy = {
 	year: number;
 	status: TCaseStudyStatus;
 	stack: string[];
+	stackLayers?: TStackLayers;
+	designPalette?: TDesignSwatch[];
 	cover?: string;
 	coverAlt?: string;
 	coverCaption?: string;

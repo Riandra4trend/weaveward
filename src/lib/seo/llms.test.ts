@@ -1,4 +1,5 @@
 import { absoluteUrl } from "@/content/site";
+import { CASE_STUDY_STATUSES, type TCaseStudyStatus } from "@/content/types";
 import {
 	caseStudySources,
 	PRERENDERED_ARTICLES,
@@ -50,16 +51,17 @@ describe("llmsText", (): void => {
 	it("lists every page with its Markdown twin", (): void => {
 		expect(entries("Services")).toBe(8);
 		expect(entries("Industries")).toBe(7);
-		expect(entries("Case studies")).toBe(12);
+		expect(entries("Case studies")).toBe(A.length(PRERENDERED_CASE_STUDIES));
 		expect(entries("Articles")).toBe(LLMS_ARTICLE_LIMIT);
 		expect(entries("Optional")).toBe(
 			A.length(PRERENDERED_ARTICLES) - LLMS_ARTICLE_LIMIT + 2,
 		);
 		expect(text).toContain(`- [Home](${absoluteUrl("/index.md")}): `);
 		expect(text).toContain(`(${absoluteUrl("/services/web-apps.md")}): `);
-		expect(section("Case studies")).toMatch(
-			/\.md\): (Production|Pilot|Prototype|Research), \d{4}\. /,
-		);
+		expect(section("Case studies")).toMatch(/\.md\): \d{4}\. /);
+		A.forEach(CASE_STUDY_STATUSES, (status: TCaseStudyStatus): void => {
+			expect(section("Case studies")).not.toContain(`.md): ${status}`);
+		});
 		expect(text).toContain(`[llms-full.txt](${absoluteUrl("/llms-full.txt")})`);
 		expect(text).toContain(`(${absoluteUrl("/feed.json")})`);
 		expect(text).toContain(`(${absoluteUrl("/privacy.md")})`);

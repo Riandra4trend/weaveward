@@ -130,13 +130,13 @@ describe("page graphs", (): void => {
 			abstract: study.summary,
 			dateCreated: String(study.year),
 			creator: { "@id": ORGANIZATION },
-			creativeWorkStatus: study.status,
 			about: {
 				"@type": "SoftwareApplication",
 				name: study.project,
 				applicationCategory: "BusinessApplication",
 			},
 		});
+		expect(work).not.toHaveProperty("creativeWorkStatus");
 		expect(work).not.toHaveProperty("aggregateRating");
 		expect(work).not.toHaveProperty("offers");
 	});

@@ -70,7 +70,11 @@ describe("sitemapEntries", (): void => {
 
 	it("lists public pages with images and accurate article dates only", (): void => {
 		expect(A.length(entries)).toBe(
-			9 + 8 + 7 + 12 + A.length(PRERENDERED_ARTICLES),
+			9 +
+				8 +
+				7 +
+				A.length(PRERENDERED_CASE_STUDIES) +
+				A.length(PRERENDERED_ARTICLES),
 		);
 		const first = PRERENDERED_ARTICLES[0];
 		expect(find(`/blog/${first.slug}`)).toEqual({

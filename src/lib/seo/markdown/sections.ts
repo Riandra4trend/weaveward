@@ -68,7 +68,7 @@ export const studyEntry = (study: TCaseStudy): string =>
 	linkWithNote(
 		study.project,
 		absoluteUrl(workPath(study.slug)),
-		SEO_MESSAGE.MARKDOWN.STUDY_NOTE(study.status, study.year, study.summary),
+		SEO_MESSAGE.MARKDOWN.STUDY_NOTE(study.year, study.summary),
 	);
 
 export const relatedWorkSection = (studies: readonly TCaseStudy[]): string =>

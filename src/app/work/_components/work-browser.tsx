@@ -1,11 +1,9 @@
 "use client";
 
-import type { TCaseStudyStatus } from "@/content/types";
 import { WORK_MESSAGE } from "@/messages";
 import { A } from "@mobily/ts-belt";
 import type { FC, ReactElement } from "react";
 import type { TWorkFilter } from "../_constants/filters";
-import { FILTER_ALL } from "../_constants/filters";
 import {
 	type TWorkBrowserItem,
 	useWorkFilters,
@@ -40,20 +38,6 @@ export const WorkBrowser: FC<TWorkBrowserProps> = (props): ReactElement => {
 						),
 					)}
 				</fieldset>
-				<label className={styles.selectLabel}>
-					{WORK_MESSAGE.STATUS_LABEL}
-					<select value={browser.status} onChange={browser.selectStatus}>
-						<option value={FILTER_ALL}>{WORK_MESSAGE.STATUS_ALL}</option>
-						{A.map(
-							browser.statuses,
-							(status: TCaseStudyStatus): ReactElement => (
-								<option key={status} value={status}>
-									{status}
-								</option>
-							),
-						)}
-					</select>
-				</label>
 			</div>
 			<p className={styles.resultCount} aria-live="polite">
 				{WORK_MESSAGE.RESULT_COUNT(

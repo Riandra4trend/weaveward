@@ -15,7 +15,6 @@ export const caseStudyMarkdown = (
 	summary: study.summary,
 	lead: [study.title],
 	facts: [
-		{ label: WORK_MESSAGE.GLANCE_STAGE, value: study.status },
 		{ label: WORK_MESSAGE.GLANCE_YEAR, value: String(study.year) },
 		{ label: WORK_MESSAGE.GLANCE_INDUSTRY, value: study.industry },
 		{ label: WORK_MESSAGE.GLANCE_CONTEXT, value: study.client },

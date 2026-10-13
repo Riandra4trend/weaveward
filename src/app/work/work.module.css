@@ -8,8 +8,6 @@
 .filter { border: 1px solid var(--border); border-radius: 999px; background: var(--surface); padding: 10px 17px; font-size: 13px; font-weight: 550; cursor: pointer; color: var(--fg-muted); transition: background .2s, border-color .2s, color .2s; }
 .filter:hover { border-color: var(--brand); color: var(--brand); }
 .filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; }
-.selectLabel { display: flex; flex-direction: column; gap: 6px; color: var(--fg-subtle); font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
-.selectLabel select { border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--fg); padding: 9px 34px 9px 12px; font-size: 13px; letter-spacing: 0; }
 .resultCount { font-size: 13px; color: var(--fg-subtle); margin-bottom: 24px; }
 .empty { padding: 64px 24px; text-align: center; border: 1px dashed var(--border-strong); border-radius: 16px; background: var(--bg-subtle); }
 .empty h2 { font-size: 24px; margin-bottom: 10px; }
@@ -20,7 +18,6 @@
 @media (max-width: 640px) {
   .toolbar { flex-direction: column; gap: 18px; }
   .filter { font-size: 12px; padding: 9px 13px; }
-  .selectLabel { flex-direction: row; align-items: center; gap: 12px; }
   .countLine { gap: 14px 20px; font-size: 13px; }
 }
 

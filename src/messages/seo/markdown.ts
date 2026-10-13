@@ -33,7 +33,6 @@ export const SEO_MARKDOWN_MESSAGE = {
 	SOLUTION_SERVICE: "Service",
 	PROCESS_OUTCOME: "Outcome",
 	DATED_NOTE: (date: string, text: string): string => `${date}. ${text}`,
-	STUDY_NOTE: (status: string, year: number, summary: string): string =>
-		`${status}, ${year}. ${summary}`,
+	STUDY_NOTE: (year: number, summary: string): string => `${year}. ${summary}`,
 	NOT_FOUND: "This page has no Markdown version.",
 } as const;

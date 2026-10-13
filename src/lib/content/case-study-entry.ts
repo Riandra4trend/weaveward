@@ -16,8 +16,10 @@ import { renderMarkdownDocument } from "@/lib/markdown/render";
 import { A, G, O } from "@mobily/ts-belt";
 import { galleryImages, galleryLayout, studyResults } from "./case-study-media";
 import { DEFAULT_CASE_STUDY_ORDER, DEFAULT_CASE_STUDY_YEAR } from "./constants";
+import { designPalette } from "./design-palette";
 import { optionalText, strings, text } from "./fields";
 import { documentSlug, existingAsset, type TContentDocument } from "./manifest";
+import { stackLayers } from "./stack-layers";
 
 const industrySlug = (value: unknown): TIndustrySlug | undefined =>
 	O.toUndefined(
@@ -66,6 +68,8 @@ export const toCaseStudy = async (
 		year: numberOr(data.year, DEFAULT_CASE_STUDY_YEAR),
 		status: caseStudyStatus(data.status),
 		stack: strings(data.stack),
+		stackLayers: stackLayers(data.stackLayers),
+		designPalette: designPalette(data.designPalette),
 		cover: existingAsset(data.cover),
 		coverAlt: optionalText(data.coverAlt),
 		coverCaption: optionalText(data.coverCaption),

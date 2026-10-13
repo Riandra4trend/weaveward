@@ -86,7 +86,6 @@ export const StudyHero: FC<TStudyHeroProps> = (props): ReactElement => {
 					<div className={styles.copy}>
 						<div className={styles.top}>
 							<Eyebrow>{WORK_MESSAGE.STUDY_EYEBROW}</Eyebrow>
-							<span className={styles.status}>{study.status}</span>
 						</div>
 						<h1>{study.project}</h1>
 						<p className={styles.headline}>{study.title}</p>

@@ -20,16 +20,6 @@ type TGlanceTile = {
 
 const glanceTiles = (study: TCaseStudyDetail): readonly TGlanceTile[] => [
 	{
-		label: WORK_MESSAGE.GLANCE_STAGE,
-		value: (
-			<span className={styles.stage}>
-				<span className={styles.stageDot} aria-hidden />
-				{study.status}
-			</span>
-		),
-		visible: true,
-	},
-	{
 		label: WORK_MESSAGE.GLANCE_INDUSTRY,
 		value: study.industrySlug ? (
 			<Link href={industryPath(study.industrySlug)}>{study.industry}</Link>
