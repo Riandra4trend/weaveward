@@ -37,7 +37,7 @@ export const INDUSTRY_MESSAGE = {
 	WORK_EYEBROW: "Relevant work",
 	WORK_TITLE: "The approach, in practice.",
 	WORK_DESCRIPTION:
-		"Explore the scope, implementation, and documented status of related projects.",
+		"Explore the scope, implementation, and engineering of related projects.",
 	WORK_LINK: "View all work",
 	CONVERSATION_EYEBROW: "Start with the workflow",
 	CONVERSATION_TITLE: "You know your business. We listen.",

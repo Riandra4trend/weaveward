@@ -13,3 +13,6 @@ export const panelId = (sectionId: string, index: number): string =>
 	`${sectionId}-panel-${index + 1}`;
 
 export const stepBodyId = (stepId: string): string => `${stepId}-body`;
+
+export const paletteTitleId = (sectionId: string): string =>
+	`${sectionId}-palette`;

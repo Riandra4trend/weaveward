@@ -4,6 +4,8 @@ export const CASE_STUDY_SECTION_KIND = {
 	CHALLENGE: "challenge",
 	BUILT: "built",
 	APPROACH: "approach",
+	ENGINEERING: "engineering",
+	DESIGN: "design",
 	STAGE: "stage",
 	FIT: "fit",
 	OTHER: "other",

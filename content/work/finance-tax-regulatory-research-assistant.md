@@ -2,29 +2,57 @@
 title: "Keep the sources close to the answer."
 slug: finance-tax-regulatory-research-assistant
 project: "RAG Finance"
-summary: "A finance and tax research assistant connecting Indonesian regulations to article-level evidence, official sources, and clear uncertainty."
-client: "Internal product"
+summary: "A research assistant for Indonesian finance and tax regulations that answers from indexed sources, cites article and page evidence, and says so when the evidence falls short."
+client: ""
 industry: "Finance and tax research"
 services: [ai-solutions, web-apps]
 year: 2026
 status: "Prototype"
-stack: ["Python", "FastAPI", "PostgreSQL + pgvector", "Tesseract OCR", "fastembed + ONNX Runtime", "Next.js", "React", "TypeScript", "Docker Compose"]
+stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "SQLAlchemy", "FastEmbed", "Tesseract OCR", "Next.js", "React", "TypeScript", "Tailwind CSS", "Docker Compose"]
+stackLayers:
+  frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Radix UI", "TanStack Query", "react-markdown", "next-themes", "Lucide", "Sonner"]
+  backend: ["Python", "FastAPI", "Uvicorn", "Pydantic", "SQLAlchemy", "Psycopg", "Alembic", "HTTPX", "Beautiful Soup", "lxml", "pypdfium2", "python-docx", "cryptography"]
+  data: ["PostgreSQL", "pgvector", "PostgreSQL full-text search", "Snowball stemmer"]
+  ai: ["OpenAI-compatible chat APIs", "Anthropic Messages API", "OpenRouter", "Google Gemini", "FastEmbed", "ONNX Runtime", "Tesseract OCR"]
+  infrastructure: ["Docker", "Docker Compose"]
+designPalette:
+  - name: "Deep teal"
+    hex: "#155b60"
+    role: "Primary buttons, links and the searched-domain badge"
+  - name: "Evidence indigo"
+    hex: "#313eaf"
+    role: "Citation chips, evidence badges and the selected answer"
+  - name: "In-force green"
+    hex: "#12683d"
+    role: "Regulations in force (berlaku) and indexed documents"
+  - name: "Caution amber"
+    hex: "#8e4a06"
+    role: "Historical sources and general or hybrid answers labelled unverified"
+  - name: "Revoked red"
+    hex: "#af1d1d"
+    role: "Revoked regulations (dicabut), failed jobs and errors"
+  - name: "Ink"
+    hex: "#151b28"
+    role: "Body text and headings"
+  - name: "Warm off-white"
+    hex: "#fbfaf9"
+    role: "Light-theme page background"
 results:
   - value: "0.96 hit@5"
-    label: "Historical retrieval result on an early benchmark of 25 labelled questions and 693 regulatory chunks; not a full-corpus or answer-accuracy score"
+    label: "Retrieval on a labelled benchmark of 25 questions over 693 regulatory chunks"
     source: "README.md"
 featured: false
-order: 50
-evidence: ["README.md", "backend/requirements.txt", "backend/requirements-local-ml.txt", "frontend/package.json", "backend/sources/registry.py", "backend/ingestion/pipeline.py", "backend/ingestion/chunking.py", "backend/retrieval/service.py", "backend/retrieval/planner.py", "backend/retrieval/amendments.py", "backend/rag/service.py", "backend/rag/citations.py"]
+order: 10
+evidence: ["README.md", "backend/requirements.txt", "backend/requirements-local-ml.txt", "frontend/package.json", "docker-compose.yml", "backend/Dockerfile", "backend/sources/registry.py", "backend/ingestion/pipeline.py", "backend/ingestion/parsing.py", "backend/ingestion/chunking.py", "backend/ingestion/status.py", "backend/retrieval/service.py", "backend/retrieval/planner.py", "backend/retrieval/ranking.py", "backend/retrieval/amendments.py", "backend/retrieval/vector_index.py", "backend/rag/service.py", "backend/rag/citations.py", "backend/rag/prompts.py", "backend/llm/openrouter.py", "backend/llm/crypto.py", "backend/config/settings.py", "frontend/app/globals.css", "frontend/app/layout.tsx", "frontend/components/ui/badge.tsx", "frontend/components/chat/citation-chip.tsx", "frontend/contracts/FRONTEND_SPEC.md"]
 cover: "/work/finance-tax-regulatory-research-assistant/interface-preview.png"
-coverAlt: "Regulatory research illustration pairing a sample answer with article-level citations and a source library."
+coverAlt: "Illustration of the research workspace: a sample regulation question, a source-grounded answer with numbered chips for an official source and article evidence, and a source library card with an article-level citation and a link to open the source."
 coverCaption: "Original interface illustration · Synthetic demo data."
 sharingImage: "/work/finance-tax-regulatory-research-assistant/interface-preview.png"
 ---
 
 ## The challenge
 
-Finance and tax teams work with rules spread across official portals, lengthy documents and amendments. Finding a plausible answer is easier than checking which provision supports it and whether later wording changes the conclusion.
+Finance and tax teams work with rules spread across official portals, lengthy documents and amendments. Indonesian regulations are often amended article by article, so finding a plausible answer is easier than checking which provision supports it and whether later wording changes the conclusion.
 
 A useful research assistant needs to show its evidence, preserve the context around an article and admit when the indexed sources do not answer the question.
 
@@ -41,19 +69,40 @@ RAG Finance combines a searchable regulatory library with a research chat worksp
 
 ## How it works
 
-### Combined search, validated citations
+### Collect and structure sources
 
-The system combines vector search, full-text search and direct regulation lookups. A sufficiency check decides whether the selected material supports an answer, and the server validates citation markers against that evidence.
+Crawlers for five official sources and administrator uploads feed one ingestion pipeline, kept apart from the interface. Each file is validated and hashed, OCR runs only on pages without a text layer, and every new document version is written with its chunks and vectors in one transaction.
 
-### Clearly labelled answer modes
+### Plan the search
 
-The interface distinguishes grounded, hybrid, general and no-answer modes. When optional general-knowledge fallback is enabled, the answer is visibly labelled; it does not acquire official-source status simply because it appears in the same conversation.
+Deterministic query analysis, with an optional language-model planner, turns a question into targeted searches. Vector search, full-text search and direct regulation-number lookups are combined through weighted rank fusion.
 
-## Current stage
+### Check the evidence
 
-This is a working internal prototype, with no production user deployment claimed. An early documented benchmark used 25 labelled questions and 693 regulatory chunks: retrieval reached hit@5 of 0.96 and MRR of 0.84 using a local embedding model.
+A sufficiency check judges whether the selected material supports each part of the question. Amendment lookup then places later indexed wording beside the older article it changes.
 
-That small historical test measures retrieval, not legal correctness, full-corpus coverage or the quality of every generated answer. Only documents actually indexed can support research, and later wording found in the index is not a guarantee that every relevant amendment has been collected. The user remains responsible for checking authoritative sources and interpretation.
+### Stream a cited answer
+
+The answer streams to the Next.js workspace over Server-Sent Events, and the server validates every citation marker against the evidence. The interface labels each answer as grounded, hybrid, general or no-answer; when the optional general-knowledge fallback is enabled, that answer is visibly labelled and does not acquire official-source status simply because it appears in the same conversation.
+
+## Engineering insights
+
+RAG Finance is a modular monolith: one FastAPI service over a single PostgreSQL database that holds documents, versions, legal-structure chunks, per-model embeddings, full-text indexes, conversations and a retrieval trace for every question. The language model explains; retrieval, rules and server-side checks decide what counts as evidence.
+
+- **The evidence gate decides before the model.** A sufficiency gate judges each part of a question. When no part passes, the service returns a deterministic no-answer with the closest sources and never calls the answer model, and general-knowledge answers stay behind a flag that is off by default
+- **Citations are checked on the server.** After generation, citation markers that point at no evidence item are removed, and regulation or article numbers that no evidence chunk, title or succession link contains are flagged as unverified. The result is stored with the answer's retrieval trace
+- **Amendments resolved by rules, not the model.** Indonesian laws are often amended by restating articles inside later regulations, so the retriever looks up each evidence article's lineage in one SQL query. A restatement counts only from a regulation of the same rank whose wording overlaps the older article above a calibrated threshold, and every decision is traced
+- **One vector table, one index per model.** Embeddings sit in a dimension-agnostic column keyed by model, and each model gets its own partial HNSW index, so a new embedding model is indexed beside the old one without a schema migration. Vectors are reused by content hash across versions and sources
+- **Chunks follow the structure of the law.** The chunker segments regulations along BAB, Bagian, Paragraf and Pasal, then splits long articles at ayat, huruf or angka and at sentences. Each chunk keeps its hierarchy, page range and a contextual heading embedded with its text, so an excerpt stays understandable on its own
+
+## Design system
+
+Editorial evidence workspace is a calm, editorial interface for researchers who must check every claim. A deep teal primary signals trust, and the other colours carry legal meaning rather than decoration.
+
+- **Colour.** Teal for actions and links, indigo for citations and evidence, green for regulations in force, amber for historical sources and unverified answers, and red for revoked status and errors. Light and dark themes share one set of HSL tokens, so each tone keeps its meaning in both
+- **Typography.** Inter through next/font for the interface, Source Serif 4 for page and answer headings, conversation titles and quoted regulation text, and the system monospace stack for code
+- **Components.** shadcn/ui-style components on Radix Dialog, Dropdown Menu and Tooltip, with class-variance-authority variants, Lucide icons and Sonner toasts. A custom badge maps each regulation status and evidence tone to one colour
+- **Accessibility.** Every citation is a focusable chip tied to its source, and unverified answers are labelled before they are read. The interface keeps AA contrast, a skip link, visible focus rings and reduced motion
 
 ## Where this fits
 

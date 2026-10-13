@@ -1,38 +1,16 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { newScenes } from "./previews/new-scenes.mjs";
+import { C, L, P, R, T, card, scene, tag } from "./previews/svg.mjs";
 
 // Project-specific editorial compositions. Synthetic interfaces are explicitly
 // labelled; the two embedded source assets retain their screenshot/demo context.
 // Do not point this script at application uploads, screenshots of private data,
 // or runtime directories. Inputs below are reviewed public portfolio assets.
-const E = (s) =>
-	String(s)
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll('"', "&quot;");
-const R = (x, y, w, h, fill = "#fff", r = 24, extra = "") =>
-	`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
-const T = (x, y, s, size = 28, fill = "#172b30", weight = 500, extra = "") =>
-	`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" ${extra}>${E(s)}</text>`;
-const C = (x, y, r, fill, extra = "") =>
-	`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
-const L = (x, y, x2, y2, color, width = 2, extra = "") =>
-	`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" ${extra}/>`;
-const P = (d, fill, stroke = "none", width = 2, extra = "") =>
-	`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
-const tag = (x, y, label, fill, ink, w = 220) =>
-	R(x, y, w, 42, fill, 21) + T(x + 18, y + 28, label, 20, ink, 650);
-const card = (x, y, w, h, fill = "#fff", r = 24) =>
-	`<g filter="url(#shadow)">${R(x, y, w, h, fill, r)}</g>`;
-function scene(
-	title,
-	bg,
-	body,
-	disclosure = "INTERFACE ILLUSTRATION / DEMO DATA",
-) {
-	return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc"><title id="title">${E(title)}</title><desc id="desc">${E(disclosure === "REVIEWED SYNTHETIC SCENE / DEMO DATA" ? "A synthetic cafe scene from the project's simulator, presented with illustrative event-review controls. No real people or camera footage." : disclosure === "ACTUAL WEAVEWARD WEBSITE / LOCAL CAPTURE" ? "A screenshot of the Weaveward company website captured locally, with no visitor or enquiry data." : "An original project-specific interface illustration. All amounts, people and events are synthetic. This is not an application screenshot.")}</desc><defs><filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#14242d" flood-opacity=".12"/></filter><pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#ffffff" opacity=".15"/></pattern></defs><g font-family="Arial, Helvetica, sans-serif">${R(0, 0, 1200, 900, bg, 0)}${body}${T(54, 866, disclosure, 16, bg === "#0c2f27" || bg === "#112d40" || bg === "#2c224f" ? "#c2d4d1" : "#536473", 600, 'letter-spacing="1.5"')}</g></svg>`;
-}
+//
+// Usage: node scripts/generate-project-previews.mjs [--only slug-a,slug-b]
+// Without --only every cover is rewritten; with it, only the named slugs are.
 
 function finly() {
 	let s =
@@ -615,29 +593,60 @@ async function website() {
 	);
 }
 
-const images = [
-	["finly-personal-finance-split-bill-app", finly()],
-	["football-coach-ai", football()],
-	["last-mile-delivery-fleet-optimization", logistics()],
-	["motor-insurance-claim-triage", claims()],
-	["spatial-digital-twin", spatial()],
-	["finance-tax-regulatory-research-assistant", finance()],
-	["ai-customer-service-platform", support()],
-	["retail-cctv-ai", await retail()],
-	["ball-auto-labelling-cvat", ball()],
-	["ai-venue-event-decor-visualizer", venue()],
-	["it-skill-meter-ai-interview-practice", skills()],
-	["weaveward-company-website", await website()],
+const scenes = [
+	["finly-personal-finance-split-bill-app", finly],
+	["football-coach-ai", football],
+	["last-mile-delivery-fleet-optimization", logistics],
+	["motor-insurance-claim-triage", claims],
+	["spatial-digital-twin", spatial],
+	["finance-tax-regulatory-research-assistant", finance],
+	["ai-customer-service-platform", support],
+	["retail-cctv-ai", retail],
+	["ball-auto-labelling-cvat", ball],
+	["ai-venue-event-decor-visualizer", venue],
+	["it-skill-meter-ai-interview-practice", skills],
+	["weaveward-company-website", website],
+	...newScenes,
 ];
-for (const [slug, svg] of images) {
+
+// --only a,b (or --only=a,b) renders just those slugs, leaving the rest untouched.
+const onlyFlag = process.argv.findIndex(
+	(arg) => arg === "--only" || arg.startsWith("--only="),
+);
+const only =
+	onlyFlag === -1
+		? undefined
+		: new Set(
+				(
+					process.argv[onlyFlag].split("=")[1] ??
+					process.argv[onlyFlag + 1] ??
+					""
+				)
+					.split(",")
+					.map((slug) => slug.trim())
+					.filter(Boolean),
+			);
+const unknown = [...(only ?? [])].filter(
+	(slug) => !scenes.some(([known]) => known === slug),
+);
+if (only?.size === 0 || unknown.length > 0) {
+	console.error(
+		`--only needs known slugs. Unknown: ${unknown.join(", ") || "(none given)"}`,
+	);
+	process.exit(1);
+}
+
+const selected = scenes.filter(([slug]) => !only || only.has(slug));
+for (const [slug, build] of selected) {
+	const svg = await build();
 	const directory = path.join("public", "work", slug);
 	await mkdir(directory, { recursive: true });
-	await writeFile(path.join(directory, "interface-preview.svg"), svg + "\n");
+	await writeFile(path.join(directory, "interface-preview.svg"), `${svg}\n`);
 	await sharp(Buffer.from(svg))
 		.resize(1200, 900)
 		.png({ compressionLevel: 9 })
 		.toFile(path.join(directory, "interface-preview.png"));
 }
 console.log(
-	`Generated ${images.length} distinct project cover compositions and sharing PNGs.`,
+	`Generated ${selected.length} distinct project cover compositions and sharing PNGs.`,
 );

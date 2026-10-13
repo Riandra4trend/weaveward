@@ -13,7 +13,7 @@ import {
 import { toHtml } from "@/lib/markdown/to-html";
 import { A, O } from "@mobily/ts-belt";
 import type { Element, ElementContent, Root, RootContent } from "hast";
-import { match } from "ts-pattern";
+import { match, P } from "ts-pattern";
 import { sectionKind } from "./headings";
 import { isItemList, listItems } from "./items";
 import { sectionLinks } from "./links";
@@ -41,7 +41,7 @@ const ID_PROPERTY = "id";
 const isSectionNode = (node: RootContent): node is ElementContent =>
 	isElementContent(node) && !isBlank(node);
 
-const builtContent = (body: readonly ElementContent[]): TSectionContent => {
+const itemListContent = (body: readonly ElementContent[]): TSectionContent => {
 	const list = O.toUndefined(A.find(body, isItemList));
 	return {
 		blocks: A.filter(body, (node: ElementContent): boolean => node !== list),
@@ -61,14 +61,27 @@ const sectionContent = (
 ): TSectionContent =>
 	match(kind)
 		.with(
-			CASE_STUDY_SECTION_KIND.BUILT,
-			(): TSectionContent => builtContent(body),
+			P.union(
+				CASE_STUDY_SECTION_KIND.BUILT,
+				CASE_STUDY_SECTION_KIND.ENGINEERING,
+				CASE_STUDY_SECTION_KIND.DESIGN,
+			),
+			(): TSectionContent => itemListContent(body),
 		)
 		.with(
 			CASE_STUDY_SECTION_KIND.APPROACH,
 			(): TSectionContent => approachContent(body),
 		)
-		.otherwise((): TSectionContent => ({ blocks: body, items: [], steps: [] }));
+		.with(
+			P.union(
+				CASE_STUDY_SECTION_KIND.CHALLENGE,
+				CASE_STUDY_SECTION_KIND.STAGE,
+				CASE_STUDY_SECTION_KIND.FIT,
+				CASE_STUDY_SECTION_KIND.OTHER,
+			),
+			(): TSectionContent => ({ blocks: body, items: [], steps: [] }),
+		)
+		.exhaustive();
 
 const buildSection = (source: TSectionSource): TCaseStudySection => {
 	const title = source.heading === undefined ? "" : plainText(source.heading);

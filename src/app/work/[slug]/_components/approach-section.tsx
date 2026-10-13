@@ -2,8 +2,7 @@ import type { TCaseStudySection, TCaseStudyStep } from "@/lib/case-study/types";
 import { A, S } from "@mobily/ts-belt";
 import type { FC, ReactElement } from "react";
 import { stepBodyId } from "../_constants/ids";
-import { MAX_STEP_COLUMNS } from "../_constants/interaction";
-import { joinHtml, sectionNumber } from "../_utils/format";
+import { joinHtml, sectionNumber, stepColumns } from "../_utils/format";
 import styles from "./approach.module.css";
 import { HtmlBlock } from "./html-block";
 import { SectionProse } from "./section-prose";
@@ -31,7 +30,7 @@ export const ApproachSection: FC<TApproachSectionProps> = (
 			)}
 			<ol
 				className={styles.steps}
-				data-count={Math.min(A.length(section.steps), MAX_STEP_COLUMNS)}
+				data-columns={stepColumns(A.length(section.steps))}
 			>
 				{A.mapWithIndex(
 					section.steps,

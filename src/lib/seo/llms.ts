@@ -99,7 +99,7 @@ const studyEntry = (study: TCaseStudy): string =>
 	twinEntry(
 		study.project,
 		workPath(study.slug),
-		SEO_MESSAGE.MARKDOWN.STUDY_NOTE(study.status, study.year, study.summary),
+		SEO_MESSAGE.MARKDOWN.STUDY_NOTE(study.year, study.summary),
 	);
 
 const articleEntry = (article: TArticleSummary): string =>

@@ -21,7 +21,8 @@ const CANONICAL_ORDER: readonly string[] = [
 	CASE_STUDY_SECTION_KIND.CHALLENGE,
 	CASE_STUDY_SECTION_KIND.BUILT,
 	CASE_STUDY_SECTION_KIND.APPROACH,
-	CASE_STUDY_SECTION_KIND.STAGE,
+	CASE_STUDY_SECTION_KIND.ENGINEERING,
+	CASE_STUDY_SECTION_KIND.DESIGN,
 	CASE_STUDY_SECTION_KIND.FIT,
 ];
 
@@ -47,8 +48,8 @@ const kinds = (sections: readonly TCaseStudySection[]): readonly string[] =>
 	A.map(sections, (section: TCaseStudySection): string => section.kind);
 
 describe("project study content", (): void => {
-	it("has twelve studies", (): void => {
-		expect(A.length(studyFiles())).toBe(12);
+	it("has twenty-five studies", (): void => {
+		expect(A.length(studyFiles())).toBe(25);
 	});
 
 	it.each([...studyFiles()])(

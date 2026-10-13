@@ -34,9 +34,7 @@ const CoverArt: FC<TWorkCardProps> = (props): ReactElement => {
 				<Icon name={icon} />
 			</span>
 			<span className="art-title">{study.project}</span>
-			<span className="art-label">
-				{study.status} / {study.industry}
-			</span>
+			<span className="art-label">{study.industry}</span>
 		</>
 	);
 };
@@ -64,7 +62,6 @@ export const WorkCard: FC<TWorkCardProps> = (props): ReactElement => {
 			<div className="work-card-body">
 				<div className="card-meta">
 					<span>{study.industry}</span>
-					<span className="status-badge">{study.status}</span>
 				</div>
 				<div className="card-heading">
 					<Heading>{study.project}</Heading>

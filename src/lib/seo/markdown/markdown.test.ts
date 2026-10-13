@@ -65,14 +65,16 @@ describe("service twin", (): void => {
 });
 
 describe("case study twin", (): void => {
-	it("keeps the original Markdown with the stage and stack", (): void => {
+	it("keeps the original Markdown with the stack and without the status", (): void => {
 		const source = caseStudySources()[0];
 		const page = renderMarkdownPage(
 			caseStudyMarkdown(source.study, source.markdown),
 		);
-		expect(A.length(caseStudySources())).toBe(12);
+		expect(A.length(caseStudySources())).toBe(
+			A.length(PRERENDERED_CASE_STUDIES),
+		);
 		expect(page).toContain(`# ${source.study.project}`);
-		expect(page).toContain(`- Stage: ${source.study.status}`);
+		expect(page).not.toContain(`: ${source.study.status}\n`);
 		expect(page).toContain(`- Technologies: ${source.study.stack[0]}`);
 		expect(page).not.toContain("\r");
 		expect(page).toContain(source.markdown.trim().split(/\r?\n/)[0]);
@@ -129,7 +131,9 @@ describe("static twin registry", (): void => {
 				"/terms",
 			]),
 		);
-		expect(A.length(paths)).toBe(8 + 8 + 7 + 12);
+		expect(A.length(paths)).toBe(
+			8 + 8 + 7 + A.length(PRERENDERED_CASE_STUDIES),
+		);
 		expect(twinSegments("/")).toEqual(["index"]);
 		expect(twinSegments("/services/web-apps")).toEqual([
 			"services",

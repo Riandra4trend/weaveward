@@ -25,7 +25,6 @@ export const metadata: Metadata = {
 const browserItem = (study: TCaseStudyDetail): TWorkBrowserItem => ({
 	slug: study.slug,
 	services: study.services,
-	status: study.status,
 	card: <WorkCard study={study} headingLevel={2} />,
 });
 

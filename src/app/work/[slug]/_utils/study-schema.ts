@@ -36,7 +36,6 @@ const creativeWorkNode = (study: TCaseStudy, path: string): TSchemaNode => ({
 	mainEntityOfPage: reference(webPageId(path)),
 	dateCreated: String(study.year),
 	creator: reference(organizationId()),
-	creativeWorkStatus: study.status,
 	about: softwareNode(study, path),
 	...(study.cover ? { image: absoluteUrl(study.cover) } : {}),
 	...(A.isNotEmpty(study.stack)

@@ -35,7 +35,7 @@ export const HOME_MESSAGE = {
 	WORK_EYEBROW: "Selected work",
 	WORK_TITLE: "A closer look at\nwhat we’re building.",
 	WORK_DESCRIPTION:
-		"Explore our internal products and prototypes, with the details behind the design and engineering.",
+		"Explore our products, with the details behind the design and engineering.",
 	WORK_LINK: "View all projects",
 	PROCESS_EYEBROW: "How we work",
 	PROCESS_TITLE: "Clarity at every step.",
