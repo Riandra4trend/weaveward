@@ -43,8 +43,9 @@ Things to know before changing any of these:
 
 ### Where to look in the dashboard
 
-- Security > Settings, filtered to Bot traffic: Configure AI bot policies shows Search, Agent and Training (all Allow), next to the AI Labyrinth, Bot Fight Mode and Bot Preference Sync switches (all off)
-- AI Crawl Control > Crawlers: every crawler should be on Allow. Blocks chosen there are enforced by a single WAF custom rule named "AI Crawl Control" under Security > Security rules > Custom rules, and with everything allowed that rule does not exist. The zone script reports the rule if it finds one. On the Free plan crawlers are matched by user agent and the metrics cover 24 hours, which is enough to confirm GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot and Bingbot get `200` responses
+- Security > Settings, filtered to Bot traffic: the AI Labyrinth and Bot fight mode switches are both off. The Configure AI bot policies row opens a dialog with Search, Agent and Training (all "Allow (do not block)") and the Enable Bot Preference Sync switch (off). Close that dialog with Cancel when only looking
+- Security > Security rules > Custom rules: blocks chosen in AI Crawl Control are enforced by a single custom rule named "AI Crawl Control", and with everything allowed that rule does not exist, so the list shows no such rule. The zone script reports the rule if it finds one
+- AI Crawl Control > Crawlers: every crawler should be on Allow. On the Free plan crawlers are matched by user agent and the metrics cover 24 hours, which is enough to confirm GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot and Bingbot get `200` responses
 - Caching > Configuration > Crawler Hints: turn it on. Cloudflare then sends IndexNow notifications when it sees content change, on every plan. It complements `npm run indexnow` rather than replacing it ([seo.md](seo.md))
 
 ## www and the apex
