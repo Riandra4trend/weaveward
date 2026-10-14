@@ -2,6 +2,7 @@ import { A } from "@mobily/ts-belt";
 import { AI_TECH } from "./tech-stack-ai";
 import { CLOUD_TECH } from "./tech-stack-cloud";
 import { ENGINEERING_TECH } from "./tech-stack-engineering";
+import { ENGINEERING_TOOLING_TECH } from "./tech-stack-engineering-tooling";
 import {
 	TECH_GROUP_ID,
 	type TTechItem,
@@ -21,7 +22,7 @@ export const TECH_GROUPS: readonly TTechStackGroup[] = [
 	{
 		id: TECH_GROUP_ID.ENGINEERING,
 		label: "Engineering",
-		items: ENGINEERING_TECH,
+		items: A.concat(ENGINEERING_TECH, ENGINEERING_TOOLING_TECH),
 	},
 	{
 		id: TECH_GROUP_ID.CLOUD,

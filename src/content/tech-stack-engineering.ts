@@ -38,6 +38,7 @@ export const ENGINEERING_TECH: readonly TTechItem[] = [
 		name: "Flutter",
 		group: TECH_GROUP_ID.ENGINEERING,
 		icon: TECH_ICON.FLUTTER,
+		aliases: ["Dart"],
 		evidence:
 			"Logistics Intelligent driver app and the Spatial Digital Twin capture app",
 	},
@@ -57,6 +58,19 @@ export const ENGINEERING_TECH: readonly TTechItem[] = [
 			"Football Coach AI, RAG Finance, Claim Triage, Logistics Intelligent, Trayek Bus Booking, Ledger & Reconciliation, Model Gateway & Evals, Clinic Queue, Cloud Platform Kit and this website",
 	},
 	{
+		name: "shadcn/ui",
+		group: TECH_GROUP_ID.ENGINEERING,
+		icon: TECH_ICON.SHADCN_UI,
+		evidence: "Continuum and RAG Finance",
+	},
+	{
+		name: "Radix UI",
+		group: TECH_GROUP_ID.ENGINEERING,
+		icon: TECH_ICON.RADIX_UI,
+		aliases: ["Radix"],
+		evidence: "Continuum, RAG Finance and Football Coach AI",
+	},
+	{
 		name: "TanStack Query",
 		group: TECH_GROUP_ID.ENGINEERING,
 		icon: TECH_ICON.REACT_QUERY,
@@ -65,10 +79,30 @@ export const ENGINEERING_TECH: readonly TTechItem[] = [
 			"Mining Haul Dispatch, Mining Fatigue Guard, Trayek Bus Booking, Asset Health Monitor, Text-to-SQL Copilot, Ledger & Reconciliation, Model Gateway & Evals, Call Quality AI and Clinic Queue",
 	},
 	{
+		name: "React Router",
+		group: TECH_GROUP_ID.ENGINEERING,
+		icon: TECH_ICON.REACT_ROUTER,
+		evidence:
+			"AI Customer Service, Venue & Decor Visualizer, Logistics Intelligent, Claim Triage, Store & Workforce Vision, Mining Haul Dispatch, Trayek Bus Booking, Asset Health Monitor, Text-to-SQL Copilot, Ledger & Reconciliation, Model Gateway & Evals and Clinic Queue",
+	},
+	{
+		name: "Zustand",
+		group: TECH_GROUP_ID.ENGINEERING,
+		evidence:
+			"Client state in Finly, Venue & Decor Visualizer and Spatial Digital Twin",
+	},
+	{
 		name: "three.js",
 		group: TECH_GROUP_ID.ENGINEERING,
 		icon: TECH_ICON.THREE_JS,
 		evidence: "Spatial Digital Twin and Venue & Decor Visualizer",
+	},
+	{
+		name: "MapLibre",
+		group: TECH_GROUP_ID.ENGINEERING,
+		icon: TECH_ICON.MAPLIBRE,
+		aliases: ["MapLibre GL JS"],
+		evidence: "Maps in Logistics Intelligent",
 	},
 	{
 		name: "Node.js",
@@ -77,6 +111,12 @@ export const ENGINEERING_TECH: readonly TTechItem[] = [
 		aliases: ["Node"],
 		evidence:
 			"Finly API, the Ledger & Reconciliation, Model Gateway & Evals, Clinic Queue and Cloud Platform Kit services, and this website",
+	},
+	{
+		name: "NestJS",
+		group: TECH_GROUP_ID.ENGINEERING,
+		icon: TECH_ICON.NESTJS,
+		evidence: "Continuum API",
 	},
 	{
 		name: "Fastify",
@@ -145,25 +185,5 @@ export const ENGINEERING_TECH: readonly TTechItem[] = [
 		icon: TECH_ICON.KOTLIN,
 		evidence:
 			"Android modules in Finly and the Spatial Digital Twin capture app",
-	},
-	{
-		name: "Playwright",
-		group: TECH_GROUP_ID.ENGINEERING,
-		evidence:
-			"End-to-end tests in Finly, Football Coach AI, AI Customer Service, Trayek Bus Booking, Ledger & Reconciliation, Model Gateway & Evals, Clinic Queue and Cloud Platform Kit, screenshot capture in Mining Haul Dispatch, Mining Fatigue Guard, Rock & Coal Field Scanner, Asset Health Monitor, Text-to-SQL Copilot and Call Quality AI, and this website's browser checks",
-	},
-	{
-		name: "Vitest",
-		group: TECH_GROUP_ID.ENGINEERING,
-		icon: TECH_ICON.VITEST,
-		evidence:
-			"Mining Haul Dispatch, Mining Fatigue Guard, Trayek Bus Booking, Rock & Coal Field Scanner, Asset Health Monitor, Text-to-SQL Copilot, Ledger & Reconciliation, Model Gateway & Evals, Call Quality AI, Clinic Queue, Cloud Platform Kit and this website",
-	},
-	{
-		name: "pytest",
-		group: TECH_GROUP_ID.ENGINEERING,
-		icon: TECH_ICON.PYTEST,
-		evidence:
-			"Mining Haul Dispatch, Mining Fatigue Guard, Rock & Coal Field Scanner, Asset Health Monitor, Text-to-SQL Copilot and Call Quality AI",
 	},
 ];

@@ -34,17 +34,22 @@ describe("findTechItem", () => {
 		expect(nameOf("Llama")).toBe("Meta Llama");
 		expect(nameOf("zod")).toBe("Zod");
 		expect(nameOf("Next.js 16")).toBe("Next.js");
+		expect(nameOf("Radix UI Slot")).toBe("Radix UI");
+		expect(nameOf("pnpm workspaces")).toBe("pnpm");
+		expect(nameOf("NATS JetStream")).toBe("NATS");
 	});
 
 	it("prefers the most specific technology", (): void => {
 		expect(nameOf("React Native")).toBe("React Native");
+		expect(nameOf("React Router")).toBe("React Router");
 		expect(nameOf("React")).toBe("React");
 		expect(nameOf("Go")).toBe("Go");
 	});
 
 	it("returns undefined for technologies that are not listed", (): void => {
 		const unknown = [
-			"Google OR-Tools",
+			"TanStack Router",
+			"Uvicorn",
 			"GoRules ZEN",
 			"Torchvision",
 			"RapidOCR",
