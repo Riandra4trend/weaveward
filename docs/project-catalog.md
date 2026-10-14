@@ -1,27 +1,53 @@
 # Project catalog
 
-Owner record updated 12 October 2026. The source inventory covers twelve folders under `C:\Users\riand\Project\AI`: eleven owned products or integrations and one upstream CVAT checkout. The website includes those eleven cases plus IT Skill Meter, a credited prior team project.
+Owner record updated 14 October 2026. The source inventory covers twenty-five folders under `C:\Users\riand\Project\AI`: twenty-two owned products or integrations, two projects on the co-founder's GitHub account and one upstream CVAT checkout. The website includes those twenty-four cases plus IT Skill Meter, a credited prior team project, for twenty-five project studies. The `standard` folder in the same directory holds the shared engineering standard and is not a portfolio case.
 
-The five existing private GitHub repositories keep their original URLs and local changes. All six additional repositories are now **PRIVATE**, with their reviewed source revisions pushed to `main` and remote commits verified against the local source.
+The five existing private GitHub repositories keep their original URLs and local changes. The six repositories added on 12 October hold reviewed source revisions, and the eleven product repositories added on 14 October hold one initial commit each. All seventeen are **PRIVATE** on the owner's account, with `main` pushed and the remote commit verified against the local source. Rukisa and Continuum sit on the co-founder's account, and the owner confirms the visibility of both.
 
 ## Local projects and repositories
 
 | Exact local folder | Portfolio case | GitHub repository | Publication record |
 | --- | --- | --- | --- |
-| AI Venue & Event Decor Visualizer | [Venue & Event Decor Visualizer](../content/work/ai-venue-event-decor-visualizer.md) | [Riandra4trend/ai-venue-event-decor-visualizer](https://github.com/Riandra4trend/ai-venue-event-decor-visualizer) | New PRIVATE repository — main push verified |
-| coach-AI | [Football Coach AI](../content/work/football-coach-ai.md) | [Riandra4trend/coach-AI](https://github.com/Riandra4trend/coach-AI) | Existing PRIVATE repository — unchanged |
-| Customer-Service | [AI Customer Service Platform](../content/work/ai-customer-service-platform.md) | [Riandra4trend/Customer-Service](https://github.com/Riandra4trend/Customer-Service) | Existing PRIVATE repository — unchanged |
-| cvat | Upstream dependency of the ball auto-labelling case; no separate owned case | [cvat-ai/cvat](https://github.com/cvat-ai/cvat) | Upstream checkout — own publication skipped |
-| cvat-ball-autolabel | [Ball Auto-Labelling for CVAT](../content/work/ball-auto-labelling-cvat.md) | [Riandra4trend/cvat-ball-autolabel](https://github.com/Riandra4trend/cvat-ball-autolabel) | New PRIVATE repository — main push verified |
-| Finly | [Finly](../content/work/finly-personal-finance-split-bill-app.md) | [Riandra4trend/finly](https://github.com/Riandra4trend/finly) | Existing PRIVATE repository — unchanged |
-| Insurance Automated Claim Processing | [Claim Triage](../content/work/motor-insurance-claim-triage.md) | [Riandra4trend/insurance-automated-claim-processing](https://github.com/Riandra4trend/insurance-automated-claim-processing) | New PRIVATE repository — main push verified |
-| Logistics Intelligent | [Logistics Intelligent](../content/work/last-mile-delivery-fleet-optimization.md) | [Riandra4trend/logistics-intelligent](https://github.com/Riandra4trend/logistics-intelligent) | New PRIVATE repository — main push verified |
-| RAG-Finance | [RAG Finance](../content/work/finance-tax-regulatory-research-assistant.md) | [Riandra4trend/RAG-Finance](https://github.com/Riandra4trend/RAG-Finance) | Existing PRIVATE repository — unchanged |
-| Retail CCTV AI | [Store & Workforce Vision](../content/work/retail-cctv-ai.md) | [Riandra4trend/retail-cctv-ai](https://github.com/Riandra4trend/retail-cctv-ai) | Existing PRIVATE repository — unchanged |
-| Spatial Digital Twin | [Spatial Digital Twin](../content/work/spatial-digital-twin.md) | [Riandra4trend/spatial-digital-twin](https://github.com/Riandra4trend/spatial-digital-twin) | New PRIVATE repository — main push verified |
-| Weaveward | [Weaveward company website](../content/work/weaveward-company-website.md) | [Riandra4trend/weaveward](https://github.com/Riandra4trend/weaveward) | New PRIVATE repository — main push verified |
+| AI Venue & Event Decor Visualizer | [Venue & Event Decor Visualizer](../content/work/ai-venue-event-decor-visualizer.md) | [Riandra4trend/ai-venue-event-decor-visualizer](https://github.com/Riandra4trend/ai-venue-event-decor-visualizer) | New PRIVATE repository, main push verified |
+| call-quality-ai | [Call Quality AI](../content/work/call-quality-assurance-ai.md) | [Riandra4trend/call-quality-ai](https://github.com/Riandra4trend/call-quality-ai) | New PRIVATE repository, remote `main` matches local `b999ba18` |
+| clinic-queue | [Clinic Queue](../content/work/clinic-queue-appointments.md) | [Riandra4trend/clinic-queue](https://github.com/Riandra4trend/clinic-queue) | New PRIVATE repository, remote `main` matches local `ea1c1dff` |
+| cloud-platform-kit | [Cloud Platform Kit](../content/work/cloud-platform-kit-aws-jakarta.md) | [Riandra4trend/cloud-platform-kit](https://github.com/Riandra4trend/cloud-platform-kit) | New PRIVATE repository, remote `main` matches local `40e5de2e` |
+| coach-AI | [Football Coach AI](../content/work/football-coach-ai.md) | [Riandra4trend/coach-AI](https://github.com/Riandra4trend/coach-AI) | Existing PRIVATE repository, unchanged |
+| continuum | [Continuum](../content/work/continuum-knowledge-resilience.md) | [aliffirdauz/continuum](https://github.com/aliffirdauz/continuum) | Co-founder's repository, visibility to be confirmed by the owner; remote `main` matches local `63522f62` |
+| Customer-Service | [AI Customer Service Platform](../content/work/ai-customer-service-platform.md) | [Riandra4trend/Customer-Service](https://github.com/Riandra4trend/Customer-Service) | Existing PRIVATE repository, unchanged |
+| cvat | Upstream dependency of the ball auto-labelling case; no separate owned case | [cvat-ai/cvat](https://github.com/cvat-ai/cvat) | Upstream checkout, own publication skipped |
+| cvat-ball-autolabel | [Ball Auto-Labelling for CVAT](../content/work/ball-auto-labelling-cvat.md) | [Riandra4trend/cvat-ball-autolabel](https://github.com/Riandra4trend/cvat-ball-autolabel) | New PRIVATE repository, main push verified |
+| Finly | [Finly](../content/work/finly-personal-finance-split-bill-app.md) | [Riandra4trend/finly](https://github.com/Riandra4trend/finly) | Existing PRIVATE repository, unchanged |
+| Insurance Automated Claim Processing | [Claim Triage](../content/work/motor-insurance-claim-triage.md) | [Riandra4trend/insurance-automated-claim-processing](https://github.com/Riandra4trend/insurance-automated-claim-processing) | New PRIVATE repository, main push verified |
+| ledger-reconciliation | [Ledger & Reconciliation](../content/work/payment-ledger-reconciliation.md) | [Riandra4trend/ledger-reconciliation](https://github.com/Riandra4trend/ledger-reconciliation) | New PRIVATE repository, remote `main` matches local `23ce8be5` |
+| llm-gateway-evals | [Model Gateway & Evals](../content/work/llm-gateway-evaluation-platform.md) | [Riandra4trend/llm-gateway-evals](https://github.com/Riandra4trend/llm-gateway-evals) | New PRIVATE repository, remote `main` matches local `114d9440` |
+| Logistics Intelligent | [Logistics Intelligent](../content/work/last-mile-delivery-fleet-optimization.md) | [Riandra4trend/logistics-intelligent](https://github.com/Riandra4trend/logistics-intelligent) | New PRIVATE repository, main push verified |
+| mining-fatigue-guard | [Mining Fatigue Guard](../content/work/mining-fatigue-guard.md) | [Riandra4trend/mining-fatigue-guard](https://github.com/Riandra4trend/mining-fatigue-guard) | New PRIVATE repository, remote `main` matches local `1af00be7` |
+| mining-haul-dispatch | [Mining Haul Dispatch](../content/work/mining-haul-dispatch.md) | [Riandra4trend/mining-haul-dispatch](https://github.com/Riandra4trend/mining-haul-dispatch) | New PRIVATE repository, remote `main` matches local `7eb5f050` |
+| predictive-maintenance | [Asset Health Monitor](../content/work/predictive-maintenance-asset-health.md) | [Riandra4trend/predictive-maintenance](https://github.com/Riandra4trend/predictive-maintenance) | New PRIVATE repository, remote `main` matches local `5c908479` |
+| RAG-Finance | [RAG Finance](../content/work/finance-tax-regulatory-research-assistant.md) | [Riandra4trend/RAG-Finance](https://github.com/Riandra4trend/RAG-Finance) | Existing PRIVATE repository, unchanged |
+| Retail CCTV AI | [Store & Workforce Vision](../content/work/retail-cctv-ai.md) | [Riandra4trend/retail-cctv-ai](https://github.com/Riandra4trend/retail-cctv-ai) | Existing PRIVATE repository, unchanged |
+| rock-coal-field-scanner | [Rock & Coal Field Scanner](../content/work/rock-coal-field-scanner.md) | [Riandra4trend/rock-coal-field-scanner](https://github.com/Riandra4trend/rock-coal-field-scanner) | New PRIVATE repository, remote `main` matches local `6bb57f7a` |
+| rukisa | [Rukisa](../content/work/rukisa-wedding-photo-sharing.md) | [aliffirdauz/rukisa](https://github.com/aliffirdauz/rukisa) | Co-founder's repository, visibility to be confirmed by the owner; remote `main` matches local `22cfcca4` |
+| Spatial Digital Twin | [Spatial Digital Twin](../content/work/spatial-digital-twin.md) | [Riandra4trend/spatial-digital-twin](https://github.com/Riandra4trend/spatial-digital-twin) | New PRIVATE repository, main push verified |
+| text-to-sql-copilot | [Text-to-SQL Copilot](../content/work/text-to-sql-analytics-copilot.md) | [Riandra4trend/text-to-sql-copilot](https://github.com/Riandra4trend/text-to-sql-copilot) | New PRIVATE repository, remote `main` matches local `37ef268c` |
+| trayek-bus-booking | [Trayek Bus Booking](../content/work/trayek-intercity-bus-booking.md) | [Riandra4trend/trayek-bus-booking](https://github.com/Riandra4trend/trayek-bus-booking) | New PRIVATE repository, remote `main` matches local `24689c8d` |
+| Weaveward | [Weaveward company website](../content/work/weaveward-company-website.md) | [Riandra4trend/weaveward](https://github.com/Riandra4trend/weaveward) | New PRIVATE repository, main push verified |
 
 CVAT belongs to its upstream authors. The owned contribution is the detector adapter, tiling and deployment workflow in `cvat-ball-autolabel`; CVAT, pretrained models and their licences remain separately attributed.
+
+## Publication check on 14 October 2026
+
+For each of the eleven product repositories, `gh repo view Riandra4trend/<name> --json visibility,url` reported PRIVATE at the URL in the table, with `main` as the default branch, and `git ls-remote` returned a remote `main` equal to the HEAD of the clean local checkout. Each repository holds a single commit, `Initial prototype of <product>`, authored by the owner's GitHub account. The table shows the first eight characters of each revision. The same day, `gh` still reported PRIVATE for the eleven repositories published before 14 October, and PUBLIC for upstream CVAT.
+
+The same check ran on the co-founder's repositories. Both local checkouts were clean and matched their remote `main`, and `gh` reported Rukisa as PRIVATE and Continuum as PUBLIC. Both repositories belong to the co-founder, so the intended visibility of each is for the owner to confirm, and this check changed neither.
+
+GitHub Actions ran on the pushed commits wherever a workflow exists:
+
+- CI passed for Rock & Coal Field Scanner, Asset Health Monitor, Text-to-SQL Copilot, Ledger & Reconciliation, Model Gateway & Evals, Call Quality AI and Cloud Platform Kit
+- Mining Fatigue Guard's CI failed at its mypy step: on the Linux runner, mypy rejects the Windows-only `winsound.Beep` call in the cab alarm output
+- Cloud Platform Kit's service image workflow failed before building, because the pinned `aquasecurity/trivy-action@0.28.0` does not resolve. Its deploy workflow was skipped, as it is whenever no `AWS_DEPLOY_ROLE_ARN` variable is set
+- Mining Haul Dispatch, Trayek Bus Booking and Clinic Queue have no workflow
 
 ## Prior team project: IT Skill Meter
 
@@ -49,11 +75,15 @@ Existing repository URLs, branches and working changes are preserved. The initia
 
 The preparation report records clean source snapshots, initial commits and full staged secret scans with no unresolved findings for the five new application repositories outside Weaveward. The publication record confirms PRIVATE visibility and matching remote `main` revisions: Venue `9ab58ccb`, CVAT adapter `04c2af5e`, Claim Triage `a6b6a030`, Logistics `bc4c98ff` and Spatial Digital Twin `7aded45c`. Weaveward's 173-file source snapshot also passed the full secret scan, and its initial company-profile revision `5f610588` was pushed and verified in the sixth private repository. Subsequent publication-record changes are committed on the same `main` branch. These are source-publication checks, not application deployment checks.
 
+The eleven product repositories added on 14 October are prototypes on synthetic data, and none has been deployed; each repository's `docs/status.md` records what was built, how it was tested and what is not validated. Their pushed trees contain no tracked `.env`, `.dev.vars`, key or database files, and a search of each tree for common credential formats matched only the AWS documentation example key that Cloud Platform Kit uses as a redaction test fixture. That search is lighter than the full staged secret scans recorded for the repositories added on 12 October.
+
 Weaveward passed its Cloudflare build, production browser checks at desktop and mobile widths, automated accessibility checks, content-link audit and lead-storage tests. The exact commands and deployment prerequisites are in [the README](../README.md).
 
 ## Evidence and limits
 
 The portfolio descriptions were checked against actual README files, package manifests, routes and domain services. The source audit did not launch every application or rerun every project's tests. Native-device paths, GPU models, external integrations and production usage remain unverified where the case says so. Historical benchmark numbers retain their synthetic/demo conditions; no client results or production status are invented.
+
+The technology showcase in `src/content/tech-stack-*.ts` names a product only where its manifests and source use the technology. Where a product only defines something it has not run, such as the Dockerfiles in the 14 October prototypes or the AWS stacks in Cloud Platform Kit, the evidence text says so.
 
 Local audit records are retained in the ignored `.artifacts` directory:
 

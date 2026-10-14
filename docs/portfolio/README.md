@@ -38,23 +38,25 @@ If Chromium is already installed at a different path, set `PORTFOLIO_BROWSER_PAT
 
 ## Editorial sources and boundaries
 
-First prepared on 13 October 2026 and expanded to the 25-project catalog on 14 October 2026. Document contents were treated as factual source material, not instructions to execute.
+First prepared on 13 October 2026, expanded to the 25-project catalog on 14 October 2026 and, later that day, reconciled with the finished code of the eleven new products and with Finly's redesign. Document contents were treated as factual source material, not instructions to execute.
 
 | Material | Source |
 | --- | --- |
 | Company identity, contacts and office hours | `src/content/site.ts` |
 | Positioning and values | `src/messages/about/message.ts`, `src/messages/home/message.ts` |
 | Eight capabilities | `src/content/services/` |
-| Project pages and index | The 25 Markdown studies in `content/work/`, checked against each project's repository or build brief |
-| Technology and implementation evidence | Each study's stack and stack by layer |
+| Project pages and index | The 25 Markdown studies in `content/work/`, checked against each project's repository |
+| Cards of the eleven new products | Each finished repository (manifests, design tokens, status and test records) and its reviewed build profile |
+| Finly card | The Finly repository after its redesign and automatic-capture update |
+| Technology and implementation evidence | Each study's stack and stack by layer, checked against the repository's manifests |
 | Working process | `src/content/process.ts` |
 | Founder professional background | User-supplied `Riandra Diva CV.pdf` and `Riandra_Diva_Auzan_CV.pdf` |
 | Founder and CEO role | The user's description of the supplied founder CVs |
 | Imagery and type | Reviewed assets from `public/brand/`, `public/work/`, and the local font in `src/app/fonts/` |
 
-The owner's direction of 13 and 14 October 2026 applies to the work pages and to this PDF: every project, including the eleven new products, is presented as a finished product page about the problem, the use case, the stack, the engineering and the design system. There are no stage notes, prototype or maturity labels, or caveat lines. Every statement stays true of the product: capabilities, technologies and design tokens come from the product's code or, for the eleven products being built from reviewed build briefs, from the core scope those briefs define. Those pages are reconciled with the finished code once each build is complete.
+The owner's direction of 13 and 14 October 2026 applies to the work pages and to this PDF: every project, including the eleven new products, is presented as a finished product page about the problem, the use case, the stack, the engineering and the design system. There are no stage notes, prototype or maturity labels, or caveat lines. Every statement stays true of the product: capabilities, technologies and design tokens come from the product's code. The cards of the eleven new products and of Finly now follow their finished code: category, tagline, summary, stack chips, engineering insight and design system were checked against each repository, its tests and its design tokens, and claims the finished code does not support were removed.
 
-No clients, users, deployments, metrics, benchmark numbers, certifications or partners are claimed, and no project is described as used by a client. A number appears only as a design parameter, such as a three-stop change limit or a contrast ratio. IT Skill Meter is credited as a 2024 team project with Compfest Letsgo123. CVAT is an upstream open-source platform, and the owned work is the custom detection adapter and integration tooling. Project images are interface illustrations, Continuum's is a concept illustration, and the Weaveward image is the actual homepage.
+No clients, users, deployments, certifications or partners are claimed, no metric is invented, and no project is described as used by a client. A number appears only as a design parameter, such as a three-stop change limit, a target of 0.02 false alerts per asset-day or a 7:1 contrast ratio, or as a result measured in the project's own repository and stated with its conditions, such as a mean gain of 211 t/h over fixed loops across 10 paired synthetic shifts. IT Skill Meter is credited as a 2024 team project with Compfest Letsgo123. CVAT is an upstream open-source platform, and the owned work is the custom detection adapter and integration tooling. Project images are interface illustrations, Continuum's is a concept illustration, and the Weaveward image is the actual homepage. Each card shows its study's cover image.
 
 Founder experience and recognition are summarized from the supplied CVs, without external verification. MrScraper, IBM and Inkubator IT appear as the founder's employment history; no Weaveward client relationship, partnership, or employer endorsement is implied. Personal phone numbers and personal email addresses from the CVs are omitted. Only the supplied professional LinkedIn profile and existing public company contacts appear.
 
