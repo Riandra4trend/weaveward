@@ -24,29 +24,11 @@ export const AI_TECH: readonly TTechItem[] = [
 			"RAG Finance, Finly and a simulator-tested provider adapter in Model Gateway & Evals",
 	},
 	{
-		name: "DeepSeek",
-		group: TECH_GROUP_ID.AI,
-		icon: TECH_ICON.DEEPSEEK,
-		evidence: "RAG Finance model providers",
-	},
-	{
 		name: "Qwen",
 		group: TECH_GROUP_ID.AI,
 		icon: TECH_ICON.QWEN,
 		evidence:
 			"RAG Finance model providers and the self-hosted model option in Claim Triage",
-	},
-	{
-		name: "Mistral AI",
-		group: TECH_GROUP_ID.AI,
-		icon: TECH_ICON.MISTRAL_AI,
-		aliases: ["Mistral"],
-		evidence: "RAG Finance model providers",
-	},
-	{
-		name: "Groq",
-		group: TECH_GROUP_ID.AI,
-		evidence: "RAG Finance model providers",
 	},
 	{
 		name: "OpenRouter",
@@ -67,6 +49,18 @@ export const AI_TECH: readonly TTechItem[] = [
 		icon: TECH_ICON.OLLAMA,
 		evidence:
 			"IT Skill Meter and a simulator-tested provider adapter in Model Gateway & Evals",
+	},
+	{
+		name: "vLLM",
+		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.VLLM,
+		evidence: "Serves the optional self-hosted Qwen model in Claim Triage",
+	},
+	{
+		name: "LiteLLM",
+		group: TECH_GROUP_ID.AI,
+		evidence:
+			"Gemini calls in Claim Triage and Store & Workforce Vision, and an optional integration in Logistics Intelligent",
 	},
 	{
 		name: "Whisper",
@@ -95,12 +89,32 @@ export const AI_TECH: readonly TTechItem[] = [
 		evidence: "CVAT Ball Auto-Labelling",
 	},
 	{
+		name: "NVIDIA CUDA",
+		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.NVIDIA,
+		aliases: ["CUDA"],
+		evidence:
+			"GPU images for CVAT Ball Auto-Labelling and Store & Workforce Vision, and the optional GPU workers in Spatial Digital Twin",
+	},
+	{
 		name: "scikit-learn",
 		group: TECH_GROUP_ID.AI,
 		icon: TECH_ICON.SCIKIT_LEARN,
 		aliases: ["sklearn"],
 		evidence:
 			"Isolation Forest, PCA and k-means in Asset Health Monitor, and the Rock & Coal Field Scanner texture classifier exported to ONNX",
+	},
+	{
+		name: "LightGBM",
+		group: TECH_GROUP_ID.AI,
+		evidence:
+			"ETA corrections and demand forecasts in Logistics Intelligent, and an optional model in Claim Triage",
+	},
+	{
+		name: "MLflow",
+		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.MLFLOW,
+		evidence: "The Store & Workforce Vision model pipeline",
 	},
 	{
 		name: "Ultralytics YOLO",
@@ -123,6 +137,13 @@ export const AI_TECH: readonly TTechItem[] = [
 			"Store & Workforce Vision, Claim Triage, Spatial Digital Twin, Venue & Decor Visualizer, CVAT Ball Auto-Labelling and Mining Fatigue Guard",
 	},
 	{
+		name: "PaddleOCR",
+		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.PADDLEPADDLE,
+		aliases: ["PaddleOCR-VL"],
+		evidence: "An optional document model in Claim Triage",
+	},
+	{
 		name: "ONNX Runtime",
 		group: TECH_GROUP_ID.AI,
 		icon: TECH_ICON.ONNX,
@@ -131,18 +152,18 @@ export const AI_TECH: readonly TTechItem[] = [
 			"Venue & Decor Visualizer, RAG Finance, Spatial Digital Twin, Rock & Coal Field Scanner and the Mining Fatigue Guard phone detector",
 	},
 	{
-		name: "NumPy",
-		group: TECH_GROUP_ID.AI,
-		icon: TECH_ICON.NUMPY,
-		evidence:
-			"AI Customer Service, CVAT Ball Auto-Labelling, Mining Haul Dispatch, Mining Fatigue Guard, Rock & Coal Field Scanner, Asset Health Monitor and Call Quality AI",
-	},
-	{
 		name: "SciPy",
 		group: TECH_GROUP_ID.AI,
 		icon: TECH_ICON.SCIPY,
 		evidence:
 			"HiGHS linear programming in Mining Haul Dispatch, extreme-value fits in Asset Health Monitor and coal calibration in Rock & Coal Field Scanner",
+	},
+	{
+		name: "Google OR-Tools",
+		group: TECH_GROUP_ID.AI,
+		aliases: ["OR-Tools"],
+		evidence:
+			"Route planning in Logistics Intelligent and the layout optimiser in Spatial Digital Twin",
 	},
 	{
 		name: "Tesseract OCR",
