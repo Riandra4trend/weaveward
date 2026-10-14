@@ -2,42 +2,60 @@
 title: "Every rupiah traced, every gap explained."
 slug: payment-ledger-reconciliation
 project: "Ledger & Reconciliation"
-summary: "Payment reconciliation for Indonesian finance teams: QRIS, virtual account and e-wallet payments on a balanced ledger, matched to provider settlements and bank statements with reasons."
+summary: "Payment reconciliation for QRIS, virtual account and e-wallet channels: verified webhooks on an append-only double-entry ledger, statements and settlement reports matched with reasons, and exceptions closed by journal."
 client: ""
 industry: "Finance"
 services: [business-systems, web-apps]
 year: 2026
 status: "Prototype"
-stack: ["TypeScript", "Node.js", "PGlite (PostgreSQL)", "Drizzle ORM", "Fastify", "React", "Vite", "fast-check"]
+stack: ["TypeScript", "Node.js", "Hono", "PGlite (PostgreSQL)", "Drizzle ORM", "Zod", "React", "Vite", "TanStack Query", "Tailwind CSS", "fast-check", "Playwright"]
 stackLayers:
-  frontend: ["React", "TypeScript", "Vite"]
-  backend: ["Node.js", "TypeScript", "Fastify"]
-  data: ["PGlite (PostgreSQL)", "Drizzle ORM"]
+  frontend: ["React", "TypeScript", "Vite", "React Router", "TanStack Query", "Tailwind CSS", "Lucide icons", "SVG charts"]
+  backend: ["Node.js", "TypeScript", "Hono", "Zod", "ts-pattern"]
+  data: ["PGlite (PostgreSQL)", "Drizzle ORM", "PL/pgSQL triggers", "CSV and MT940 parsers"]
   ai: []
-  infrastructure: ["fast-check", "Biome"]
+  infrastructure: ["Vitest", "fast-check", "Playwright", "Testing Library", "Biome", "esbuild"]
 designPalette:
   - name: "Navy ink"
     hex: "#0b2545"
-    role: "Text, figures, headings and primary actions"
+    role: "Text, figures, primary buttons, the sidebar and focus outlines"
   - name: "Paper"
     hex: "#f7f9fc"
-    role: "Page, table and panel background"
+    role: "Page background behind white cards and tables"
+  - name: "Line"
+    hex: "#dbe2ea"
+    role: "Hairline borders, row dividers and the chart grid"
   - name: "Matched mint"
     hex: "#0f9d7a"
-    role: "Matched status, as icons, row markers and match lines beside a navy label"
+    role: "Matched state, as an icon beside its label and never as text"
   - name: "Suggested amber"
     hex: "#c27c0e"
-    role: "Suggested matches waiting for a person to confirm, beside a navy label"
+    role: "Suggestions waiting for a decision, as an icon beside its label and never as text"
   - name: "Exception red"
     hex: "#c0362c"
-    role: "Exceptions only, never a negative amount"
-  - name: "Neutral line"
-    hex: "#dbe2ea"
-    role: "Table rules and dividers"
+    role: "Exceptions, errors and destructive actions, never the sign of an amount"
+  - name: "Ramp blue"
+    hex: "#3f74b8"
+    role: "Cash in transit and the effective fee rate bars, one step of the single blue chart ramp"
+gallery:
+  - src: "/work/payment-ledger-reconciliation/screen-1.png"
+    alt: "Reconciliation workbench with synthetic data: bank statement lines on the left, and the match details of an e-wallet settlement credit matched by batch subset-sum, with a confidence meter, its reasons and the ledger items it covers, on the right"
+    caption: "The workbench: an e-wallet payout matched to a batch of payments by subset-sum, with the reasons and confidence a person checks before confirming."
+  - src: "/work/payment-ledger-reconciliation/screen-2.png"
+    alt: "Exceptions inbox with synthetic data: unmatched, amount mismatch, duplicate and late settlement exceptions in a list, and an assigned amount mismatch with its resolution options and a preview of the journal it will post"
+    caption: "The exceptions inbox: an amount mismatch on a QRIS settlement, assigned to a person, with the resolutions that fit it and the adjusting journal it will post."
+  - src: "/work/payment-ledger-reconciliation/screen-3.png"
+    alt: "Journal explorer with synthetic data: settlement batch journals filtered by kind, and one journal's postings with a debits equal credits check, its source, its idempotency key and a form to post a reversal"
+    caption: "The journal explorer: a QRIS settlement batch journal with its postings, fee variance and idempotency key, which can be corrected only by a reversal."
+  - src: "/work/payment-ledger-reconciliation/screen-4.png"
+    alt: "Reports screen with synthetic data: a stacked column chart of the daily cash position, and a bullet chart and table comparing effective and contracted fee rates for QRIS, virtual account and e-wallet"
+    caption: "Reports: where the cash sits each day, at the bank, in transit or owed by providers, and what each channel really paid against its contracted rate."
+galleryIntro: "Screens from the production build, captured at 1440 by 900 with the seeded synthetic data set: the company, the people, the payments and every reference are fictional."
+galleryLayout: landscape
 results: []
 featured: false
 order: 120
-evidence: []
+evidence: ["README.md", "docs/architecture.md", "docs/design-system.md", "docs/status.md", "package.json", "api/package.json", "web/package.json", "ledger/src/chart.ts", "ledger/src/db/migrations.ts", "ledger/src/validate.ts", "ledger/src/post-journal.ts", "ledger/src/balances.ts", "ledger/src/ledger.property.test.ts", "payments/src/security/hmac.ts", "payments/src/receive-webhook.ts", "payments/src/state-machine.ts", "payments/src/outbox/relay.ts", "payments/src/outbox/ledger-publisher.ts", "payments/src/delivery-order.property.test.ts", "reconciliation/src/parse/mt940.ts", "reconciliation/src/imports/import-statement.ts", "reconciliation/src/imports/settlement-journal.ts", "reconciliation/src/engine/config.ts", "reconciliation/src/engine/engine.ts", "reconciliation/src/engine/tier-window.ts", "reconciliation/src/engine/subset-sum.ts", "reconciliation/src/engine/engine.property.test.ts", "reconciliation/src/exceptions/resolution.ts", "reconciliation/src/exceptions/clear-matched.ts", "reports/src/cash-position.ts", "reports/src/fees.ts", "reports/src/ageing.ts", "web/src/styles/tokens.css", "web/src/theme/tokens.ts", "web/src/theme/tokens.test.ts", "web/src/components/ui/status-badge.tsx", "web/src/components/ui/confidence-meter.tsx", "web/src/components/ledger/postings-table.tsx", "web/src/features/workbench/match-details.tsx", "web/src/features/reports/cash-chart.tsx"]
 cover: "/work/payment-ledger-reconciliation/interface-preview.png"
 coverAlt: "Reconciliation workbench illustration: bank statement lines joined to ledger items, two matched transfers, a QRIS settlement linked to three order payments as a suggested batch match, and an unmatched transfer flagged as an exception."
 coverCaption: "Original interface illustration · Synthetic demo data."
@@ -46,57 +64,58 @@ sharingImage: "/work/payment-ledger-reconciliation/interface-preview.png"
 
 ## The challenge
 
-Indonesian businesses take payments through QRIS, virtual accounts at several banks, e-wallets and card gateways, and providers settle in batches, net of fees, sometimes days later. Finance teams reconcile orders, provider settlements and bank statements by hand in spreadsheets, so partial payments, duplicates, refunds and late settlements can take days to resolve.
+A merchant paid through QRIS, bank virtual accounts and e-wallets sees every rupiah three times: as a payment webhook, as a line in a settlement report and as a credit on the bank statement. Providers settle in batches, net of the merchant discount rate and often a day later, webhooks arrive twice, late or out of order, and bank descriptions get truncated, so finance teams end up matching spreadsheets by hand.
 
-The work needs more than a match rate. Every figure in a cash report has to lead back to the journal that produced it, and every correction has to leave a trail that an auditor can follow.
+The work needs more than a match rate. Every figure in a cash report has to lead back to the journal that produced it, and every correction has to leave a trail an auditor can follow.
 
 ## What we built
 
-Ledger & Reconciliation connects payment events, a double-entry ledger and statement matching in one TypeScript product, with a workbench where the finance team confirms what the engine suggests.
+Ledger & Reconciliation is one TypeScript product that connects payment webhooks, a double-entry ledger, statement matching and an exceptions inbox, with a web workbench where the finance team decides what the engine suggests.
 
-- **A balanced, append-only ledger.** Accounts and journals in whole rupiah, where every journal's postings sum to zero, a correction is a reversal entry rather than an edit, and any balance can be read as of a point in time
-- **Verified payment webhooks.** Events from a QRIS acquirer, a bank virtual account and an e-wallet are checked for an HMAC signature and a fresh timestamp, de-duplicated and applied through a payment state machine
-- **Explainable matching.** Provider settlement and bank statement CSVs are matched against the ledger by exact reference, deterministic rules and fee-aware amount and date windows, and many-to-one batch settlements are solved as a bounded subset-sum. Every match records its reason and a confidence
-- **A reconciliation workbench.** Statement lines sit on one side and ledger items on the other, with suggested matches and their reasons in between, next to an exceptions inbox and a journal explorer
-- **Exceptions closed by journal.** Unmatched lines, amount mismatches, duplicates and late settlements are assigned and resolved, and each resolution posts an adjusting journal
-- **Reports that open their journals.** Daily cash position, fee (MDR) analysis per channel and ageing of unreconciled items, with every figure traceable to the journals behind it
+- **An append-only, double-entry ledger.** An 18-account chart in whole rupiah, journals whose postings must sum to zero, reversals as the only correction, an idempotency key on every write, and balances at any point in time, including as the ledger knew them at an earlier moment
+- **Verified payment webhooks.** Three provider profiles, a QRIS acquirer, a bank virtual account and an e-wallet, each with its own HMAC signature scheme. Forged or stale requests are refused, a redelivery is absorbed, and events are applied by a payment state machine that reaches the same end state whatever order they arrive in
+- **Statement and settlement imports.** Bank statements as CSV or MT940, checked for totals, running balances, continuity and duplicate files, and provider settlement reports in two layouts, where each batch posts a settlement journal with the contracted fee and any variance
+- **Matching that explains itself.** Reference, provider cut-off window, fuzzy amount and date, and bounded subset-sum tiers. Every proposal carries its reasons and a confidence, and only near-certain matches confirm themselves
+- **An exceptions inbox.** Unmatched lines, amount mismatches, duplicates and late settlements are assigned, given a resolution that fits their kind and the direction of the money, previewed as the adjusting journal they will post, and resolved once
+- **Reports read from the ledger.** The daily cash position at the bank, in transit and owed by providers, the fee each channel paid against its contracted rate, and the ageing of unreconciled items, with cash and fee figures that open their journals
+- **A workbench for the finance team.** Statement lines beside ledger items with the reasons for each match, plus a journal explorer, payments and webhooks, imports and reports, with filters and the selected row kept in the URL so every view can be linked
 
 ## How it works
 
 ### Payments into the ledger
 
-Each provider's webhook is verified, stored once and applied by a state machine that accepts events in any order. The payment's state change, its journal and an outbox message commit in one transaction, and the transactional outbox then publishes the ledger event.
+Each webhook is verified against its raw body before anything is parsed, then stored once per provider event in an inbox. A state machine applies it whatever order events arrive in and parks a refund that comes before its payment. The payment change, its event and an outbox message commit in one transaction, and the outbox relay posts the capture or refund journal to the ledger in order.
 
 ### Statements into matches
 
-Settlement reports and bank statements arrive as CSV files and are matched in tiers: exact reference first, then deterministic rules, then amount and date windows net of each channel's fees. A bank credit that covers a batch of payments is explained as a bounded subset-sum within a tolerance, and every match carries its reason and confidence into the workbench.
+Settlement reports post a journal per batch and are matched to captured payments by provider transaction. Bank statements then go to the matching engine, which pairs each credit with expected items in tiers: a reference in the description, the provider's cut-off window, a fuzzy amount and date, and finally a bounded subset-sum for a credit that settles several items at once.
 
 ### Exceptions into journals
 
-Whatever stays unmatched lands in the exception queue as unmatched, amount mismatch, duplicate or late. A person assigns and resolves each item, and the resolution posts an adjusting journal, so the ledger and the reports stay in step.
+Whatever the engine cannot settle becomes an exception: unmatched, amount mismatch, duplicate or late. A person assigns it, picks a resolution such as a bank charge, a provider claim or a write-off, checks the adjusting journal it will post and resolves it. An unmatched or late item that matches later closes itself, with the matching journal as its resolution.
 
 ### Reports from postings
 
-Balances are derived from postings, so any balance can be read as of a point in time. The daily cash position, the fee analysis per channel and the ageing of unreconciled items are built from the same postings, and each figure opens the journals behind it.
+Balances are sums of postings, read as of any moment and, when needed, as the ledger knew them at an earlier one. The daily cash position, the fee analysis per channel and the ageing of unreconciled items are built from the same postings and reconciliation records.
 
 ## Engineering insights
 
 Money rules are enforced where they cannot be skipped: in the database, at the webhook boundary and in property-based tests.
 
-- **The database refuses an unbalanced journal.** Amounts are whole rupiah integers, never floating point, and a journal whose postings do not sum to zero is rejected by the application and again by the database. Corrections are reversal entries, and an idempotency key makes a retried posting return the first journal instead of posting twice
-- **A webhook is a claim until verified.** Each event needs a valid HMAC signature and a timestamp inside a tolerance window, and it is stored once under its event ID, because the window alone would still let a replay through while it is open. The state machine then accepts events in any order, so a late expiry cannot undo a confirmed payment
-- **One transaction, then the outbox.** A payment's state change, its journal and its outbox message commit together, so downstream systems never hear of a payment the ledger does not hold
-- **Batches solved as a bounded search.** Many-to-one settlements are explained as a subset-sum over the candidate items, bounded in size and within a tolerance, so the search stays small. The answer reaches the workbench as a suggested match with its reason and confidence
-- **Properties, not examples.** Property-based tests with fast-check generate payment histories and assert that every journal balances, that balances equal the sum of postings at any point in time, that a reversal restores balances and that matching never uses a statement line twice
+- **Balance checked in code and again at commit.** Amounts are whole rupiah in bigint columns, never floating point. A journal is validated in TypeScript before it is written, then deferred PostgreSQL constraint triggers check at commit that its postings sum to zero and that a reversal mirrors its original, while other triggers refuse any update, delete or truncate. A retried write with the same idempotency key returns the stored journal, and the same key with a different request is refused as a conflict
+- **Each webhook reaches the ledger once.** Signatures are compared in constant time inside a timestamp tolerance of 300 seconds by default, a rejected delivery is logged by the SHA-256 hash of its body rather than the body itself, and the inbox is unique per provider event. Capture journals are keyed by the provider's transaction, so a relay that crashes after publishing still posts one journal
+- **Batches explained by windows and subset-sum.** A provider payout is paired with the payments captured in that provider's cut-off window, and when the totals differ a bounded search adds or removes up to four payments captured within three hours of the cut-off. A credit that no earlier tier explains goes to a subset-sum search over at most 24 candidates, 2 to 5 items and 250,000 nodes, which finds the fewest open items it settles and flags equal combinations as ambiguous. Only proposals at 950 per mille or above confirm themselves; the rest wait as suggestions with their reasons
+- **Fee surcharges surface as a variance.** Settlement journals book each channel's fee at the contracted rate and post any difference to a fee variance account, so the fee report compares what each channel charged with its contract, and settlement matching raises the difference as an amount mismatch for a person to resolve
+- **Properties, not only examples.** Thirteen fast-check properties check, among other things, that every journal balances, that a balance at any instant equals the postings effective by then, that reversing any subset of journals restores every balance, that webhook events reach the same end state in any order and that matching never uses a statement line twice. The server tests run against a real PGlite database, so triggers, unique indexes and transactions are exercised rather than mocked
 
 ## Design system
 
-Ledger precise is calm, numerical and auditable, made for finance staff who spend month-end in dense tables: navy ink on a paper ground stays restful through long sessions, and each status colour means one thing only, so attention goes straight to what needs a decision.
+Ledger precise is calm, numerical and auditable, made for people who sign off money: one navy ink on a paper ground, amounts that line up, and colour only where it says something about state.
 
-- **Colour.** Matched mint, suggested amber and exception red each mark one status, and red marks exceptions only, never a negative amount. Mint and amber sit just above WCAG's 3:1 on paper, enough for icons and markers but not for text, so every status pairs its colour with a navy label
-- **Typography.** Inter with tabular figures on every amount, so digits align down a column, with amounts right-aligned in whole rupiah. References such as virtual account numbers, provider transaction IDs and journal numbers are set in a monospace face, so long identifiers can be compared character by character
-- **Components.** A workbench that sets statement lines beside ledger items, match details that show the reason and confidence, an exception queue whose resolution posts an adjusting journal, and report tables in which every figure opens the journals behind it
-- **Traceability.** Every number on screen is traceable to its journal, which is the trail an auditor follows
+- **Colour.** Navy carries text, primary actions and the sidebar, and mint, amber and red appear only on status: matched, suggested and exception. Mint and amber stay below text contrast on white, so they mark icons beside a navy label and never set text, and the cash and ageing charts use one blue ramp so they never compete with a status hue
+- **Typography.** Inter Variable for the interface and JetBrains Mono Variable for journal numbers, batch ids, transaction ids and virtual account numbers, both bundled through Fontsource. Every amount sits in right-aligned tabular figures with Indonesian grouping, such as Rp 1.250.000
+- **Components.** In-house React components on Tailwind CSS v4 tokens: buttons, rupiah amounts, status badges with icons, a confidence meter on a native meter element, KPI tiles, segmented filters, dense tables, a postings table that checks debits equal credits, and hand-drawn SVG charts with a table view
+- **Traceability and access.** Key figures link to the journals behind them, and status is never colour alone. Every action is a native control with a visible focus outline, motion respects the reduced-motion setting, and a test fails if the CSS and TypeScript tokens disagree or a text pairing drops below its contrast floor
 
 ## Where this fits
 

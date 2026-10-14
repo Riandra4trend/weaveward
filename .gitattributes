@@ -1,0 +1,16 @@
+# Biome formats every source file with LF line endings, so every checkout uses LF on every
+# platform, including Windows clones where Git for Windows defaults core.autocrlf to true.
+* text=auto eol=lf
+
+# Binary assets are never converted. A PDF without a NUL byte can look like text to Git, and a
+# line-ending conversion on checkout would shift its byte offsets and corrupt it.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
