@@ -10,7 +10,7 @@ import { uniqueIcons } from "./marquee-data";
 import { TECH_ICONS } from "./tech-icons";
 
 describe("TECH_ICONS", () => {
-	it("maps every icon key to the simple-icons entry with the same slug", (): void => {
+	it("maps every icon key to icon data with the same slug", (): void => {
 		A.forEach(D.values(TECH_ICON), (icon: TTechIcon): void => {
 			expect(TECH_ICONS[icon].slug).toBe(icon);
 			expect(TECH_ICONS[icon].path).not.toBe("");

@@ -12,6 +12,7 @@ export const AI_TECH: readonly TTechItem[] = [
 	{
 		name: "OpenAI",
 		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.OPENAI,
 		evidence:
 			"OpenAI-compatible APIs in RAG Finance and Finly, and OpenAI-compatible adapters, not yet run against a live model, in Model Gateway & Evals, Text-to-SQL Copilot and Call Quality AI",
 	},
@@ -59,12 +60,14 @@ export const AI_TECH: readonly TTechItem[] = [
 	{
 		name: "LiteLLM",
 		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.LITELLM,
 		evidence:
 			"Gemini calls in Claim Triage and Store & Workforce Vision, and an optional integration in Logistics Intelligent",
 	},
 	{
 		name: "Whisper",
 		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.OPENAI,
 		aliases: ["faster-whisper"],
 		evidence: "faster-whisper speech recognition in Call Quality AI",
 	},
@@ -107,6 +110,7 @@ export const AI_TECH: readonly TTechItem[] = [
 	{
 		name: "LightGBM",
 		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.LIGHTGBM,
 		evidence:
 			"ETA corrections and demand forecasts in Logistics Intelligent, and an optional model in Claim Triage",
 	},
@@ -161,6 +165,7 @@ export const AI_TECH: readonly TTechItem[] = [
 	{
 		name: "Google OR-Tools",
 		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.GOOGLE_OR_TOOLS,
 		aliases: ["OR-Tools"],
 		evidence:
 			"Route planning in Logistics Intelligent and the layout optimiser in Spatial Digital Twin",
@@ -168,6 +173,7 @@ export const AI_TECH: readonly TTechItem[] = [
 	{
 		name: "Tesseract OCR",
 		group: TECH_GROUP_ID.AI,
+		icon: TECH_ICON.TESSERACT,
 		aliases: ["Tesseract"],
 		evidence: "RAG Finance and Finly receipt capture",
 	},

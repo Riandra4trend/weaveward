@@ -88,6 +88,7 @@ export const ENGINEERING_TECH: readonly TTechItem[] = [
 	{
 		name: "Zustand",
 		group: TECH_GROUP_ID.ENGINEERING,
+		icon: TECH_ICON.ZUSTAND,
 		evidence:
 			"Client state in Finly, Venue & Decor Visualizer and Spatial Digital Twin",
 	},

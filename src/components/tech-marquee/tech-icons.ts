@@ -78,6 +78,7 @@ import {
 	siZod,
 } from "simple-icons";
 import { TECH_ICON, type TTechIcon } from "@/content/tech-stack";
+import { CUSTOM_TECH_ICONS } from "./custom-tech-icons";
 
 export type TTechIconData = {
 	title: string;
@@ -100,6 +101,7 @@ export const TECH_ICONS: Readonly<Record<TTechIcon, TTechIconData>> = {
 	[TECH_ICON.RADIX_UI]: siRadixui,
 	[TECH_ICON.REACT_QUERY]: siReactquery,
 	[TECH_ICON.REACT_ROUTER]: siReactrouter,
+	[TECH_ICON.ZUSTAND]: CUSTOM_TECH_ICONS.ZUSTAND,
 	[TECH_ICON.THREE_JS]: siThreedotjs,
 	[TECH_ICON.MAPLIBRE]: siMaplibre,
 	[TECH_ICON.NODE_JS]: siNodedotjs,
@@ -116,6 +118,7 @@ export const TECH_ICONS: Readonly<Record<TTechIcon, TTechIconData>> = {
 	[TECH_ICON.KOTLIN]: siKotlin,
 	[TECH_ICON.VITEST]: siVitest,
 	[TECH_ICON.PYTEST]: siPytest,
+	[TECH_ICON.PLAYWRIGHT]: CUSTOM_TECH_ICONS.PLAYWRIGHT,
 	[TECH_ICON.BIOME]: siBiome,
 	[TECH_ICON.RUFF]: siRuff,
 	[TECH_ICON.UV]: siUv,
@@ -123,6 +126,7 @@ export const TECH_ICONS: Readonly<Record<TTechIcon, TTechIconData>> = {
 	[TECH_ICON.TURBOREPO]: siTurborepo,
 	[TECH_ICON.CLOUDFLARE]: siCloudflare,
 	[TECH_ICON.DIGITALOCEAN]: siDigitalocean,
+	[TECH_ICON.AWS]: CUSTOM_TECH_ICONS.AWS,
 	[TECH_ICON.NETLIFY]: siNetlify,
 	[TECH_ICON.SUPABASE]: siSupabase,
 	[TECH_ICON.DOCKER]: siDocker,
@@ -131,7 +135,9 @@ export const TECH_ICONS: Readonly<Record<TTechIcon, TTechIconData>> = {
 	[TECH_ICON.DUCKDB]: siDuckdb,
 	[TECH_ICON.CLICKHOUSE]: siClickhouse,
 	[TECH_ICON.REDIS]: siRedis,
+	[TECH_ICON.CHROMA]: CUSTOM_TECH_ICONS.CHROMA,
 	[TECH_ICON.APACHE_PARQUET]: siApacheparquet,
+	[TECH_ICON.SEAWEEDFS]: CUSTOM_TECH_ICONS.SEAWEEDFS,
 	[TECH_ICON.NATS]: siNatsdotio,
 	[TECH_ICON.TEMPORAL]: siTemporal,
 	[TECH_ICON.DRIZZLE]: siDrizzle,
@@ -146,17 +152,20 @@ export const TECH_ICONS: Readonly<Record<TTechIcon, TTechIconData>> = {
 	[TECH_ICON.GITHUB_ACTIONS]: siGithubactions,
 	[TECH_ICON.TRIVY]: siTrivy,
 	[TECH_ICON.GOOGLE_GEMINI]: siGooglegemini,
+	[TECH_ICON.OPENAI]: CUSTOM_TECH_ICONS.OPENAI,
 	[TECH_ICON.CLAUDE]: siClaude,
 	[TECH_ICON.QWEN]: siQwen,
 	[TECH_ICON.OPENROUTER]: siOpenrouter,
 	[TECH_ICON.META]: siMeta,
 	[TECH_ICON.OLLAMA]: siOllama,
 	[TECH_ICON.VLLM]: siVllm,
+	[TECH_ICON.LITELLM]: CUSTOM_TECH_ICONS.LITELLM,
 	[TECH_ICON.LANGCHAIN]: siLangchain,
 	[TECH_ICON.HUGGING_FACE]: siHuggingface,
 	[TECH_ICON.PYTORCH]: siPytorch,
 	[TECH_ICON.NVIDIA]: siNvidia,
 	[TECH_ICON.SCIKIT_LEARN]: siScikitlearn,
+	[TECH_ICON.LIGHTGBM]: CUSTOM_TECH_ICONS.LIGHTGBM,
 	[TECH_ICON.MLFLOW]: siMlflow,
 	[TECH_ICON.YOLO]: siYolo,
 	[TECH_ICON.MEDIAPIPE]: siMediapipe,
@@ -164,4 +173,6 @@ export const TECH_ICONS: Readonly<Record<TTechIcon, TTechIconData>> = {
 	[TECH_ICON.PADDLEPADDLE]: siPaddlepaddle,
 	[TECH_ICON.ONNX]: siOnnx,
 	[TECH_ICON.SCIPY]: siScipy,
+	[TECH_ICON.GOOGLE_OR_TOOLS]: CUSTOM_TECH_ICONS.GOOGLE_OR_TOOLS,
+	[TECH_ICON.TESSERACT]: CUSTOM_TECH_ICONS.TESSERACT,
 };
