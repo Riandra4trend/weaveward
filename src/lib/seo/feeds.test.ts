@@ -69,11 +69,18 @@ describe("sitemapEntries", (): void => {
 		) ?? undefined;
 
 	it("lists public pages with images and accurate article dates only", (): void => {
+		const categories = A.uniq(
+			A.map(
+				PRERENDERED_ARTICLES,
+				(value: TArticle): string => value.categorySlug,
+			),
+		);
 		expect(A.length(entries)).toBe(
 			9 +
 				8 +
 				7 +
 				A.length(PRERENDERED_CASE_STUDIES) +
+				A.length(categories) +
 				A.length(PRERENDERED_ARTICLES),
 		);
 		const first = PRERENDERED_ARTICLES[0];
@@ -94,5 +101,34 @@ describe("sitemapEntries", (): void => {
 			expect(entry).not.toHaveProperty("changeFrequency");
 			expect(entry).not.toHaveProperty("priority");
 		});
+	});
+
+	it("lists each category hub once, dated by its newest article change", (): void => {
+		const hubs = A.filter(
+			sitemapEntries(
+				[
+					article({ slug: "a", categorySlug: "ai", updated: "2026-03-01" }),
+					article({
+						slug: "b",
+						categorySlug: "ai",
+						date: "2026-04-01",
+						updated: "",
+					}),
+					article({ slug: "c", categorySlug: "data", updated: "2026-05-01" }),
+				],
+				[],
+			),
+			(entry: TSitemapEntry): boolean => entry.url.includes("/blog/category/"),
+		);
+		expect(hubs).toEqual([
+			{
+				url: absoluteUrl("/blog/category/ai"),
+				lastModified: "2026-04-01T00:00:00+07:00",
+			},
+			{
+				url: absoluteUrl("/blog/category/data"),
+				lastModified: "2026-05-01T00:00:00+07:00",
+			},
+		]);
 	});
 });

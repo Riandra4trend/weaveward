@@ -180,3 +180,10 @@ export type TArticle = TArticleSummary & {
 	faq?: TFaq[];
 	wordCount?: number;
 };
+
+export type TArticleCategory = {
+	slug: string;
+	name: string;
+	intro: string;
+	articles: readonly TArticle[];
+};

@@ -1,8 +1,12 @@
 import { absoluteUrl, site } from "@/content/site";
 import type { TArticle } from "@/content/types";
-import { pageAlternates } from "@/lib/seo/alternates";
+import { pageAlternates, siteAlternateTypes } from "@/lib/seo/alternates";
 import { describe, expect, it } from "vitest";
-import { articleListingMetadata, articleMetadata } from "./article-metadata";
+import {
+	articleCategoryMetadata,
+	articleListingMetadata,
+	articleMetadata,
+} from "./article-metadata";
 import { articleJsonLd } from "./article-schema";
 
 const article = (overrides: Partial<TArticle>): TArticle => ({
@@ -34,6 +38,26 @@ describe("articleListingMetadata", (): void => {
 		expect(articleListingMetadata(true).robots).toEqual({
 			index: false,
 			follow: true,
+		});
+	});
+});
+
+describe("articleCategoryMetadata", (): void => {
+	it("titles the hub after its category and keeps it indexable without a Markdown twin", (): void => {
+		expect(
+			articleCategoryMetadata({
+				slug: "ai",
+				name: "AI",
+				intro: "Intro",
+				articles: [],
+			}),
+		).toEqual({
+			title: "AI articles",
+			description: "Intro",
+			alternates: {
+				canonical: "/blog/category/ai",
+				types: siteAlternateTypes(),
+			},
 		});
 	});
 });

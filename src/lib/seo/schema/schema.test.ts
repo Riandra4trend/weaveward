@@ -2,12 +2,14 @@ import { breadcrumbJsonLd, breadcrumbTrail } from "@/components/breadcrumbs";
 import { serializeJsonLd } from "@/components/json-ld";
 import { services } from "@/content/services";
 import { absoluteUrl } from "@/content/site";
-import { PRERENDERED_CASE_STUDIES } from "@/lib/content";
+import { PRERENDERED_ARTICLES, PRERENDERED_CASE_STUDIES } from "@/lib/content";
+import { A } from "@mobily/ts-belt";
 import { describe, expect, it } from "vitest";
 import { studyJsonLd } from "@/app/work/[slug]/_utils/study-schema";
 import type { TSchemaNode } from "./constants";
 import {
 	aboutJsonLd,
+	articleCategoryJsonLd,
 	articlesJsonLd,
 	contactJsonLd,
 	homeJsonLd,
@@ -118,6 +120,24 @@ describe("page graphs", (): void => {
 			name: "Web apps",
 		});
 		expect(graphOf(articlesJsonLd([]))[0]).not.toHaveProperty("mainEntity");
+	});
+
+	it("describes an article category hub as a collection of its articles", (): void => {
+		const articles = A.take(PRERENDERED_ARTICLES, 2);
+		const page = graphOf(
+			articleCategoryJsonLd({
+				slug: "ai",
+				name: "AI",
+				intro: "Intro",
+				articles,
+			}),
+		)[0];
+		expect(page).toMatchObject({
+			"@type": "CollectionPage",
+			"@id": absoluteUrl("/blog/category/ai#webpage"),
+			breadcrumb: { "@id": absoluteUrl("/blog/category/ai#breadcrumb") },
+		});
+		expect((page.mainEntity as TSchemaNode).numberOfItems).toBe(2);
 	});
 
 	it("describes a case study as a CreativeWork about a business application", (): void => {

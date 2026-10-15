@@ -1,7 +1,9 @@
 import type { TArticle } from "@/content/types";
 import { A } from "@mobily/ts-belt";
 import { describe, expect, it } from "vitest";
+import { NO_ARTICLE_FILTERS } from "./article-query";
 import {
+	categoryHubPath,
 	hasCategory,
 	latestArticle,
 	matchingTag,
@@ -97,5 +99,20 @@ describe("tag and category lookups", (): void => {
 	it("checks whether a category exists", (): void => {
 		expect(hasCategory(articles, "data")).toBe(true);
 		expect(hasCategory(articles, "mobile")).toBe(false);
+	});
+
+	it("sends a query that only names a known category to its hub", (): void => {
+		const category = { ...NO_ARTICLE_FILTERS, category: "data" };
+		expect(categoryHubPath(articles, category)).toBe("/blog/category/data");
+		expect(
+			categoryHubPath(articles, { ...category, search: "kpi" }),
+		).toBeUndefined();
+		expect(
+			categoryHubPath(articles, { ...category, tag: "Retail" }),
+		).toBeUndefined();
+		expect(
+			categoryHubPath(articles, { ...category, category: "mobile" }),
+		).toBeUndefined();
+		expect(categoryHubPath(articles, NO_ARTICLE_FILTERS)).toBeUndefined();
 	});
 });

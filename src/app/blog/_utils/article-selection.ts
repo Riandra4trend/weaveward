@@ -1,6 +1,12 @@
 import type { TArticle } from "@/content/types";
+import { articleCategoryPath } from "@/shared/routes";
 import { A, O, pipe, S } from "@mobily/ts-belt";
 import { RELATED_ARTICLE_LIMIT } from "../_constants/article-paging";
+import {
+	hasActiveFilter,
+	NO_ARTICLE_FILTERS,
+	type TArticleFilters,
+} from "./article-query";
 
 const NON_ALPHANUMERIC_RUN = /[^a-z0-9]+/g;
 
@@ -71,3 +77,16 @@ export const hasCategory = (
 		articles,
 		(article: TArticle): boolean => article.categorySlug === categorySlug,
 	);
+
+export const categoryHubPath = (
+	articles: readonly TArticle[],
+	filters: TArticleFilters,
+): string | undefined => {
+	const onlyCategory = !hasActiveFilter({
+		...filters,
+		category: NO_ARTICLE_FILTERS.category,
+	});
+	return onlyCategory && hasCategory(articles, filters.category)
+		? articleCategoryPath(filters.category)
+		: undefined;
+};

@@ -15,6 +15,11 @@ export const siteAlternateTypes = (): TAlternateTypes => ({
 	[MEDIA_TYPE.PLAIN_TEXT]: [{ url: ROUTE.LLMS, title: SEO_MESSAGE.LLMS.TITLE }],
 });
 
+export const canonicalAlternates = (path: string): TAlternates => ({
+	canonical: path,
+	types: siteAlternateTypes(),
+});
+
 export const pageAlternates = (path: string): TAlternates => ({
 	canonical: path,
 	types: {

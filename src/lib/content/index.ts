@@ -3,6 +3,7 @@ export {
 	repositoryArticleSources,
 	type TArticleSource,
 } from "./article-source";
+export { articleCategory } from "./article-categories";
 export { byNewestThenTitle } from "./article-order";
 export { getArticle, getArticleSummaries, getArticles } from "./articles";
 export { getCaseStudies, getCaseStudy } from "./case-studies";

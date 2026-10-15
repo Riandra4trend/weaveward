@@ -1,6 +1,6 @@
 {
   "name": "weaveward",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
   "scripts": {
     "portfolio:export": "node scripts/export-portfolio.mjs",
