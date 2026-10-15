@@ -137,6 +137,7 @@ export const TECH_ICONS: Readonly<Record<TTechIcon, TTechIconData>> = {
 	[TECH_ICON.REDIS]: siRedis,
 	[TECH_ICON.CHROMA]: CUSTOM_TECH_ICONS.CHROMA,
 	[TECH_ICON.APACHE_PARQUET]: siApacheparquet,
+	[TECH_ICON.SEAWEEDFS]: CUSTOM_TECH_ICONS.SEAWEEDFS,
 	[TECH_ICON.NATS]: siNatsdotio,
 	[TECH_ICON.TEMPORAL]: siTemporal,
 	[TECH_ICON.DRIZZLE]: siDrizzle,

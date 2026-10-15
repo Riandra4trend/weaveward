@@ -92,6 +92,7 @@ export const CLOUD_TECH: readonly TTechItem[] = [
 	{
 		name: "SeaweedFS",
 		group: TECH_GROUP_ID.CLOUD,
+		icon: TECH_ICON.SEAWEEDFS,
 		evidence:
 			"S3-compatible object storage in Claim Triage, Store & Workforce Vision and Spatial Digital Twin",
 	},

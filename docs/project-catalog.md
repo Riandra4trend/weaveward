@@ -85,7 +85,7 @@ The portfolio descriptions were checked against actual README files, package man
 
 The technology showcase in `src/content/tech-stack-*.ts` names a product only where its manifests and source use the technology. Where a product only defines something it has not run, such as the Dockerfiles in the 14 October prototypes or the AWS stacks in Cloud Platform Kit, the evidence text says so.
 
-Showcase logos come from the `simple-icons` package. Where it has none, the source artwork sits in `src/content/tech-logos/`, and `src/components/tech-marquee/custom-tech-icons.ts` holds a one-color 24 by 24 path drawn from it, with multi-color marks flattened to one color and their parts kept apart by thin gaps. The AWS mark is the Font Awesome Free brand icon (CC BY 4.0, attribution kept in `aws.svg`). Whisper reuses the OpenAI mark. A technology without a usable mark, such as SeaweedFS, shows its monogram.
+Showcase logos come from the `simple-icons` package. Where it has none, the source artwork sits in `src/content/tech-logos/`, and `src/components/tech-marquee/custom-tech-icons.ts` holds a one-color 24 by 24 path drawn from it, with multi-color marks flattened to one color and their parts kept apart by thin gaps. The AWS mark is the Font Awesome Free brand icon (CC BY 4.0, attribution kept in `aws.svg`). SeaweedFS keeps its tile, seaweed, cloud and wordmark but drops the illustrated fish and gopher, which do not read at badge size. Whisper reuses the OpenAI mark. A technology without a mark shows its monogram.
 
 Local audit records are retained in the ignored `.artifacts` directory:
 

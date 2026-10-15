@@ -54,6 +54,7 @@ export const TECH_ICON = {
 	REDIS: "redis",
 	CHROMA: "chroma",
 	APACHE_PARQUET: "apacheparquet",
+	SEAWEEDFS: "seaweedfs",
 	NATS: "natsdotio",
 	TEMPORAL: "temporal",
 	DRIZZLE: "drizzle",
