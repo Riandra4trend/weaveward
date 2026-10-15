@@ -18,6 +18,10 @@ export const ARTICLE_MESSAGE = {
 	RESULT_MANY: "articles",
 	RESULT_FOUND: "found",
 	CATEGORY_FILTERS: "Filter articles by category",
+	CATEGORY_NAV: "Article categories",
+	CATEGORY_TITLE: (category: string): string => `${category} articles`,
+	CATEGORY_INTRO_FALLBACK: (category: string): string =>
+		`Practical articles on ${category} from the Weaveward team, written for the decisions you actually need to make.`,
 	ALL_CATEGORIES: "All articles",
 	FILTERED_BY: "Filtered by",
 	TAG_SYMBOL: "#",

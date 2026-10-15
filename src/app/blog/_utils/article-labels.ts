@@ -5,13 +5,13 @@ const HYPHEN = "-";
 
 const SPACE = " ";
 
-export const resultLabel = (count: number, search: string): string => {
-	const noun =
-		count === 1 ? ARTICLE_MESSAGE.RESULT_ONE : ARTICLE_MESSAGE.RESULT_MANY;
-	return S.isEmpty(search)
-		? `${count} ${noun}`
-		: `${count} ${noun} ${ARTICLE_MESSAGE.RESULT_FOUND}`;
-};
+export const articleCountLabel = (count: number): string =>
+	`${count} ${count === 1 ? ARTICLE_MESSAGE.RESULT_ONE : ARTICLE_MESSAGE.RESULT_MANY}`;
+
+export const resultLabel = (count: number, search: string): string =>
+	S.isEmpty(search)
+		? articleCountLabel(count)
+		: `${articleCountLabel(count)} ${ARTICLE_MESSAGE.RESULT_FOUND}`;
 
 export const removeTagLabel = (tag: string): string =>
 	`${ARTICLE_MESSAGE.REMOVE_TAG_PREFIX} ${tag} ${ARTICLE_MESSAGE.REMOVE_TAG_SUFFIX}`;

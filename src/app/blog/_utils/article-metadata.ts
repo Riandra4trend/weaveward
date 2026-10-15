@@ -1,8 +1,8 @@
 import { sharedOpenGraph } from "@/content/metadata";
-import type { TArticle } from "@/content/types";
-import { pageAlternates } from "@/lib/seo/alternates";
+import type { TArticle, TArticleCategory } from "@/content/types";
+import { canonicalAlternates, pageAlternates } from "@/lib/seo/alternates";
 import { ARTICLE_MESSAGE } from "@/messages";
-import { articlePath, ROUTE } from "@/shared/routes";
+import { articleCategoryPath, articlePath, ROUTE } from "@/shared/routes";
 import type { Metadata } from "next";
 
 const OPEN_GRAPH_ARTICLE = "article";
@@ -14,6 +14,14 @@ export const articleListingMetadata = (filtered: boolean): Metadata => ({
 	description: ARTICLE_MESSAGE.LISTING_DESCRIPTION,
 	alternates: pageAlternates(ROUTE.ARTICLES),
 	...(filtered ? { robots: NOINDEX_FOLLOW } : {}),
+});
+
+export const articleCategoryMetadata = (
+	category: TArticleCategory,
+): Metadata => ({
+	title: ARTICLE_MESSAGE.CATEGORY_TITLE(category.name),
+	description: category.intro,
+	alternates: canonicalAlternates(articleCategoryPath(category.slug)),
 });
 
 export const articleMetadata = (article: TArticle): Metadata => {

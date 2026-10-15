@@ -1,10 +1,16 @@
-import { getArticles } from "@/lib/content";
-import { notFound, redirect } from "next/navigation";
+import { CtaBand } from "@/components/cta-band";
+import { JsonLd } from "@/components/json-ld";
+import { articleCategory, getArticles } from "@/lib/content";
+import { articleCategoryJsonLd } from "@/lib/seo/schema/pages";
+import { ARTICLE_MESSAGE } from "@/messages";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { FC, ReactElement } from "react";
-import { ARTICLE_QUERY } from "../../_constants/article-query";
-import { articleFilterPath } from "../../_utils/article-query";
-import { hasCategory } from "../../_utils/article-selection";
+import { CategoryHero } from "../../_components/category-hero";
+import { CategoryLibrary } from "../../_components/category-library";
+import { articleCategoryMetadata } from "../../_utils/article-metadata";
+import { categoryOptions } from "../../_utils/filter-articles";
 
 type TCategoryParams = {
 	category: string;
@@ -16,13 +22,37 @@ type TCategoryPageProps = {
 
 export const dynamicParams = true;
 
+export const generateMetadata = async (
+	props: TCategoryPageProps,
+): Promise<Metadata> => {
+	await connection();
+	const params = await props.params;
+	const category = articleCategory(await getArticles(), params.category);
+	return category ? articleCategoryMetadata(category) : {};
+};
+
 const CategoryPage: FC<TCategoryPageProps> = async (
 	props,
 ): Promise<ReactElement> => {
 	await connection();
 	const params = await props.params;
-	if (!hasCategory(await getArticles(), params.category)) notFound();
-	redirect(articleFilterPath(ARTICLE_QUERY.CATEGORY, params.category));
+	const articles = await getArticles();
+	const category = articleCategory(articles, params.category);
+	if (!category) notFound();
+	return (
+		<>
+			<JsonLd data={articleCategoryJsonLd(category)} />
+			<CategoryHero category={category} />
+			<CategoryLibrary
+				category={category}
+				categories={categoryOptions(articles)}
+			/>
+			<CtaBand
+				title={ARTICLE_MESSAGE.LISTING_CTA_TITLE}
+				description={ARTICLE_MESSAGE.LISTING_CTA_DESCRIPTION}
+			/>
+		</>
+	);
 };
 
 export default CategoryPage;

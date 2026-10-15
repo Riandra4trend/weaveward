@@ -5,6 +5,7 @@ import { articlesJsonLd } from "@/lib/seo/schema/pages";
 import { ARTICLE_MESSAGE } from "@/messages";
 import { A } from "@mobily/ts-belt";
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 import type { FC, ReactElement } from "react";
 import { ArticleBrowser } from "./_components/article-browser";
 import { ArticlesHero } from "./_components/articles-hero";
@@ -19,7 +20,7 @@ import {
 	hasActiveFilter,
 	type TArticleQuery,
 } from "./_utils/article-query";
-import { latestArticle } from "./_utils/article-selection";
+import { categoryHubPath, latestArticle } from "./_utils/article-selection";
 
 type TBlogPageProps = {
 	searchParams: Promise<TArticleQuery>;
@@ -38,6 +39,8 @@ const BlogPage: FC<TBlogPageProps> = async (props): Promise<ReactElement> => {
 		props.searchParams,
 	]);
 	const filters = articleFiltersFrom(query);
+	const hub = categoryHubPath(articles, filters);
+	if (hub) permanentRedirect(hub);
 	const filtered = hasActiveFilter(filters);
 	const latest = filtered ? undefined : latestArticle(articles);
 	return (

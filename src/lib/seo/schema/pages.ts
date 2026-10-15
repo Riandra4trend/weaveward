@@ -2,6 +2,7 @@ import { industries } from "@/content/industries";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import type {
+	TArticleCategory,
 	TArticleSummary,
 	TCaseStudy,
 	TIndustry,
@@ -17,6 +18,7 @@ import {
 	WORK_MESSAGE,
 } from "@/messages";
 import {
+	articleCategoryPath,
 	articlePath,
 	industryPath,
 	ROUTE,
@@ -116,6 +118,11 @@ export const workJsonLd = (studies: readonly TCaseStudy[]): TSchemaNode =>
 		),
 	});
 
+const articleEntry = (article: TArticleSummary): TListEntry => ({
+	path: articlePath(article.slug),
+	name: article.title,
+});
+
 export const articlesJsonLd = (
 	articles: readonly TArticleSummary[],
 ): TSchemaNode =>
@@ -123,11 +130,15 @@ export const articlesJsonLd = (
 		path: ROUTE.ARTICLES,
 		name: ARTICLE_MESSAGE.LISTING_TITLE,
 		description: ARTICLE_MESSAGE.LISTING_DESCRIPTION,
-		entries: A.map(
-			articles,
-			(article: TArticleSummary): TListEntry => ({
-				path: articlePath(article.slug),
-				name: article.title,
-			}),
-		),
+		entries: A.map(articles, articleEntry),
+	});
+
+export const articleCategoryJsonLd = (
+	category: TArticleCategory,
+): TSchemaNode =>
+	collectionPageJsonLd({
+		path: articleCategoryPath(category.slug),
+		name: ARTICLE_MESSAGE.CATEGORY_TITLE(category.name),
+		description: category.intro,
+		entries: A.map(category.articles, articleEntry),
 	});

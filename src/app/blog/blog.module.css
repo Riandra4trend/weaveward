@@ -11,10 +11,11 @@
 .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .clearSearch { position: absolute; right: 11px; top: 11px; border: 0; background: transparent; color: var(--fg-subtle); font-size: 22px; width: 30px; height: 30px; cursor: pointer; }
 .count { font-size: 12px; color: var(--fg-subtle); }
+.categoryCount { margin-top: 18px; font-size: 12px; font-weight: 600; color: var(--fg-subtle); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0 0 32px; padding: 0; border: 0; }
 .filter { border: 1px solid var(--border); border-radius: 999px; background: var(--surface); padding: 9px 15px; font-size: 12px; font-weight: 550; cursor: pointer; color: var(--fg-muted); transition: .2s; }
 .filter:hover { color: var(--brand-ink); border-color: var(--brand); }
-.filter[aria-pressed="true"] { color: white; background: var(--ink); border-color: var(--ink); }
+.filter[aria-pressed="true"], .filter[aria-current="page"] { color: white; background: var(--ink); border-color: var(--ink); }
 .activeTag { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--fg-muted); margin-bottom: 25px; }
 .activeTag button { border: 0; background: var(--brand-soft); color: var(--brand-ink); padding: 8px 12px; border-radius: 7px; cursor: pointer; }
 .empty { border: 1px dashed var(--border-strong); border-radius: 16px; background: var(--bg-subtle); padding: 70px 24px; text-align: center; }

@@ -179,14 +179,19 @@ try {
 	assert.equal(sitemap.status(), 200);
 	assert.ok((await sitemap.text()).includes("/services/web-apps"));
 	assert.ok(
-		!(await sitemap.text()).includes("/blog/category/"),
-		"Sitemap should omit category redirects",
+		(await sitemap.text()).includes("/blog/category/ai"),
+		"Sitemap should list the category hubs",
 	);
+	const categoryQuery = await page.request.get(`${base}/blog?category=ai`, {
+		maxRedirects: 0,
+	});
+	assert.equal(categoryQuery.status(), 308);
+	assert.equal(categoryQuery.headers().location, "/blog/category/ai");
 	for (const path of ["/robots.txt", "/llms.txt", "/blog/rss.xml"])
 		assert.equal((await page.request.get(`${base}${path}`)).status(), 200);
 	assert.deepEqual(errors, [], "Browser runtime errors");
 	console.log(
-		`Browser smoke passed: ${routes.length} routes at desktop and 360px, mobile navigation, portfolio filter, articles search, service prefill, sharing metadata, noindex search, four 404 routes, SEO endpoints.`,
+		`Browser smoke passed: ${routes.length} routes at desktop and 360px, mobile navigation, portfolio filter, articles search, service prefill, sharing metadata, noindex search, four 404 routes, category hubs, SEO endpoints.`,
 	);
 } finally {
 	await browser.close();
