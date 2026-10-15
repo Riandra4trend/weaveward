@@ -17,6 +17,7 @@ export const CLOUD_TECH: readonly TTechItem[] = [
 	{
 		name: "AWS",
 		group: TECH_GROUP_ID.CLOUD,
+		icon: TECH_ICON.AWS,
 		aliases: ["Amazon Web Services", "AWS CDK"],
 		evidence:
 			"Cloud Platform Kit: AWS CDK stacks for Asia Pacific (Jakarta) with ECS on Fargate, RDS for PostgreSQL, CloudFront, WAF, KMS and CloudWatch, synthesized and tested offline but not deployed",
@@ -77,6 +78,7 @@ export const CLOUD_TECH: readonly TTechItem[] = [
 	{
 		name: "Chroma",
 		group: TECH_GROUP_ID.CLOUD,
+		icon: TECH_ICON.CHROMA,
 		aliases: ["ChromaDB"],
 		evidence: "Football Coach AI and IT Skill Meter",
 	},

@@ -4,6 +4,7 @@ export const ENGINEERING_TOOLING_TECH: readonly TTechItem[] = [
 	{
 		name: "Playwright",
 		group: TECH_GROUP_ID.ENGINEERING,
+		icon: TECH_ICON.PLAYWRIGHT,
 		evidence:
 			"End-to-end tests in Finly, Football Coach AI, AI Customer Service, Trayek Bus Booking, Ledger & Reconciliation, Model Gateway & Evals, Clinic Queue and Cloud Platform Kit, screenshot capture in Mining Haul Dispatch, Mining Fatigue Guard, Rock & Coal Field Scanner, Asset Health Monitor, Text-to-SQL Copilot and Call Quality AI, and this website's browser checks",
 	},
