@@ -15,7 +15,7 @@ export const privacyPolicy: TLegalPolicy = {
 					`${site.legalName} handles project enquiries submitted through this website. You can contact our team through the `,
 					legalLink(CONTACT_PAGE, ROUTE.CONTACT),
 					" or at ",
-					legalEmail(CONTACT_EMAIL.BUSINESS),
+					legalEmail(CONTACT_EMAIL.SALES),
 					".",
 				],
 			],

@@ -66,6 +66,7 @@ export const ICON_NAME = {
 	CHAT: "chat",
 	MAIL: "mail",
 	CLOCK: "clock",
+	IOT: "iot",
 } as const;
 
 export type TIconName = (typeof ICON_NAME)[keyof typeof ICON_NAME];

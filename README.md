@@ -90,7 +90,7 @@ The project inventory and GitHub publication record are documented in [the proje
 
 Each portfolio page uses a short project-name heading and a distinct 4:3 cover. Displayed PNG exports keep typography consistent; editable native SVG compositions remain available. Retail uses a reviewed synthetic simulator scene, Weaveward uses an actual local homepage capture, and the remaining covers are honest project-specific illustrations. Finly's synthetic receipts and Retail's other simulator scenes remain in their evidence galleries. Regenerate covers with `node scripts/generate-project-previews.mjs`, then `node --import tsx scripts/generate-content.mts`. Category illustrations can be regenerated with `node scripts/generate-editorial-art.mjs`.
 
-- `src/content/site.ts`: company identity, the four public contact addresses, address, social profiles, contact person and office hours. Blank phone, email or address fields hide their buttons; no client or contact facts are fabricated
+- `src/content/site.ts`: company identity, the three public contact addresses, address, social profiles, contact person and office hours. Blank phone, email or address fields hide their buttons; no client or contact facts are fabricated
 - `content/work`: the twelve project studies. Only publish client identities, claims and images you are authorised to use
 - `content/articles`: the 111 source articles. Repository changes need a content generation or build step. Owner CMS changes are durable runtime overrides and publish immediately without rebuilding; drafts and deleted overrides hide their source articles
 - `.env.local`: local configuration. Values beginning with `NEXT_PUBLIC_` are embedded at build time
@@ -99,7 +99,7 @@ The content expansion and source-preservation evidence are in [the editorial aud
 
 For search engines and AI assistants the site publishes `robots.txt` with explicit groups for the main search and AI crawlers and a `Content-Signal` line, a sitemap with article dates and images, an RSS feed and a JSON Feed, `/llms.txt` and `/llms-full.txt`, a Markdown twin of every public page at its address plus `.md` (also served to requests that accept `text/markdown`), and a linked JSON-LD graph on every page. Repository content is rendered at build time so these stay within the Workers Free CPU budget. [The search and AI discovery guide](docs/operations/seo.md) explains each file, how to validate it and how to submit URLs to IndexNow.
 
-The site publishes `sales@`, `business@`, `partnership@` and `support@weaveward.com`; they must exist in Zoho Mail before launch ([email setup](docs/operations/email.md)). Privacy and terms pages are drafts requiring business and legal review.
+The site publishes `sales@`, `partnership@` and `support@weaveward.com`; they must exist in Zoho Mail before launch ([email setup](docs/operations/email.md)). Privacy and terms pages are drafts requiring business and legal review.
 
 ## Contact form and saved leads
 

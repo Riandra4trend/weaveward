@@ -1,6 +1,6 @@
 {
   "name": "weaveward",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "scripts": {
     "portfolio:export": "node scripts/export-portfolio.mjs",
@@ -45,7 +45,7 @@
     "gray-matter": "^4.0.3",
     "hast-util-to-string": "^3.0.1",
     "mdast-util-to-string": "^4.0.0",
-    "next": "16.4.0",
+    "next": "16.4.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "rehype-highlight": "^7.0.2",

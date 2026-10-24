@@ -92,7 +92,7 @@ try {
 			.getAttribute("aria-pressed"),
 		"true",
 	);
-	assert.ok(await page.getByText(/Showing \d+ of 12 projects/).isVisible());
+	assert.ok(await page.getByText(/Showing \d+ of 25 projects/).isVisible());
 	await page.goto(`${base}/blog`, { waitUntil: "load" });
 	await page.getByRole("searchbox").fill("zzzz-no-matching-topic");
 	await page

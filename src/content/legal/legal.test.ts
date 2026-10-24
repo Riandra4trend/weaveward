@@ -53,9 +53,9 @@ const emailAddress = (segment: TLegalSegment): string | undefined =>
 		.otherwise((): undefined => undefined);
 
 describe("legal policies", (): void => {
-	it("gives the business address for contact and the support address for data requests", (): void => {
+	it("gives the sales address for contact and the support address for data requests", (): void => {
 		expect(A.filterMap(segments(privacyPolicy), emailAddress)).toEqual([
-			CONTACT_EMAIL.BUSINESS,
+			CONTACT_EMAIL.SALES,
 			CONTACT_EMAIL.SUPPORT,
 		]);
 	});

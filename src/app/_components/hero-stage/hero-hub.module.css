@@ -1,0 +1,265 @@
+.hubLayer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	transform: perspective(800px) rotateX(calc(var(--py) * -6deg)) rotateY(calc(var(--px) * 6deg))
+		translate3d(
+			calc(var(--px) * 9 * var(--travel-scale) * 1px),
+			calc(var(--py) * 7.2 * var(--travel-scale) * 1px),
+			0
+		);
+}
+
+[data-live] .hubLayer {
+	will-change: transform;
+}
+
+.centered {
+	position: absolute;
+	left: 50%;
+	top: 52.083%;
+	transform: translate(-50%, -50%);
+}
+
+.glow {
+	width: 55.56cqw;
+	height: 55.56cqw;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgb(0 102 251 / 0.3) 0%, rgb(0 102 251 / 0.1) 35%, transparent 68%);
+	animation: breathe 6s ease-in-out infinite alternate;
+}
+
+.glowCyan {
+	width: 27.78cqw;
+	height: 27.78cqw;
+	margin: 1.85cqw 0 0 1.85cqw;
+	background: radial-gradient(circle, rgb(14 205 235 / 0.12), transparent 60%);
+	animation-delay: -3s;
+}
+
+@keyframes breathe {
+	from {
+		scale: 1;
+		opacity: 0.85;
+	}
+
+	to {
+		scale: 1.05;
+		opacity: 1;
+	}
+}
+
+.orbits {
+	width: 44.44cqw;
+	height: 44.44cqw;
+	overflow: visible;
+}
+
+.orbitCyan,
+.orbitBlue {
+	fill: none;
+	stroke: rgb(14 205 235 / 0.22);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.orbitBlue {
+	stroke: rgb(0 102 251 / 0.3);
+}
+
+.core {
+	display: grid;
+	place-items: center;
+	width: clamp(60px, 15.56cqw, 84px);
+	height: clamp(60px, 15.56cqw, 84px);
+	border: 1px solid rgb(232 237 245 / 0.14);
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 38% 32%, rgb(232 237 245 / 0.16), transparent 58%),
+		var(--ink-2);
+	box-shadow:
+		0 0 0 1px rgb(0 102 251 / 0.25),
+		inset 0 1px 0 rgb(255 255 255 / 0.08),
+		0 24px 48px -16px rgb(11 18 32 / 0.7);
+}
+
+.mark {
+	width: 43%;
+	height: auto;
+	fill: none;
+	stroke-linejoin: round;
+}
+
+.markCyan {
+	stroke: var(--cyan);
+}
+
+.markBlue {
+	stroke: var(--brand);
+}
+
+.hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.halo {
+	width: 24.44cqw;
+	height: 24.44cqw;
+	border: 1px solid rgb(232 237 245 / 0.09);
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.comet {
+	position: absolute;
+	left: 50%;
+	top: 52.083%;
+	width: 0;
+	height: 0;
+	transform: rotate(var(--tilt)) scaleY(var(--squash));
+	pointer-events: none;
+}
+
+.comet[data-tone="cyan"] {
+	--tone: rgb(14 205 235 / 0.95);
+}
+
+.comet[data-tone="blue"] {
+	--tone: rgb(0 102 251 / 0.95);
+}
+
+.spinner {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	opacity: 0;
+	animation:
+		spin var(--seconds) linear infinite,
+		handoverBack var(--seconds) linear infinite;
+}
+
+.comet[data-front] .spinner {
+	animation-name: spin, handoverFront;
+}
+
+.comet[data-reverse] .spinner {
+	animation-direction: reverse;
+}
+
+.dash {
+	position: absolute;
+	left: calc(var(--rx) * 1cqw - 7px);
+	top: -1.25px;
+	width: 14px;
+	height: 2.5px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, var(--tone), transparent);
+	transform: rotate(90deg);
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes handoverFront {
+	0%,
+	49.9% {
+		opacity: 1;
+	}
+
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes handoverBack {
+	0%,
+	49.9% {
+		opacity: 0;
+	}
+
+	50%,
+	100% {
+		opacity: 1;
+	}
+}
+
+.aim {
+	position: absolute;
+	left: 50%;
+	top: 52.083%;
+	width: 6px;
+	height: 6px;
+	margin: -3px 0 0 -3px;
+	border-radius: 50%;
+	background: var(--cyan);
+	box-shadow: 0 0 0 3px rgb(14 205 235 / 0.2);
+	transform: rotate(var(--aim)) translateY(-12.22cqw);
+	transition: transform 0.48s cubic-bezier(0.2, 0.7, 0.2, 1);
+	pointer-events: none;
+}
+
+.ripple {
+	width: clamp(60px, 15.56cqw, 84px);
+	height: clamp(60px, 15.56cqw, 84px);
+	border: 1.5px solid rgb(0 102 251 / 0.6);
+	border-radius: 50%;
+	opacity: 0;
+	animation: ripple 0.8s ease-out;
+	pointer-events: none;
+}
+
+@keyframes ripple {
+	from {
+		scale: 1;
+		opacity: 0.6;
+	}
+
+	to {
+		scale: 2.4;
+		opacity: 0;
+	}
+}
+
+@media (max-width: 800px) {
+	.core,
+	.ripple {
+		width: 60px;
+		height: 60px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.glow,
+	.spinner,
+	.ripple {
+		animation: none;
+	}
+
+	.aim {
+		transition: none;
+	}
+}
+
+@supports not (width: 1cqw) {
+	.comet {
+		display: none;
+	}
+}

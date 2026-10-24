@@ -103,4 +103,10 @@ export const ICON_PATHS: Record<TIconName, ReactElement> = {
 			<path d="M16 9v7l5 3" />
 		</>
 	),
+	[ICON_NAME.IOT]: (
+		<>
+			<rect x="3" y="19" width="13" height="9" rx="2" />
+			<path d="M9.5 23.5h.01M16 10a9 9 0 0 1 9 9M16 3a16 16 0 0 1 16 16" />
+		</>
+	),
 };

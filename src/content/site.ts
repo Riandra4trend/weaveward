@@ -5,7 +5,6 @@ export const SITE_URL_DEFAULT = "https://weaveward.com";
 export const SITE_DOMAIN = "weaveward.com";
 
 export const CONTACT_EMAIL = {
-	BUSINESS: "business@weaveward.com",
 	SALES: "sales@weaveward.com",
 	PARTNERSHIP: "partnership@weaveward.com",
 	SUPPORT: "support@weaveward.com",
@@ -14,7 +13,6 @@ export const CONTACT_EMAIL = {
 export type TContactEmail = (typeof CONTACT_EMAIL)[keyof typeof CONTACT_EMAIL];
 
 export const CONTACT_CHANNEL = {
-	BUSINESS: "business",
 	SALES: "sales",
 	PARTNERSHIP: "partnership",
 	SUPPORT: "support",
@@ -38,13 +36,6 @@ export const CONTACT_CHANNELS: readonly TContactChannelInfo[] = [
 		label: "New projects",
 		description: "Project enquiries, estimates and discovery workshops.",
 		schemaContactType: "sales",
-	},
-	{
-		channel: CONTACT_CHANNEL.BUSINESS,
-		email: CONTACT_EMAIL.BUSINESS,
-		label: "General business",
-		description: "Company questions, procurement and documents.",
-		schemaContactType: "customer service",
 	},
 	{
 		channel: CONTACT_CHANNEL.PARTNERSHIP,
@@ -73,7 +64,7 @@ export const site = {
 	url: trimTrailingSlash(process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL_DEFAULT),
 	locale: "en",
 	timeZone: "Asia/Jakarta",
-	email: CONTACT_EMAIL.BUSINESS,
+	email: CONTACT_EMAIL.SALES,
 	address: {
 		street: "",
 		locality: "",

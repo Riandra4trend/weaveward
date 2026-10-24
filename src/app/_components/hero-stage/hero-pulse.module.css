@@ -1,0 +1,98 @@
+.pulse {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: 0;
+	height: 0;
+	transform: rotate(var(--a1));
+	animation: sweep 5.2s cubic-bezier(0.4, 0, 0.6, 1) var(--delay) infinite;
+	pointer-events: none;
+}
+
+.pulse[data-return] {
+	display: none;
+	animation-direction: reverse;
+}
+
+.pulse[data-return][data-on] {
+	display: block;
+}
+
+.pulse[data-on],
+.pulse[data-on] .dot,
+.pulse[data-on] .tail {
+	animation-duration: 2.6s;
+}
+
+.dot {
+	position: absolute;
+	left: calc(var(--r) * 1cqw - 3px);
+	top: -3px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--cyan);
+	box-shadow:
+		0 0 0 2px rgb(14 205 235 / 0.25),
+		0 0 10px 3px rgb(0 102 251 / 0.5);
+	opacity: 0;
+	animation: shine 5.2s linear var(--delay) infinite;
+}
+
+.tail {
+	position: absolute;
+	left: calc(var(--r) * 1cqw - 1.5px);
+	top: calc(var(--tail) * 1px);
+	width: 3px;
+	height: 14px;
+	border-radius: 2px;
+	background: linear-gradient(to top, rgb(0 102 251 / 0.6), transparent);
+	opacity: 0;
+	animation: shine 5.2s linear var(--delay) infinite;
+}
+
+.pulse[data-return] .dot,
+.pulse[data-return] .tail {
+	animation-direction: reverse;
+}
+
+@keyframes sweep {
+	0% {
+		transform: rotate(var(--a0));
+	}
+
+	29%,
+	100% {
+		transform: rotate(var(--a1));
+	}
+}
+
+@keyframes shine {
+	0% {
+		opacity: 0;
+	}
+
+	3%,
+	26% {
+		opacity: 1;
+	}
+
+	29%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pulse,
+	.dot,
+	.tail {
+		animation: none;
+	}
+}
+
+@supports not (width: 1cqw) {
+	.pulse {
+		display: none;
+	}
+}

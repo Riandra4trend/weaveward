@@ -1,0 +1,342 @@
+.block {
+	--px: 0;
+	--py: 0;
+	--travel-scale: 1;
+	position: relative;
+	container-type: inline-size;
+	width: 100%;
+	max-width: 580px;
+	margin-left: auto;
+}
+
+.block::before {
+	content: "";
+	position: absolute;
+	inset: -40px;
+	z-index: -1;
+	background: radial-gradient(60% 50% at 50% 50%, rgb(0 102 251 / 0.12), transparent 70%);
+	pointer-events: none;
+}
+
+.stage {
+	position: relative;
+	aspect-ratio: 540 / 384;
+	overflow: hidden;
+	border: 1px solid rgb(232 237 245 / 0.1);
+	border-radius: 20px;
+	background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 72%);
+	box-shadow:
+		inset 0 1px 0 rgb(232 237 245 / 0.08),
+		0 30px 60px -30px rgb(14 23 38 / 0.35);
+}
+
+.lattice {
+	position: absolute;
+	inset: 0;
+	background-image:
+		repeating-linear-gradient(62deg, rgb(232 237 245 / 0.045) 0 1px, transparent 1px 30px),
+		repeating-linear-gradient(-62deg, rgb(232 237 245 / 0.045) 0 1px, transparent 1px 30px);
+	-webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 40%, transparent 100%);
+	mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 40%, transparent 100%);
+}
+
+.vignette {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(120% 90% at 50% 40%, transparent 50%, rgb(11 18 32 / 0.6));
+	pointer-events: none;
+}
+
+.layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	transform: translate3d(
+		calc(var(--px) * var(--travel) * var(--travel-scale) * 1px),
+		calc(var(--py) * var(--travel) * 0.8 * var(--travel-scale) * 1px),
+		0
+	);
+}
+
+.block[data-live] .layer,
+.block[data-live] .cardLayer {
+	will-change: transform;
+}
+
+.ground,
+.reflection {
+	position: absolute;
+	left: 50%;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.ground {
+	top: 76%;
+	width: 48.15cqw;
+	height: 10.37cqw;
+	background: radial-gradient(ellipse at center, rgb(11 18 32 / 0.55), transparent 70%);
+}
+
+.reflection {
+	top: 74%;
+	width: 40.74cqw;
+	height: 7.41cqw;
+	background: radial-gradient(ellipse at center, rgb(0 102 251 / 0.1), transparent 70%);
+	animation: reflect 6s ease-in-out infinite alternate;
+}
+
+@keyframes reflect {
+	from {
+		opacity: 0.6;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+.readout {
+	position: relative;
+	height: 58px;
+	margin-top: 10px;
+}
+
+.row {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	color: var(--fg-muted);
+	font-size: 13px;
+	line-height: 18px;
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(4px);
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s var(--ease-out),
+		visibility 0s linear 0.2s;
+}
+
+.row[data-open] {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	transition-delay: 0s;
+}
+
+.dot {
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: var(--brand);
+	vertical-align: 2px;
+}
+
+.title {
+	margin-right: 6px;
+	color: var(--fg);
+	font-weight: 600;
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: 8px;
+	color: var(--brand-ink);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.link:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.link svg {
+	width: 16px;
+	height: 16px;
+}
+
+.cardLayer {
+	--dx: 0px;
+	--dy: 0px;
+	position: absolute;
+	left: calc(var(--cx) * 1cqw);
+	top: calc(var(--cy) * 1cqw);
+	width: 24.44cqw;
+	height: 13.33cqw;
+	pointer-events: none;
+	transform: translate3d(
+		calc(var(--px) * var(--travel) * var(--travel-scale) * 1px),
+		calc(var(--py) * var(--travel) * 0.8 * var(--travel-scale) * 1px),
+		0
+	);
+}
+
+.cardLayer[data-side="above"] {
+	--dy: 6px;
+}
+
+.cardLayer[data-side="below"] {
+	--dy: -6px;
+}
+
+.cardLayer[data-side="left"] {
+	--dx: 6px;
+}
+
+.cardLayer[data-side="right"] {
+	--dx: -6px;
+}
+
+.card {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	padding: 4.5%;
+	border: 1px solid rgb(232 237 245 / 0.14);
+	border-radius: 10px;
+	background: rgb(17 26 43 / 0.97);
+	box-shadow:
+		0 0 0 1px rgb(0 102 251 / 0.2),
+		0 20px 40px -16px rgb(11 18 32 / 0.7);
+	visibility: hidden;
+	opacity: 0;
+	transform: translate(var(--dx), var(--dy)) scale(0.96);
+	transition:
+		opacity 0.16s ease,
+		transform 0.16s ease,
+		visibility 0s linear 0.16s;
+}
+
+.cardLayer[data-open] .card {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity 0.32s var(--ease-out),
+		transform 0.32s var(--ease-out),
+		visibility 0s;
+}
+
+.cardLayer:not([data-open]) svg * {
+	animation-play-state: paused;
+}
+
+.card::after {
+	content: "";
+	position: absolute;
+	background: var(--brand);
+	opacity: 0.8;
+}
+
+.cardLayer[data-side="above"] .card::after {
+	left: 50%;
+	bottom: -7px;
+	width: 1px;
+	height: 6px;
+}
+
+.cardLayer[data-side="below"] .card::after {
+	left: 50%;
+	top: -7px;
+	width: 1px;
+	height: 6px;
+}
+
+.cardLayer[data-side="left"] .card::after {
+	top: 50%;
+	right: -7px;
+	width: 6px;
+	height: 1px;
+}
+
+.cardLayer[data-side="right"] .card::after {
+	top: 50%;
+	left: -7px;
+	width: 6px;
+	height: 1px;
+}
+
+.card svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.block[data-paused] * {
+	animation-play-state: paused;
+}
+
+@media (max-width: 800px) {
+	.block {
+		--travel-scale: 0.6;
+		margin-inline: auto;
+	}
+
+	.readout {
+		height: 104px;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: var(--surface);
+	}
+
+	.row {
+		inset: 12px 12px 12px 120px;
+		display: -webkit-box;
+		overflow: hidden;
+		font-size: 12px;
+		line-height: 17px;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 4;
+	}
+
+	.link {
+		margin-left: 6px;
+	}
+
+	.cardLayer {
+		left: 12px;
+		top: calc(100cqw * 384 / 540 + 22px);
+		width: 96px;
+		height: 56px;
+		transform: none;
+	}
+
+	.card::after {
+		display: none;
+	}
+}
+
+@media (max-width: 480px) {
+	.readout {
+		height: 120px;
+	}
+
+	.row {
+		font-size: 11.5px;
+		line-height: 16px;
+		-webkit-line-clamp: 6;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reflection {
+		animation: none;
+	}
+
+	.row,
+	.card {
+		transition: none;
+	}
+}
+
+@supports not (width: 1cqw) {
+	.cardLayer {
+		display: none;
+	}
+}
