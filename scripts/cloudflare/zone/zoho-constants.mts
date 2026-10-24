@@ -75,7 +75,7 @@ export const DMARC_HOSTNAME = `_dmarc.${ZONE_NAME}`;
 export const DMARC_VERSION = "v=DMARC1";
 
 export const DMARC_RECORD =
-	"v=DMARC1; p=none; rua=mailto:business@weaveward.com";
+	"v=DMARC1; p=none; rua=mailto:support@weaveward.com";
 
 export const ZOHO_VERIFICATION_PREFIX = "zoho-verification=";
 

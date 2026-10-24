@@ -35,7 +35,7 @@ describe("site graph", (): void => {
 			name: "Weaveward",
 			legalName: "Weaveward",
 			url: absoluteUrl("/"),
-			email: "business@weaveward.com",
+			email: "sales@weaveward.com",
 			slogan: "Software and AI built around the way your business runs",
 			logo: {
 				"@type": "ImageObject",
@@ -63,11 +63,6 @@ describe("site graph", (): void => {
 				"@type": "ContactPoint",
 				contactType: "sales",
 				email: "sales@weaveward.com",
-			},
-			{
-				"@type": "ContactPoint",
-				contactType: "customer service",
-				email: "business@weaveward.com",
 			},
 			{
 				"@type": "ContactPoint",

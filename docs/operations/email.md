@@ -9,15 +9,14 @@ Mailboxes for `weaveward.com` run on Zoho Mail. The website itself sends contact
 | `riandradiva@weaveward.com` | User mailbox, super administrator | Riandra | Owns the Zoho organization; created during sign-up |
 | `aliffirdaus@weaveward.com` | User mailbox | Alif | Personal mailbox |
 | `sales@weaveward.com` | Group | Both | Project enquiries; the website's lead notifications (`LEAD_NOTIFICATION_EMAIL`) |
-| `business@weaveward.com` | Group | Both | General company mail; also receives the DMARC reports |
 | `partnership@weaveward.com` | Group | Both | Technology, agency and referral partners |
-| `support@weaveward.com` | Group | Both | Client support; also the contact in `/.well-known/security.txt` |
+| `support@weaveward.com` | Group | Both | Client support; the contact in `/.well-known/security.txt`; also receives the DMARC reports |
 
 Why this split:
 
 - The Forever Free plan allows five users. Two personal mailboxes use two and leave three for future staff
 - The role addresses are groups (distribution lists) rather than users. A group is not a user account, so it does not use a licence, both founders receive every message, and nothing breaks when someone leaves. Members can reply as the group once the group allows it
-- If the account has no Groups section, or Zoho asks for an upgrade to create one, use aliases instead. Zoho offers aliases to free and paid users on their own domain (Users > the user > Mailbox Settings > Email Alias). An alias belongs to exactly one user and the free plan cannot forward mail, so split them by who handles each area, for example `sales@` and `partnership@` on `riandradiva@`, and `support@` and `business@` on `aliffirdaus@`
+- If the account has no Groups section, or Zoho asks for an upgrade to create one, use aliases instead. Zoho offers aliases to free and paid users on their own domain (Users > the user > Mailbox Settings > Email Alias). An alias belongs to exactly one user and the free plan cannot forward mail, so split them by who handles each area, for example `sales@` and `partnership@` on `riandradiva@`, and `support@` on `aliffirdaus@`
 - Use local parts in lowercase exactly as listed; the website, `security.txt` and the structured data already publish these addresses
 
 ## What the Forever Free plan gives you
@@ -88,7 +87,7 @@ npm run cloudflare:zone -- --zoho-region us --apply
 | `zoho.sg` | `sg` | `mx.zoho.sg`, `mx2.zoho.sg`, `mx3.zoho.sg` | `include:zoho.sg` |
 | `zoho.ae` | `ae` | `mx.zoho.ae`, `mx2.zoho.ae`, `mx3.zoho.ae` | `include:zoho.ae` |
 
-The script adds the three MX records, merges the Zoho include into a single SPF record (creating `v=spf1 include:<data center domain> ~all` when there is none), and adds `_dmarc` with `v=DMARC1; p=none; rua=mailto:business@weaveward.com` only when no DMARC record exists. It warns about any other MX record: delete those, because an MX with a lower priority number would receive the mail instead. If Zoho shows different MX hosts from the plan, add Zoho's by hand in DNS > Records and skip `--zoho-region`.
+The script adds the three MX records, merges the Zoho include into a single SPF record (creating `v=spf1 include:<data center domain> ~all` when there is none), and adds `_dmarc` with `v=DMARC1; p=none; rua=mailto:support@weaveward.com` only when no DMARC record exists. It warns about any other MX record: delete those, because an MX with a lower priority number would receive the mail instead. If Zoho shows different MX hosts from the plan, add Zoho's by hand in DNS > Records and skip `--zoho-region`.
 
 Back in Zoho, choose Verify All Records. MX usually passes within an hour or two; SPF and DKIM can take longer to show as verified.
 
@@ -115,7 +114,7 @@ Install the Zoho Mail app (Android or iOS) for both users and the Zoho Mail Admi
 
 ### 11. Two weeks later
 
-Read the DMARC reports that arrive at `business@`. Once the only senders listed are Zoho and Resend and both pass, change the `_dmarc` record by hand to `p=quarantine`. The script never edits an existing DMARC record.
+Read the DMARC reports that arrive at `support@`. Once the only senders listed are Zoho and Resend and both pass, change the `_dmarc` record by hand to `p=quarantine`. The script never edits an existing DMARC record.
 
 ## SMTP and IMAP settings for later
 

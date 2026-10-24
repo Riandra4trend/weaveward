@@ -1,0 +1,51 @@
+.threads {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.threads path {
+	fill: none;
+	stroke-linecap: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.glow {
+	stroke: var(--brand);
+	stroke-width: 6;
+	opacity: 0.14;
+	transition: opacity 0.3s ease;
+}
+
+.threads g[data-on] .glow {
+	opacity: 0.9;
+}
+
+.blue {
+	stroke-width: 1.25;
+}
+
+.cyan {
+	stroke-width: 1;
+}
+
+.threads g[data-on] .blue,
+.threads g[data-on] .cyan {
+	stroke-width: 1.5;
+}
+
+.blueStop {
+	stop-color: var(--brand);
+}
+
+.cyanStop {
+	stop-color: var(--cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.glow {
+		transition: none;
+	}
+}

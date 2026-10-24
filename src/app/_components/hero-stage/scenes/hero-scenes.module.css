@@ -1,0 +1,801 @@
+.scene {
+	overflow: visible;
+}
+
+.stroke,
+.strokeSoft,
+.strokeGhost,
+.ghost,
+.line,
+.dashed,
+.tick,
+.corners {
+	fill: none;
+	stroke: rgb(232 237 245 / 0.7);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.strokeSoft {
+	stroke: rgb(232 237 245 / 0.6);
+}
+
+.strokeGhost {
+	stroke: rgb(232 237 245 / 0.35);
+}
+
+.ghost {
+	stroke: rgb(232 237 245 / 0.15);
+	stroke-width: 1;
+}
+
+.line {
+	stroke: rgb(232 237 245 / 0.35);
+	stroke-width: 1;
+}
+
+.dashed {
+	stroke: rgb(232 237 245 / 0.25);
+	stroke-width: 1;
+	stroke-dasharray: 2 2;
+}
+
+.tick {
+	stroke: rgb(232 237 245 / 0.8);
+}
+
+.corners {
+	stroke: var(--brand);
+}
+
+.half {
+	opacity: 0.5;
+}
+
+.fillSoft {
+	fill: rgb(232 237 245 / 0.18);
+}
+
+.fillFaint {
+	fill: rgb(232 237 245 / 0.25);
+}
+
+.fillGhost {
+	fill: rgb(232 237 245 / 0.08);
+}
+
+.muted {
+	fill: var(--ink-muted);
+}
+
+.brand {
+	fill: var(--brand);
+}
+
+.cyanFill {
+	fill: var(--cyan);
+}
+
+.aiOverlay {
+	fill: var(--brand);
+	opacity: 0.35;
+	animation: aiOverlay 3.2s linear infinite;
+}
+
+.aiCheck {
+	fill: none;
+	stroke: var(--ink-fg);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	animation: aiReveal 3.2s linear infinite;
+}
+
+.aiRing {
+	fill: none;
+	stroke: var(--brand);
+	stroke-width: 1.5;
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: aiRing 3.2s ease-out infinite;
+}
+
+.aiPulse {
+	fill: var(--cyan);
+	stroke: var(--brand);
+	stroke-width: 1;
+	opacity: 0;
+	transform: translate(98px, 30px);
+	animation: aiPulse 3.2s ease-in-out infinite;
+}
+
+.aiTool {
+	animation: aiBlink 3.2s linear infinite;
+}
+
+@keyframes aiOverlay {
+	0%,
+	78% {
+		opacity: 0;
+	}
+
+	88%,
+	100% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes aiReveal {
+	0%,
+	78% {
+		opacity: 0;
+	}
+
+	88%,
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes aiRing {
+	0%,
+	28% {
+		transform: scale(1);
+		opacity: 0;
+	}
+
+	30% {
+		opacity: 0.6;
+	}
+
+	44%,
+	100% {
+		transform: scale(1.6);
+		opacity: 0;
+	}
+}
+
+@keyframes aiPulse {
+	0% {
+		transform: translate(8px, 30px);
+		opacity: 0;
+	}
+
+	8% {
+		opacity: 1;
+	}
+
+	28%,
+	36% {
+		transform: translate(48px, 30px);
+	}
+
+	56% {
+		transform: translate(76px, 14px);
+	}
+
+	78% {
+		transform: translate(98px, 30px);
+		opacity: 1;
+	}
+
+	80%,
+	100% {
+		transform: translate(98px, 30px);
+		opacity: 0;
+	}
+}
+
+@keyframes aiBlink {
+	0%,
+	50% {
+		opacity: 1;
+	}
+
+	52% {
+		opacity: 0.4;
+	}
+
+	58%,
+	100% {
+		opacity: 1;
+	}
+}
+
+.autoOverlay {
+	fill: var(--brand);
+	opacity: 0.35;
+	animation: autoOne 3.4s linear infinite;
+}
+
+.autoTwo {
+	animation-name: autoTwo;
+}
+
+.autoThree {
+	animation-name: autoThree;
+}
+
+.tickOne,
+.tickTwo,
+.tickThree {
+	animation: tickOne 3.4s linear infinite;
+}
+
+.tickTwo {
+	animation-name: tickTwo;
+}
+
+.tickThree {
+	animation-name: tickThree;
+}
+
+.autoToken {
+	fill: var(--cyan);
+	opacity: 0;
+	animation: autoToken 3.4s ease-in-out infinite;
+}
+
+@keyframes autoOne {
+	0%,
+	6% {
+		opacity: 0;
+	}
+
+	20% {
+		opacity: 0.85;
+	}
+
+	32%,
+	100% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes autoTwo {
+	0%,
+	32% {
+		opacity: 0;
+	}
+
+	48% {
+		opacity: 0.85;
+	}
+
+	60%,
+	100% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes autoThree {
+	0%,
+	60% {
+		opacity: 0;
+	}
+
+	78% {
+		opacity: 0.85;
+	}
+
+	90%,
+	100% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes tickOne {
+	0%,
+	30% {
+		opacity: 0;
+	}
+
+	36%,
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes tickTwo {
+	0%,
+	58% {
+		opacity: 0;
+	}
+
+	64%,
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes tickThree {
+	0%,
+	88% {
+		opacity: 0;
+	}
+
+	94%,
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes autoToken {
+	0% {
+		transform: translateX(0);
+		opacity: 0;
+	}
+
+	6%,
+	20% {
+		transform: translateX(0);
+		opacity: 1;
+	}
+
+	32%,
+	48% {
+		transform: translateX(40px);
+	}
+
+	60%,
+	78% {
+		transform: translateX(80px);
+		opacity: 1;
+	}
+
+	90%,
+	100% {
+		transform: translateX(80px);
+		opacity: 0;
+	}
+}
+
+.webCardA {
+	fill: var(--brand);
+	opacity: 0.85;
+	transform-box: fill-box;
+	transform-origin: left center;
+	animation: webCardA 3.6s ease-in-out infinite;
+}
+
+.webCardB {
+	fill: rgb(232 237 245 / 0.15);
+	transform-box: fill-box;
+	transform-origin: left center;
+	transform: translateY(-1.5px);
+	animation: webCardB 3.6s ease-in-out infinite;
+}
+
+.webOutline {
+	fill: none;
+	stroke: var(--cyan);
+	stroke-width: 1;
+	opacity: 0.6;
+	transform: translateY(-1.5px);
+	animation: webOutline 3.6s linear infinite;
+}
+
+.webCursor {
+	fill: var(--cyan);
+	stroke: var(--brand);
+	stroke-width: 1;
+	transform: translateX(34px);
+	animation: webCursor 3.6s ease-in-out infinite;
+}
+
+@keyframes webCardA {
+	0%,
+	6% {
+		transform: scaleX(1);
+		opacity: 0.85;
+	}
+
+	8% {
+		transform: scaleX(0.5);
+		opacity: 0.5;
+	}
+
+	28%,
+	100% {
+		transform: scaleX(1);
+		opacity: 0.85;
+	}
+}
+
+@keyframes webCardB {
+	0% {
+		transform: translateY(-1.5px) scaleX(1);
+		opacity: 1;
+	}
+
+	20% {
+		transform: translateY(0) scaleX(1);
+		opacity: 1;
+	}
+
+	24% {
+		transform: translateY(0) scaleX(0.5);
+		opacity: 0.6;
+	}
+
+	40%,
+	60% {
+		transform: translateY(0) scaleX(1);
+		opacity: 1;
+	}
+
+	74%,
+	100% {
+		transform: translateY(-1.5px) scaleX(1);
+		opacity: 1;
+	}
+}
+
+@keyframes webOutline {
+	0%,
+	60% {
+		opacity: 0;
+	}
+
+	74%,
+	100% {
+		opacity: 0.6;
+	}
+}
+
+@keyframes webCursor {
+	0%,
+	42% {
+		transform: translateX(0);
+	}
+
+	60%,
+	100% {
+		transform: translateX(34px);
+	}
+}
+
+.iotArc {
+	fill: none;
+	stroke: var(--cyan);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	opacity: 0.5;
+	animation: iotArc 3.2s ease-in-out infinite;
+}
+
+.iotArcTwo {
+	animation-delay: 0.15s;
+}
+
+.iotArcThree {
+	animation-delay: 0.3s;
+}
+
+.iotLate {
+	animation-delay: 1.44s;
+}
+
+.iotLate.iotArcTwo {
+	animation-delay: 1.59s;
+}
+
+.iotLate.iotArcThree {
+	animation-delay: 1.74s;
+}
+
+.iotBar {
+	fill: rgb(232 237 245 / 0.6);
+	transform-box: fill-box;
+	transform-origin: bottom;
+	animation: iotBar 3.2s ease-in-out infinite;
+}
+
+.iotBarA {
+	--peak: 0.6;
+}
+
+.iotBarB {
+	--peak: 1.7;
+}
+
+.iotBarC {
+	--peak: 0.7;
+}
+
+.iotDot {
+	fill: var(--brand);
+	animation: iotDot 3.2s linear infinite;
+}
+
+@keyframes iotArc {
+	0%,
+	10% {
+		opacity: 0.5;
+	}
+
+	16% {
+		opacity: 1;
+	}
+
+	24%,
+	100% {
+		opacity: 0.5;
+	}
+}
+
+@keyframes iotBar {
+	0%,
+	30% {
+		transform: scaleY(1);
+	}
+
+	36% {
+		transform: scaleY(var(--peak));
+	}
+
+	46%,
+	75% {
+		transform: scaleY(1);
+	}
+
+	81% {
+		transform: scaleY(var(--peak));
+	}
+
+	90%,
+	100% {
+		transform: scaleY(1);
+	}
+}
+
+@keyframes iotDot {
+	0%,
+	30% {
+		opacity: 1;
+	}
+
+	33% {
+		opacity: 0.2;
+	}
+
+	40%,
+	75% {
+		opacity: 1;
+	}
+
+	78% {
+		opacity: 0.2;
+	}
+
+	85%,
+	100% {
+		opacity: 1;
+	}
+}
+
+.cvScan {
+	opacity: 0;
+	transform: translateY(6px);
+	animation: cvScan 3.2s ease-in-out infinite;
+}
+
+.cvScanLine {
+	fill: var(--cyan);
+	opacity: 0.9;
+}
+
+.cvScanTail {
+	fill: var(--cyan);
+	opacity: 0.12;
+}
+
+.cvBox {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: cvBoxOne 3.2s ease-out infinite;
+}
+
+.cvBoxTwo {
+	animation-name: cvBoxTwo;
+}
+
+@keyframes cvScan {
+	0%,
+	14% {
+		transform: translateY(6px);
+		opacity: 0;
+	}
+
+	16%,
+	54% {
+		opacity: 1;
+	}
+
+	56% {
+		transform: translateY(52px);
+		opacity: 0;
+	}
+
+	57%,
+	100% {
+		transform: translateY(6px);
+		opacity: 0;
+	}
+}
+
+@keyframes cvBoxOne {
+	0%,
+	8% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	14%,
+	24% {
+		opacity: 0;
+		transform: scale(0.85);
+	}
+
+	32%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes cvBoxTwo {
+	0%,
+	8% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	14%,
+	40% {
+		opacity: 0;
+		transform: scale(0.85);
+	}
+
+	48%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.mobilePhone {
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: rotate(-5deg);
+	animation: phoneFloat 3.6s ease-in-out infinite;
+}
+
+.mobileProto {
+	opacity: 0.6;
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: scale(0.92);
+	animation: protoDrift 7s ease-in-out infinite;
+}
+
+.mobileRow {
+	fill: rgb(232 237 245 / 0.25);
+	animation: mobileRow 3.6s ease-out infinite;
+}
+
+.rowTwo {
+	animation-delay: 0.12s;
+}
+
+.rowThree {
+	animation-delay: 0.24s;
+}
+
+.mobileButton {
+	fill: var(--brand);
+	opacity: 0.9;
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: mobileButton 3.6s ease-in-out infinite;
+}
+
+.mobileNote {
+	fill: var(--cyan);
+	opacity: 0;
+	transform: translateY(-6px);
+	animation: mobileNote 3.6s ease-out infinite;
+}
+
+@keyframes phoneFloat {
+	0%,
+	100% {
+		transform: rotate(-5deg) translateY(0);
+	}
+
+	50% {
+		transform: rotate(-5deg) translateY(-2.5px);
+	}
+}
+
+@keyframes protoDrift {
+	0%,
+	100% {
+		transform: scale(0.92) translateX(0);
+	}
+
+	50% {
+		transform: scale(0.92) translateX(2px);
+	}
+}
+
+@keyframes mobileRow {
+	0%,
+	6% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	10% {
+		opacity: 0;
+		transform: translateY(3px);
+	}
+
+	30%,
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes mobileButton {
+	0%,
+	42% {
+		transform: scale(1);
+		opacity: 0.9;
+	}
+
+	46% {
+		transform: scale(0.94);
+		opacity: 1;
+	}
+
+	50%,
+	100% {
+		transform: scale(1);
+		opacity: 0.9;
+	}
+}
+
+@keyframes mobileNote {
+	0%,
+	52% {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+
+	62%,
+	80% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	88% {
+		opacity: 0;
+		transform: translateY(0);
+	}
+
+	89%,
+	100% {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scene * {
+		animation: none;
+	}
+}

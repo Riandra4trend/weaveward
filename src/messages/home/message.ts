@@ -1,19 +1,52 @@
 export const HOME_MESSAGE = {
-	HERO_EYEBROW: "Software, woven around your business",
-	HERO_TITLE_FIRST: "Good ideas.",
-	HERO_TITLE_SECOND: "Connected systems.",
-	HERO_TITLE_HIGHLIGHT: "Real possibilities.",
+	HERO_EYEBROW: "Connected software, end to end",
+	HERO_TITLE_FIRST: "Your business.",
+	HERO_TITLE_SECOND: "Every moving part.",
+	HERO_TITLE_HIGHLIGHT: "Woven into one.",
 	HERO_DESCRIPTION:
-		"We build web apps, mobile products, and AI that connect the moving parts of your business. Thoughtfully designed. Built to work together.",
+		"We build connected digital solutions end to end: AI, automation, web apps, IoT, computer vision, and mobile apps, each one built to work with the rest.",
 	HERO_PRIMARY_CTA: "Let’s build something",
 	HERO_SECONDARY_CTA: "Explore our work",
 	HERO_CAPTION: "Built for businesses in Indonesia. Ready for what’s next.",
-	VISUAL_HEADER: "CONNECTED BY DESIGN",
-	VISUAL_PLUS: "+",
-	VISUAL_CHIP_BUSINESS: "Your business",
-	VISUAL_CHIP_POSSIBILITIES: "Connected possibilities",
-	VISUAL_FOOTER: "HUMAN IDEAS × ENGINEERED SYSTEMS",
-	VISUAL_MARK: "W / w",
+	HERO_STAGE: {
+		LABEL:
+			"Weaveward capability map: six connected capabilities around one core",
+		HUB_NAME: "Weaveward",
+		EXPLORE_SERVICE: "Explore service",
+		SEE_WORK: "See it in our work",
+	},
+	HERO_CAPABILITY: {
+		AI: {
+			LABEL: "AI",
+			TITLE: "AI solutions",
+			BODY: "Practical AI that helps your team find knowledge, understand documents, and automate work, with evaluation and human oversight.",
+		},
+		AUTOMATION: {
+			LABEL: "Automation",
+			TITLE: "Automation",
+			BODY: "Workflow automation and operational systems that connect people, processes, and data in dependable everyday workflows.",
+		},
+		WEB_APPS: {
+			LABEL: "Web apps",
+			TITLE: "Web apps",
+			BODY: "Purpose-built web applications, customer portals, and digital products that bring your workflows together in one clear experience.",
+		},
+		IOT: {
+			LABEL: "IoT",
+			TITLE: "IoT",
+			BODY: "Sensor streams and device telemetry, from plant equipment to haul trucks, brought into the systems that monitor and act on them.",
+		},
+		COMPUTER_VISION: {
+			LABEL: "Computer vision",
+			TITLE: "Computer vision",
+			BODY: "Vision systems that turn images and video into structured signals for operations, inspection, monitoring, and human-reviewed decisions.",
+		},
+		MOBILE_APPS: {
+			LABEL: "Mobile apps",
+			TITLE: "Mobile apps",
+			BODY: "Mobile applications for customers and field teams, designed around everyday tasks, thoughtful interactions, and connected business systems.",
+		},
+	},
 	CAPABILITY_KICKER: "FROM THE FIRST IDEA TO THE EVERYDAY WORK",
 	CAPABILITIES: [
 		"Digital products",

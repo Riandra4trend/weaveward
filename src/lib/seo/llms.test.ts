@@ -29,7 +29,6 @@ describe("llmsText", (): void => {
 		expect(text.startsWith("# Weaveward\n\n> ")).toBe(true);
 		expect(text).toContain("Indonesia");
 		for (const email of [
-			"business@weaveward.com",
 			"sales@weaveward.com",
 			"partnership@weaveward.com",
 			"support@weaveward.com",

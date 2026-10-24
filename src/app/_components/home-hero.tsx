@@ -2,9 +2,10 @@ import Link from "next/link";
 import type { FC, ReactElement } from "react";
 import { Arrow } from "@/components/arrow";
 import { Eyebrow } from "@/components/eyebrow";
-import { WeaveVisual } from "@/components/weave-visual";
 import { HOME_MESSAGE } from "@/messages";
 import { ROUTE } from "@/shared/routes";
+import { heroScenes } from "./hero-stage/hero-scenes";
+import { HeroStage } from "./hero-stage/hero-stage";
 
 export const HomeHero: FC = (): ReactElement => (
 	<section className="home-hero">
@@ -32,7 +33,7 @@ export const HomeHero: FC = (): ReactElement => (
 					{HOME_MESSAGE.HERO_CAPTION}
 				</div>
 			</div>
-			<WeaveVisual />
+			<HeroStage scenes={heroScenes()} />
 		</div>
 	</section>
 );
