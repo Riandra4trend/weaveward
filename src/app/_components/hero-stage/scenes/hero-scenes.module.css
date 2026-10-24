@@ -31,7 +31,7 @@
 }
 
 .line {
-	stroke: rgb(232 237 245 / 0.35);
+	stroke: rgb(232 237 245 / 0.3);
 	stroke-width: 1;
 }
 
@@ -47,10 +47,6 @@
 
 .corners {
 	stroke: var(--brand);
-}
-
-.half {
-	opacity: 0.5;
 }
 
 .fillSoft {
@@ -77,131 +73,565 @@
 	fill: var(--cyan);
 }
 
-.aiOverlay {
+.label {
+	fill: white;
+	font-size: 7px;
+	font-weight: 700;
+}
+
+.pop {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.cvRec {
+	fill: var(--cyan);
+	animation: blink 1.2s steps(2, end) infinite;
+}
+
+.cvPerson,
+.cvWalker {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.cvPersonA {
+	animation: drift 6s ease-in-out infinite;
+}
+
+.cvPersonB {
+	animation: drift 7s ease-in-out -3s infinite reverse;
+}
+
+.cvWalker {
+	animation: cvWalk 5s ease-in-out infinite;
+}
+
+.cvBoxNew {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: cvBoxNew 5s ease-out infinite;
+}
+
+.cvScan {
+	opacity: 0;
+	transform: translateY(6px);
+	animation: cvScan 5s ease-in-out infinite;
+}
+
+.cvScanLine {
+	fill: var(--cyan);
+	opacity: 0.9;
+}
+
+.cvScanTail {
+	fill: var(--cyan);
+	opacity: 0.12;
+}
+
+.cvBadge {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: cvBadge 5s ease-out infinite;
+}
+
+.cvCountBefore {
+	opacity: 0;
+	animation: cvCountBefore 5s linear infinite;
+}
+
+.cvCountAfter {
+	animation: cvCountAfter 5s linear infinite;
+}
+
+@keyframes blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.2;
+	}
+}
+
+@keyframes drift {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+
+	50% {
+		transform: translateX(2px);
+	}
+}
+
+@keyframes cvWalk {
+	0%,
+	8% {
+		transform: translateX(16px);
+		opacity: 0.3;
+	}
+
+	16% {
+		opacity: 1;
+	}
+
+	40%,
+	100% {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
+@keyframes cvBoxNew {
+	0%,
+	40% {
+		opacity: 0;
+		transform: scale(0.85);
+	}
+
+	48%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes cvScan {
+	0%,
+	58% {
+		transform: translateY(6px);
+		opacity: 0;
+	}
+
+	60%,
+	88% {
+		opacity: 1;
+	}
+
+	90% {
+		transform: translateY(50px);
+		opacity: 0;
+	}
+
+	91%,
+	100% {
+		transform: translateY(6px);
+		opacity: 0;
+	}
+}
+
+@keyframes cvBadge {
+	0%,
+	46% {
+		transform: scale(1);
+	}
+
+	52% {
+		transform: scale(1.14);
+	}
+
+	60%,
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes cvCountBefore {
+	0%,
+	46% {
+		opacity: 1;
+	}
+
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes cvCountAfter {
+	0%,
+	46% {
+		opacity: 0;
+	}
+
+	50%,
+	100% {
+		opacity: 1;
+	}
+}
+
+.iotWindow {
+	animation: blink 2.4s ease-in-out infinite;
+}
+
+.iotWindowB {
+	animation-delay: -0.8s;
+}
+
+.iotWindowC {
+	animation-delay: -1.5s;
+}
+
+.iotWindowD {
+	animation-delay: -2s;
+}
+
+.iotArc {
+	fill: none;
+	stroke: var(--cyan);
+	stroke-width: 1.2;
+	stroke-linecap: round;
+	opacity: 0.5;
+	animation: iotArc 2.4s ease-in-out infinite;
+}
+
+.iotArcTwo {
+	animation-delay: 0.3s;
+}
+
+.iotPing {
+	fill: none;
+	stroke: var(--cyan);
+	stroke-width: 1;
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: ping 2.8s ease-out infinite;
+}
+
+.iotPingB {
+	animation-delay: 0.9s;
+}
+
+.iotPingC {
+	animation-delay: 1.8s;
+}
+
+.iotHubDot {
+	fill: var(--brand);
+	animation: blink 1.6s ease-in-out infinite;
+}
+
+.iotPacket {
+	fill: var(--cyan);
+	opacity: 0;
+	animation: iotPacketA 2.8s ease-in-out infinite;
+}
+
+.iotPacketB {
+	animation-name: iotPacketB;
+	animation-delay: 0.9s;
+}
+
+.iotPacketC {
+	animation-name: iotPacketC;
+	animation-delay: 1.8s;
+}
+
+.iotCar {
+	animation: iotCar 7s linear infinite;
+}
+
+@keyframes iotArc {
+	0%,
+	10% {
+		opacity: 0.5;
+	}
+
+	18% {
+		opacity: 1;
+	}
+
+	30%,
+	100% {
+		opacity: 0.5;
+	}
+}
+
+@keyframes ping {
+	0% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+
+	60%,
+	100% {
+		transform: scale(3.2);
+		opacity: 0;
+	}
+}
+
+@keyframes iotPacketA {
+	0% {
+		transform: translate(0, 0);
+		opacity: 0;
+	}
+
+	10% {
+		opacity: 1;
+	}
+
+	50% {
+		transform: translate(77px, -16px);
+		opacity: 1;
+	}
+
+	56%,
+	100% {
+		transform: translate(77px, -16px);
+		opacity: 0;
+	}
+}
+
+@keyframes iotPacketB {
+	0% {
+		transform: translate(0, 0);
+		opacity: 0;
+	}
+
+	10% {
+		opacity: 1;
+	}
+
+	50% {
+		transform: translate(47px, -18px);
+		opacity: 1;
+	}
+
+	56%,
+	100% {
+		transform: translate(47px, -18px);
+		opacity: 0;
+	}
+}
+
+@keyframes iotPacketC {
+	0% {
+		transform: translate(0, 0);
+		opacity: 0;
+	}
+
+	10% {
+		opacity: 1;
+	}
+
+	50% {
+		transform: translate(11px, -9px);
+		opacity: 1;
+	}
+
+	56%,
+	100% {
+		transform: translate(11px, -9px);
+		opacity: 0;
+	}
+}
+
+@keyframes iotCar {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(100px);
+	}
+}
+
+.aiSpark {
+	fill: var(--brand);
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: aiSpark 4.4s ease-in-out infinite;
+}
+
+.aiDot {
+	opacity: 0;
+	animation: aiDot 4.4s ease-in-out infinite;
+}
+
+.aiDotB {
+	animation-delay: 0.15s;
+}
+
+.aiDotC {
+	animation-delay: 0.3s;
+}
+
+.aiChip {
 	fill: var(--brand);
 	opacity: 0.35;
-	animation: aiOverlay 3.2s linear infinite;
+	animation: aiChipA 4.4s linear infinite;
+}
+
+.aiChipB {
+	animation-name: aiChipB;
+}
+
+.aiChipC {
+	animation-name: aiChipC;
+}
+
+.aiLine {
+	fill: rgb(232 237 245 / 0.55);
+	transform-box: fill-box;
+	transform-origin: left center;
+	animation: aiLineA 4.4s ease-out infinite;
+}
+
+.aiLineB {
+	animation-name: aiLineB;
 }
 
 .aiCheck {
 	fill: none;
-	stroke: var(--ink-fg);
+	stroke: var(--cyan);
 	stroke-width: 1.5;
 	stroke-linecap: round;
 	stroke-linejoin: round;
-	animation: aiReveal 3.2s linear infinite;
+	animation: aiCheck 4.4s linear infinite;
 }
 
-.aiRing {
-	fill: none;
-	stroke: var(--brand);
-	stroke-width: 1.5;
-	opacity: 0;
-	transform-box: fill-box;
-	transform-origin: center;
-	animation: aiRing 3.2s ease-out infinite;
-}
-
-.aiPulse {
-	fill: var(--cyan);
-	stroke: var(--brand);
-	stroke-width: 1;
-	opacity: 0;
-	transform: translate(98px, 30px);
-	animation: aiPulse 3.2s ease-in-out infinite;
-}
-
-.aiTool {
-	animation: aiBlink 3.2s linear infinite;
-}
-
-@keyframes aiOverlay {
+@keyframes aiSpark {
 	0%,
-	78% {
+	30% {
+		transform: scale(1);
+	}
+
+	8%,
+	22% {
+		transform: scale(1.25);
+	}
+
+	15% {
+		transform: scale(1);
+	}
+
+	31%,
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes aiDot {
+	0%,
+	2% {
 		opacity: 0;
 	}
 
-	88%,
+	6%,
+	26% {
+		opacity: 1;
+	}
+
+	12%,
+	20% {
+		opacity: 0.3;
+	}
+
+	30%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes aiChipA {
+	0%,
+	30% {
+		opacity: 0.35;
+	}
+
+	34%,
+	44% {
+		opacity: 0.9;
+	}
+
+	50%,
 	100% {
 		opacity: 0.35;
 	}
 }
 
-@keyframes aiReveal {
+@keyframes aiChipB {
 	0%,
-	78% {
-		opacity: 0;
+	42% {
+		opacity: 0.35;
 	}
 
-	88%,
-	100% {
-		opacity: 1;
-	}
-}
-
-@keyframes aiRing {
-	0%,
-	28% {
-		transform: scale(1);
-		opacity: 0;
-	}
-
-	30% {
-		opacity: 0.6;
-	}
-
-	44%,
-	100% {
-		transform: scale(1.6);
-		opacity: 0;
-	}
-}
-
-@keyframes aiPulse {
-	0% {
-		transform: translate(8px, 30px);
-		opacity: 0;
-	}
-
-	8% {
-		opacity: 1;
-	}
-
-	28%,
-	36% {
-		transform: translate(48px, 30px);
-	}
-
+	46%,
 	56% {
-		transform: translate(76px, 14px);
+		opacity: 0.9;
 	}
 
-	78% {
-		transform: translate(98px, 30px);
-		opacity: 1;
+	62%,
+	100% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes aiChipC {
+	0%,
+	54% {
+		opacity: 0.35;
+	}
+
+	58%,
+	68% {
+		opacity: 0.9;
+	}
+
+	74%,
+	100% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes aiLineA {
+	0%,
+	66% {
+		transform: scaleX(0);
 	}
 
 	80%,
 	100% {
-		transform: translate(98px, 30px);
-		opacity: 0;
+		transform: scaleX(1);
 	}
 }
 
-@keyframes aiBlink {
+@keyframes aiLineB {
 	0%,
-	50% {
-		opacity: 1;
+	72% {
+		transform: scaleX(0);
 	}
 
-	52% {
-		opacity: 0.4;
+	86%,
+	100% {
+		transform: scaleX(1);
+	}
+}
+
+@keyframes aiCheck {
+	0%,
+	86% {
+		opacity: 0;
 	}
 
-	58%,
+	92%,
 	100% {
 		opacity: 1;
 	}
+}
+
+.autoBolt {
+	fill: var(--cyan);
+	animation: autoBolt 3.4s linear infinite;
+}
+
+.autoGear {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: spin 6s linear infinite;
 }
 
 .autoOverlay {
@@ -232,10 +662,29 @@
 	animation-name: tickThree;
 }
 
-.autoToken {
-	fill: var(--cyan);
-	opacity: 0;
-	animation: autoToken 3.4s ease-in-out infinite;
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes autoBolt {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	3% {
+		opacity: 0.3;
+	}
+
+	8% {
+		opacity: 1;
+	}
 }
 
 @keyframes autoOne {
@@ -322,347 +771,163 @@
 	}
 }
 
-@keyframes autoToken {
-	0% {
-		transform: translateX(0);
-		opacity: 0;
-	}
-
-	6%,
-	20% {
-		transform: translateX(0);
-		opacity: 1;
-	}
-
-	32%,
-	48% {
-		transform: translateX(40px);
-	}
-
-	60%,
-	78% {
-		transform: translateX(80px);
-		opacity: 1;
-	}
-
-	90%,
-	100% {
-		transform: translateX(80px);
-		opacity: 0;
-	}
-}
-
-.webCardA {
+.webKpi {
 	fill: var(--brand);
 	opacity: 0.85;
 	transform-box: fill-box;
 	transform-origin: left center;
-	animation: webCardA 3.6s ease-in-out infinite;
+	animation: grow 4s ease-out infinite;
 }
 
-.webCardB {
-	fill: rgb(232 237 245 / 0.15);
-	transform-box: fill-box;
-	transform-origin: left center;
-	transform: translateY(-1.5px);
-	animation: webCardB 3.6s ease-in-out infinite;
+.webKpiB {
+	animation-delay: 0.2s;
 }
 
-.webOutline {
+.webKpiC {
+	animation-delay: 0.4s;
+}
+
+.webTileGlow {
 	fill: none;
 	stroke: var(--cyan);
 	stroke-width: 1;
 	opacity: 0.6;
-	transform: translateY(-1.5px);
-	animation: webOutline 3.6s linear infinite;
+	animation: webTileGlow 4s linear infinite;
+}
+
+.webArea {
+	fill: var(--brand);
+	opacity: 0.15;
+	animation: webArea 4s linear infinite;
+}
+
+.webLine {
+	fill: none;
+	stroke: var(--cyan);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 100;
+	stroke-dashoffset: 0;
+	animation: draw 4s ease-in-out infinite;
+}
+
+.webDotEnd {
+	fill: var(--cyan);
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: popIn 4s ease-out infinite;
+}
+
+.webBar {
+	fill: var(--brand);
+	opacity: 0.85;
+	transform-box: fill-box;
+	transform-origin: bottom;
+	animation: rise 4s ease-out infinite;
+}
+
+.webBarB {
+	animation-delay: 0.15s;
+}
+
+.webBarC {
+	animation-delay: 0.3s;
 }
 
 .webCursor {
 	fill: var(--cyan);
 	stroke: var(--brand);
 	stroke-width: 1;
-	transform: translateX(34px);
-	animation: webCursor 3.6s ease-in-out infinite;
+	transform: translate(32px, 0);
+	animation: webCursor 4s ease-in-out infinite;
 }
 
-@keyframes webCardA {
+@keyframes grow {
 	0%,
 	6% {
-		transform: scaleX(1);
-		opacity: 0.85;
+		transform: scaleX(0);
 	}
 
-	8% {
-		transform: scaleX(0.5);
-		opacity: 0.5;
-	}
-
-	28%,
+	30%,
 	100% {
 		transform: scaleX(1);
-		opacity: 0.85;
 	}
 }
 
-@keyframes webCardB {
-	0% {
-		transform: translateY(-1.5px) scaleX(1);
-		opacity: 1;
-	}
-
-	20% {
-		transform: translateY(0) scaleX(1);
-		opacity: 1;
-	}
-
-	24% {
-		transform: translateY(0) scaleX(0.5);
-		opacity: 0.6;
-	}
-
-	40%,
-	60% {
-		transform: translateY(0) scaleX(1);
-		opacity: 1;
-	}
-
-	74%,
-	100% {
-		transform: translateY(-1.5px) scaleX(1);
-		opacity: 1;
-	}
-}
-
-@keyframes webOutline {
+@keyframes draw {
 	0%,
-	60% {
+	10% {
+		stroke-dashoffset: 100;
+	}
+
+	45%,
+	100% {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes webArea {
+	0%,
+	30% {
 		opacity: 0;
 	}
 
-	74%,
+	50%,
 	100% {
-		opacity: 0.6;
+		opacity: 0.15;
+	}
+}
+
+@keyframes popIn {
+	0%,
+	44% {
+		transform: scale(0);
+	}
+
+	52% {
+		transform: scale(1.4);
+	}
+
+	58%,
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes rise {
+	0%,
+	20% {
+		transform: scaleY(0);
+	}
+
+	50%,
+	100% {
+		transform: scaleY(1);
 	}
 }
 
 @keyframes webCursor {
 	0%,
-	42% {
-		transform: translateX(0);
+	55% {
+		transform: translate(0, 0);
 	}
 
-	60%,
+	70%,
 	100% {
-		transform: translateX(34px);
+		transform: translate(32px, 0);
 	}
 }
 
-.iotArc {
-	fill: none;
-	stroke: var(--cyan);
-	stroke-width: 1.5;
-	stroke-linecap: round;
-	opacity: 0.5;
-	animation: iotArc 3.2s ease-in-out infinite;
-}
-
-.iotArcTwo {
-	animation-delay: 0.15s;
-}
-
-.iotArcThree {
-	animation-delay: 0.3s;
-}
-
-.iotLate {
-	animation-delay: 1.44s;
-}
-
-.iotLate.iotArcTwo {
-	animation-delay: 1.59s;
-}
-
-.iotLate.iotArcThree {
-	animation-delay: 1.74s;
-}
-
-.iotBar {
-	fill: rgb(232 237 245 / 0.6);
-	transform-box: fill-box;
-	transform-origin: bottom;
-	animation: iotBar 3.2s ease-in-out infinite;
-}
-
-.iotBarA {
-	--peak: 0.6;
-}
-
-.iotBarB {
-	--peak: 1.7;
-}
-
-.iotBarC {
-	--peak: 0.7;
-}
-
-.iotDot {
-	fill: var(--brand);
-	animation: iotDot 3.2s linear infinite;
-}
-
-@keyframes iotArc {
+@keyframes webTileGlow {
 	0%,
-	10% {
-		opacity: 0.5;
-	}
-
-	16% {
-		opacity: 1;
-	}
-
-	24%,
-	100% {
-		opacity: 0.5;
-	}
-}
-
-@keyframes iotBar {
-	0%,
-	30% {
-		transform: scaleY(1);
-	}
-
-	36% {
-		transform: scaleY(var(--peak));
-	}
-
-	46%,
-	75% {
-		transform: scaleY(1);
-	}
-
-	81% {
-		transform: scaleY(var(--peak));
-	}
-
-	90%,
-	100% {
-		transform: scaleY(1);
-	}
-}
-
-@keyframes iotDot {
-	0%,
-	30% {
-		opacity: 1;
-	}
-
-	33% {
-		opacity: 0.2;
-	}
-
-	40%,
-	75% {
-		opacity: 1;
-	}
-
-	78% {
-		opacity: 0.2;
-	}
-
-	85%,
-	100% {
-		opacity: 1;
-	}
-}
-
-.cvScan {
-	opacity: 0;
-	transform: translateY(6px);
-	animation: cvScan 3.2s ease-in-out infinite;
-}
-
-.cvScanLine {
-	fill: var(--cyan);
-	opacity: 0.9;
-}
-
-.cvScanTail {
-	fill: var(--cyan);
-	opacity: 0.12;
-}
-
-.cvBox {
-	transform-box: fill-box;
-	transform-origin: center;
-	animation: cvBoxOne 3.2s ease-out infinite;
-}
-
-.cvBoxTwo {
-	animation-name: cvBoxTwo;
-}
-
-@keyframes cvScan {
-	0%,
-	14% {
-		transform: translateY(6px);
+	72% {
 		opacity: 0;
 	}
 
-	16%,
-	54% {
-		opacity: 1;
-	}
-
-	56% {
-		transform: translateY(52px);
-		opacity: 0;
-	}
-
-	57%,
+	78%,
 	100% {
-		transform: translateY(6px);
-		opacity: 0;
-	}
-}
-
-@keyframes cvBoxOne {
-	0%,
-	8% {
-		opacity: 1;
-		transform: scale(1);
-	}
-
-	14%,
-	24% {
-		opacity: 0;
-		transform: scale(0.85);
-	}
-
-	32%,
-	100% {
-		opacity: 1;
-		transform: scale(1);
-	}
-}
-
-@keyframes cvBoxTwo {
-	0%,
-	8% {
-		opacity: 1;
-		transform: scale(1);
-	}
-
-	14%,
-	40% {
-		opacity: 0;
-		transform: scale(0.85);
-	}
-
-	48%,
-	100% {
-		opacity: 1;
-		transform: scale(1);
+		opacity: 0.6;
 	}
 }
 
@@ -670,7 +935,7 @@
 	transform-box: fill-box;
 	transform-origin: center;
 	transform: rotate(-5deg);
-	animation: phoneFloat 3.6s ease-in-out infinite;
+	animation: phoneFloat 3.8s ease-in-out infinite;
 }
 
 .mobileProto {
@@ -681,17 +946,38 @@
 	animation: protoDrift 7s ease-in-out infinite;
 }
 
-.mobileRow {
-	fill: rgb(232 237 245 / 0.25);
-	animation: mobileRow 3.6s ease-out infinite;
+.mobileStatus {
+	fill: var(--cyan);
+	opacity: 0.9;
+	animation: blink 3.8s ease-in-out infinite;
 }
 
-.rowTwo {
-	animation-delay: 0.12s;
+.mobileRoute {
+	fill: none;
+	stroke: var(--brand);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 100;
+	stroke-dashoffset: 0;
+	animation: draw 3.8s ease-in-out infinite;
 }
 
-.rowThree {
-	animation-delay: 0.24s;
+.mobilePin {
+	fill: var(--cyan);
+	transform-box: fill-box;
+	transform-origin: bottom center;
+	animation: pinDrop 3.8s ease-out infinite;
+}
+
+.mobilePing {
+	fill: none;
+	stroke: var(--cyan);
+	stroke-width: 1;
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: ping 2.2s ease-out infinite;
 }
 
 .mobileButton {
@@ -699,14 +985,14 @@
 	opacity: 0.9;
 	transform-box: fill-box;
 	transform-origin: center;
-	animation: mobileButton 3.6s ease-in-out infinite;
+	animation: mobileButton 3.8s ease-in-out infinite;
 }
 
 .mobileNote {
 	fill: var(--cyan);
 	opacity: 0;
 	transform: translateY(-6px);
-	animation: mobileNote 3.6s ease-out infinite;
+	animation: mobileNote 3.8s ease-out infinite;
 }
 
 @keyframes phoneFloat {
@@ -731,38 +1017,33 @@
 	}
 }
 
-@keyframes mobileRow {
+@keyframes pinDrop {
 	0%,
-	6% {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	10% {
+	40% {
+		transform: translateY(-6px);
 		opacity: 0;
-		transform: translateY(3px);
 	}
 
-	30%,
+	52%,
 	100% {
-		opacity: 1;
 		transform: translateY(0);
+		opacity: 1;
 	}
 }
 
 @keyframes mobileButton {
 	0%,
-	42% {
+	56% {
 		transform: scale(1);
 		opacity: 0.9;
 	}
 
-	46% {
+	60% {
 		transform: scale(0.94);
 		opacity: 1;
 	}
 
-	50%,
+	64%,
 	100% {
 		transform: scale(1);
 		opacity: 0.9;
@@ -771,23 +1052,23 @@
 
 @keyframes mobileNote {
 	0%,
-	52% {
+	64% {
 		opacity: 0;
 		transform: translateY(-6px);
 	}
 
-	62%,
-	80% {
+	72%,
+	86% {
 		opacity: 1;
 		transform: translateY(0);
 	}
 
-	88% {
+	92% {
 		opacity: 0;
 		transform: translateY(0);
 	}
 
-	89%,
+	93%,
 	100% {
 		opacity: 0;
 		transform: translateY(-6px);

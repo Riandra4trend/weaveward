@@ -7,6 +7,7 @@ export const STAGE_VAR = {
 	X: "--x",
 	Y: "--y",
 	TRAVEL: "--travel",
+	Z: "--z",
 	FLOAT_SECONDS: "--float-seconds",
 	FLOAT_DELAY: "--float-delay",
 	START_ANGLE: "--a0",
