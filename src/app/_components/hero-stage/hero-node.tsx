@@ -5,6 +5,7 @@ import {
 	type TCapabilityKey,
 } from "../../_constants/capabilities";
 import {
+	DEPTH_Z,
 	NODE_LAYOUT,
 	STAGE_SIZE,
 	type TNodeLayout,
@@ -33,6 +34,7 @@ const nodeStyle = (layout: TNodeLayout): CSSProperties =>
 		[STAGE_VAR.X]: percentOf(layout.point.x, STAGE_SIZE.WIDTH),
 		[STAGE_VAR.Y]: percentOf(layout.point.y, STAGE_SIZE.HEIGHT),
 		[STAGE_VAR.TRAVEL]: layout.travel,
+		[STAGE_VAR.Z]: DEPTH_Z[layout.depth],
 		[STAGE_VAR.FLOAT_SECONDS]: seconds(layout.floatSeconds),
 		[STAGE_VAR.FLOAT_DELAY]: seconds(layout.floatDelay),
 	}) as CSSProperties;

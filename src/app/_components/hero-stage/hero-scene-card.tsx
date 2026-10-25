@@ -1,6 +1,7 @@
 import type { CSSProperties, FC, ReactElement, ReactNode } from "react";
 import type { TCapabilityKey } from "../../_constants/capabilities";
 import {
+	LAYER_DEPTH,
 	LAYER_TRAVEL,
 	NODE_LAYOUT,
 	type TNodeLayout,
@@ -22,6 +23,7 @@ const cardStyle = (layout: TNodeLayout): CSSProperties =>
 		[STAGE_VAR.CARD_X]: stageUnits(layout.card.x),
 		[STAGE_VAR.CARD_Y]: stageUnits(layout.card.y),
 		[STAGE_VAR.TRAVEL]: layout.travel + LAYER_TRAVEL.CARD_EXTRA,
+		[STAGE_VAR.Z]: LAYER_DEPTH.CARD,
 	}) as CSSProperties;
 
 export const HeroSceneCard: FC<THeroSceneCardProps> = (props): ReactElement => {

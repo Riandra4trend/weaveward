@@ -1,13 +1,14 @@
 "use client";
 
 import { A } from "@mobily/ts-belt";
-import type { CSSProperties, FC, ReactElement, ReactNode } from "react";
+import type { CSSProperties, FC, ReactElement } from "react";
 import { HOME_MESSAGE } from "@/messages";
 import {
 	CAPABILITY_ORDER,
 	type TCapabilityKey,
 } from "../../_constants/capabilities";
 import {
+	LAYER_DEPTH,
 	LAYER_TRAVEL,
 	NODE_DEPTH,
 	NODE_LAYOUT,
@@ -22,8 +23,7 @@ import { HeroReadout } from "./hero-readout";
 import { HeroSceneCard } from "./hero-scene-card";
 import styles from "./hero-stage.module.css";
 import { HeroThreads } from "./hero-threads";
-
-export type THeroScenes = Readonly<Record<TCapabilityKey, ReactNode>>;
+import type { THeroScenes } from "./hero-types";
 
 export type THeroStageProps = {
 	scenes: THeroScenes;
@@ -31,8 +31,8 @@ export type THeroStageProps = {
 
 const EMPTY_ATTRIBUTE = "";
 
-const travelStyle = (travel: number): CSSProperties =>
-	({ [STAGE_VAR.TRAVEL]: travel }) as CSSProperties;
+const layerStyle = (travel: number, depth: number): CSSProperties =>
+	({ [STAGE_VAR.TRAVEL]: travel, [STAGE_VAR.Z]: depth }) as CSSProperties;
 
 const keysAtDepth = (depth: TNodeDepth): readonly TCapabilityKey[] =>
 	A.filter(
@@ -69,41 +69,59 @@ export const HeroStage: FC<THeroStageProps> = (props): ReactElement => {
 			onBlur={stage.blur}
 			onKeyDown={stage.keyDown}
 		>
-			<div className={styles.stage}>
-				<div className={styles.lattice} />
-				<div className={styles.layer} style={travelStyle(LAYER_TRAVEL.GROUND)}>
-					<div className={styles.ground} />
-					<div className={styles.reflection} />
-				</div>
-				<div className={styles.vignette} />
-				<div className={styles.layer} style={travelStyle(LAYER_TRAVEL.THREADS)}>
-					<HeroThreads active={stage.active} />
-					{A.mapWithIndex(
+			<div className={styles.space}>
+				<div className={styles.sway}>
+					<div className={styles.stage}>
+						<div className={styles.lattice} />
+						<div
+							className={styles.layer}
+							style={layerStyle(LAYER_TRAVEL.GROUND, LAYER_DEPTH.GROUND)}
+						>
+							<div className={styles.ground} />
+							<div className={styles.reflection} />
+						</div>
+						<div className={styles.vignette} />
+					</div>
+					<div
+						className={styles.layer}
+						style={layerStyle(LAYER_TRAVEL.THREADS, LAYER_DEPTH.THREADS)}
+					>
+						<HeroThreads active={stage.active} />
+						{A.mapWithIndex(
+							CAPABILITY_ORDER,
+							(index: number, key: TCapabilityKey): ReactElement => (
+								<HeroPulse
+									key={key}
+									capability={key}
+									index={index}
+									active={stage.active === key}
+								/>
+							),
+						)}
+					</div>
+					{nodesAt(NODE_DEPTH.FAR)}
+					<HeroHub active={stage.active} aim={stage.aim} />
+					{nodesAt(NODE_DEPTH.MID)}
+					{nodesAt(NODE_DEPTH.NEAR)}
+					{A.map(
 						CAPABILITY_ORDER,
-						(index: number, key: TCapabilityKey): ReactElement => (
-							<HeroPulse
+						(key: TCapabilityKey): ReactElement => (
+							<HeroSceneCard
 								key={key}
 								capability={key}
-								index={index}
-								active={stage.active === key}
-							/>
+								open={stage.active === key}
+							>
+								{props.scenes[key]}
+							</HeroSceneCard>
 						),
 					)}
 				</div>
-				{nodesAt(NODE_DEPTH.FAR)}
-				<HeroHub active={stage.active} aim={stage.aim} />
-				{nodesAt(NODE_DEPTH.MID)}
-				{nodesAt(NODE_DEPTH.NEAR)}
 			</div>
-			<HeroReadout active={stage.active} live={stage.live} />
-			{A.map(
-				CAPABILITY_ORDER,
-				(key: TCapabilityKey): ReactElement => (
-					<HeroSceneCard key={key} capability={key} open={stage.active === key}>
-						{props.scenes[key]}
-					</HeroSceneCard>
-				),
-			)}
+			<HeroReadout
+				active={stage.active}
+				live={stage.live}
+				scenes={props.scenes}
+			/>
 		</section>
 	);
 };

@@ -4,6 +4,7 @@ import { HOME_MESSAGE } from "@/messages";
 import type { TCapabilityKey } from "../../_constants/capabilities";
 import {
 	HUB_ORBITS,
+	LAYER_DEPTH,
 	ORBIT_TONE,
 	type THubOrbit,
 } from "../../_constants/hero-stage";
@@ -21,6 +22,7 @@ export type THeroHubProps = {
 };
 
 const EMPTY_ATTRIBUTE = "";
+const HUB_STYLE = { [STAGE_VAR.Z]: LAYER_DEPTH.HUB } as CSSProperties;
 const BACK_SWEEP = 0;
 const FRONT_SWEEP = 1;
 
@@ -80,7 +82,7 @@ const OrbitLayer: FC<TOrbitLayerProps> = (props): ReactElement => (
 );
 
 export const HeroHub: FC<THeroHubProps> = (props): ReactElement => (
-	<div className={styles.hubLayer}>
+	<div className={styles.hubLayer} style={HUB_STYLE}>
 		<div className={`${styles.centered} ${styles.glow}`} />
 		<div className={`${styles.centered} ${styles.glow} ${styles.glowCyan}`} />
 		<OrbitLayer front={false} />

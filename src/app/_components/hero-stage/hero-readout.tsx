@@ -12,10 +12,12 @@ import {
 	capabilityDescriptionId,
 } from "../../_constants/hero-stage-dom";
 import styles from "./hero-stage.module.css";
+import type { THeroScenes } from "./hero-types";
 
 export type THeroReadoutProps = {
 	active: TCapabilityKey;
 	live: boolean;
+	scenes: THeroScenes;
 };
 
 const EMPTY_ATTRIBUTE = "";
@@ -34,12 +36,17 @@ export const HeroReadout: FC<THeroReadoutProps> = (props): ReactElement => (
 					className={styles.row}
 					data-open={props.active === key ? EMPTY_ATTRIBUTE : undefined}
 				>
-					<span className={styles.dot} />
-					<strong className={styles.title}>{copy.title}</strong>
-					{copy.body}
-					<Link className={styles.link} href={copy.href}>
-						{copy.link} <Arrow />
-					</Link>
+					<span className={styles.rowScene} aria-hidden="true">
+						{props.scenes[key]}
+					</span>
+					<span className={styles.rowText}>
+						<span className={styles.dot} />
+						<strong className={styles.title}>{copy.title}</strong>
+						{copy.body}
+						<Link className={styles.link} href={copy.href}>
+							{copy.link} <Arrow />
+						</Link>
+					</span>
 				</p>
 			);
 		})}

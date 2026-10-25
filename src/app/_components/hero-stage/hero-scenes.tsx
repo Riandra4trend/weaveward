@@ -1,5 +1,5 @@
 import { CAPABILITY_KEY } from "../../_constants/capabilities";
-import type { THeroScenes } from "./hero-stage";
+import type { THeroScenes } from "./hero-types";
 import { SceneAi } from "./scenes/scene-ai";
 import { SceneAutomation } from "./scenes/scene-automation";
 import { SceneComputerVision } from "./scenes/scene-computer-vision";

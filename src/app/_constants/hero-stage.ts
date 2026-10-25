@@ -153,4 +153,17 @@ export const PARALLAX = {
 
 export const LAYER_TRAVEL = { GROUND: -4, THREADS: 9, CARD_EXTRA: 2 } as const;
 
+export const LAYER_DEPTH = {
+	GROUND: 0,
+	THREADS: 12,
+	HUB: 44,
+	CARD: 72,
+} as const;
+
+export const DEPTH_Z: Readonly<Record<TNodeDepth, number>> = {
+	[NODE_DEPTH.FAR]: 24,
+	[NODE_DEPTH.MID]: 64,
+	[NODE_DEPTH.NEAR]: 92,
+};
+
 export const PRESENCE_THRESHOLD = 0.1;

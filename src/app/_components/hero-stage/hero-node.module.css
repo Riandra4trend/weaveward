@@ -6,7 +6,7 @@
 		translate3d(
 			calc(var(--px) * var(--travel) * var(--travel-scale) * 1px),
 			calc(var(--py) * var(--travel) * 0.8 * var(--travel-scale) * 1px),
-			0
+			calc(var(--z) * 1px)
 		);
 }
 

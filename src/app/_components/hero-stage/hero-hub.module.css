@@ -2,12 +2,11 @@
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
-	transform: perspective(800px) rotateX(calc(var(--py) * -6deg)) rotateY(calc(var(--px) * 6deg))
-		translate3d(
-			calc(var(--px) * 9 * var(--travel-scale) * 1px),
-			calc(var(--py) * 7.2 * var(--travel-scale) * 1px),
-			0
-		);
+	transform: translate3d(
+		calc(var(--px) * 9 * var(--travel-scale) * 1px),
+		calc(var(--py) * 7.2 * var(--travel-scale) * 1px),
+		calc(var(--z) * 1px)
+	);
 }
 
 [data-live] .hubLayer {
