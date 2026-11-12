@@ -1,7 +1,8 @@
 ---
 title: "Structured LLM Output: Schemas, Validators and Repair Loops"
 slug: structured-llm-output-validation-repair
-date: 2026-11-12
+date: 2026-11-11
+updated: 2026-11-12
 category: "AI"
 tags: ["structured-output", "pydantic", "llm-reliability"]
 service: ai-solutions

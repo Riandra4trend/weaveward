@@ -1,7 +1,8 @@
 ---
 title: "Burn-Rate Alerting: SLOs That Page for the Right Reasons"
 slug: slo-burn-rate-alerting-ai-services
-date: 2026-11-12
+date: 2026-11-02
+updated: 2026-11-12
 category: "Security & Cloud"
 tags: ["slo", "observability", "alerting"]
 service: it-consulting

@@ -1,7 +1,8 @@
 ---
 title: "Single-Writer Concurrency: Durable Objects for Exactly-Once Booking"
 slug: durable-objects-single-writer-booking
-date: 2026-11-12
+date: 2026-11-01
+updated: 2026-11-12
 category: "Web Development"
 tags: ["cloudflare-workers", "durable-objects", "concurrency"]
 service: web-apps
