@@ -1550,6 +1550,127 @@ function rukisa() {
 	);
 }
 
+function videoClipper() {
+	const bg = "#0e1014";
+	const surface = "#171a21";
+	const border = "#2a2f3a";
+	const text = "#f4f4f5";
+	const muted = "#a1a1aa";
+	const studio = "#1f2430";
+	const floor = "#262b36";
+	const speakerA = "#4b5563";
+	const speakerB = "#64748b";
+	const yellow = "#ffd400";
+	const green = "#44aa77";
+	const approved = "#d6f5d6";
+	const panel = (x, y, w, h) => R(x, y, w, h, surface, 24, stroke(border, 2));
+	const dome = (cx, top, half, bottom, fill) =>
+		P(
+			`M${cx - half} ${bottom}C${cx - half} ${top} ${cx + half} ${top} ${cx + half} ${bottom}Z`,
+			fill,
+		);
+	const outline = `${MID} stroke="#000000" stroke-width="5" paint-order="stroke" stroke-linejoin="round"`;
+	let s = head(
+		"AI Video Clipper",
+		"Long talks in. Reviewed 9:16 and 16:9 clips out.",
+		text,
+		muted,
+	);
+	// Source frame: the active speaker sits inside the dashed 9:16 crop window,
+	// and everything outside the window is dimmed.
+	s +=
+		panel(60, 190, 640, 410) +
+		caps(88, 228, "SOURCE 16:9", muted) +
+		T(672, 228, "00:13:31", 18, muted, 600, END) +
+		'<clipPath id="clipper-frame"><rect x="84" y="246" width="592" height="333" rx="12"/></clipPath>' +
+		R(84, 246, 592, 333, studio, 12) +
+		'<g clip-path="url(#clipper-frame)">' +
+		R(84, 520, 592, 59, floor, 0) +
+		C(230, 392, 38, speakerA) +
+		dome(230, 400, 80, 600, speakerA) +
+		C(520, 392, 38, speakerB) +
+		dome(520, 400, 80, 600, speakerB) +
+		R(84, 246, 342, 333, "#0e101499", 0) +
+		R(614, 246, 62, 333, "#0e101499", 0) +
+		"</g>" +
+		R(184, 344, 92, 96, "none", 8, stroke(muted, 1.5)) +
+		R(474, 344, 92, 96, "none", 8, stroke(yellow, 2.5)) +
+		R(
+			426,
+			246,
+			188,
+			333,
+			"none",
+			4,
+			stroke(yellow, 3, 'stroke-dasharray="10 8"'),
+		) +
+		chip(444, 268, 152, "Active speaker", yellow, "#111111", 32, 15);
+	// Evidence timeline: waveform, diarized speaker lanes and the two selected clips.
+	s +=
+		panel(60, 620, 640, 200) +
+		caps(88, 656, "EVIDENCE TIMELINE", muted) +
+		T(672, 656, "21:24", 18, muted, 600, END);
+	const rnd = random(11);
+	const clips = [
+		[180, 300, green],
+		[430, 560, yellow],
+	];
+	for (let x = 88; x <= 668; x += 8) {
+		const h = 4 + Math.round(rnd() * 22);
+		const clip = clips.find(([a, b]) => x >= a && x <= b);
+		s += R(x, 706 - h, 4, h * 2, clip ? clip[2] : "#3b4252", 2);
+	}
+	for (const [a, b, lane] of [
+		[88, 172, 1],
+		[178, 318, 0],
+		[324, 422, 1],
+		[428, 566, 0],
+		[572, 668, 1],
+	])
+		s += R(a, 740 + lane * 12, b - a, 8, lane ? speakerA : speakerB, 4);
+	s +=
+		L(470, 672, 470, 762, text, 2) +
+		C(470, 672, 5, text) +
+		R(180, 770, 120, 32, green, 8) +
+		T(240, 791, "c003 · 7.9", 15, "#0b1a12", 700, MID) +
+		R(430, 770, 130, 32, yellow, 8) +
+		T(495, 791, "c007 · 8.6", 15, "#111111", 700, MID);
+	// The vertical clip: title overlay on top, bold-pop captions with the active word in yellow.
+	s +=
+		phone(756, 190, 300, 548, border, studio) +
+		'<clipPath id="clipper-phone"><rect x="768" y="202" width="276" height="524" rx="38"/></clipPath>' +
+		'<g clip-path="url(#clipper-phone)">' +
+		R(768, 600, 276, 126, floor, 0) +
+		C(906, 440, 66, speakerB) +
+		dome(906, 450, 132, 760, speakerB) +
+		"</g>" +
+		R(790, 262, 232, 76, "#000000", 10) +
+		T(906, 293, "Why the station", 22, "#ffffff", 750, MID) +
+		T(906, 322, "is never quiet", 22, "#ffffff", 750, MID) +
+		runs(906, 628, 30, "#ffffff", 800, outline, [["the station is"]]) +
+		runs(906, 666, 30, "#ffffff", 800, outline, [
+			["never", `fill="${yellow}"`],
+			[" quiet"],
+		]) +
+		chip(
+			756,
+			756,
+			150,
+			"9:16 · 16:9",
+			surface,
+			text,
+			36,
+			17,
+			stroke(border, 1.5),
+		) +
+		chip(918, 756, 222, "QA: 12 of 12 pass", approved, "#14532d", 36, 17);
+	return scene(
+		"AI Video Clipper: a 16:9 interview frame with the active speaker inside a 9:16 crop window, an evidence timeline with two selected clips, and the vertical clip with a title and word-highlight captions",
+		bg,
+		s,
+	);
+}
+
 export const newScenes = [
 	["mining-haul-dispatch", haulDispatch],
 	["mining-fatigue-guard", fatigueGuard],
@@ -1564,4 +1685,5 @@ export const newScenes = [
 	["cloud-platform-kit-aws-jakarta", cloudKit],
 	["continuum-knowledge-resilience", continuum],
 	["rukisa-wedding-photo-sharing", rukisa],
+	["ai-video-clipper", videoClipper],
 ];

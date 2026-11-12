@@ -6,10 +6,11 @@ import {
 	PRERENDERED_CASE_STUDIES,
 	repositoryArticleSources,
 } from "@/lib/content";
-import { A } from "@mobily/ts-belt";
+import { A, O, type Option, S } from "@mobily/ts-belt";
 import { describe, expect, it } from "vitest";
 import { LLMS_ARTICLE_LIMIT, llmsText } from "./llms";
 import { llmsFullText } from "./llms-full";
+import { FENCED_BLOCK } from "./markdown/format";
 
 const EM_DASH = String.fromCodePoint(0x2014);
 
@@ -23,6 +24,18 @@ const section = (name: string): string => {
 
 const entries = (name: string): number =>
 	(section(name).match(/^- \[[^\]]+\]\([^)]+\)/gm) ?? []).length;
+
+const PROSE_PART_STEP = 2;
+
+const outsideFences = (markdown: string): string =>
+	A.join(
+		A.mapWithIndex(
+			S.splitByRe(markdown, FENCED_BLOCK),
+			(index: number, part: Option<string>): string =>
+				index % PROSE_PART_STEP === 0 ? O.getWithDefault(part, "") : "",
+		),
+		"",
+	);
 
 describe("llmsText", (): void => {
 	it("follows llmstxt.org: H1, summary blockquote, then H2 file lists", (): void => {
@@ -75,7 +88,7 @@ describe("llmsFullText", (): void => {
 			articles: repositoryArticleSources(),
 		});
 		expect(full.startsWith("# Weaveward\n\n> ")).toBe(true);
-		expect(full.match(/^# /gm)).toHaveLength(1);
+		expect(outsideFences(full).match(/^# /gm)).toHaveLength(1);
 		expect(
 			full.match(/^## (Company|Services|Industries|Case studies|Articles)$/gm),
 		).toHaveLength(5);

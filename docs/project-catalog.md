@@ -1,14 +1,15 @@
 # Project catalog
 
-Owner record updated 14 October 2026. The source inventory covers twenty-five folders under `C:\Users\riand\Project\AI`: twenty-two owned products or integrations, two projects on the co-founder's GitHub account and one upstream CVAT checkout. The website includes those twenty-four cases plus IT Skill Meter, a credited prior team project, for twenty-five project studies. The `standard` folder in the same directory holds the shared engineering standard and is not a portfolio case.
+Owner record updated 12 November 2026. The source inventory covers twenty-six folders under `C:\Users\riand\Project\AI`: twenty-three owned products or integrations, two projects on the co-founder's GitHub account and one upstream CVAT checkout. The website includes those twenty-five cases plus IT Skill Meter, a credited prior team project, for twenty-six project studies. The `standard` folder in the same directory holds the shared engineering standard and is not a portfolio case.
 
-The five existing private GitHub repositories keep their original URLs and local changes. The six repositories added on 12 October hold reviewed source revisions, and the eleven product repositories added on 14 October hold one initial commit each. All seventeen are **PRIVATE** on the owner's account, with `main` pushed and the remote commit verified against the local source. Rukisa and Continuum sit on the co-founder's account, and the owner confirms the visibility of both.
+The five existing private GitHub repositories keep their original URLs and local changes. The six repositories added on 12 October hold reviewed source revisions, and the eleven product repositories added on 14 October hold one initial commit each. All seventeen are **PRIVATE** on the owner's account, with `main` pushed and the remote commit verified against the local source. AI Video Clipper, added on 12 November, is also **PRIVATE** with one initial commit. Rukisa and Continuum sit on the co-founder's account, and the owner confirms the visibility of both.
 
 ## Local projects and repositories
 
 | Exact local folder | Portfolio case | GitHub repository | Publication record |
 | --- | --- | --- | --- |
 | AI Venue & Event Decor Visualizer | [Venue & Event Decor Visualizer](../content/work/ai-venue-event-decor-visualizer.md) | [Riandra4trend/ai-venue-event-decor-visualizer](https://github.com/Riandra4trend/ai-venue-event-decor-visualizer) | New PRIVATE repository, main push verified |
+| ai-video-clipper | [AI Video Clipper](../content/work/ai-video-clipper.md) | [Riandra4trend/ai-video-clipper](https://github.com/Riandra4trend/ai-video-clipper) | New PRIVATE repository, remote `main` matches local `023aabe0` |
 | call-quality-ai | [Call Quality AI](../content/work/call-quality-assurance-ai.md) | [Riandra4trend/call-quality-ai](https://github.com/Riandra4trend/call-quality-ai) | New PRIVATE repository, remote `main` matches local `b999ba18` |
 | clinic-queue | [Clinic Queue](../content/work/clinic-queue-appointments.md) | [Riandra4trend/clinic-queue](https://github.com/Riandra4trend/clinic-queue) | New PRIVATE repository, remote `main` matches local `ea1c1dff` |
 | cloud-platform-kit | [Cloud Platform Kit](../content/work/cloud-platform-kit-aws-jakarta.md) | [Riandra4trend/cloud-platform-kit](https://github.com/Riandra4trend/cloud-platform-kit) | New PRIVATE repository, remote `main` matches local `40e5de2e` |
@@ -48,6 +49,10 @@ GitHub Actions ran on the pushed commits wherever a workflow exists:
 - Mining Fatigue Guard's CI failed at its mypy step: on the Linux runner, mypy rejects the Windows-only `winsound.Beep` call in the cab alarm output
 - Cloud Platform Kit's service image workflow failed before building, because the pinned `aquasecurity/trivy-action@0.28.0` does not resolve. Its deploy workflow was skipped, as it is whenever no `AWS_DEPLOY_ROLE_ARN` variable is set
 - Mining Haul Dispatch, Trayek Bus Booking and Clinic Queue have no workflow
+
+## Publication check on 12 November 2026
+
+AI Video Clipper was published as a new repository holding a single commit, `Initial source publication`, authored by the owner's GitHub account. `gh repo view Riandra4trend/ai-video-clipper` reported PRIVATE with `main` as the default branch, and `git ls-remote` returned a remote `main` equal to the local HEAD. Before the push, a detect-secrets scan of the 134 staged files reported no findings. The ignored `workspace/` folder (downloaded videos, renders and the local database) and the sample video under `data/samples/` were not published. The repository has no CI workflow.
 
 ## Prior team project: IT Skill Meter
 

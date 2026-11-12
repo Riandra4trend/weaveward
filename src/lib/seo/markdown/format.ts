@@ -22,7 +22,8 @@ const WHITESPACE_RUN = /\s+/g;
 const LINK_LABEL_BRACKETS = /[[\]]/g;
 const ESCAPED_BRACKET = "\\$&";
 const HEADING_HASHES = /^#{1,6}(?=[ \t])/gm;
-const FENCED_BLOCK = /(^(?:```|~~~)[^\n]*\n[\s\S]*?^(?:```|~~~)[ \t]*$)/m;
+export const FENCED_BLOCK =
+	/(^(?:```|~~~)[^\n]*\n[\s\S]*?^(?:```|~~~)[ \t]*$)/m;
 const EVEN = 2;
 const CLOSING_FULL_STOP = /(?<!\.)\.$/;
 
