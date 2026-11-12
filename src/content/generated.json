@@ -5074,7 +5074,8 @@
       "data": {
         "title": "Policy as Code for AWS CDK: Residency Guards and Keyless CI",
         "slug": "aws-cdk-policy-as-code-guardrails",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-10-22T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "Security & Cloud",
         "tags": [
           "aws-cdk",
@@ -5618,7 +5619,8 @@
       "data": {
         "title": "Double-Entry Ledgers: Enforce the Invariants in the Database",
         "slug": "double-entry-ledger-database-invariants",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-10-30T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "Business Systems",
         "tags": [
           "ledger",
@@ -5636,7 +5638,8 @@
       "data": {
         "title": "Single-Writer Concurrency: Durable Objects for Exactly-Once Booking",
         "slug": "durable-objects-single-writer-booking",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-11-01T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "Web Development",
         "tags": [
           "cloudflare-workers",
@@ -5654,7 +5657,8 @@
       "data": {
         "title": "Edge AI Agents: Store-and-Forward, Model Rollouts and Watchdogs",
         "slug": "edge-ai-agent-store-and-forward",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-10-31T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "Computer Vision",
         "tags": [
           "edge-ai",
@@ -5924,7 +5928,8 @@
       "data": {
         "title": "Grounded RAG: Hybrid Retrieval, Verified Citations, Honest Refusals",
         "slug": "hybrid-retrieval-verified-citations",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-10-24T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
           "rag",
@@ -6047,7 +6052,8 @@
       "data": {
         "title": "Serving LLM Features: Backpressure, Deadlines and Streaming",
         "slug": "llm-api-backpressure-deadlines-streaming",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-10-20T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
           "llm-serving",
@@ -6065,7 +6071,8 @@
       "data": {
         "title": "Building an LLM Gateway: Failover, Budgets and PII Guards",
         "slug": "llm-gateway-failover-budgets-pii",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-11-07T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
           "llm-gateway",
@@ -6083,7 +6090,8 @@
       "data": {
         "title": "LLM Release Gates: Evaluation in CI With Confidence Intervals",
         "slug": "llm-release-evaluation-gates-ci",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-10-29T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
           "llm-evaluation",
@@ -6908,7 +6916,8 @@
       "data": {
         "title": "Burn-Rate Alerting: SLOs That Page for the Right Reasons",
         "slug": "slo-burn-rate-alerting-ai-services",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-11-02T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "Security & Cloud",
         "tags": [
           "slo",
@@ -7031,7 +7040,8 @@
       "data": {
         "title": "Speech Pipelines on One GPU: Word Timestamps, VAD and Diarisation",
         "slug": "speech-pipeline-word-timestamps-diarization",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-11-11T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
           "speech-recognition",
@@ -7049,7 +7059,8 @@
       "data": {
         "title": "Structured LLM Output: Schemas, Validators and Repair Loops",
         "slug": "structured-llm-output-validation-repair",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-11-11T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "AI",
         "tags": [
           "structured-output",
@@ -7130,7 +7141,8 @@
       "data": {
         "title": "Text-to-SQL Guardrails: Parse, Allow-List and Show the Query",
         "slug": "text-to-sql-guardrails-semantic-layer",
-        "date": "2026-11-12T00:00:00.000Z",
+        "date": "2026-10-14T00:00:00.000Z",
+        "updated": "2026-11-12T00:00:00.000Z",
         "category": "Data & Dashboards",
         "tags": [
           "text-to-sql",

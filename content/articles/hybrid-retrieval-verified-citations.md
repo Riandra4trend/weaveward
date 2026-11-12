@@ -1,7 +1,8 @@
 ---
 title: "Grounded RAG: Hybrid Retrieval, Verified Citations, Honest Refusals"
 slug: hybrid-retrieval-verified-citations
-date: 2026-11-12
+date: 2026-10-24
+updated: 2026-11-12
 category: "AI"
 tags: ["rag", "hybrid-search", "citations"]
 service: ai-solutions

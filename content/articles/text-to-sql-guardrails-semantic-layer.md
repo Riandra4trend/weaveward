@@ -1,7 +1,8 @@
 ---
 title: "Text-to-SQL Guardrails: Parse, Allow-List and Show the Query"
 slug: text-to-sql-guardrails-semantic-layer
-date: 2026-11-12
+date: 2026-10-14
+updated: 2026-11-12
 category: "Data & Dashboards"
 tags: ["text-to-sql", "semantic-layer", "data-governance"]
 service: data-analytics-dashboards

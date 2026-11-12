@@ -1,7 +1,8 @@
 ---
 title: "Double-Entry Ledgers: Enforce the Invariants in the Database"
 slug: double-entry-ledger-database-invariants
-date: 2026-11-12
+date: 2026-10-30
+updated: 2026-11-12
 category: "Business Systems"
 tags: ["ledger", "payments", "postgresql"]
 service: business-systems

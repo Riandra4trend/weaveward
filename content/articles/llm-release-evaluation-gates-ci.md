@@ -1,7 +1,8 @@
 ---
 title: "LLM Release Gates: Evaluation in CI With Confidence Intervals"
 slug: llm-release-evaluation-gates-ci
-date: 2026-11-12
+date: 2026-10-29
+updated: 2026-11-12
 category: "AI"
 tags: ["llm-evaluation", "ci-cd", "mlops"]
 service: ai-solutions

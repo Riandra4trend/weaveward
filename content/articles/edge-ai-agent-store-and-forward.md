@@ -1,7 +1,8 @@
 ---
 title: "Edge AI Agents: Store-and-Forward, Model Rollouts and Watchdogs"
 slug: edge-ai-agent-store-and-forward
-date: 2026-11-12
+date: 2026-10-31
+updated: 2026-11-12
 category: "Computer Vision"
 tags: ["edge-ai", "iot", "computer-vision"]
 service: computer-vision

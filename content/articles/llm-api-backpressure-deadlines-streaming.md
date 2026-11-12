@@ -1,7 +1,8 @@
 ---
 title: "Serving LLM Features: Backpressure, Deadlines and Streaming"
 slug: llm-api-backpressure-deadlines-streaming
-date: 2026-11-12
+date: 2026-10-20
+updated: 2026-11-12
 category: "AI"
 tags: ["llm-serving", "fastapi", "backpressure"]
 service: ai-solutions

@@ -1,7 +1,8 @@
 ---
 title: "Speech Pipelines on One GPU: Word Timestamps, VAD and Diarisation"
 slug: speech-pipeline-word-timestamps-diarization
-date: 2026-11-12
+date: 2026-11-11
+updated: 2026-11-12
 category: "AI"
 tags: ["speech-recognition", "whisper", "diarization"]
 service: ai-solutions

@@ -1,7 +1,8 @@
 ---
 title: "Policy as Code for AWS CDK: Residency Guards and Keyless CI"
 slug: aws-cdk-policy-as-code-guardrails
-date: 2026-11-12
+date: 2026-10-22
+updated: 2026-11-12
 category: "Security & Cloud"
 tags: ["aws-cdk", "policy-as-code", "github-actions"]
 service: it-consulting

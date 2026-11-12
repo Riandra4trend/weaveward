@@ -1,7 +1,8 @@
 ---
 title: "Building an LLM Gateway: Failover, Budgets and PII Guards"
 slug: llm-gateway-failover-budgets-pii
-date: 2026-11-12
+date: 2026-11-07
+updated: 2026-11-12
 category: "AI"
 tags: ["llm-gateway", "reliability", "data-privacy"]
 service: ai-solutions
