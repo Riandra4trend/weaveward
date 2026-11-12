@@ -1,6 +1,6 @@
 # Project catalog
 
-Owner record updated 12 November 2026. The source inventory covers twenty-six folders under `C:\Users\riand\Project\AI`: twenty-three owned products or integrations, two projects on the co-founder's GitHub account and one upstream CVAT checkout. The website includes those twenty-five cases plus IT Skill Meter, a credited prior team project, for twenty-six project studies. The `standard` folder in the same directory holds the shared engineering standard and is not a portfolio case.
+Owner record updated 13 November 2026. The source inventory covers twenty-six folders under `C:\Users\riand\Project\AI`: twenty-three owned products or integrations, two projects on the co-founder's GitHub account and one upstream CVAT checkout. The website includes those twenty-five cases, IT Skill Meter (a credited prior team project) and the Competition Management System (see below), for twenty-seven project studies. The `standard` folder in the same directory holds the shared engineering standard and is not a portfolio case.
 
 The five existing private GitHub repositories keep their original URLs and local changes. The six repositories added on 12 October hold reviewed source revisions, and the eleven product repositories added on 14 October hold one initial commit each. All seventeen are **PRIVATE** on the owner's account, with `main` pushed and the remote commit verified against the local source. AI Video Clipper, added on 12 November, is also **PRIVATE** with one initial commit. Rukisa and Continuum sit on the co-founder's account, and the owner confirms the visibility of both.
 
@@ -53,6 +53,17 @@ GitHub Actions ran on the pushed commits wherever a workflow exists:
 ## Publication check on 12 November 2026
 
 AI Video Clipper was published as a new repository holding a single commit, `Initial source publication`, authored by the owner's GitHub account. `gh repo view Riandra4trend/ai-video-clipper` reported PRIVATE with `main` as the default branch, and `git ls-remote` returned a remote `main` equal to the local HEAD. Before the push, a detect-secrets scan of the 134 staged files reported no findings. The ignored `workspace/` folder (downloaded videos, renders and the local database) and the sample video under `data/samples/` were not published. The repository has no CI workflow.
+
+## Competition Management System (outside the AI folder)
+
+Added on 13 November 2026 at the owner's request. The study draws on repositories of the BinaBola organisation, checked out under `C:\Users\riand\Project\Binabola`:
+
+- `Binabola-new/binabola-competition-management-system`: the competition platform (TypeScript monorepo), branch `feat/competition-setup-seeding`
+- `Binabola-new/binabola-competition-provisioner`: the Go provisioner, branch `main`
+- `Binabola-new/binabola-competition-template`: the instance template, branch `main`
+- The order pages in `binabola-homepage`, the operator console pages in `binabola-cms` and the open-registration hub change in `binabola-server`, all on their 12 November release branches
+
+These repositories belong to the organisation and were read, not published or changed, by this work. The public case names no client and leaves out hostnames, addresses and the edge TLS mode. It describes the rollout that the provisioner's first live run exercised on 12 November 2026 (one shared host, one subdomain per competition), not the dedicated-host control plane that the platform's architecture document recommends and that has not provisioned an instance end to end. Upgrades of running instances, teardown through the API, the open-registration hub release and the other items under "What comes next" are presented as planned, not built. Competition features are described as unit tested and smoke tested; the platform's end-to-end suites cover its platform modules only.
 
 ## Prior team project: IT Skill Meter
 
