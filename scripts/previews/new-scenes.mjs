@@ -1671,6 +1671,130 @@ function videoClipper() {
 	);
 }
 
+function competitionCms() {
+	const paper = "#f4f6f3";
+	const ink = "#141a14";
+	const muted = "#5b6275";
+	const line = "#d8ddd6";
+	const green = "#47a03b";
+	const navy = "#0b1d3a";
+	const gold = "#f2b705";
+	const blue = "#1f5fbf";
+	const panel = (x, y, w, h) => R(x, y, w, h, "#ffffff", 24, stroke(line, 2));
+	const field = (y, label) =>
+		caps(88, y, label, muted) +
+		R(88, y + 12, 404, 48, paper, 10, stroke(line, 1.5));
+	let s = head(
+		"Competition Management System",
+		"One form in. A branded competition site out.",
+		ink,
+		muted,
+	);
+	// The organiser's form: four finished steps and the review step in progress.
+	s +=
+		panel(60, 190, 460, 610) +
+		caps(88, 230, "NEW COMPETITION", muted) +
+		T(492, 230, "Step 5 of 5", 17, green, 700, END);
+	for (let i = 0; i < 5; i++) {
+		const x = 104 + i * 93;
+		if (i < 4) {
+			s +=
+				L(x + 16, 268, x + 77, 268, green, 3) +
+				C(x, 268, 16, green) +
+				tick(x + 1, 268, "#ffffff", 3);
+		} else {
+			s +=
+				C(x, 268, 16, "#ffffff", stroke(green, 3)) +
+				T(x, 274, "5", 16, green, 800, MID);
+		}
+	}
+	s +=
+		field(318, "COMPETITION") +
+		T(106, 361, "Piala Kenari U-15", 21, ink, 650) +
+		field(410, "ADDRESS") +
+		runs(106, 453, 20, ink, 650, "", [
+			["piala-kenari"],
+			[".example.org", `fill="${muted}" font-weight="500"`],
+		]) +
+		tick(470, 446, green, 3) +
+		T(88, 494, "Available", 16, green, 700) +
+		caps(88, 530, "COLOURS", muted);
+	[blue, navy, gold].forEach((tone, i) => {
+		s +=
+			R(88 + i * 136, 544, 124, 44, paper, 10, stroke(line, 1.5)) +
+			C(112 + i * 136, 566, 12, tone) +
+			T(132 + i * 136, 572, tone.toUpperCase(), 15, ink, 600);
+	});
+	s +=
+		field(616, "DISPLAY FONT") +
+		T(106, 659, "BEBAS NEUE", 22, ink, 800, 'letter-spacing="2"') +
+		R(88, 712, 404, 56, green, 12) +
+		T(290, 747, "Pay and create", 22, "#ffffff", 700, MID);
+	// The rollout: every step recorded, ending with the owner's email.
+	s +=
+		panel(548, 190, 592, 310) +
+		caps(576, 230, "ROLLOUT", muted) +
+		T(1112, 230, "16 of 16 steps", 17, green, 700, END) +
+		R(576, 246, 536, 8, green, 4);
+	[
+		"validate",
+		"secrets",
+		"repo",
+		"repo files",
+		"storage",
+		"database",
+		"broker",
+		"hub",
+		"image",
+		"files",
+		"init",
+		"up",
+		"route",
+		"dns (wildcard)",
+		"verify",
+		"notify",
+	].forEach((name, i) => {
+		const x = i < 8 ? 586 : 864;
+		const y = 284 + (i % 8) * 26;
+		s +=
+			C(x, y - 5, 9, green) +
+			tick(x + 1, y - 5, "#ffffff", 2.2) +
+			T(x + 20, y, name, 17, ink, 500);
+	});
+	// The new competition, live on its own subdomain.
+	s +=
+		panel(548, 524, 592, 276) +
+		R(572, 544, 544, 36, paper, 18) +
+		C(594, 562, 6, green) +
+		T(610, 568, "piala-kenari.example.org", 17, ink, 600) +
+		chip(1036, 548, 64, "LIVE", green, "#ffffff", 28, 14) +
+		R(572, 592, 544, 60, navy, 10) +
+		C(606, 622, 20, gold) +
+		T(606, 628, "PK", 15, navy, 800, MID) +
+		T(640, 631, "PIALA KENARI U-15", 22, "#ffffff", 800, 'letter-spacing="2"') +
+		caps(588, 684, "STANDINGS", muted) +
+		T(1000, 684, "P", 15, muted, 700, MID) +
+		T(1080, 684, "PTS", 15, muted, 700, MID);
+	[
+		["1", "Kenari Muda", "3", "9"],
+		["2", "Bintang Pantai", "3", "6"],
+		["3", "Bukit Hijau FC", "3", "3"],
+	].forEach(([pos, team, played, pts], i) => {
+		const y = 716 + i * 30;
+		s +=
+			T(592, y, pos, 17, muted, 700) +
+			T(620, y, team, 18, ink, 600) +
+			T(1000, y, played, 17, ink, 500, MID) +
+			T(1080, y, pts, 17, ink, 800, MID) +
+			(i < 2 ? L(588, y + 11, 1100, y + 11, line, 1) : "");
+	});
+	return scene(
+		"Competition Management System: a five-step competition form on its review step, a rollout panel with all sixteen steps done, and the new competition site live on its own subdomain",
+		paper,
+		s,
+	);
+}
+
 export const newScenes = [
 	["mining-haul-dispatch", haulDispatch],
 	["mining-fatigue-guard", fatigueGuard],
@@ -1686,4 +1810,5 @@ export const newScenes = [
 	["continuum-knowledge-resilience", continuum],
 	["rukisa-wedding-photo-sharing", rukisa],
 	["ai-video-clipper", videoClipper],
+	["competition-management-system", competitionCms],
 ];
