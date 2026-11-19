@@ -504,6 +504,102 @@
       "content": "\n## The challenge\n\nLong-form video is where the best material hides. A one-hour podcast, interview or webinar usually holds a handful of moments that would work on their own as short clips, but finding them means watching the whole recording, judging which passages make sense without the rest, cutting on clean word boundaries, reframing a wide shot for a phone screen and captioning it, every episode.\n\nMost open-source clippers send isolated transcript chunks to a language model, crop one vertical output and verify little. The clips start mid-thought, answer a question the viewer never hears or cut away from the person speaking, and nobody can see why a moment was chosen.\n\n## What we built\n\nAI Video Clipper is a local-first command-line tool that turns long-form video, from a file or a YouTube link, into reviewed vertical and horizontal clips, each with the evidence and reasoning behind it.\n\n- **Local media pipeline.** FFmpeg, faster-whisper word timestamps, Silero VAD, sherpa-onnx diarization, PySceneDetect scenes, YuNet and MediaPipe faces, and librosa and YAMNet audio events all run on the user's machine, so the video never leaves it\n- **Bring-your-own reasoner.** Editorial decisions come from an agent CLI the user is already logged into, Claude Code or Codex CLI, from any other CLI through a command backend, or from a deterministic heuristic editor that makes no model calls at all\n- **A context engine, not transcript chunks.** Raw evidence becomes sentences, speaker runs and topics, then a whole-video semantic map, then small per-decision context packs that grow only when the model asks for more\n- **A candidate funnel.** Every sentence-aligned window that fits the target durations is narrowed by a local prefilter to 40, by batched AI discovery to 18, by deep verification to 8 and by ranking to 6, so the expensive reasoning only sees the strongest few\n- **One edit decision list, any aspect ratio.** The same decisions render as 9:16, 16:9, 1:1 or a custom list, with crops that follow the active speaker, split screens for two speakers and blurred-background fits for slides\n- **Word-highlight captions.** Four caption templates (bold-pop, clean, boxed and neon), a title overlay that wraps and shrinks inside the safe area, and `.srt`, `.vtt` and `.ass` files beside every clip\n- **QA with targeted repair.** Each render is checked for cut-off speech, caption accuracy through a second transcription, sync, loudness, black frames and framing, and a failure repairs only the clip that failed\n- **Human review.** Editors list ranked clips, open a clip's decision trail, trim, retitle, change a layout, approve, reject or add clips, and can render only what they approved\n- **Usage reports.** Every job reports compute time per stage, cache hit rates, model calls and tokens, and CPU, RAM and GPU use, and writes an HTML review page with players, keyframes and scores\n\n## How it works\n\n### Extract the evidence\n\nA local file, or a video downloaded once with yt-dlp, is decoded to 16 kHz mono audio and analysed on the machine: speech regions from VAD, a transcript with word timings from large-v3-turbo on CUDA or the small model on CPU, speaker turns, scene cuts with keyframes, face tracks with mouth activity, and audio events such as laughter, applause and music. These stages belong to the source video, so every later job on it reuses them.\n\n### Build the context\n\nThe first layer turns raw evidence into sentences, paragraphs, pauses, speaker runs and topics, and contains diarization noise by relabelling short label flips inside another speaker's unfinished phrase. The second layer makes one model pass over a compact transcript to write a summary, topics, highlights, speaker roles and narrative units linked by what they depend on and what they pay off.\n\n### Find and verify moments\n\nThe prefilter scores windows locally on hook cues, completeness, questions and answers, energy, audio events and dependency risk. AI discovery triages the survivors in batches of eight, then verification gives each candidate a context pack with its sentences, neighbours, topic, related narrative units and visual and audio notes. The model may ask for more context a bounded number of times, and a candidate that still lacks it is rejected as missing context.\n\n### Rank and review\n\nModel scores are blended with local measurements under configurable weights, with hard rules for cut-off starts and endings, duplicates and topics to avoid. The result is an edit decision list with bounds snapped between words, a title, a hook, hashtags and evidence references, which an editor can review before anything renders.\n\n### Frame, render, check\n\nFor each clip and aspect, a framing plan follows the active speaker with hysteresis and smoothing, and switches to a split or fit layout when the shot calls for it. A NumPy and OpenCV compositor feeds a single FFmpeg encode with libass captions and two-pass loudness normalisation, and QA checks every render before it is exported.\n\n## Engineering insights\n\nThe pipeline is a graph of cached, resumable stages. Deterministic local tools produce the evidence, the reasoner only makes editorial decisions over compact, timestamped context, and deterministic code turns those decisions into renders.\n\n- **Content-addressed stages.** A stage's fingerprint hashes its version, the source file's SHA-256, the slice of configuration it reads and its dependencies' fingerprints. New caption colours only re-render, new scoring weights re-rank without a model call, and nothing re-transcribes unless the source changes; a test suite enforces that matrix\n- **Crash-safe caching.** Stages write into a temporary directory and are renamed into place only once their manifest is complete, so an interrupted run never leaves a partial cache entry and the next run carries on from the last finished stage\n- **Validated reasoning.** Every model answer is checked against a strict JSON Schema generated from Pydantic models, then against the context the model was shown, such as sentence ranges that must sit inside it. A bounded repair loop feeds validator errors back, and valid answers are cached in SQLite by prompt hash\n- **Subscription-safe usage.** API key variables are stripped from the CLI environment unless explicitly allowed, so a run never switches to pay-as-you-go billing silently. Per-run call and prompt budgets apply, and a usage-limit error stops the run cleanly; resuming later reuses every cached answer\n- **Measured end to end.** On a 21.4-minute interview with an RTX 2060, transcription ran at about 24 times realtime, the editorial pass took 14 Claude Code calls, all 12 renders passed QA after two automatic boundary repairs, and a second job on the same video made no model calls at all\n- **Built for a locked-down Windows machine.** Smart App Control refuses unsigned native modules it has no reputation for, so dependencies are pinned to releases it accepts, mypy is built from source, and the tool names the refused file and the fix instead of printing a traceback\n\n## Design system\n\nThe visual language lives where viewers and editors meet the tool: captions that stay readable on any footage, and a plain review page that keeps attention on the clips.\n\n- **Colour.** Captions are white with a black outline. The default bold-pop template marks the word being spoken in highlight yellow, the neon template marks it in neon green, and the boxed template sets white text on an opaque black box. The review page uses a light grey page under white cards, green score bars, red QA issues and tinted status pills for approved, rejected and pending clips\n- **Typography.** Captions and titles default to bold Arial, sized as a fraction of the frame height so every aspect ratio stays consistent. A vertical caption holds at most two lines of 22 characters, and titles wrap inside the safe area and shrink to 60% before an ellipsis is used\n- **Components.** Four caption templates, a title overlay, four layouts (crop, split, fit and full), terminal tables for ranked clips and decision trails, and a static review page with players, keyframes, scores, transcripts and the exact review commands for each clip\n- **Accessibility.** Every clip ships with burned-in captions for muted viewing plus `.srt` and `.vtt` files for platform captions. The outline or box keeps captions legible on any background, captions move to the seam in split layouts so they never cover a face, each render's captions are transcribed again to check them against the speech, and every status pill carries a text label as well as a colour\n\n## Where this fits\n\nTeams that publish long-form video, such as podcasts, webinars, lectures or interviews, can turn each episode into reviewable short clips without sending the footage to a third-party service, and the same evidence-first pattern suits any AI workflow where a model makes judgement calls that people need to check. Explore our [AI solutions](/services/ai-solutions) and [computer vision](/services/computer-vision) work, or [talk to us about your content](/contact).\n"
     },
     {
+      "filename": "artly-offline-learning-platform.md",
+      "data": {
+        "title": "Offline lessons. Consistent state. One shared runtime.",
+        "slug": "artly-offline-learning-platform",
+        "project": "Artly",
+        "summary": "An offline-first instruction platform with a shared React runtime across web, Android and desktop, explicit lesson transitions, ordered local persistence and platform-specific media delivery.",
+        "client": "",
+        "industry": "Education and research",
+        "services": [
+          "web-apps",
+          "mobile-apps"
+        ],
+        "year": 2026,
+        "status": "Research",
+        "stack": [
+          "TypeScript",
+          "React",
+          "Vite",
+          "Capacitor",
+          "Tauri",
+          "IndexedDB",
+          "Workbox",
+          "Vitest",
+          "React Testing Library"
+        ],
+        "stackLayers": {
+          "frontend": [
+            "React 19",
+            "TypeScript",
+            "React Router",
+            "CSS Modules",
+            "HTML Audio",
+            "HTML Video"
+          ],
+          "backend": [],
+          "data": [
+            "IndexedDB",
+            "Capacitor Preferences",
+            "Tauri Store",
+            "localStorage"
+          ],
+          "ai": [],
+          "infrastructure": [
+            "Vite",
+            "Capacitor Android",
+            "Tauri 2",
+            "vite-plugin-pwa",
+            "Workbox",
+            "Vitest",
+            "React Testing Library",
+            "ESLint"
+          ]
+        },
+        "results": [],
+        "featured": false,
+        "order": 280,
+        "evidence": [
+          "README.md",
+          "docs/multiplatform.md",
+          "package.json",
+          "vite.config.ts",
+          "src/app/services.ts",
+          "src/app/navigation.ts",
+          "src/app/LanguageProvider.tsx",
+          "src/content/types.ts",
+          "src/content/sequence.ts",
+          "src/content/validation.ts",
+          "src/content/assets.ts",
+          "src/content/tutorialVideo.ts",
+          "src/features/progress/progress.ts",
+          "src/features/progress/lessonAttempt.ts",
+          "src/features/lessons/useLessonSession.ts",
+          "src/features/lessons/useStepDelay.ts",
+          "src/features/lessons/useStepAudio.ts",
+          "src/features/lessons/StepIllustration.tsx",
+          "src/features/lessons/TutorialPlayer.tsx",
+          "src/services/storage.ts",
+          "src/services/progressRepository.ts",
+          "src/services/platform.ts",
+          "src/services/serviceWorker.ts",
+          "src/services/progressRepository.test.ts",
+          "src/services/desktopStorage.test.ts",
+          "src/services/serviceWorker.test.ts",
+          "src/features/lessons/useLessonSession.test.tsx",
+          "src/features/lessons/LessonAudio.test.tsx",
+          "scripts/content-check.mjs",
+          "scripts/check-pwa.mjs"
+        ],
+        "cover": "/work/artly-offline-learning-platform/architecture.png",
+        "coverAlt": "Artly architecture diagram: a typed content catalog feeds one React lesson runtime, delivered through a web PWA, Capacitor Android and Tauri desktop, each with its own local persistence adapter.",
+        "coverCaption": "Architecture diagram derived from the implementation.",
+        "sharingImage": "/work/artly-offline-learning-platform/architecture.png"
+      },
+      "content": "\n## The challenge\n\nAn instruction app has to preserve more than the current screen. A lesson must retain its position after reopening, reject repeated input, release media when a step changes and behave consistently across browser and native navigation. Those guarantees must hold without a network connection or a server session.\n\nArtly applies these constraints to guided drawing sessions for academic research. The engineering problem is a shared lesson runtime with controlled progression, bilingual content and durable local state across delivery targets.\n\n## What we built\n\nOne React and TypeScript application separates lesson rules, content and device services, with distinct builds for the web PWA, Capacitor Android package and Tauri desktop host.\n\n- **An explicit lesson model.** Typed sketch and colouring steps become one ordered sequence. Progress is either in progress at a step or completed; a separate transition pauses before colouring until the participant continues\n- **A platform-neutral persistence boundary.** Progress and settings use an asynchronous key-value interface. Android uses Capacitor Preferences, desktop uses Tauri Store, and the browser prefers IndexedDB with localStorage and memory fallbacks\n- **Controlled offline delivery.** The web build precaches the application, illustrations and narration. Native builds load packaged content directly and exclude web service-worker registration\n- **A validated bilingual catalog.** Levels, categories, objects and lessons are data rather than component branches. Validation checks references, identifiers, translations, step counts and sketch-before-colour ordering\n- **Scoped media playback.** Narration belongs to the active step and attempt. Native builds also expose packaged tutorial videos with playback and seeking, while the production web interface uses still illustrations\n\n## How it works\n\n### Compile the lesson sequence\n\nThe catalog resolves a lesson's objects into ordered steps. Each step receives a key containing the object's position, object ID and step ID. Vite discovers bundled illustrations and media at build time, and a content checker reports structural errors and missing image references.\n\n### Restore local progress\n\nThe repository validates the saved schema and lesson identity before resolving the stored step key against the current sequence. A usable record resumes its step; an absent or removed step starts the lesson again. Existing version-one records can restore without the newer audio-attempt field.\n\n### Guard each transition\n\nEach visible instruction starts a fresh five-second readiness delay. The advance handler also checks readiness, a synchronous step latch, a monotonic cooldown and a finishing flag. Rapid taps and stale callbacks cannot advance the same step twice. Steps stay inside the lesson route, so Back exits the lesson rather than rewinding its instructions.\n\n### Save in write order\n\nProgress writes enter a promise queue, and reads wait for pending writes. IndexedDB writes resolve on transaction completion; the desktop adapter explicitly saves its store. The completion screen waits for the repository operation to settle, while handled storage failures let the session continue.\n\n## Engineering insights\n\nThe architecture keeps lesson behaviour in the shared application and limits platform differences to storage, device capabilities and build configuration.\n\n- **Stable identity instead of an array offset.** Saved progress references a step key, so reordering steps within the same object does not silently resume a different instruction. Removing the saved step invalidates the resume position; moving an object changes its positional key\n- **Persistence is ordered, not assumed.** Serializing writes prevents a slow earlier save from overwriting a later one within the repository instance. Corrupt records are discarded. Memory fallback keeps the app usable but cannot preserve progress after close; there is no cross-device synchronization\n- **Updates respect active sessions.** A waiting web service worker activates only while the page has received no pointer or keyboard input. Once interaction begins, the update waits for a later opening. Native packages use installer updates and never load content through a web service worker\n- **Audio limits survive reopening.** An attempt stores per-step playback counts alongside progress. Successful playback starts consume the allowance; failed starts do not. Attempt identity rejects callbacks from an older attempt, and leaving a step pauses audio and removes its listeners\n- **Media weight follows the target.** Tutorial playback is lazy-loaded for native builds and development preview. The production web interface excludes that player, and MP4 tutorials are outside the web precache patterns. Android and desktop package tutorial assets for local use\n- **Tests target failure modes.** The source includes regression tests for stale handlers, repeated input, restored-step delays, audio-attempt continuity, corrupt storage, ordered writes, desktop saves and native exclusion from service workers. These checks exercise the boundaries where session state can drift\n\nThe implementation is a research application, with no claimed learning outcome or production usage metric. Desktop packaging is configured for Windows and macOS; the source documentation records Windows verification and leaves the macOS build unverified. Signing, notarization and physical-device offline checks remain separate release work.\n\n## Design system\n\nThe interface contract follows the lesson state: one active instruction, one forward action and consistent exit behaviour across delivery targets.\n\n- **State drives controls.** Next and Finish use the same readiness guard as the transition handler. Audio exposes unavailable, playing, failed and limit-reached states through localized accessible labels\n- **Language is a content boundary.** English and Bahasa Indonesia share typed interface keys and localized lesson fields. The selected language persists locally, and the document language follows the active locale\n- **Feedback has redundant cues.** Text accompanies the progress marker, image alternatives describe instruction artwork, and reduced-motion rules remove nonessential animation\n- **Device behaviour stays behind adapters.** Android Back, app exit and screen wakefulness are platform services, keeping native APIs out of the lesson progression model\n\n## Where this fits\n\nThis architecture suits offline instruction tools, guided field procedures and training applications that need consistent local workflows across browser and packaged clients. Its reusable elements are typed content, guarded transitions, storage adapters and target-specific asset delivery.\n\nExplore our [web application engineering](/services/web-apps) and [mobile application development](/services/mobile-apps), or [discuss your offline workflow](/contact).\n"
+    },
+    {
       "filename": "ball-auto-labelling-cvat.md",
       "data": {
         "title": "Find the small ball. Keep annotations editable.",
@@ -7500,6 +7596,8 @@
     "/work/ai-venue-event-decor-visualizer/interface-preview.svg",
     "/work/ai-video-clipper/interface-preview.png",
     "/work/ai-video-clipper/interface-preview.svg",
+    "/work/artly-offline-learning-platform/architecture.png",
+    "/work/artly-offline-learning-platform/architecture.svg",
     "/work/ball-auto-labelling-cvat/interface-preview.png",
     "/work/ball-auto-labelling-cvat/interface-preview.svg",
     "/work/call-quality-assurance-ai/interface-preview.png",

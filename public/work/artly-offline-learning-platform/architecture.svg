@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 -100 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Artly: one lesson runtime, three delivery targets</title>
+  <desc id="desc">A validated bilingual content catalog feeds a shared React lesson runtime. Web PWA, Capacitor Android and Tauri desktop use separate local storage adapters.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#203249" stroke-width="1" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect y="-100" width="1600" height="1200" fill="#0b1420"/>
+  <rect y="-100" width="1600" height="1200" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="104" y="98" fill="#b0c9e5" font-size="24" letter-spacing="5">ARTLY / SYSTEM ARCHITECTURE</text>
+    <text x="100" y="176" fill="#f1f6fc" font-size="52" font-weight="700">One lesson runtime.</text>
+    <text x="100" y="240" fill="#f1f6fc" font-size="52" font-weight="700">Three delivery targets.</text>
+    <path d="M104 282H1496" stroke="#29405a"/>
+
+    <rect x="104" y="326" width="420" height="234" rx="12" fill="#111f30" stroke="#38526f"/>
+    <text x="136" y="371" fill="#83b9f4" font-size="19" letter-spacing="2">CONTENT CONTRACT</text>
+    <text x="136" y="423" fill="#f1f6fc" font-size="30" font-weight="700">Typed lesson catalog</text>
+    <text x="136" y="467" fill="#c2d0e0" font-size="23">Bilingual instructions</text>
+    <text x="136" y="502" fill="#c2d0e0" font-size="23">Ordered steps + bundled media</text>
+    <text x="136" y="537" fill="#91a8c1" font-size="20">Structural and asset validation</text>
+
+    <path d="M524 443H592" stroke="#83b9f4" stroke-width="2"/>
+    <circle cx="592" cy="443" r="5" fill="#83b9f4"/>
+
+    <rect x="604" y="326" width="892" height="234" rx="12" fill="#142a43" stroke="#619ad5" stroke-width="2"/>
+    <text x="640" y="371" fill="#a8cefa" font-size="19" letter-spacing="2">SHARED REACT + TYPESCRIPT CORE</text>
+    <text x="640" y="423" fill="#f1f6fc" font-size="32" font-weight="700">Lesson session</text>
+    <text x="640" y="466" fill="#cbdcf0" font-size="23">Readiness guards / stable step identity / scoped media</text>
+    <path d="M640 490H1460" stroke="#365575"/>
+    <text x="640" y="531" fill="#cbdcf0" font-size="23">Progress repository</text>
+    <text x="1044" y="531" fill="#9cbee3" font-size="22">Ordered async writes</text>
+
+    <path d="M1050 560V614H324V656M1050 614H800V656M1050 614H1276V656" fill="none" stroke="#619ad5" stroke-width="2"/>
+    <circle cx="1050" cy="614" r="5" fill="#83b9f4"/>
+    <rect x="104" y="656" width="440" height="220" rx="12" fill="#111f30" stroke="#38526f"/>
+    <rect x="580" y="656" width="440" height="220" rx="12" fill="#111f30" stroke="#38526f"/>
+    <rect x="1056" y="656" width="440" height="220" rx="12" fill="#111f30" stroke="#38526f"/>
+
+    <text x="136" y="704" fill="#f1f6fc" font-size="30" font-weight="700">Web PWA</text>
+    <text x="136" y="749" fill="#a8cefa" font-size="23">IndexedDB</text>
+    <text x="136" y="784" fill="#aebfd2" font-size="21">localStorage / memory fallback</text>
+    <path d="M136 809H512" stroke="#29405a"/>
+    <text x="136" y="850" fill="#aebfd2" font-size="22">Workbox precache</text>
+
+    <text x="612" y="704" fill="#f1f6fc" font-size="30" font-weight="700">Android</text>
+    <text x="612" y="749" fill="#a8cefa" font-size="23">Capacitor Preferences</text>
+    <text x="612" y="784" fill="#aebfd2" font-size="21">Native key-value persistence</text>
+    <path d="M612 809H988" stroke="#29405a"/>
+    <text x="612" y="850" fill="#aebfd2" font-size="22">Packaged lessons + video</text>
+
+    <text x="1088" y="704" fill="#f1f6fc" font-size="30" font-weight="700">Desktop</text>
+    <text x="1088" y="749" fill="#a8cefa" font-size="23">Tauri Store</text>
+    <text x="1088" y="784" fill="#aebfd2" font-size="21">App-data directory persistence</text>
+    <path d="M1088 809H1464" stroke="#29405a"/>
+    <text x="1088" y="850" fill="#aebfd2" font-size="22">Packaged lessons + video</text>
+
+    <text x="104" y="946" fill="#91a8c1" font-size="21">LOCAL STATE PER INSTALLATION</text>
+    <text x="1496" y="946" fill="#91a8c1" font-size="21" text-anchor="end">Web cache / native bundles</text>
+  </g>
+</svg>

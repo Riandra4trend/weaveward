@@ -1,6 +1,6 @@
 # Project catalog
 
-Owner record updated 13 November 2026. The source inventory covers twenty-six folders under `C:\Users\riand\Project\AI`: twenty-three owned products or integrations, two projects on the co-founder's GitHub account and one upstream CVAT checkout. The website includes those twenty-five cases, IT Skill Meter (a credited prior team project) and the Competition Management System (see below), for twenty-seven project studies. The `standard` folder in the same directory holds the shared engineering standard and is not a portfolio case.
+Owner record updated 19 November 2026. The source inventory covers twenty-six folders under `C:\Users\riand\Project\AI`: twenty-three owned products or integrations, two projects on the co-founder's GitHub account and one upstream CVAT checkout. The website includes those twenty-five cases, IT Skill Meter (a credited prior team project), the Competition Management System and Artly (see below), for twenty-eight project studies. The `standard` folder in the same directory holds the shared engineering standard and is not a portfolio case.
 
 The five existing private GitHub repositories keep their original URLs and local changes. The six repositories added on 12 October hold reviewed source revisions, and the eleven product repositories added on 14 October hold one initial commit each. All seventeen are **PRIVATE** on the owner's account, with `main` pushed and the remote commit verified against the local source. AI Video Clipper, added on 12 November, is also **PRIVATE** with one initial commit. Rukisa and Continuum sit on the co-founder's account, and the owner confirms the visibility of both.
 
@@ -64,6 +64,14 @@ Added on 13 November 2026 at the owner's request. The study draws on repositorie
 - The order pages in `binabola-homepage`, the operator console pages in `binabola-cms` and the open-registration hub change in `binabola-server`, all on their 12 November release branches
 
 These repositories belong to the organisation and were read, not published or changed, by this work. The public case names no client and leaves out hostnames, addresses and the edge TLS mode. It describes the rollout that the provisioner's first live run exercised on 12 November 2026 (one shared host, one subdomain per competition), not the dedicated-host control plane that the platform's architecture document recommends and that has not provisioned an instance end to end. Upgrades of running instances, teardown through the API, the open-registration hub release and the other items under "What comes next" are presented as planned, not built. Competition features are described as unit tested and smoke tested; the platform's end-to-end suites cover its platform modules only.
+
+## Artly (Personal Space)
+
+Added on 19 November 2026 from the owner’s local `Personal Space/artly` repository, reviewed at `f21747a`. [Artly’s case](../content/work/artly-offline-learning-platform.md) describes the implemented offline instruction runtime, not a commissioned client engagement or a measured educational outcome. The application’s source name is “Let’s Draw Today”; Artly is the owner’s portfolio project name.
+
+The evidence is the README, `docs/multiplatform.md`, package and Vite configuration, typed content and validation, lesson session and progress domain, platform/storage adapters, service-worker registration, media components and their regression tests. The case distinguishes browser precaching of illustrations and narration from packaged native tutorial videos. Progress remains per installation, with no account or cross-device synchronization. The ordered write queue does not make storage failures impossible, and the memory fallback is explicitly nonpersistent.
+
+Windows packaging verification and unresolved macOS build/signing work are reported as documented in the source, not as checks rerun for this portfolio addition. No Artly device builds, physical-device offline tests, educational study or production deployment were performed in this review. The original architecture illustration under `public/work/artly-offline-learning-platform/` represents code relationships, not an application screenshot. No participant data, installer binaries or lesson media are copied into the portfolio. Artly’s repository and runtime files are unchanged; repository visibility was not checked and no public source link is claimed.
 
 ## Prior team project: IT Skill Meter
 

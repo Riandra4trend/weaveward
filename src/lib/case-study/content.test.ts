@@ -48,8 +48,8 @@ const kinds = (sections: readonly TCaseStudySection[]): readonly string[] =>
 	A.map(sections, (section: TCaseStudySection): string => section.kind);
 
 describe("project study content", (): void => {
-	it("has twenty-seven studies", (): void => {
-		expect(A.length(studyFiles())).toBe(27);
+	it("has twenty-eight studies", (): void => {
+		expect(A.length(studyFiles())).toBe(28);
 	});
 
 	it.each([...studyFiles()])(
