@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Competition Management System · Liga Pelajar Nusantara U-15</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{position:relative;background:#fff;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:20px;color:#111827;-webkit-font-smoothing:antialiased}
+svg{display:block}
+/* header: fixed, 80 px, 2 px #EBEBEB border */
+.hdr{position:absolute;left:0;top:0;width:1440px;height:80px;background:#fff;border:2px solid #ebebeb;display:flex;align-items:center;justify-content:space-between;z-index:3}
+.logo{width:256px;height:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.logo .mk{width:34px;height:34px;border-radius:9px;background:#60bc57;display:flex;align-items:center;justify-content:center}
+.logo b{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#111827}
+.logo b span{color:#60bc57}
+.demo{margin-right:24px;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;font-size:12.5px;font-weight:600;color:#374151}
+.demo i{width:7px;height:7px;border-radius:50%;background:#d97706;display:block}
+/* sidebar rail: fixed under the header, w-20 */
+.side{position:absolute;left:0;top:80px;width:80px;height:820px;background:#fff;border-right:1px solid #f3f4f6;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;flex-direction:column;z-index:2}
+.tg{display:flex;justify-content:center;padding:12px 12px 0}
+.ibtn{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#374151}
+.navv{flex:1;overflow:hidden;position:relative}
+.navi{position:absolute;left:0;right:0;top:0}
+.it{position:relative;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#666}
+.it.on{color:#60bc57;background:rgba(240,253,244,.5)}
+.it.on::before{content:"";position:absolute;left:0;top:10px;width:4px;height:24px;background:#60bc57;border-radius:0 9999px 9999px 0}
+.it svg{width:20px;height:20px}
+.dots{height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:16px;font-weight:500;color:#6b7280;letter-spacing:.5px}
+.sec{margin-bottom:12px}
+.foot{padding:12px;border-top:1px solid #f3f4f6;background:#fff}
+.fbox{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px;border-radius:12px;background:rgba(249,250,251,.5);border:1px solid rgba(243,244,246,.5)}
+.av{width:36px;height:36px;border-radius:8px;background:#60bc57;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px #dcfce7}
+.out{width:32px;height:32px;border-radius:8px;background:#fef2f2;border:1px solid #fee2e2;color:#ef4444;display:flex;align-items:center;justify-content:center}
+/* content: md:ml-20, px-6, md:pt-32 */
+.page{position:absolute;left:104px;top:128px;width:1312px}
+.ph{margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.ph .t{display:flex;align-items:center;gap:12px}
+h1{margin:0;font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.01em;color:#111827}
+.ph p{margin:4px 0 0;color:#374151}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:#111827;font-size:14px;font-weight:600;white-space:nowrap}
+.bdg{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 8px;border-radius:6px;font-size:12.5px;font-weight:600;line-height:1.375;white-space:nowrap}
+.bdg::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:currentColor}
+.ok{background:#dcfce7;color:#166534}
+.proc{background:#dbeafe;color:#1e40af}
+.proc::before{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.neu{background:#f3f4f6;color:#374151}
+.neu::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.ban{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;padding:12px 14px;border-radius:10px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;font-size:13.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{min-width:0;border:1px solid #e5e7eb;border-radius:12px;background:#fff}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 0}
+.ch h2{margin:0;font-size:15px;font-weight:700;color:#111827}
+.ch .as{font-size:13px;color:#4b5563}
+.cb{padding:14px 18px 18px}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid #e5e7eb}
+li:first-child{padding-top:0;border-top:none}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lr b{font-weight:600;color:#111827}
+.tm{font-size:12.5px;color:#4b5563}
+.dt{font-size:12.5px;color:#374151;overflow-wrap:anywhere}
+.col{display:flex;flex-direction:column;gap:20px}
+dl{margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);align-items:start;column-gap:12px;row-gap:8px;font-size:13.5px}
+dt{font-size:12.5px;color:#4b5563}
+dd{margin:0;min-width:0;color:#111827;overflow-wrap:anywhere}
+.lnk{font-weight:600;color:#111827;text-decoration:underline;text-decoration-color:#9ca3af;text-underline-offset:3px}
+.tx{margin:0 0 12px;color:#374151}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">
+    <div class="mk"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 6.3l3.1 2.3-1.2 3.7H8.1L6.9 8.6z"/><path d="M10 6.3V2.8M13.1 8.6l3.3-1.1M11.9 12.3l2 2.9M8.1 12.3l-2 2.9M6.9 8.6L3.6 7.5"/></svg></div>
+    <b>Operator<span> CMS</span></b>
+  </div>
+  <span class="demo"><i></i>Data demo</span>
+</header>
+
+<aside class="side">
+  <div class="tg"><span class="ibtn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l5 5-5 5M10.5 5l5 5-5 5"/></svg></span></div>
+  <div class="navv">
+    <div class="navi">
+      <div class="sec">
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 8v4h2.5l6 3.5v-11L6 8z"/><path d="M14.5 7.5a3.5 3.5 0 010 5M6.5 12l1 4h2l-1-3.6"/></svg></span>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></svg></span>
+      </div>
+      <div class="sec">
+        <div class="dots">•••</div>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3.5h8v4.5a4 4 0 01-8 0z"/><path d="M6 5H3.5v1.5A2.5 2.5 0 006 9M14 5h2.5v1.5A2.5 2.5 0 0114 9M10 12v3M7 16.5h6"/></svg></span>
+        <span class="it on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3.5h8v4.5a4 4 0 01-8 0z"/><path d="M6 5H3.5v1.5A2.5 2.5 0 006 9M14 5h2.5v1.5A2.5 2.5 0 0114 9M10 12v3M7 16.5h6"/></svg></span>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.5 16c.4-2.8 2.5-4.5 5-4.5s4.6 1.7 5 4.5"/><circle cx="14" cy="7.5" r="2.2"/><path d="M14.5 11.6c1.8.3 2.9 1.8 3.1 3.9"/></svg></span>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2"/><circle cx="7.5" cy="8.5" r="1.5"/><path d="M3.5 14.5l4-3.5 3 2.5 2.5-2 3.5 3"/></svg></span>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.5 16c.4-2.8 2.5-4.5 5-4.5s4.6 1.7 5 4.5"/><circle cx="14" cy="7.5" r="2.2"/><path d="M14.5 11.6c1.8.3 2.9 1.8 3.1 3.9"/></svg></span>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.5 16c.4-2.8 2.5-4.5 5-4.5s4.6 1.7 5 4.5"/><circle cx="14" cy="7.5" r="2.2"/><path d="M14.5 11.6c1.8.3 2.9 1.8 3.1 3.9"/></svg></span>
+      </div>
+      <div class="sec">
+        <div class="dots">•••</div>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 4l7.5 3.5L10 11 2.5 7.5z"/><path d="M5.5 9v3.8c1.2 1.2 2.7 1.8 4.5 1.8s3.3-.6 4.5-1.8V9M17.5 7.5v4.5"/></svg></span>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.5 16c.4-2.8 2.5-4.5 5-4.5s4.6 1.7 5 4.5"/><circle cx="14" cy="7.5" r="2.2"/><path d="M14.5 11.6c1.8.3 2.9 1.8 3.1 3.9"/></svg></span>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.5"/></svg></span>
+      </div>
+      <div class="sec">
+        <div class="dots">•••</div>
+        <span class="it"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5.5c-1.5-1.2-3.6-1.8-6.5-1.5v11c2.9-.3 5 .3 6.5 1.5 1.5-1.2 3.6-1.8 6.5-1.5V4c-2.9-.3-5 .3-6.5 1.5zM10 5.5v11"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="fbox">
+      <div class="av">DS</div>
+      <span class="out"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5h-3v11h3M10.5 5l3 3-3 3M13.5 8H6"/></svg></span>
+    </div>
+  </div>
+</aside>
+
+<main class="page">
+  <div class="ph">
+    <div>
+      <div class="t"><h1>Liga Pelajar Nusantara U-15</h1><span class="bdg proc">Sedang disiapkan</span></div>
+      <p>https://lpn-u15.kompetisi.example</p>
+    </div>
+    <span class="btn">Kembali ke daftar</span>
+  </div>
+
+  <p class="ban" style="margin-top:0">Sedang disiapkan: 5 dari 16 langkah selesai. Halaman ini memperbarui dirinya setiap 5 detik.</p>
+
+  <div class="grid">
+    <section class="card">
+      <div class="ch"><h2>Langkah penyiapan</h2><span class="as">5 dari 16 langkah selesai</span></div>
+      <div class="cb">
+        <ol>
+          <li><div class="lr"><b>1. Memeriksa konfigurasi</b><span class="bdg ok">Selesai</span></div><span class="tm">Mulai Senin, 30 Nov 2026 · 09:41 WIB, selesai 09:41 WIB</span><span class="dt">config, slug and capacity ok</span></li>
+          <li><div class="lr"><b>2. Membuat kata sandi dan port</b><span class="bdg ok">Selesai</span></div><span class="tm">Mulai Senin, 30 Nov 2026 · 09:41 WIB, selesai 09:41 WIB</span><span class="dt">generated=6 slot=3 api_port=42006 public_port=42007 redis_index=3</span></li>
+          <li><div class="lr"><b>3. Membuat repositori GitHub</b><span class="bdg ok">Selesai</span></div><span class="tm">Mulai Senin, 30 Nov 2026 · 09:41 WIB, selesai 09:42 WIB</span><span class="dt">created https://github.example/cmp-ops/kompetisi-lpn-u15</span></li>
+          <li><div class="lr"><b>4. Menulis konfigurasi ke repositori</b><span class="bdg ok">Selesai</span></div><span class="tm">Mulai Senin, 30 Nov 2026 · 09:42 WIB, selesai 09:42 WIB</span><span class="dt">commit=4e1b9c70d2a8</span></li>
+          <li><div class="lr"><b>5. Menyiapkan penyimpanan file</b><span class="bdg ok">Selesai</span></div><span class="tm">Mulai Senin, 30 Nov 2026 · 09:42 WIB, selesai 09:43 WIB. Percobaan ke-2</span><span class="dt">bucket=cmp-lpn-u15</span></li>
+          <li><div class="lr"><b>6. Membuat database</b><span class="bdg proc">Berjalan</span></div><span class="tm">Mulai Senin, 30 Nov 2026 · 09:43 WIB</span></li>
+          <li><div class="lr"><b>7. Menyiapkan antrean pesan</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>8. Mendaftarkan kompetisi di hub</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>9. Menyiapkan image aplikasi</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>10. Menyalin file ke server</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>11. Migrasi dan data awal</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>12. Menyalakan aplikasi</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>13. Mengarahkan domain</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>14. Mengatur DNS</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>15. Memeriksa situs kompetisi bisa dibuka</b><span class="bdg neu">Menunggu</span></div></li>
+          <li><div class="lr"><b>16. Mengirim email ke pemilik</b><span class="bdg neu">Menunggu</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="col">
+      <section class="card">
+        <div class="ch"><h2>Situs kompetisi</h2></div>
+        <div class="cb">
+          <dl>
+            <dt>Alamat</dt><dd>https://lpn-u15.kompetisi.example</dd>
+            <dt>Slug</dt><dd>lpn-u15</dd>
+            <dt>Pemilik</dt><dd>rina.kusuma@lpn.example</dd>
+            <dt>Sumber</dt><dd>Dibeli di homepage</dd>
+            <dt>Pesanan</dt><dd>ord-7f3a9c21e04b4d8e9a6215c0b37de481</dd>
+            <dt>Repositori</dt><dd><span class="lnk">https://github.example/cmp-ops/kompetisi-lpn-u15</span></dd>
+            <dt>Hub</dt><dd>Belum terdaftar</dd>
+            <dt>Dibuat</dt><dd>Senin, 30 Nov 2026 · 09:41 WIB</dd>
+            <dt>Diperbarui</dt><dd>Senin, 30 Nov 2026 · 09:43 WIB</dd>
+          </dl>
+        </div>
+      </section>
+      <section class="card">
+        <div class="ch"><h2>Admin pertama</h2></div>
+        <div class="cb">
+          <p class="tx">Akun superadmin pertama di situs kompetisi ini. Kata sandinya wajib diganti saat masuk pertama kali.</p>
+          <span class="btn">Lihat kredensial admin</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

@@ -27,8 +27,8 @@ featured: false
 order: 220
 evidence: ["functions/yolo-ball/model_handler.py", "functions/yolo-ball/main.py", "functions/yolo-ball/function-gpu.yaml", "bakeoff/bakeoff.py", "deploy-models.ps1", "start-cvat.ps1", "README.md", "../cvat/README.md", "../cvat/LICENSE", "../cvat/cvat/apps/lambda_manager/views.py", "../cvat/cvat-ui/src/components/model-runner-modal/detector-runner.tsx"]
 cover: "/work/ball-auto-labelling-cvat/interface-preview.png"
-coverAlt: "Illustration of a synthetic football pitch divided into dashed inference tiles, with boxes around two players, a highlighted tile around the ball, an enlarged tile detail and a label reading Editable CVAT boxes."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "CVAT annotation job in a browser window after an automatic detector run on a synthetic wide-camera football frame, clearly marked as synthetic: green rectangles mark each player, a small red rectangle labelled BALL 26 (AUTO) marks the ball, and the objects sidebar lists the ball and person shapes with their labels."
+coverCaption: "Screen recreated from CVAT's code · Synthetic frame and demo data."
 sharingImage: "/work/ball-auto-labelling-cvat/interface-preview.png"
 ---
 

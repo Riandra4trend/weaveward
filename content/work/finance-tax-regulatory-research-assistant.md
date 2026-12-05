@@ -45,8 +45,8 @@ featured: false
 order: 10
 evidence: ["README.md", "backend/requirements.txt", "backend/requirements-local-ml.txt", "frontend/package.json", "docker-compose.yml", "backend/Dockerfile", "backend/sources/registry.py", "backend/ingestion/pipeline.py", "backend/ingestion/parsing.py", "backend/ingestion/chunking.py", "backend/ingestion/status.py", "backend/retrieval/service.py", "backend/retrieval/planner.py", "backend/retrieval/ranking.py", "backend/retrieval/amendments.py", "backend/retrieval/vector_index.py", "backend/rag/service.py", "backend/rag/citations.py", "backend/rag/prompts.py", "backend/llm/openrouter.py", "backend/llm/crypto.py", "backend/config/settings.py", "frontend/app/globals.css", "frontend/app/layout.tsx", "frontend/components/ui/badge.tsx", "frontend/components/chat/citation-chip.tsx", "frontend/contracts/FRONTEND_SPEC.md"]
 cover: "/work/finance-tax-regulatory-research-assistant/interface-preview.png"
-coverAlt: "Illustration of the research workspace: a sample regulation question, a source-grounded answer with numbered chips for an official source and article evidence, and a source library card with an article-level citation and a link to open the source."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "RAG Finance research chat in a browser window, on demo content: an Indonesian income tax question about Pasal 17 rates after UU HPP, an answer with numbered citation chips and a bracket table totalling Rp124.000.000, a warning that a cited regulation was not found in the retrieved sources, and a sources panel with article locations, pages and in-force, revoked and amendment status."
+coverCaption: "Screen recreated from the product's code · Synthetic demo data."
 sharingImage: "/work/finance-tax-regulatory-research-assistant/interface-preview.png"
 ---
 

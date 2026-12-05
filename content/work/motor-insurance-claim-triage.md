@@ -43,8 +43,8 @@ featured: false
 order: 90
 evidence: ["README.md", "ml/README.md", "docs/architecture.md", "docs/compliance.md", "docs/operations.md", "backend/pyproject.toml", "frontend/package.json", "docker-compose.yml", "infra/litellm/config.yaml", "frontend/src/App.tsx", "backend/app/config.py", "backend/app/pipeline/runner.py", "backend/app/pipeline/jobs.py", "backend/app/pipeline/assess.py", "backend/app/rules/defaults.py", "backend/app/rules/jdm.py", "backend/app/damage/detector.py", "backend/app/damage/costing.py", "backend/app/services/recommendation.py", "backend/app/services/decisions.py", "backend/app/services/fraud.py", "backend/app/services/graph.py", "backend/app/services/calibration.py", "backend/app/llm/privacy.py", "backend/app/llm/gateway.py", "backend/app/security/crypto.py", "backend/app/security/signing.py", "backend/app/api/views.py", "backend/app/api/routes_review.py", "frontend/src/index.css", "frontend/src/i18n.ts", "frontend/src/components/StatusBadge.tsx", "frontend/src/components/EvidenceViewer.tsx", "frontend/src/components/BBoxOverlay.tsx", "frontend/src/components/Graph.tsx"]
 cover: "/work/motor-insurance-claim-triage/interface-preview.png"
-coverAlt: "Illustration of the claim review: a synthetic claim file with a vehicle photo and a marked example damage region, linked photo and repair details, and an officer review checklist with documents organised, policy details checked and a recommendation ready behind a Review evidence button."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "Claim Triage officer workbench in a browser window for synthetic motor claim CLM-2026-000418: the claim header with review status, SLA and decision buttons, an evidence panel with thirteen document and photo pages, a front-left damage photo marking the bumper, headlamp and fender, and a review recommendation with damage range, net payable, fraud score and three evidence-linked reasons."
+coverCaption: "Screen recreated from the product's code · Synthetic demo data."
 sharingImage: "/work/motor-insurance-claim-triage/interface-preview.png"
 ---
 

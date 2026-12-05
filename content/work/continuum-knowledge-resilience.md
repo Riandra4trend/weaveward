@@ -39,8 +39,8 @@ featured: false
 order: 250
 evidence: ["README.md", "continuum_project_spec.md", "AGENTS.md", "docs/ARCHITECTURE.md", "docs/testing/PHASE_1_TEST_CASES.md", "docker-compose.yml", "apps/api/Dockerfile", "apps/web/Dockerfile", "apps/api/src/main.ts", "apps/api/src/app.module.ts", "apps/api/src/config/environment.ts", "apps/api/src/auth/auth.service.ts", "apps/api/src/auth/jwt-auth.guard.ts", "apps/api/src/auth/roles.guard.ts", "apps/api/src/health/health.service.ts", "apps/api/prisma/schema.prisma", "apps/api/prisma/seed.ts", "apps/web/lib/auth.ts", "apps/web/lib/auth.spec.ts", "apps/web/lib/session.ts", "apps/web/next.config.ts", "apps/web/app/(platform)/layout.tsx", "apps/web/app/(platform)/dashboard/page.tsx", "apps/web/app/sign-in/page.tsx", "apps/web/app/globals.css", "apps/web/components.json", "apps/web/components/ui/button.tsx", "apps/web/components/brand-mark.tsx"]
 cover: "/work/continuum-knowledge-resilience/interface-preview.png"
-coverAlt: "Concept illustration on synthetic data: a knowledge-area list with criticality, effective expert counts and risk levels from critical to low, beside a dark simulation panel where one engineer's absence raises the risk of two areas and lowers organizational coverage."
-coverCaption: "Concept illustration · Synthetic demo data."
+coverAlt: "Continuum workspace overview in a browser window, on synthetic data: signed in as department manager Budi Santoso, all systems ready with API, PostgreSQL and Redis up, a dark forest-green privacy card saying knowledge areas are evaluated rather than employee performance, the delivered Phase 1 capabilities and the planned knowledge inventory, evidence ledger and people directory modules."
+coverCaption: "Screen recreated from the product's code · Synthetic demo data."
 sharingImage: "/work/continuum-knowledge-resilience/interface-preview.png"
 ---
 

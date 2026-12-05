@@ -49,8 +49,8 @@ featured: false
 order: 200
 evidence: ["README.md", "docs/ARCHITECTURE.md", "docs/CAPTURE_BUNDLE.md", "backend/requirements.txt", "frontend/package.json", "capture_app/pubspec.yaml", "capture_app/README.md", "docker-compose.yml", "backend/app/pipeline/run.py", "backend/app/pipeline/reconstruction/select.py", "backend/app/pipeline/quality.py", "backend/app/services/uploads.py", "backend/app/services/dimensions.py", "backend/app/geometry/navigation.py", "backend/app/geometry/context.py", "backend/app/geometry/constraints.py", "backend/app/geometry/metrics.py", "backend/app/optimizer/layout_opt.py", "backend/app/sim/engine.py", "backend/app/sim/aggregate.py", "backend/app/sim/compare.py", "backend/app/ai/nl_edit.py", "backend/app/ai/gemini.py", "backend/app/jobs/queue.py", "backend/tests/test_api_scan.py", "backend/tests/test_sim_engine.py", "frontend/src/styles/tokens.css", "frontend/src/theme/vizPalette.ts", "frontend/src/theme/tokens.test.ts", "frontend/src/components/ui.tsx"]
 cover: "/work/spatial-digital-twin/interface-preview.png"
-coverAlt: "Isometric room-layout illustration with tables, chairs and a highlighted walking route, beside a Layout B card for clearance, comparison and export."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "Spatial Twin layout editor in a browser window for a synthetic café floor plan: a furniture library on the left, a plan with tables, booths and counters, three walking routes, a 0.72 m aisle and a blocked fire exit marked red, a selected table with handles, and a metrics panel with capacity, walking distances, evacuation time and wheelchair access."
+coverCaption: "Screen recreated from the product's code · Synthetic demo data."
 sharingImage: "/work/spatial-digital-twin/interface-preview.png"
 ---
 

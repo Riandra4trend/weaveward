@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Football Coach AI · AI coach</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --green-700:#15532f;--green-600:#1a6b3c;--green-500:#23834a;--green-100:#dcf0e4;
+  --ink-900:#0f1613;--ink-700:#26322c;--ink-500:#4d5a53;--ink-300:#8a958f;
+  --line:#dfe4e1;--surface:#fff;--surface-2:#f5f7f6;--surface-3:#eceff0;
+  --amber:#8a5a00;--amber-bg:#fdf3dd;--red:#a4231f;--red-bg:#fcebe9;
+  --radius:6px;--radius-lg:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{background:var(--surface-2);color:var(--ink-900);font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:650;letter-spacing:-0.01em}
+h1{font-size:1.4rem}h2{font-size:1.1rem}
+p{margin:0}
+svg{display:block;flex:none}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.app{display:grid;grid-template-columns:236px 1fr;height:900px}
+.sidebar{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding:16px 12px;height:900px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+.brand strong{font-size:0.95rem;letter-spacing:-0.01em;display:block;line-height:1.3}
+.brand span{display:block;font-size:0.72rem;color:var(--ink-500);font-weight:500;line-height:1.35}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--green-600);color:#fff;display:grid;place-items:center;font-weight:700;font-size:0.85rem;flex:none}
+.nav-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius);color:var(--ink-700);font-weight:500;font-size:0.88rem;min-height:40px}
+.nav-link.on{background:var(--green-100);color:var(--green-700);font-weight:600}
+.nav-group{margin-top:14px;padding:0 10px 4px;font-size:0.7rem;color:var(--ink-500);font-weight:600}
+.nav-planned{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;color:var(--ink-300);font-size:0.84rem;white-space:nowrap}
+.nav-planned small{font-size:0.68rem;color:var(--ink-300)}
+.sidebar-footer{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+
+.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:var(--radius);border:1px solid transparent;background:var(--green-600);color:#fff;font:inherit;font-weight:600;font-size:0.86rem;white-space:nowrap}
+.button.secondary{background:var(--surface);color:var(--ink-900);border-color:var(--line)}
+.button.small{min-height:32px;padding:0 10px;font-size:0.8rem}
+.icon-button{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:var(--radius);border:1px solid var(--line);color:var(--ink-700);background:transparent}
+
+.main{display:flex;flex-direction:column;min-width:0;height:900px;overflow:hidden}
+.topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.switchers{display:flex;gap:8px;align-items:center}
+.switcher{display:flex;flex-direction:column;gap:2px}
+.switcher label{font-size:0.68rem;color:var(--ink-500);font-weight:600;line-height:1.5}
+.select{min-width:170px;min-height:36px;padding:0 10px;font-size:0.88rem;color:var(--ink-900);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.select svg{width:14px;height:14px;color:var(--ink-500)}
+.actions{display:flex;gap:8px;align-items:center}
+.muted{color:var(--ink-500);font-size:0.86rem}
+.small{font-size:0.8rem}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:var(--surface-3);color:var(--ink-700);font-size:0.72rem;font-weight:600;line-height:1.5;white-space:nowrap}
+.badge.amber{background:var(--amber-bg);color:var(--amber)}
+.badge.green{background:var(--green-100);color:var(--green-700)}
+
+.content{padding:20px;display:flex;flex-direction:column;gap:18px;width:100%}
+.page-heading{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.page-heading p{color:var(--ink-500);font-size:0.88rem;margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.coach-layout{display:grid;grid-template-columns:230px minmax(0,1fr) 280px;gap:14px;align-items:start}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-700);border-radius:999px;padding:5px 11px;font-size:0.78rem;min-height:32px;display:flex;align-items:center;line-height:1.4}
+.conv .chip{text-align:left}
+.conv .chip.active{border-color:var(--green-600)}
+
+.chat-panel{display:flex;flex-direction:column}
+.messages{display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:4px;height:558px;overflow:hidden}
+.message{border-radius:var(--radius-lg);padding:12px 14px;border:1px solid var(--line);background:var(--surface);flex:none}
+.message.user{background:var(--green-100);border-color:transparent}
+.role{font-size:0.7rem;font-weight:700;color:var(--ink-500);margin-bottom:4px}
+.dataUsed{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:0.78rem}
+.dataUsedLabel{font-weight:600;color:var(--ink-500)}
+.markdown{font-size:0.92rem;line-height:1.6;color:var(--ink-900)}
+.markdown>*+*{margin-top:0.7em}
+.markdown strong{font-weight:650}
+.cite{position:relative;top:-0.45em;margin-left:1px;font-size:0.72em;line-height:0;color:var(--green-600);font-weight:650;padding:0 1px;font-variant-numeric:tabular-nums}
+.tableWrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.tableWrap table{width:100%;border-collapse:collapse;font-size:0.84rem}
+.tableWrap th,.tableWrap td{padding:5px 10px;white-space:nowrap;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.tableWrap th{font-size:0.74rem;letter-spacing:0.02em;color:var(--ink-500);font-weight:600;background:var(--surface-2)}
+.tableWrap tbody tr:nth-child(even) td{background:var(--surface-2)}
+.tableWrap tbody tr:last-child td{border-bottom:none}
+.num{font-variant-numeric:tabular-nums;text-align:right!important}
+.turnActions{margin-top:10px;display:flex;gap:8px}
+.sources{margin-top:10px}
+.summary{font-size:0.78rem;font-weight:600;color:var(--ink-500);display:flex;align-items:center;gap:4px}
+.summary svg{width:12px;height:12px}
+.sourceList{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.source{border-left:2px solid var(--green-600);padding:6px 10px;background:var(--surface-2);border-radius:0 var(--radius) var(--radius) 0;display:flex;gap:8px;align-items:baseline}
+.sourceNumber{flex:none;font-size:0.74rem;font-weight:700;color:var(--green-600);font-variant-numeric:tabular-nums}
+.source h4{font-size:0.8rem;line-height:1.4}
+.sourceMeta{color:var(--ink-500);font-weight:500}
+.excerpt{font-size:0.78rem;color:var(--ink-500);line-height:1.45;margin-top:1px}
+.notice{border-radius:var(--radius);padding:10px 12px;font-size:0.85rem;border:1px solid var(--green-600);background:var(--green-100);color:var(--green-700)}
+.notice a{color:var(--green-600);text-decoration:underline;text-underline-offset:2px}
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.composer{display:flex;gap:8px;align-items:flex-end;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.textarea{flex:1;min-height:46px;height:62px;padding:8px 10px;font-size:0.88rem;color:var(--ink-300);border:1px solid var(--line);border-radius:var(--radius)}
+.ctx p.label{color:var(--ink-500);font-size:0.86rem}
+.event{font-size:0.8rem;line-height:1.5}
+.event+.event{margin-top:3px}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar">
+    <div class="brand"><span class="mark">FC</span><div><strong>Football Coach AI</strong><span>Coaching workspace</span></div></div>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+    <a class="nav-link on"><svg class="ic" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>AI Coach</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>Calendar</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Teams</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Players</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>Training</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Curriculum</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Matches</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3"/></svg>Analytics</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></svg>Knowledge</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3M7.5 13.5 10 11M10.5 16.5 13 14M18 3l-4 4h6l-4 4"/></svg>Integrations</a>
+    <a class="nav-link"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg>Settings</a>
+    <p class="nav-group">Planned modules</p>
+    <p class="nav-planned">Google Classroom<small>Coming soon</small></p>
+    <div class="sidebar-footer"><span class="button secondary small">Sign out</span></div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="switchers">
+        <div class="switcher"><label>Organization</label><div class="select" style="min-width:214px">Akademi Tunas Priangan<svg viewBox="0 0 24 24" class="ic"><path d="m6 9 6 6 6-6"/></svg></div></div>
+        <div class="switcher"><label>Active team</label><div class="select">U14 Tunas<svg viewBox="0 0 24 24" class="ic"><path d="m6 9 6 6 6-6"/></svg></div></div>
+      </div>
+      <div class="actions">
+        <span class="badge amber">Demo data</span>
+        <span class="muted small">Hendra Setiawan</span>
+        <span class="icon-button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <header class="page-heading">
+        <div><h1>AI coach</h1><p>Grounded in U14 Tunas: squad, training history, schedule, equipment and your knowledge library.</p></div>
+        <div class="actions"><span class="button secondary">New conversation</span></div>
+      </header>
+
+      <div class="coach-layout">
+        <aside class="card conv">
+          <h2>Conversations</h2>
+          <div class="stack" style="margin-top:8px">
+            <span class="chip active">Thursday pressing session</span>
+            <span class="chip">Review vs Elang Biru U14</span>
+            <span class="chip">Build-up balance, Nov</span>
+            <span class="chip">Besok enaknya latihan apa?</span>
+            <span class="chip">Return to play for Bagas</span>
+            <span class="chip">Receiving under pressure</span>
+            <span class="chip">Set pieces before Saturday</span>
+            <span class="chip">Goalkeeper warm-up ideas</span>
+            <span class="chip">Rondo progressions</span>
+            <span class="chip">Load after the cup</span>
+            <span class="chip">Attendance in October</span>
+            <span class="chip">Pressing triggers recap</span>
+            <span class="chip">Equipment for 6v6 games</span>
+            <span class="chip">Heat and hydration plan</span>
+          </div>
+        </aside>
+
+        <section class="card chat-panel">
+          <div class="messages">
+            <article class="message">
+              <div class="role">AI coach</div>
+              <p class="dataUsed"><span class="dataUsedLabel">Checked</span><span class="badge">team profile</span><span class="badge">recent training</span><span class="badge">training feedback</span><span class="badge">upcoming schedule</span></p>
+              <div class="markdown">
+                <p>Thursday is two days before Saturday's away match, so medium load<span class="cite">[1]</span>: rondo, press on the back pass, then 6v6 + 2 floaters<span class="cite">[3]</span>.</p>
+                <div class="tableWrap"><table>
+                  <thead><tr><th>Day</th><th>Session</th><th>Status</th><th>Load</th><th class="num">RPE × min</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mon</td><td>Rondo under pressure</td><td>COMPLETED</td><td>MEDIUM</td><td class="num">5 × 75 = 375</td></tr>
+                    <tr><td>Tue</td><td>Build-up play, 3-2 shape</td><td>COMPLETED</td><td>HIGH</td><td class="num">6 × 90 = 540</td></tr>
+                    <tr><td>Wed</td><td>Recovery and mobility</td><td>SCHEDULED</td><td>RECOVERY</td><td class="num">45 min</td></tr>
+                    <tr><td>Fri</td><td>Corners and free kicks</td><td>APPROVED</td><td>LOW</td><td class="num">60 min</td></tr>
+                  </tbody>
+                </table></div>
+                <p><strong>18 of 20 available.</strong> Bagas Wicaksono (4) is injured, hamstring strain; Rizky Pratama (18) is in rehabilitation, running only<span class="cite">[2]</span>.</p>
+              </div>
+              <div class="sources">
+                <div class="summary"><svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>View sources (3)</div>
+                <ol class="sourceList">
+                  <li class="source"><span class="sourceNumber">[1]</span><div><h4>Session Design and Training Load Guide<span class="sourceMeta"> · Planning the week · page 4</span></h4><p class="excerpt">Two days before a match: same objective, shorter bouts, medium total load.</p></div></li>
+                  <li class="source"><span class="sourceNumber">[2]</span><div><h4>Warm-up, Injury Prevention and Player Welfare<span class="sourceMeta"> · Return to play · page 6</span></h4><p class="excerpt">Returning players follow an individual running plan until the physio clears contact.</p></div></li>
+                  <li class="source"><span class="sourceNumber">[3]</span><div><h4>Panduan Pelatih: Transisi dan Pressing (U12-U16)<span class="sourceMeta"> · Pressing balik · hlm. 9</span></h4><p class="excerpt">Gunakan dua pemain netral; rebut bola kembali dalam lima detik setelah kehilangan.</p></div></li>
+                </ol>
+              </div>
+            </article>
+          </div>
+          <div class="notice">Draft saved as <strong>Pressing transitions 6v6 + 2</strong> (80 min, MEDIUM load). <a>Review, edit and approve it</a> before it can be scheduled.</div>
+          <div class="suggestions">
+            <span class="chip">Besok enaknya latihan apa?</span>
+            <span class="chip">Buat latihan build-up 90 menit untuk 14 pemain</span>
+            <span class="chip">Apa kelemahan kita dari pertandingan terakhir?</span>
+            <span class="chip">Apakah kita terlalu banyak latihan build-up bulan ini?</span>
+            <span class="chip">What does our knowledge base say about receiving under pressure?</span>
+          </div>
+          <div class="composer">
+            <div class="textarea">Ask about training, matches, the squad or your knowledge base</div>
+            <span class="button">Send</span>
+          </div>
+        </section>
+
+        <aside class="card ctx">
+          <h2>Context</h2>
+          <div class="stack" style="margin-top:8px">
+            <div>
+              <p class="label">Active team</p>
+              <strong>U14 Tunas</strong>
+              <div class="small muted">U14 · 1-4-3-3</div>
+            </div>
+            <div>
+              <p class="label">Next events</p>
+              <div class="event">4 Des 2026, 16.00 · Corners and free kicks</div>
+              <div class="event">5 Des 2026, 09.00 · Away vs Rajawali Selatan U14</div>
+              <div class="event">7 Des 2026, 16.00 · Rondo under pressure, progression</div>
+              <div class="event">8 Des 2026, 16.00 · Build-up play, 3-2 shape</div>
+            </div>
+            <p class="muted small">The assistant drafts and analyses. It never schedules, edits or deletes anything on its own.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

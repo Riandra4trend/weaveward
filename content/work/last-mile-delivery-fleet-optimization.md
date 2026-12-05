@@ -46,8 +46,8 @@ featured: false
 order: 70
 evidence: ["README.md", "docs/ARCHITECTURE.md", "docs/PRD.md", "docs/PROCUREMENT_USE_CASES.md", "backend/requirements.txt", "backend/requirements-dev.txt", "web/package.json", "driver_app/pubspec.yaml", "docker-compose.yml", "web/src/App.tsx", "backend/app/api/planning.py", "backend/app/core/config.py", "backend/app/services/reopt.py", "backend/app/services/planning/builder.py", "backend/app/services/planning/runner.py", "backend/app/services/jobs.py", "backend/app/services/scheduler.py", "backend/app/services/driver_events.py", "backend/app/services/eta/model.py", "backend/app/services/network/assignment.py", "backend/app/services/network/planning.py", "backend/app/services/network/procurement.py", "backend/app/services/network/stockout_risk.py", "backend/app/services/network/truck_routing.py", "driver_app/lib/src/data/outbox.dart", "driver_app/lib/src/data/sync_policy.dart", "driver_app/lib/src/app.dart", "driver_app/README.md", "web/src/index.css", "web/src/lib/status.ts", "web/src/api/wsHandlers.ts", "web/src/components/ui/Button.tsx", "web/src/components/ui/Dialog.tsx", "web/src/pages/control-tower/RightRail.tsx"]
 cover: "/work/last-mile-delivery-fleet-optimization/interface-preview.png"
-coverAlt: "Illustration of the dispatch view: a five-stop example route for Wave 03, Van A on a city street grid crossed by a river, with a dispatch draft card for an urgent stop that waits for review before it is applied."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "Logistics Intelligent control tower in a browser window for a synthetic depot: eight KPI cards, a street map with colour-coded delivery routes, numbered stops ringed by SLA risk and live vehicle markers, a vehicle list with stop progress, and a notification that a breakdown reroute proposal awaits approval."
+coverCaption: "Screen recreated from the product's code · Synthetic demo data."
 sharingImage: "/work/last-mile-delivery-fleet-optimization/interface-preview.png"
 ---
 

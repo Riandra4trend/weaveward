@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Triase Klaim · CLM-2026-000418</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{font-family:"Inter",system-ui,sans-serif;background:#f8fafc;color:#0f172a;-webkit-font-smoothing:antialiased;font-size:14px;line-height:20px}
+svg.i{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s35{width:14px!important;height:14px!important}
+.s5{width:20px!important;height:20px!important}
+.tab{font-variant-numeric:tabular-nums}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* app shell */
+.top{position:absolute;left:0;top:0;width:1440px;height:57px;background:rgba(255,255,255,.95);border-bottom:1px solid #e2e8f0;z-index:3}
+.top-in{height:56px;display:flex;align-items:center;gap:16px;padding:0 16px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand-mark{width:32px;height:32px;border-radius:8px;background:#4338ca;color:#fff;display:flex;align-items:center;justify-content:center}
+.brand-t{line-height:1.25}
+.brand-t b{display:block;font-size:14px;font-weight:600}
+.brand-t span{display:block;font-size:11px;color:#64748b}
+.nav{flex:1;display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:6px;font-size:14px;font-weight:500;color:#334155;text-decoration:none;white-space:nowrap}
+.right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;overflow:hidden;border:1px solid #cbd5e1;border-radius:6px;background:#fff}
+.lang span{padding:4px 10px;font-size:12px;line-height:16px;font-weight:600;color:#334155;text-transform:uppercase}
+.lang span.on{background:#1e293b;color:#fff}
+.user{display:flex;align-items:center;gap:8px}
+.avatar{width:32px;height:32px;border-radius:50%;background:#e2e8f0;color:#334155;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.user-t{line-height:1.25}
+.user-t b{display:block;font-size:14px;font-weight:500}
+.user-t span{display:block;font-size:11px;color:#64748b}
+.logout{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;font-size:14px;color:#334155}
+
+.page{position:absolute;left:0;top:57px;width:1440px;padding:23px 16px 24px}
+.card{border:1px solid #e2e8f0;border-radius:8px;background:#fff;box-shadow:0 1px 2px 0 rgb(15 23 42/.06),0 1px 3px 0 rgb(15 23 42/.08)}
+
+/* badges + buttons */
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.badge svg.i{width:14px;height:14px}
+.b-accent{background:#eef2ff;color:#3730a3;box-shadow:inset 0 0 0 1px #c7d2fe}
+.b-info{background:#f0f9ff;color:#075985;box-shadow:inset 0 0 0 1px #bae6fd}
+.b-warn{background:#fffbeb;color:#92400e;box-shadow:inset 0 0 0 1px #fde68a}
+.b-fail{background:#fef2f2;color:#991b1b;box-shadow:inset 0 0 0 1px #fecaca}
+.b-pass{background:#ecfdf5;color:#065f46;box-shadow:inset 0 0 0 1px #a7f3d0}
+.b-neutral{background:#f1f5f9;color:#1e293b;box-shadow:inset 0 0 0 1px #cbd5e1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;border:1px solid #cbd5e1;background:#fff;color:#1e293b}
+.btn.primary{background:#4338ca;border-color:transparent;color:#fff}
+.link{color:#4338ca;font-weight:500}
+
+/* claim header */
+.head{padding:16px}
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px}
+.head-l>*+*{margin-top:6px}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:16px}
+.h1row{display:flex;align-items:center;gap:8px}
+.h1row h1{font-size:20px;line-height:28px;font-weight:600}
+.meta{display:flex;align-items:center;gap:16px;font-size:14px;color:#475569}
+.meta div{display:flex;align-items:center;gap:4px}
+.meta b{font-weight:500;color:#1e293b}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.sla{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:500;background:#fffbeb;color:#92400e;box-shadow:inset 0 0 0 1px #fde68a;font-variant-numeric:tabular-nums}
+
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;margin-top:16px}
+
+/* evidence */
+.ev-nav{border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:8px;max-height:240px;overflow:hidden}
+.groups{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:8px;list-style:none}
+.glabel{margin-bottom:4px;padding:0 4px;font-size:12px;line-height:16px;font-weight:600;color:#334155;white-space:nowrap}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.tile{position:relative;width:96px;height:56px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;line-height:1.25}
+.tile .t1{display:flex;justify-content:space-between;align-items:center;color:#64748b}
+.tile .t2{font-weight:500;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.sel{border-color:#4f46e5;background:#eef2ff;box-shadow:0 0 0 2px #4f46e5}
+.dot{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#4f46e5;box-shadow:0 0 0 2px #fff}
+
+.viewer{margin-top:12px;border:1px solid #e2e8f0;border-radius:8px;background:#fff}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;padding:8px 12px}
+.pager{display:flex;align-items:center;gap:4px}
+.ib{width:32px;height:32px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#334155}
+.ib.dis{color:#94a3b8}
+.pager span{font-size:12px;line-height:16px;color:#475569;font-variant-numeric:tabular-nums}
+.zoom{display:inline-flex;overflow:hidden;border:1px solid #cbd5e1;border-radius:6px}
+.zoom span{padding:4px 10px;font-size:12px;line-height:16px;font-weight:500;color:#334155;background:#fff}
+.zoom span.on{background:#1e293b;color:#fff}
+.toggles{display:flex;align-items:center;column-gap:12px;font-size:12px;line-height:16px;color:#334155;border:0}
+.toggles label{display:inline-flex;align-items:center;gap:4px}
+.toggles input{width:14px;height:14px;margin:0;accent-color:#4338ca}
+.tb-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+select.form{height:32px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a;font:inherit;font-size:12px;padding:0 28px 0 12px;appearance:none}
+.selw{position:relative;display:inline-flex}
+.selw svg{position:absolute;right:8px;top:9px;color:#64748b;pointer-events:none}
+.dl{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;font-weight:500;color:#334155}
+.cls{padding:8px 12px 0;font-size:12px;line-height:16px;color:#64748b}
+.stage{position:relative;margin:12px;border-radius:6px;background:#1e293b;padding:8px}
+.photo{position:relative;width:671px;height:377px;overflow:visible}
+.photo>svg{display:block;width:671px;height:377px}
+.ov{position:absolute;inset:0;pointer-events:none}
+.ov svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chip{position:absolute;transform:translateY(-100%);max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;padding:2px 6px;font-size:11px;line-height:1.25;font-weight:600;color:#fff;box-shadow:0 1px 3px 0 rgb(0 0 0/.1),0 1px 2px -1px rgb(0 0 0/.1)}
+
+/* review panel */
+.tabs{display:flex;flex-wrap:wrap;column-gap:2px;border-bottom:1px solid #e2e8f0;padding:0 8px}
+.tabs span{margin-bottom:-1px;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid transparent;padding:8px;font-size:12px;line-height:16px;font-weight:500;color:#475569;white-space:nowrap}
+.tabs span.on{border-color:#4338ca;color:#3730a3}
+.tabs .badge{padding:0 6px}
+.panel{padding:16px}
+.panel>*+*{margin-top:20px}
+.rec{border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:16px}
+.rec-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rec-top .l{display:flex;align-items:center;gap:8px}
+.rec-top .badge.big{padding:4px 12px;font-size:14px;line-height:20px}
+.muted{font-size:12px;line-height:16px;color:#64748b}
+.conf{display:flex;align-items:center;gap:8px;font-size:14px;color:#334155}
+.meter{display:inline-flex;align-items:center;gap:8px}
+.meter i{position:relative;display:block;width:64px;height:6px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.meter i b{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.meter span{font-size:12px;line-height:16px;color:#334155;font-variant-numeric:tabular-nums}
+.kpis{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{border-radius:6px;background:#f8fafc;padding:12px}
+.kpi dt{font-size:12px;line-height:16px;color:#64748b}
+.kpi dd{margin-top:2px;font-size:18px;line-height:28px;font-weight:600;color:#0f172a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi.acc{background:#eef2ff}
+.kpi.acc dt{color:#3730a3}
+.kpi.acc dd{color:#312e81}
+.fraud{display:inline-flex;align-items:center;gap:6px;color:#047857;margin-top:4px}
+.fraud strong{font-size:14px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.fraud em{font-style:normal;font-size:12px;line-height:16px}
+.fraud i{display:block;width:48px;height:6px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.fraud i b{display:block;height:100%;width:10%;background:#059669}
+h3{font-size:14px;line-height:20px;font-weight:600;color:#0f172a}
+.reasons{list-style:none;margin-top:8px}
+.reasons li{display:flex;align-items:flex-start;gap:12px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:12px}
+.reasons li+li{margin-top:8px}
+.reasons li>svg{margin-top:2px}
+.reasons .body{flex:1;min-width:0}
+.reasons .body p:first-child{font-size:14px;font-weight:500;color:#0f172a}
+.reasons .body p+p{font-size:14px;color:#475569}
+.evb{display:inline-flex;flex-shrink:0;align-items:center;gap:4px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;padding:4px 8px;font-size:12px;line-height:16px;font-weight:500;color:#334155}
+.next{display:flex;align-items:flex-start;gap:12px;border:1px solid #c7d2fe;border-radius:8px;background:#eef2ff;padding:12px}
+.next>svg{margin-top:2px;color:#4338ca}
+.next h4{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:#3730a3}
+.next p{font-size:14px;font-weight:500;color:#312e81}
+.narr p{margin-top:4px;font-size:14px;line-height:1.625;color:#334155}
+.narr .src{margin-top:4px;font-size:12px;line-height:16px;color:#64748b}
+.bd-head{display:flex;align-items:baseline;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th{padding:8px 12px;font-size:12px;font-weight:600;color:#475569;background:#f8fafc;text-align:left;border-bottom:1px solid #e2e8f0}
+td{padding:8px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top;font-variant-numeric:tabular-nums}
+.r{text-align:right}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand">
+    <span class="brand-mark"><svg class="i s5" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+    <span class="brand-t"><b>Triase Klaim</b><span>Klaim kendaraan bermotor</span></span>
+  </div>
+  <nav class="nav">
+    <a><svg class="i" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Antrean</a>
+    <a><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>Klaim untuk nasabah</a>
+  </nav>
+  <div class="right">
+    <div class="lang"><span class="on">id</span><span>en</span></div>
+    <div class="user">
+      <span class="avatar">DP</span>
+      <span class="user-t"><b>Dewi Pratiwi</b><span>Petugas klaim</span></span>
+    </div>
+    <span class="logout"><svg class="i" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Keluar</span>
+  </div>
+</div></header>
+
+<main class="page">
+  <!-- claim header -->
+  <header class="card head">
+    <div class="head-row">
+      <div class="head-l">
+        <div><span class="link back"><svg class="i s35" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Antrean klaim</span></div>
+        <div class="h1row">
+          <h1>CLM-2026-000418</h1>
+          <span class="badge b-accent"><svg class="i" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Sedang ditinjau</span>
+          <span class="badge b-info">Sintetis</span>
+        </div>
+        <dl class="meta">
+          <div><dd>Kerusakan sendiri</dd></div>
+          <div><dt>Polis:</dt><dd><b>MV-2026-000418</b></dd></div>
+          <div><dt>SLA:</dt><dd><span class="sla"><svg class="i s35" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>3j 25m</span></dd></div>
+          <div><dt>Petugas:</dt><dd><b>Dewi Pratiwi</b></dd></div>
+        </dl>
+      </div>
+      <div class="actions">
+        <span class="btn primary"><svg class="i" viewBox="0 0 24 24"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381"/><path d="m16 16 6-6"/><path d="m21.5 10.5-8-8"/><path d="m8 8 6-6"/><path d="m8.5 7.5 8 8"/></svg>Putuskan</span>
+        <span class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M12 11h.01"/><path d="M16 11h.01"/><path d="M8 11h.01"/></svg>Minta info</span>
+        <span class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Rujuk investigasi</span>
+        <span class="btn"><svg class="i" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Eskalasi</span>
+        <span class="btn"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Tugaskan surveyor</span>
+        <span class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>Proses ulang</span>
+      </div>
+    </div>
+    <div style="margin-top:12px"></div>
+  </header>
+
+  <div class="split">
+    <!-- evidence -->
+    <section>
+      <nav class="ev-nav">
+        <ul class="groups">
+          <li><div class="glabel">KTP</div><ul class="tiles"><li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="tab">#1</span></span><span class="t2">Hal. 1</span></li></ul></li>
+          <li><div class="glabel">SIM pengemudi</div><ul class="tiles"><li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="tab">#2</span></span><span class="t2">Hal. 1</span></li></ul></li>
+          <li><div class="glabel">STNK</div><ul class="tiles"><li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="tab">#3</span></span><span class="t2">Hal. 1</span></li></ul></li>
+          <li><div class="glabel">Formulir klaim / kronologi</div><ul class="tiles"><li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="tab">#4</span></span><span class="t2">Hal. 1</span></li></ul></li>
+          <li><div class="glabel">Estimasi perbaikan</div><ul class="tiles"><li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="tab">#5</span></span><span class="t2">Hal. 1</span></li></ul></li>
+          <li><div class="glabel">Foto kerusakan</div><ul class="tiles">
+            <li class="tile sel"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg><span class="tab">#6</span></span><span class="t2">Depan kiri</span></li>
+            <li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg><span class="tab">#7</span></span><span class="t2">Depan kanan</span></li>
+            <li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg><span class="tab">#8</span></span><span class="t2">Belakang kiri</span></li>
+            <li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg><span class="tab">#9</span></span><span class="t2">Belakang kanan</span></li>
+            <li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg><span class="tab">#10</span></span><span class="t2">Close-up</span></li>
+            <li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg><span class="tab">#11</span></span><span class="t2">Depan</span></li>
+            <li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg><span class="tab">#12</span></span><span class="t2">Interior</span></li>
+            <li class="tile"><span class="t1"><svg class="i s35" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg><span class="tab">#13</span></span><span class="t2">Close-up</span></li>
+          </ul></li>
+        </ul>
+      </nav>
+
+      <div class="viewer">
+        <div class="tb">
+          <div class="pager">
+            <span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span>
+            <span>Halaman 6 dari 13</span>
+            <span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="zoom"><span class="on">Pas</span><span>100%</span><span>200%</span></div>
+          <fieldset class="toggles">
+            <label><input type="checkbox" checked>Kerusakan</label>
+            <label><input type="checkbox">Kendaraan</label>
+          </fieldset>
+          <div class="tb-r">
+            <span class="selw"><select class="form">
+              <option>KTP</option><option>SIM pengemudi</option><option>STNK</option><option>Ikhtisar polis</option><option>Formulir klaim / kronologi</option><option>Laporan polisi</option><option>Estimasi perbaikan</option><option>Invoice</option><option>Kwitansi</option><option>Buku tabungan</option><option selected>Foto kerusakan</option><option>Foto lokasi</option><option>Lainnya</option>
+            </select><svg class="i s35" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+            <span class="dl"><svg class="i s35" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Unduh berkas asli</span>
+          </div>
+        </div>
+        <p class="cls">Klasifikasi 94% · siglip-zero-shot</p>
+        <div class="stage">
+          <div class="photo">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d7a74"/><stop offset=".45" stop-color="#97938c"/><stop offset="1" stop-color="#77746e"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdc8bd"/><stop offset="1" stop-color="#b3ada2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c343c"/><stop offset=".7" stop-color="#1a2026"/><stop offset="1" stop-color="#262d34"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa1a8"/><stop offset=".35" stop-color="#d9dde1"/><stop offset=".7" stop-color="#eef0f2"/><stop offset="1" stop-color="#c5cad0"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2d6db"/><stop offset=".28" stop-color="#bfc4ca"/><stop offset=".5" stop-color="#a3a9b0"/><stop offset=".72" stop-color="#8a9198"/><stop offset="1" stop-color="#5e646b"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="rotate(-4 1200 300)">
+      <stop offset="0" stop-color="#e6e9ec"/><stop offset=".2" stop-color="#d0d4d9"/><stop offset=".33" stop-color="#b8bec5"/><stop offset=".335" stop-color="#7b828a"/><stop offset=".5" stop-color="#9aa1a8"/><stop offset=".62" stop-color="#b9bec4"/><stop offset=".72" stop-color="#8d949b"/><stop offset="1" stop-color="#4e545a"/>
+    </linearGradient>
+    <radialGradient id="rim" cx=".46" cy=".44" r=".56">
+      <stop offset="0" stop-color="#e3e6e9"/><stop offset=".5" stop-color="#b3b9bf"/><stop offset=".8" stop-color="#7a8086"/><stop offset="1" stop-color="#454a4f"/>
+    </radialGradient>
+    <radialGradient id="lens" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#fbfcfd"/><stop offset=".35" stop-color="#d4dbe1"/><stop offset=".75" stop-color="#8f99a3"/><stop offset="1" stop-color="#59626b"/>
+    </radialGradient>
+    <radialGradient id="proj" cx=".4" cy=".4" r=".6">
+      <stop offset="0" stop-color="#f6f8fa"/><stop offset=".45" stop-color="#9ea7b0"/><stop offset="1" stop-color="#2d3238"/>
+    </radialGradient>
+    <radialGradient id="vign" cx=".5" cy=".45" r=".78">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/>
+    </radialGradient>
+    <filter id="b2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="b6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="b14" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="b28" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="lens1"><feGaussianBlur stdDeviation=".7"/></filter>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><feGaussianBlur stdDeviation=".9"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0"/>
+    </filter>
+    <filter id="concrete" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="4" seed="5"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .3  0 0 0 0 .29  0 0 0 0 .27  0 0 0 -1.6 1.05"/>
+    </filter>
+    <filter id="scrape" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".05 .11" numOctaves="4" seed="9" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 .95  0 0 0 0 .95  0 0 0 0 .94  0 0 0 -3.2 1.9" result="m"/>
+      <feComposite in="m" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <clipPath id="cFace"><path d="M92 170 Q450 198 820 238 Q868 245 904 266 L936 338 Q974 430 984 528 L972 542 Q900 542 830 536 L118 422 Q94 418 90 396 Z"/></clipPath>
+    <clipPath id="cSide"><path d="M904 266 Q980 205 1050 138 L1102 140 L1600 104 L1600 585 L1408 598 Q1398 392 1188 380 Q978 392 984 528 L936 338 Z"/></clipPath>
+    <clipPath id="cHood"><path d="M92 170 Q450 198 820 238 Q868 245 904 266 Q980 205 1050 138 Q600 108 138 94 Q108 128 92 170 Z"/></clipPath>
+  </defs>
+
+  <!-- floor, back wall at the far left -->
+  <rect width="1600" height="900" fill="url(#floor)"/>
+  <rect width="1600" height="900" filter="url(#concrete)" opacity=".55"/>
+  <path d="M0 0 H150 L120 262 L0 272 Z" fill="url(#wall)" filter="url(#b2)"/>
+  <path d="M0 250 L124 244 L120 262 L0 272 Z" fill="#8d887f" filter="url(#b2)"/>
+  <path d="M0 610 L1600 760" stroke="#6a6762" stroke-width="3" opacity=".45"/>
+  <ellipse cx="300" cy="700" rx="150" ry="26" fill="#55524d" opacity=".25" filter="url(#b6)"/>
+
+  <path d="M0 528 L250 474 L268 482 L0 552 Z" fill="#cfa936" opacity=".5" filter="url(#b2)"/>
+  <!-- shadow under the car -->
+  <path d="M80 410 L830 530 L990 540 L1600 590 L1600 720 L1000 680 L70 470 Z" fill="#191816" opacity=".8" filter="url(#b28)"/>
+  <path d="M110 422 L830 538 L985 545 L1600 596 L1600 625 L980 572 L100 440 Z" fill="#121110" opacity=".75" filter="url(#b6)"/>
+  <ellipse cx="1196" cy="884" rx="190" ry="26" fill="#0e0d0c" opacity=".85" filter="url(#b6)"/>
+
+  <g filter="url(#soft)">
+
+  <!-- wheel arch + tyre -->
+  <path d="M978 600 Q984 392 1188 378 Q1404 392 1412 640 Z" fill="#101214"/>
+  <ellipse cx="1196" cy="700" rx="152" ry="188" fill="#18191b"/>
+  <ellipse cx="1196" cy="700" rx="140" ry="176" fill="#232528"/>
+  <ellipse cx="1190" cy="690" rx="132" ry="162" fill="none" stroke="#2e3134" stroke-width="10"/>
+  <ellipse cx="1210" cy="700" rx="98" ry="128" fill="url(#rim)"/>
+  <g stroke="#666c72" stroke-width="16" stroke-linecap="round">
+    <path d="M1210 700 V590"/><path d="M1210 700 L1290 660"/><path d="M1210 700 L1278 784"/><path d="M1210 700 L1142 784"/><path d="M1210 700 L1130 660"/>
+  </g>
+  <g stroke="#d7dbdf" stroke-width="5" stroke-linecap="round" opacity=".8">
+    <path d="M1204 690 V594"/><path d="M1214 696 L1286 658"/><path d="M1204 706 L1140 780"/>
+  </g>
+  <ellipse cx="1210" cy="700" rx="26" ry="34" fill="#9aa0a6" stroke="#50565b" stroke-width="4"/>
+  <ellipse cx="1210" cy="700" rx="98" ry="128" fill="none" stroke="#3f4448" stroke-width="7"/>
+
+  <!-- flank: fender and front door -->
+  <path d="M904 266 Q980 205 1050 138 L1102 140 L1600 104 L1600 585 L1408 598 Q1398 392 1188 380 Q978 392 984 528 L936 338 Z" fill="url(#side)"/>
+  <g clip-path="url(#cSide)">
+    <ellipse cx="1300" cy="190" rx="360" ry="40" fill="#ffffff" opacity=".55" filter="url(#b14)"/>
+    <path d="M900 330 Q1250 296 1600 276" stroke="#f4f6f8" stroke-width="5" fill="none" opacity=".8" filter="url(#lens1)"/>
+    <path d="M900 340 Q1250 306 1600 286" stroke="#68707a" stroke-width="3" fill="none" opacity=".6" filter="url(#lens1)"/>
+    <path d="M960 520 L1600 470 L1600 600 L960 600 Z" fill="#3d4349" opacity=".45" filter="url(#b14)"/>
+    <path d="M1420 600 L1600 585" stroke="#2c3135" stroke-width="18"/>
+    <!-- fender dent and scrape -->
+    <ellipse cx="1060" cy="290" rx="92" ry="46" fill="#40474e" opacity=".5" filter="url(#b14)" transform="rotate(-18 1060 290)"/>
+    <ellipse cx="1030" cy="262" rx="70" ry="16" fill="#ffffff" opacity=".55" filter="url(#b6)" transform="rotate(-24 1030 262)"/>
+    <path d="M960 318 Q1020 286 1100 262" stroke="#383e44" stroke-width="3" fill="none" opacity=".8" filter="url(#lens1)"/>
+    <path d="M968 338 Q1040 312 1130 300" stroke="#3a4046" stroke-width="2.5" fill="none" opacity=".6" filter="url(#lens1)"/>
+    <path d="M944 304 Q1000 292 1052 300 L1060 350 Q992 358 952 370 Z" fill="#cdd1d5" opacity=".5" filter="url(#b2)"/>
+    <g stroke="#eef0f2" stroke-linecap="round" opacity=".8" filter="url(#lens1)">
+      <path d="M950 330 L1056 312" stroke-width="5"/><path d="M948 346 L1050 330" stroke-width="3"/><path d="M956 358 L1040 346" stroke-width="2.5"/><path d="M952 318 L1030 306" stroke-width="2"/>
+    </g>
+    <g stroke="#30363b" stroke-width="1.5" opacity=".6"><path d="M946 318 L1060 304"/><path d="M948 334 L1058 322"/><path d="M952 350 L1040 340"/></g>
+  </g>
+  <path d="M984 528 Q978 392 1188 380 Q1398 392 1408 598" fill="none" stroke="#2f3439" stroke-width="9"/>
+  <path d="M1446 118 Q1462 340 1454 592" fill="none" stroke="#30353a" stroke-width="3.5"/>
+  <path d="M1451 118 Q1467 340 1459 592" fill="none" stroke="#eef1f3" stroke-width="1.5" opacity=".6"/>
+  <path d="M1112 236 L1150 232 L1148 246 L1112 250 Z" fill="#d48a2e"/>
+
+  <!-- side glass, A-pillar, mirror -->
+  <path d="M1102 140 L1226 0 L1600 0 L1600 104 Z" fill="url(#glass)"/>
+  <path d="M1250 0 L1600 0 L1600 40 L1236 28 Z" fill="#8995a0" opacity=".25"/>
+  <path d="M1102 140 L1600 104" stroke="#15181b" stroke-width="8"/>
+  <path d="M1050 138 L1102 140 L1226 0 L1174 0 Z" fill="#262b30"/>
+  <path d="M1060 138 L1072 138 L1190 0 L1180 0 Z" fill="#646b73" opacity=".7"/>
+  <path d="M1140 132 Q1130 118 1150 110 L1214 104 Q1222 120 1214 134 Z" fill="#202427"/>
+  <path d="M1128 108 Q1118 76 1150 64 L1262 54 Q1296 60 1292 92 L1282 122 Q1214 132 1150 134 Q1130 126 1128 108 Z" fill="url(#face)" stroke="#555c63" stroke-width="2"/>
+  <path d="M1146 70 L1264 60 Q1284 64 1286 76 L1148 86 Z" fill="#f6f7f8" opacity=".75"/>
+
+  <!-- windshield + wipers -->
+  <path d="M138 94 Q600 108 1050 138 L1174 0 L232 0 Z" fill="url(#glass)"/>
+  <path d="M320 0 L420 0 L300 96 L230 94 Z" fill="#aab6c0" opacity=".18"/>
+  <path d="M560 0 L640 0 L560 110 L500 106 Z" fill="#c4ced6" opacity=".12"/>
+  <path d="M760 0 L1020 0 L960 60 L700 50 Z" fill="#7b8792" opacity=".18" filter="url(#b6)"/>
+  <path d="M232 0 L1174 0 L1120 60 Q700 40 200 40 Z" fill="#b8c4ce" opacity=".22" filter="url(#b14)"/>
+  <path d="M880 0 L940 0 L840 120 L790 118 Z" fill="#dfe6ec" opacity=".14"/>
+  <path d="M210 94 Q420 76 640 104" fill="none" stroke="#0e1012" stroke-width="7" stroke-linecap="round"/>
+  <path d="M600 112 Q800 92 1000 132" fill="none" stroke="#0e1012" stroke-width="7" stroke-linecap="round"/>
+  <path d="M138 94 Q600 108 1050 138 L1046 146 Q600 118 134 104 Z" fill="#14171a"/>
+
+  <!-- hood -->
+  <path d="M92 170 Q450 198 820 238 Q868 245 904 266 Q980 205 1050 138 Q600 108 138 94 Q108 128 92 170 Z" fill="url(#hood)"/>
+  <g clip-path="url(#cHood)">
+    <ellipse cx="520" cy="150" rx="440" ry="22" fill="#ffffff" opacity=".75" filter="url(#b14)"/>
+    <path d="M140 108 Q600 124 1046 150" stroke="#80878f" stroke-width="10" fill="none" opacity=".45" filter="url(#b6)"/>
+    <path d="M300 130 Q600 142 900 164" stroke="#ffffff" stroke-width="4" fill="none" opacity=".9" filter="url(#lens1)"/>
+    <path d="M250 144 Q520 154 770 172" stroke="#ffffff" stroke-width="2" fill="none" opacity=".6" filter="url(#lens1)"/>
+    <ellipse cx="900" cy="230" rx="70" ry="30" fill="#6c737b" opacity=".35" filter="url(#b14)"/>
+    <g stroke="#ffffff" stroke-width="1.5" opacity=".8"><path d="M760 226 L880 214"/><path d="M780 232 L870 226"/></g>
+  </g>
+  <path d="M92 170 Q450 198 820 238 Q868 245 904 266" fill="none" stroke="#575e66" stroke-width="3"/>
+  <path d="M820 238 Q868 245 904 266 L910 256 Q872 236 824 230 Z" fill="#23272b" opacity=".7"/>
+
+  <!-- front fascia -->
+  <path d="M92 170 Q450 198 820 238 Q868 245 904 266 L936 338 Q974 430 984 528 L972 542 Q900 542 830 536 L118 422 Q94 418 90 396 Z" fill="url(#face)"/>
+  <g clip-path="url(#cFace)">
+    <ellipse cx="460" cy="330" rx="420" ry="26" fill="#eef1f4" opacity=".5" filter="url(#b14)"/>
+    <path d="M96 300 Q520 352 980 420 L984 452 Q520 386 96 330 Z" fill="#5d646c" opacity=".35" filter="url(#b14)"/>
+    <!-- far headlamp -->
+    <path d="M98 178 L236 192 L234 230 L106 220 Z" fill="url(#lens)" stroke="#49515a" stroke-width="2"/>
+    <ellipse cx="206" cy="210" rx="16" ry="12" fill="url(#proj)"/>
+    <!-- grille -->
+    <path d="M242 194 L552 228 L547 282 L248 246 Z" fill="#181b1e"/>
+    <path d="M244 214 L550 250 L549 260 L245 224 Z" fill="#c3c9cf"/>
+    <path d="M246 236 L548 272" stroke="#2c3034" stroke-width="3"/>
+    <ellipse cx="398" cy="238" rx="30" ry="17" fill="#d0d6db" stroke="#727a82" stroke-width="3"/>
+    <path d="M386 232 L398 246 L410 232" fill="none" stroke="#5a626a" stroke-width="3"/>
+    <!-- plate (unreadable at this distance) -->
+    <path d="M286 266 L498 290 L496 332 L284 308 Z" fill="#eceeed" stroke="#1a1c1e" stroke-width="3"/>
+    <path d="M304 280 L478 300 L477 318 L303 298 Z" fill="#2d3033" opacity=".45" filter="url(#b2)"/>
+    <!-- lower intake + fog lamps -->
+    <path d="M206 342 L648 394 L638 456 L214 404 Z" fill="#141618"/>
+    <g stroke="#2b2f33" stroke-width="3"><path d="M210 362 L646 414"/><path d="M212 382 L642 434"/></g>
+    <path d="M108 326 L180 332 L178 366 L110 360 Z" fill="#26292d"/><ellipse cx="144" cy="346" rx="22" ry="11" fill="#c8cfd5"/>
+    <path d="M672 404 L772 414 L766 464 L666 456 Z" fill="#26292d"/>
+    <path d="M100 404 L830 524 L972 532 L972 542 Q900 542 830 536 L118 422 Z" fill="#30353a" opacity=".85"/>
+    <!-- near headlamp, shattered -->
+    <path d="M558 236 L820 250 Q868 256 902 276 L906 330 Q862 342 816 348 L554 316 Z" fill="url(#lens)" stroke="#49515a" stroke-width="2.5"/>
+    <path d="M570 252 L790 264 L786 282 L568 270 Z" fill="#f5f7f9" opacity=".7"/>
+    <circle cx="660" cy="292" r="27" fill="url(#proj)" stroke="#6b737b" stroke-width="3"/>
+    <path d="M600 304 L780 316" stroke="#e9eef2" stroke-width="5" opacity=".8"/>
+    <path d="M796 266 Q850 270 898 284 L902 326 Q858 336 812 340 Q790 300 796 266 Z" fill="#1d2126" opacity=".85"/>
+    <g fill="none" stroke="#eef2f5" stroke-width="2.2" opacity=".85">
+      <path d="M842 300 L812 268 M842 300 L872 276 M842 300 L898 304 M842 300 L860 336 M842 300 L812 330 M842 300 L784 296"/>
+      <path d="M824 282 L858 288 L868 316 L836 322 Z"/>
+    </g>
+    <path d="M776 262 L800 268 L788 296 Z" fill="#f7f9fa" opacity=".85"/>
+    <!-- bumper corner: pushed in, cracked, paint scraped -->
+    <path d="M740 352 Q860 344 944 352 Q976 440 984 528 L972 542 Q900 542 830 536 L760 520 Q790 430 740 352 Z" fill="#535a62" opacity=".45" filter="url(#b6)"/>
+    <path d="M772 380 Q860 366 948 374 Q964 430 966 486 Q880 494 806 488 Q816 432 772 380 Z" fill="#c9cdd1" opacity=".5" filter="url(#b2)"/>
+    <g stroke="#eceff1" stroke-linecap="round" opacity=".8" filter="url(#lens1)">
+      <path d="M784 470 L952 404" stroke-width="6"/><path d="M792 486 L958 420" stroke-width="3"/><path d="M800 446 L940 392" stroke-width="4"/><path d="M812 500 L962 446" stroke-width="2.5"/><path d="M790 428 L900 386" stroke-width="2"/>
+    </g>
+    <g stroke="#3a3f44" stroke-linecap="round" opacity=".5"><path d="M796 458 L930 404" stroke-width="1.5"/><path d="M820 492 L950 440" stroke-width="1.2"/></g>
+    <path d="M774 356 L800 404 L788 446 L818 484 L812 512 L838 536" fill="none" stroke="#14171a" stroke-width="4" stroke-linejoin="bevel"/>
+    <path d="M800 404 L846 396 L880 414 M818 484 L860 474 L904 494 M788 446 L760 462" fill="none" stroke="#14171a" stroke-width="2.5"/>
+    <g stroke="#f4f6f7" stroke-width="1.8" opacity=".85"><path d="M760 470 L960 420"/><path d="M766 488 L964 440"/><path d="M776 504 L966 460"/><path d="M790 518 L960 482"/></g>
+    <g stroke="#2a2e32" stroke-width="1.2" opacity=".5"><path d="M780 440 L940 404"/><path d="M790 460 L950 428"/></g>
+  </g>
+  <!-- bumper torn away from the fender -->
+  <path d="M904 266 L938 338 Q976 430 986 528 L1000 530 Q990 420 950 330 L916 268 Z" fill="#0f1113"/>
+  <path d="M936 338 Q974 430 984 528" fill="none" stroke="#c9ced3" stroke-width="2" opacity=".7"/>
+  </g>
+
+  <!-- photo finish: warm cast, vignette, sensor grain, slight softness -->
+  <rect width="1600" height="900" fill="#f1d6ad" opacity=".07"/>
+  <rect width="1600" height="900" fill="url(#vign)"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".12"/>
+</svg>
+            <div class="ov">
+              <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
+                <polygon points="600,340 780,356 944,350 990,448 990,546 830,548 600,512" style="fill:#dc2626;fill-opacity:.08;stroke:#dc2626;stroke-width:1.5" vector-effect="non-scaling-stroke"/>
+                <polygon points="552,234 820,246 908,270 914,336 815,354 550,322" style="fill:#dc2626;fill-opacity:.08;stroke:#dc2626;stroke-width:1.5" vector-effect="non-scaling-stroke"/>
+                <polygon points="930,262 1010,196 1080,170 1160,186 1176,300 1112,366 1000,384 958,330" style="fill:#f97316;fill-opacity:.08;stroke:#f97316;stroke-width:1.5" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="chip" style="left:37.5%;top:37.78%;background:#dc2626">Bumper depan · Berat</span>
+              <span class="chip" style="left:34.38%;top:26%;background:#dc2626">Lampu depan kiri · Berat</span>
+              <span class="chip" style="left:58.13%;top:18.89%;background:#f97316">Fender depan kiri · Sedang</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- review -->
+    <section>
+      <div class="card">
+        <div class="tabs">
+          <span class="on">Rekomendasi</span>
+          <span>Data ekstraksi</span>
+          <span>Pemeriksaan <i class="badge b-fail" style="font-style:normal">1</i></span>
+          <span>Kerusakan</span>
+          <span>Fraud <i class="badge b-warn" style="font-style:normal">1</i></span>
+          <span>Polis &amp; pelapor</span>
+          <span>Riwayat</span>
+          <span>Pesan</span>
+        </div>
+        <div class="panel">
+          <div class="rec">
+            <div class="rec-top">
+              <div class="l">
+                <span class="badge b-info big"><svg class="i" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Perlu ditinjau</span>
+                <span class="muted">Antrean Standar · SLA 24 jam</span>
+              </div>
+              <div class="conf">
+                <span>Keyakinan</span>
+                <span class="meter"><i><b style="width:61%;background:#f59e0b"></b></i><span>61%</span></span>
+              </div>
+            </div>
+            <dl class="kpis">
+              <div class="kpi"><dt>Estimasi kerusakan</dt><dd>Rp7,1 jt-Rp10,3 jt</dd></div>
+              <div class="kpi acc"><dt>Nilai bersih setelah risiko sendiri</dt><dd>Rp6,8 jt-Rp10 jt</dd></div>
+              <div class="kpi"><dt>Skor fraud</dt><dd><span class="fraud"><svg class="i" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><strong>10</strong><em>Rendah</em><i><b></b></i></span></dd></div>
+            </dl>
+          </div>
+
+          <section>
+            <h3>Alasan utama</h3>
+            <ol class="reasons">
+              <li>
+                <svg class="i s5" viewBox="0 0 24 24" style="color:#059669"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                <div class="body"><p>Kerusakan sesuai kronologi</p><p>Pola kerusakan sesuai dengan kronologi.</p></div>
+                <span class="evb"><svg class="i s35" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>Tampilkan bukti</span>
+              </li>
+              <li>
+                <svg class="i s5" viewBox="0 0 24 24" style="color:#d97706"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+                <div class="body"><p>Total tidak sesuai</p><p>Total Estimasi perbaikan Rp13.230.000 ≠ perhitungan Rp13.320.000.</p></div>
+                <span class="evb"><svg class="i s35" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>Tampilkan bukti</span>
+              </li>
+              <li>
+                <svg class="i s5" viewBox="0 0 24 24" style="color:#d97706"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+                <div class="body"><p>Estimasi bengkel di atas kisaran</p><p>Estimasi bengkel Rp13.230.000 di atas kisaran foto <span style="white-space:nowrap">7.130.000-10.300.000.</span></p></div>
+                <span class="evb"><svg class="i s35" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>Tampilkan bukti</span>
+              </li>
+            </ol>
+          </section>
+
+          <section class="next">
+            <svg class="i s5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 16 4-4-4-4"/><path d="M8 12h8"/></svg>
+            <div><h4>Langkah berikut</h4><p>Selesaikan pemeriksaan gagal: Total tidak sesuai, Estimasi bengkel di atas kisaran</p></div>
+          </section>
+
+          <section class="narr">
+            <h3>Ringkasan</h3>
+            <p>Perlu ditinjau (keyakinan 61%). Estimasi kerusakan <span style="white-space:nowrap">Rp7,1 jt-Rp10,3 jt</span>, nilai bersih setelah risiko sendiri <span style="white-space:nowrap">Rp6,8 jt-Rp10 jt</span>. Alasan utama: Pola kerusakan sesuai dengan kronologi; Total Estimasi perbaikan Rp13.230.000 ≠ perhitungan Rp13.320.000; Estimasi bengkel Rp13.230.000 di atas kisaran foto <span style="white-space:nowrap">7.130.000-10.300.000</span>. Langkah berikut: Selesaikan pemeriksaan gagal: Total tidak sesuai, Estimasi bengkel di atas kisaran.</p>
+            <p class="src">Sumber teks: TEMPLATE</p>
+          </section>
+
+          <section>
+            <div class="bd-head"><h3>Rincian nilai yang dapat dibayar</h3><span class="muted">DAIHATSU XENIA 1.3 R MT 2022 · tarif JAWA BARAT</span></div>
+            <table>
+              <thead><tr><th>Bagian</th><th class="r">Suku cadang</th><th class="r">Jasa</th><th class="r">Cat</th><th class="r">Kisaran</th></tr></thead>
+              <tbody>
+                <tr><td>Bumper depan</td><td class="r">Rp1,7 jt-Rp2,3 jt</td><td class="r">Rp225 rb-Rp375 rb</td><td class="r">Rp1 jt</td><td class="r">Rp2,8 jt-Rp3,7 jt</td></tr>
+                <tr><td>Lampu depan kiri</td><td class="r">Rp1,9 jt-Rp2,6 jt</td><td class="r">Rp75 rb-Rp225 rb</td><td class="r">-</td><td class="r">Rp2 jt-Rp2,8 jt</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

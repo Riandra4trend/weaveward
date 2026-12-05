@@ -39,8 +39,8 @@ featured: false
 order: 240
 evidence: ["https://github.com/compfest-letsgo123/it-skill-meter", "https://github.com/compfest-letsgo123/rag-it-skill-meter", "https://github.com/compfest-letsgo123/webcrawler-it-skill-meter"]
 cover: "/work/it-skill-meter-ai-interview-practice/interface-preview.png"
-coverAlt: "Interview-practice illustration with an example question card reading Explain a trade-off you made in a project, a spoken-answer waveform and a feedback panel."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "IT Skill Meter results page in a browser window for a synthetic Backend practice interview: a level gauge reading Junior, a written overview of the answers, and the Evaluasi tab with coral score rings and Indonesian commentary for technical knowledge 72%, creativity 64%, communication 78% and problem solving 69%."
+coverCaption: "Screen recreated from the team's code · Synthetic demo data."
 sharingImage: "/work/it-skill-meter-ai-interview-practice/interface-preview.png"
 ---
 

@@ -39,8 +39,8 @@ featured: false
 order: 230
 evidence: ["README.md", "package.json", "wrangler.jsonc", "open-next.config.ts", "next.config.ts", "migrations/0001_capture_leads.sql", "migrations/0002_cms.sql", "scripts/generate-content.mts", "scripts/render-content.mts", "src/lib/content/prerendered.ts", "src/lib/content/articles.ts", "src/lib/markdown/render.ts", "src/lib/cms/store/d1.ts", "src/lib/cms/store/d1-sql.ts", "src/lib/cms/save-article.ts", "src/lib/cms/auth/login.ts", "src/lib/cms/auth/session.ts", "src/lib/cms/media/read.ts", "src/app/api/leads/route.ts", "src/lib/leads/submit-lead.ts", "src/lib/leads/storage.ts", "src/lib/leads/configuration.ts", "src/lib/leads/email.ts", "src/lib/seo/routing.ts", "src/lib/seo/markdown/static-twins.ts", "src/lib/seo/llms.ts", "src/lib/seo/robots.ts", "src/lib/seo/schema/site-graph.ts", "src/lib/logger/redact.ts", "src/lib/http/error-response.ts", "src/app/health/route.ts", "src/app/globals.css", "src/app/layout.tsx", "src/components/weave-visual.tsx", "src/components/tech-marquee/motion-toggle.tsx", "scripts/audit-ui.mjs", ".github/workflows/ci.yml", "docs/cms.md", "docs/operations/cloudflare.md"]
 cover: "/work/weaveward-company-website/interface-preview.png"
-coverAlt: "Locally captured Weaveward homepage in a browser frame: the headline about good ideas, connected systems and real possibilities, two calls to action and the woven blue and cyan W brand visual."
-coverCaption: "Actual Weaveward homepage · Captured locally without visitor or enquiry data."
+coverAlt: "The live Weaveward homepage in a browser window: the headline 'Your business. Every moving part. Woven into one.', two calls to action and the dark capability map that links AI, automation, web apps, mobile apps, IoT and computer vision to the Weaveward mark."
+coverCaption: "Actual Weaveward homepage · Captured from the live site, without visitor or enquiry data."
 sharingImage: "/work/weaveward-company-website/interface-preview.png"
 ---
 

@@ -57,8 +57,8 @@ featured: false
 order: 260
 evidence: ["README.md", "docs/ARCHITECTURE.md", "docs/RESEARCH.md", "pyproject.toml", "examples/clipper.yaml", "src/clipper/cli.py", "src/clipper/config.py", "src/clipper/pipeline/stage.py", "src/clipper/pipeline/registry.py", "src/clipper/storage/workspace.py", "src/clipper/asr/transcribe.py", "src/clipper/asr/diarize.py", "src/clipper/vision/speaker.py", "src/clipper/context/structure.py", "src/clipper/context/semantic.py", "src/clipper/context/retrieval.py", "src/clipper/editorial/candidates.py", "src/clipper/editorial/verify.py", "src/clipper/editorial/ranking.py", "src/clipper/reasoning/engine.py", "src/clipper/reasoning/claude_code.py", "src/clipper/reasoning/codex.py", "src/clipper/render/framing.py", "src/clipper/render/subtitles.py", "src/clipper/schemas/edl.py", "src/clipper/qa/checks.py", "src/clipper/qa/repair.py", "src/clipper/reporting/report.py", "tests/core/test_caching.py"]
 cover: "/work/ai-video-clipper/interface-preview.png"
-coverAlt: "Illustration of the clipper: a 16:9 interview frame with the active speaker inside a dashed 9:16 crop window, an evidence timeline with two selected clips, and the vertical clip with a title overlay and the spoken word highlighted in yellow."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "AI Video Clipper review report in a browser window for a demo podcast episode: job metadata and the candidate funnel, then clip #1 approved with a score of 8.05, its 9:16 and 16:9 previews with white outlined captions and the spoken word in yellow, keyframes, seven green score bars, the selection reasons and a QA warning."
+coverCaption: "Screen recreated from the product's code · Synthetic demo data."
 sharingImage: "/work/ai-video-clipper/interface-preview.png"
 ---
 

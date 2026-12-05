@@ -60,8 +60,8 @@ featured: false
 order: 180
 evidence: ["README.md", "docs/architecture.md", "docs/design-system.md", "docs/status.md", "docs/api.md", "package.json", "pyproject.toml", "web/package.json", "rubrics/financial-services-id.yaml", "ingest/callqa_ingest/channels.py", "ingest/callqa_ingest/vad.py", "ingest/callqa_ingest/tone.py", "engine/callqa_engine/asr/whisper.py", "engine/callqa_engine/asr/loops.py", "engine/callqa_engine/redaction/spoken.py", "engine/callqa_engine/redaction/classify.py", "engine/callqa_engine/redaction/redact.py", "engine/callqa_engine/text/phrases.py", "engine/callqa_engine/rubric/engine.py", "engine/callqa_engine/rubric/results.py", "engine/callqa_engine/rubric/rules/phrases.py", "engine/callqa_engine/rubric/rules/conversation.py", "engine/callqa_engine/sentiment.py", "engine/callqa_engine/judge/verify.py", "engine/callqa_engine/judge/openai_compat.py", "engine/callqa_engine/calibration.py", "engine/callqa_engine/pipeline.py", "api/callqa_api/store/review.py", "api/callqa_api/db/schema.sql", "api/tests/test_privacy_and_tools.py", "web/src/styles/tokens.css", "web/src/styles/tokens.test.ts", "web/src/messages/locale.test.ts", "web/src/routes/call/_components/waveform.tsx", "web/src/components/transcript-marks.tsx", "web/src/lib/transcript/timeline.ts"]
 cover: "/work/call-quality-assurance-ai/interface-preview.png"
-coverAlt: "Call review illustration with agent and customer waveform lanes, a greeting flag and a missing-disclosure flag on the call timeline, a labelled transcript with a redacted card number, and a demo QA score with its rubric items."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "Call Quality AI call review in a browser window, with synthetic data: call INB-261013-0133 failed at a score of 87.8, agent and customer waveform lanes with a flag and two redacted spans, an Indonesian transcript with Account and OTP or PIN redaction chips, and the failed scorecard item quoting the agent asking for an OTP."
+coverCaption: "Captured from the running app · Synthetic demo data."
 sharingImage: "/work/call-quality-assurance-ai/interface-preview.png"
 ---
 
