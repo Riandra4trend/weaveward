@@ -40,8 +40,8 @@ featured: false
 order: 60
 evidence: ["README.md", "backend/pyproject.toml", "frontend/package.json", "backend/app/agent/runtime.py", "backend/app/agent/guards.py", "backend/app/agent/responder.py", "backend/app/agent/context.py", "backend/app/agent/workflows/support.py", "backend/app/agent/tools/base.py", "backend/app/agent/tools/definitions.py", "backend/app/domain/policy.py", "backend/app/domain/risk.py", "backend/app/rag/extract.py", "backend/app/rag/retriever.py", "backend/app/rag/index.py", "backend/app/services/knowledge.py", "backend/app/services/conversations.py", "backend/app/realtime/outbox.py", "backend/app/realtime/bus.py", "backend/app/api/ws.py", "backend/app/core/pii.py", "backend/app/core/rbac.py", "backend/sample-data/README.md", "backend/tests/test_security.py", "backend/tests/test_reliability.py", "backend/tests/test_retrieval.py", "backend/tests/test_scenarios.py", "frontend/DESIGN.md", "frontend/src/styles/tokens.css", "frontend/src/lib/ws/seq.ts", "frontend/e2e/support/a11y.ts"]
 cover: "/work/ai-customer-service-platform/interface-preview.png"
-coverAlt: "Support illustration: a customer asks whether an order can be changed, the assistant replies with an attached policy source, and a human handoff card carries the conversation context, policy checks and agent CRM."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "AI Customer Service staff console in a browser window, on synthetic data: a queue of support conversations with SLA countdowns, a chat where the AI assistant answers a late-food compensation question with a cited policy source and then hands the customer to a human agent, and a case panel with verified order facts and case actions."
+coverCaption: "Screen recreated from the product's code · Synthetic demo data."
 sharingImage: "/work/ai-customer-service-platform/interface-preview.png"
 ---
 

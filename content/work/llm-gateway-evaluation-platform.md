@@ -57,8 +57,8 @@ featured: false
 order: 160
 evidence: ["README.md", "docs/architecture.md", "docs/api.md", "docs/design-system.md", "docs/status.md", "package.json", "gateway/package.json", "console/package.json", "evals/package.json", "gateway/config/gateway.json", "gateway/src/chat/handle-chat.ts", "gateway/src/chat/prepare-call.ts", "gateway/src/chat/request-plan.ts", "gateway/src/chat/stream-pump.ts", "gateway/src/routing/router.ts", "gateway/src/routing/circuit-breaker.ts", "gateway/src/routing/retry-policy.ts", "gateway/src/providers/registry.ts", "gateway/src/simulator/simulator-fetch.ts", "gateway/src/pii/nik.ts", "gateway/src/pii/detect.ts", "gateway/src/pii/restore.ts", "gateway/src/policy/budget-ledger.ts", "gateway/src/policy/pricing.ts", "gateway/src/cache/response-cache.ts", "gateway/src/observability/tracer.ts", "gateway/src/observability/gateway-metrics.ts", "gateway/src/platform/virtual-clock.ts", "evals/src/graders/basic-graders.ts", "evals/src/graders/model-graders.ts", "evals/src/stats/bootstrap.ts", "evals/src/stats/compare.ts", "evals/src/cli/run-cli.ts", "console/src/styles/tokens.css", "console/src/components/ui/masked-text.tsx", "console/src/components/charts/interval-chart.tsx", "console/src/components/charts/trace-waterfall.tsx"]
 cover: "/work/llm-gateway-evaluation-platform/interface-preview.png"
-coverAlt: "Gateway console illustration with a request log, a prompt shown as sent upstream with two fields redacted, a routing chain where the primary model's circuit is open and a fallback is serving, and an evaluation of two prompt versions that passes the release gate."
-coverCaption: "Original interface illustration · Synthetic demo data."
+coverAlt: "Model Gateway operator console in a browser window, with simulated providers and synthetic traffic: KPI tiles, a stacked chart of requests per hour by outcome, p95 and p50 latency, spend by team against budget, the models in use and the state of each provider."
+coverCaption: "Captured from the running app · Synthetic demo data."
 sharingImage: "/work/llm-gateway-evaluation-platform/interface-preview.png"
 ---
 

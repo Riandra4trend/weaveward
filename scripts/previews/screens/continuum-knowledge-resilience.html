@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview | Continuum</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box;border-color:#e2e8f0}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:#f5f6f2;color:#10201c;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,h1,h2,ul{margin:0;padding:0}
+ul{list-style:none}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
+.shell{display:grid;grid-template-columns:264px 1176px;width:1440px;height:900px}
+
+/* sidebar */
+aside{height:900px;border-right:1px solid #e2e8f0;background:#fff;padding:20px 16px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}
+.tile{position:relative;width:36px;height:36px;border-radius:12px;border:1px solid rgba(6,78,59,.1);background:#022c22;flex-shrink:0}
+.pill{position:absolute;top:9px;width:8px;height:16px;border-radius:9999px;border:2px solid}
+.pill.a{left:9px;border-color:#6ee7b7}
+.pill.b{left:17px;border-color:#d1fae5}
+.brand-name{font-size:18px;line-height:28px;font-weight:600;letter-spacing:-.025em;color:#020617}
+.ws{margin-top:32px;padding:0 8px}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:#94a3b8}
+.ws-row{margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ws-name{font-size:14px;line-height:20px;font-weight:500;color:#334155;white-space:nowrap}
+nav{margin-top:24px;display:flex;flex-direction:column;gap:4px}
+.nav{display:flex;align-items:center;justify-content:space-between;border-radius:8px;padding:10px 12px;font-size:14px;line-height:20px;color:#94a3b8}
+.nav .l{display:flex;align-items:center;gap:12px}
+.nav.on{background:#022c22;color:#fff;font-weight:600;justify-content:flex-start}
+.soon{font-size:10px;line-height:15px;font-weight:600;text-transform:uppercase;letter-spacing:.025em}
+.foot{margin-top:auto;border-top:1px solid #e2e8f0;padding-top:16px}
+.who{display:flex;align-items:center;gap:12px;border-radius:12px;background:#f8fafc;padding:12px}
+.av{width:36px;height:36px;border-radius:9999px;background:#d1fae5;color:#064e3b;display:grid;place-items:center;flex-shrink:0}
+.who-n{font-size:14px;line-height:20px;font-weight:600;color:#0f172a}
+.who-r{font-size:12px;line-height:16px;color:#64748b}
+.foot-row{margin-top:8px;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.set{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:#94a3b8;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px;border-radius:6px;font-size:14px;font-weight:600;color:#334155;white-space:nowrap}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;border-radius:9999px;border:1px solid;padding:3px 10px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.b-ok{border-color:#a7f3d0;background:#ecfdf5;color:#065f46}
+.b-neutral{border-color:#e2e8f0;background:#f1f5f9;color:#334155}
+
+/* main */
+main{padding:40px;display:flex;flex-direction:column;gap:28px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.kicker{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.kicker span.t{font-size:12px;line-height:16px;font-weight:500;color:#64748b}
+h1{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.035em;color:#020617}
+.lead{margin-top:12px;max-width:672px;font-size:16px;line-height:24px;color:#475569}
+.status{display:flex;align-items:center;gap:8px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;padding:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1)}
+.dot{border-radius:9999px;background:#10b981;flex-shrink:0}
+.status .s1{font-size:12px;line-height:16px;font-weight:600;color:#0f172a}
+.status .s2{font-size:11px;line-height:16px;color:#64748b}
+
+.card{border-radius:16px;border:1px solid #e2e8f0;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ch{display:flex;flex-direction:column;gap:6px;padding:24px}
+h2{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.025em;color:#020617}
+.cd{font-size:14px;line-height:24px;color:#475569}
+.cc{padding:0 24px 24px}
+
+.row1{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
+.ready{overflow:hidden}
+.ready .ch{flex-direction:row;align-items:center;justify-content:space-between;border-bottom:1px solid #f1f5f9;background:rgba(248,250,252,.6)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:24px}
+.svc{border-radius:12px;border:1px solid #e2e8f0;padding:16px}
+.svc-top{display:flex;align-items:center;justify-content:space-between}
+.ibox{width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
+.ibox.slate{background:#f1f5f9;color:#334155}
+.ibox.em{background:#ecfdf5;color:#065f46}
+.ibox.am{background:#fffbeb;color:#92400e}
+.svc-l{margin-top:20px;font-size:12px;line-height:16px;font-weight:500;color:#64748b}
+.svc-v{margin-top:4px;font-size:14px;line-height:20px;font-weight:600;color:#020617}
+
+.privacy{background:#022c22;color:#fff;border-color:#e2e8f0}
+.privacy h2{color:#fff}
+.privacy .cd{color:rgba(236,253,245,.65)}
+.shield{margin-bottom:12px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);color:#a7f3d0;display:grid;place-items:center}
+.pnote{border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);padding:16px;font-size:12px;line-height:20px;color:rgba(236,253,245,.8)}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hrow{display:flex;align-items:center;gap:12px}
+.hrow .txt{display:flex;flex-direction:column}
+.list{display:flex;flex-direction:column;gap:12px}
+.list li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;color:#334155}
+.chk{width:20px;height:20px;border-radius:9999px;background:#d1fae5;color:#065f46;display:grid;place-items:center;flex-shrink:0}
+.mods{display:flex;flex-direction:column;gap:12px}
+.mod{border-radius:12px;border:1px solid #e2e8f0;padding:12px 16px}
+.mod-t{font-size:14px;line-height:20px;font-weight:600;color:#0f172a}
+.mod-d{margin-top:4px;font-size:12px;line-height:20px;color:#64748b}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="i-arrows" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-circledot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></symbol>
+</defs>
+</svg>
+
+<div class="shell">
+<aside>
+  <div class="brand">
+    <span class="tile"><span class="pill a"></span><span class="pill b"></span></span>
+    <span class="brand-name">Continuum</span>
+  </div>
+  <div class="ws">
+    <p class="eyebrow">Workspace</p>
+    <div class="ws-row">
+      <p class="ws-name">PT Arunika Lestari</p>
+      <span class="badge b-neutral">Demo data</span>
+    </div>
+  </div>
+  <nav>
+    <div class="nav on"><span class="l"><svg class="i" width="16" height="16"><use href="#i-dash"/></svg>Overview</span></div>
+    <div class="nav"><span class="l"><svg class="i" width="16" height="16"><use href="#i-book"/></svg>Knowledge</span><span class="soon">Soon</span></div>
+    <div class="nav"><span class="l"><svg class="i" width="16" height="16"><use href="#i-search"/></svg>Experts</span><span class="soon">Soon</span></div>
+    <div class="nav"><span class="l"><svg class="i" width="16" height="16"><use href="#i-users"/></svg>People</span><span class="soon">Soon</span></div>
+    <div class="nav"><span class="l"><svg class="i" width="16" height="16"><use href="#i-activity"/></svg>Simulation</span><span class="soon">Soon</span></div>
+    <div class="nav"><span class="l"><svg class="i" width="16" height="16"><use href="#i-arrows"/></svg>Transfers</span><span class="soon">Soon</span></div>
+    <div class="nav"><span class="l"><svg class="i" width="16" height="16"><use href="#i-network"/></svg>Knowledge graph</span><span class="soon">Soon</span></div>
+  </nav>
+  <div class="foot">
+    <div class="who">
+      <div class="av"><svg class="i" width="20" height="20"><use href="#i-user"/></svg></div>
+      <div>
+        <p class="who-n">Budi Santoso</p>
+        <p class="who-r">Department manager</p>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span class="set"><svg class="i" width="14" height="14"><use href="#i-settings"/></svg>Settings in Phase 2</span>
+      <span class="ghost"><svg class="i" width="16" height="16"><use href="#i-logout"/></svg>Sign out</span>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <header class="head">
+    <div>
+      <div class="kicker"><span class="badge b-ok">Phase 1</span><span class="t">Foundation workspace</span></div>
+      <h1>Good foundations make knowledge durable.</h1>
+      <p class="lead">Continuum is ready for Arunika's knowledge model. Phase 2 will introduce the first organizational data and exploration workflows.</p>
+    </div>
+    <div class="status">
+      <span class="dot" style="width:10px;height:10px"></span>
+      <div><p class="s1">All systems ready</p><p class="s2">Live infrastructure status</p></div>
+    </div>
+  </header>
+
+  <section class="row1">
+    <div class="card ready">
+      <div class="ch">
+        <div>
+          <h2>Foundation readiness</h2>
+          <p class="cd">Core services required before knowledge ingestion begins.</p>
+        </div>
+        <span class="badge b-ok">Operational</span>
+      </div>
+      <div class="cc tiles">
+        <div class="svc">
+          <div class="svc-top"><span class="ibox slate"><svg class="i" width="16" height="16"><use href="#i-server"/></svg></span><span class="dot" style="width:8px;height:8px"></span></div>
+          <p class="svc-l">API</p><p class="svc-v">Connected</p>
+        </div>
+        <div class="svc">
+          <div class="svc-top"><span class="ibox slate"><svg class="i" width="16" height="16"><use href="#i-db"/></svg></span><span class="dot" style="width:8px;height:8px"></span></div>
+          <p class="svc-l">PostgreSQL</p><p class="svc-v">Up</p>
+        </div>
+        <div class="svc">
+          <div class="svc-top"><span class="ibox slate"><svg class="i" width="16" height="16"><use href="#i-activity"/></svg></span><span class="dot" style="width:8px;height:8px"></span></div>
+          <p class="svc-l">Redis</p><p class="svc-v">Up</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card privacy">
+      <div class="ch">
+        <div class="shield"><svg class="i" width="20" height="20"><use href="#i-shield"/></svg></div>
+        <h2>Privacy principle</h2>
+        <p class="cd">Continuum evaluates the resilience of knowledge areas, never employee performance.</p>
+      </div>
+      <div class="cc"><div class="pnote">No rankings, hidden monitoring, private messages, or productivity scores.</div></div>
+    </div>
+  </section>
+
+  <section class="row2">
+    <div class="card">
+      <div class="ch">
+        <div class="hrow">
+          <span class="ibox em"><svg class="i" width="16" height="16"><use href="#i-layers"/></svg></span>
+          <div class="txt"><h2>Phase 1 delivered</h2><p class="cd">Stable infrastructure with a deliberately narrow scope.</p></div>
+        </div>
+      </div>
+      <div class="cc">
+        <ul class="list">
+          <li><span class="chk"><svg class="i" width="12" height="12" style="stroke-width:3"><use href="#i-check"/></svg></span>Monorepo and build pipeline</li>
+          <li><span class="chk"><svg class="i" width="12" height="12" style="stroke-width:3"><use href="#i-check"/></svg></span>PostgreSQL and Prisma migrations</li>
+          <li><span class="chk"><svg class="i" width="12" height="12" style="stroke-width:3"><use href="#i-check"/></svg></span>Redis connectivity</li>
+          <li><span class="chk"><svg class="i" width="12" height="12" style="stroke-width:3"><use href="#i-check"/></svg></span>Role-aware authentication</li>
+          <li><span class="chk"><svg class="i" width="12" height="12" style="stroke-width:3"><use href="#i-check"/></svg></span>Containerized local runtime</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch">
+        <div class="hrow">
+          <span class="ibox am"><svg class="i" width="16" height="16"><use href="#i-circledot"/></svg></span>
+          <div class="txt"><h2>Next: core organizational data</h2><p class="cd">Phase 2 turns the platform foundation into a browsable knowledge map.</p></div>
+        </div>
+      </div>
+      <div class="cc mods">
+        <div class="mod"><p class="mod-t">Knowledge inventory</p><p class="mod-d">Map knowledge areas to teams and business objects.</p></div>
+        <div class="mod"><p class="mod-t">Evidence ledger</p><p class="mod-d">Trace expertise back to verifiable organizational activity.</p></div>
+        <div class="mod"><p class="mod-t">People directory</p><p class="mod-d">Explore knowledge coverage without performance rankings.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>
