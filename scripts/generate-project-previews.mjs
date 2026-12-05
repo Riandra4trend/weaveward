@@ -5,16 +5,15 @@ import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { covers } from "./previews/covers.mjs";
 import {
-	BROWSER_SCREEN,
 	COVER_HEIGHT,
 	COVER_WIDTH,
 	coverDocument,
-	PHONE_SCREEN,
+	LAYOUT_SCREENS,
 } from "./previews/frame.mjs";
 
 // Builds each project's 4:3 cover, public/work/<slug>/interface-preview.png,
-// around a product screen: a reviewed capture already published in the
-// project's public folder, or a designed screen in scripts/previews/screens/
+// around product screens: reviewed captures already published in the
+// project's public folder, or designed screens in scripts/previews/screens/
 // rendered offline with the bundled fonts. Inputs are reviewed portfolio assets
 // only; never point this at application uploads, private data or runtime
 // directories.
@@ -57,11 +56,12 @@ if (only?.size === 0 || unknown.length > 0) {
 const dataUrl = (type, buffer) =>
 	`data:${type};base64,${buffer.toString("base64")}`;
 
-const screenSize = (cover) =>
-	cover.layout === "phones" ? PHONE_SCREEN : BROWSER_SCREEN;
+// The size each of a cover's screens is drawn at: one browser screen, three
+// phone screens, or a laptop, tablet and phone screen in that order.
+const screenSize = (cover, index) => LAYOUT_SCREENS[cover.layout][index];
 
-// The page colour at a screen's lower left edge fills a phone below a shorter
-// capture.
+// The page colour at a screen's lower left edge fills a phone, tablet or
+// laptop display below a shorter capture.
 async function backgroundColour(png) {
 	const { height } = await sharp(png).metadata();
 	const [r, g, b] = await sharp(png)
@@ -112,8 +112,8 @@ async function publishedScreen(cover, image, size) {
 		: sharp(file).resize({ width: size.width }).png().toBuffer();
 }
 
-async function screenFor(page, cover, screen) {
-	const size = screenSize(cover);
+async function screenFor(page, cover, screen, index) {
+	const size = screenSize(cover, index);
 	const png = screen.html
 		? await renderDesignedScreen(
 				page,
@@ -135,13 +135,24 @@ const font = dataUrl(
 	await readFile(path.join(previews, "fonts", "inter-latin-wght-normal.woff2")),
 );
 const selected = covers.filter((cover) => !only || only.has(cover.slug));
+for (const cover of selected) {
+	const sizes = LAYOUT_SCREENS[cover.layout];
+	if (!sizes) {
+		throw new Error(`${cover.slug} has an unknown layout "${cover.layout}"`);
+	}
+	if (cover.screens.length !== sizes.length) {
+		throw new Error(
+			`${cover.slug} needs ${sizes.length} screens for "${cover.layout}", not ${cover.screens.length}`,
+		);
+	}
+}
 const browser = await chromium.launch({ headless: true });
 try {
 	const page = await browser.newPage({ deviceScaleFactor: 1 });
 	for (const cover of selected) {
 		const screens = [];
-		for (const screen of cover.screens) {
-			screens.push(await screenFor(page, cover, screen));
+		for (const [index, screen] of cover.screens.entries()) {
+			screens.push(await screenFor(page, cover, screen, index));
 		}
 		await page.setViewportSize({ width: COVER_WIDTH, height: COVER_HEIGHT });
 		await page.setContent(coverDocument(cover, screens, font), {

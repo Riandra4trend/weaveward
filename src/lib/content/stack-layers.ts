@@ -3,14 +3,10 @@ import {
 	type TStackLayer,
 	type TStackLayers,
 } from "@/content/case-study-types";
-import { A, D, S } from "@mobily/ts-belt";
-import { record, strings } from "./fields";
+import { A, D } from "@mobily/ts-belt";
+import { record, uniqueTrimmed } from "./fields";
 
 const NO_LAYERS: TStackLayers = {};
-
-const layerItems = (value: unknown): string[] => [
-	...A.uniq(A.filter(A.map(strings(value), S.trim), S.isNotEmpty)),
-];
 
 export const stackLayers = (value: unknown): TStackLayers | undefined => {
 	const source = record(value);
@@ -18,7 +14,7 @@ export const stackLayers = (value: unknown): TStackLayers | undefined => {
 		STACK_LAYERS,
 		NO_LAYERS,
 		(collected: TStackLayers, layer: TStackLayer): TStackLayers => {
-			const items = layerItems(source[layer]);
+			const items = uniqueTrimmed(source[layer]);
 			return A.isEmpty(items) ? collected : { ...collected, [layer]: items };
 		},
 	);

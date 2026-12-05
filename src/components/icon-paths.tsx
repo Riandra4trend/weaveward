@@ -8,6 +8,14 @@ export const ICON_PATHS: Record<TIconName, ReactElement> = {
 			<path d="M3 11h26M8 8h.01M12 8h.01M12 16l-4 4 4 4m8-8 4 4-4 4" />
 		</>
 	),
+	[ICON_NAME.DEVICES]: (
+		<>
+			<rect x="2" y="5" width="18" height="14" rx="2" />
+			<path d="M7 26h8m-4-7v7" />
+			<rect x="22" y="10" width="8" height="16" rx="2" />
+			<path d="M25 23h2" />
+		</>
+	),
 	[ICON_NAME.MOBILE]: (
 		<>
 			<rect x="9" y="2" width="14" height="28" rx="3" />

@@ -22,6 +22,7 @@ const softwareNode = (study: TCaseStudy, path: string): TSchemaNode => ({
 	"@id": schemaId(path, SCHEMA_FRAGMENT.SOFTWARE),
 	name: study.project,
 	applicationCategory: APPLICATION_CATEGORY,
+	...(study.liveUrl ? { url: study.liveUrl } : {}),
 });
 
 const creativeWorkNode = (study: TCaseStudy, path: string): TSchemaNode => ({

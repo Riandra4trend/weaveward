@@ -29,6 +29,34 @@ designPalette:
   - name: "Dropped swatch"
     hex: "#abc"
     role: "Removed because the hex is not in the #rrggbb form"
+liveUrl: "https://riandra4trend.github.io/weaveward-showcase/concept-study-fixture/"
+sourceUrl: "https://github.com/Riandra4trend/weaveward-showcase"
+portfolioGroup: "business-systems"
+discovery:
+  llmsTxt: "https://riandra4trend.github.io/weaveward-showcase/concept-study-fixture/llms.txt"
+  llmsFullTxt: "https://riandra4trend.github.io/weaveward-showcase/concept-study-fixture/llms-full.txt"
+  sitemap: "https://riandra4trend.github.io/weaveward-showcase/concept-study-fixture/sitemap.xml"
+  robots: "http://riandra4trend.github.io/weaveward-showcase/concept-study-fixture/robots.txt"
+pageDesigns:
+  - page: "Dispatch board"
+    path: "/"
+    summary: "Every route of the day with its constraints."
+    jsonLd: ["WebSite", "Organization", "WebSite"]
+    laptop: { src: "/work/clinic-queue-appointments/screen-1.png", width: 1440, height: 900 }
+    tablet: { src: "/work/clinic-queue-appointments/screen-2.png", width: 1440, height: 900 }
+    mobile: { src: "/work/clinic-queue-appointments/screen-3.png", width: 1440, height: 900 }
+  - page: "Route detail"
+    path: "/routes/north/"
+    summary: "The stops of one route and the impact of a change."
+    jsonLd: ["WebPage", "BreadcrumbList"]
+    laptop: { src: "/work/clinic-queue-appointments/screen-4.png", width: 1440, height: 900 }
+    tablet: { src: "/work/clinic-queue-appointments/screen-2.png", width: 1440, height: 900 }
+    mobile: { src: "/work/clinic-queue-appointments/screen-3.png", width: 1440, height: 900 }
+  - page: "Dropped page"
+    path: "/dropped/"
+    summary: "Removed because the mobile capture is missing."
+    laptop: { src: "/work/clinic-queue-appointments/screen-1.png", width: 1440, height: 900 }
+    tablet: { src: "/work/clinic-queue-appointments/screen-2.png", width: 1440, height: 900 }
 results: []
 featured: false
 order: 999

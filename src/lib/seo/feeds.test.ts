@@ -77,7 +77,7 @@ describe("sitemapEntries", (): void => {
 		);
 		expect(A.length(entries)).toBe(
 			9 +
-				8 +
+				9 +
 				7 +
 				A.length(PRERENDERED_CASE_STUDIES) +
 				A.length(categories) +

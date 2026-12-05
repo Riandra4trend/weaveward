@@ -1,12 +1,17 @@
 import { A, pipe } from "@mobily/ts-belt";
 import { industries } from "@/content/industries";
-import type {
-	TArticle,
-	TCaseStudy,
-	TIndustry,
-	TService,
+import {
+	SERVICE_SLUG,
+	type TArticle,
+	type TCaseStudy,
+	type TIndustry,
+	type TService,
 } from "@/content/types";
 import { getArticles, getCaseStudies } from "@/lib/content";
+import {
+	type TPortfolioGroupView,
+	websitePortfolio,
+} from "./website-portfolio";
 
 const STUDY_LIMIT = 3;
 const ARTICLE_LIMIT = 6;
@@ -15,6 +20,7 @@ export type TServiceRelated = {
 	studies: readonly TCaseStudy[];
 	articles: readonly TArticle[];
 	industries: readonly TIndustry[];
+	portfolio: readonly TPortfolioGroupView[];
 };
 
 export const loadServiceRelated = async (
@@ -42,5 +48,9 @@ export const loadServiceRelated = async (
 		industries: A.filter(industries, (industry: TIndustry): boolean =>
 			A.includes(service.industries, industry.slug),
 		),
+		portfolio:
+			service.slug === SERVICE_SLUG.WEBSITE_DEVELOPMENT
+				? websitePortfolio(studies)
+				: [],
 	};
 };

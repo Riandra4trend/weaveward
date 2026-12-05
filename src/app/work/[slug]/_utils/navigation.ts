@@ -4,12 +4,27 @@ import type {
 } from "@/lib/case-study/types";
 import { WORK_MESSAGE } from "@/messages";
 import { A, S } from "@mobily/ts-belt";
-import { GALLERY_SECTION_ID } from "../_constants/ids";
+import {
+	DISCOVERY_SECTION_ID,
+	GALLERY_SECTION_ID,
+	PAGE_DESIGNS_SECTION_ID,
+} from "../_constants/ids";
 
 export type TStudyNavItem = {
 	id: string;
 	title: string;
 };
+
+export const hasPageDesigns = (study: TCaseStudyDetail): boolean =>
+	A.isNotEmpty(study.pageDesigns ?? []);
+
+export const hasDiscovery = (study: TCaseStudyDetail): boolean =>
+	hasPageDesigns(study) || study.discovery !== undefined;
+
+const optionalItem = (
+	visible: boolean,
+	item: TStudyNavItem,
+): readonly TStudyNavItem[] => (visible ? [item] : []);
 
 export const studyNavItems = (
 	study: TCaseStudyDetail,
@@ -21,8 +36,19 @@ export const studyNavItems = (
 				? undefined
 				: { id: section.id, title: section.title },
 	);
-	const gallery: readonly TStudyNavItem[] = A.isEmpty(study.gallery)
-		? []
-		: [{ id: GALLERY_SECTION_ID, title: WORK_MESSAGE.GALLERY_TITLE }];
-	return [...sections, ...gallery];
+	return [
+		...sections,
+		...optionalItem(hasPageDesigns(study), {
+			id: PAGE_DESIGNS_SECTION_ID,
+			title: WORK_MESSAGE.PAGE_DESIGNS_TITLE,
+		}),
+		...optionalItem(hasDiscovery(study), {
+			id: DISCOVERY_SECTION_ID,
+			title: WORK_MESSAGE.DISCOVERY_TITLE,
+		}),
+		...optionalItem(A.isNotEmpty(study.gallery), {
+			id: GALLERY_SECTION_ID,
+			title: WORK_MESSAGE.GALLERY_TITLE,
+		}),
+	];
 };

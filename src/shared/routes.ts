@@ -45,6 +45,11 @@ export const industryPath = (slug: string): string =>
 
 export const workPath = (slug: string): string => `${ROUTE.WORK}/${slug}`;
 
+export const WORK_SERVICE_PARAM = "service";
+
+export const workServicePath = (slug: string): string =>
+	`${ROUTE.WORK}?${new URLSearchParams({ [WORK_SERVICE_PARAM]: slug })}`;
+
 export const articlePath = (slug: string): string =>
 	`${ROUTE.ARTICLES}/${slug}`;
 

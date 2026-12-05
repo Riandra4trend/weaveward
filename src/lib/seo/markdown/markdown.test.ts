@@ -132,7 +132,7 @@ describe("static twin registry", (): void => {
 			]),
 		);
 		expect(A.length(paths)).toBe(
-			8 + 8 + 7 + A.length(PRERENDERED_CASE_STUDIES),
+			8 + 9 + 7 + A.length(PRERENDERED_CASE_STUDIES),
 		);
 		expect(twinSegments("/")).toEqual(["index"]);
 		expect(twinSegments("/services/web-apps")).toEqual([

@@ -1,8 +1,15 @@
-// One entry per generated project cover. A screen is either `image`, a reviewed
-// capture already published under public/work/<slug>/, or `html`, a designed
-// screen in ./screens/ drawn from the product's own layout and design tokens
-// with synthetic demo data. `accent` tints the backdrop; `tone: "dark"` deepens
-// it, and `chrome: "dark"` darkens the browser bar for dark interfaces.
+// One entry per generated project cover. `layout` is "browser" (one 1440x900
+// screen in a window titled `title`), "phones" (three 390x844 screens) or
+// "devices" (a laptop window titled `title`, a tablet and a phone, taking a
+// 1440x900, an 820x1180 and a 390x844 screen in that order). Captures are
+// resized to their screen's width; one taller than its screen fails the run,
+// and a shorter one is filled below with its own page colour (a browser window
+// shrinks instead). A screen is either `image`, a reviewed capture already
+// published under public/work/<slug>/, or `html`, a designed screen in
+// ./screens/ drawn from the product's own layout and design tokens with
+// synthetic demo data, rendered at its screen's exact size. `accent` tints
+// the backdrop; `tone: "dark"` deepens it, and `chrome: "dark"` darkens the
+// browser bar for dark interfaces.
 //
 // Artly is absent on purpose: its cover is an architecture diagram supplied
 // with the study, and no application capture or source checkout exists here.

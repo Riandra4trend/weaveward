@@ -10,6 +10,8 @@
 .copy .headline { color: var(--fg); font-size: clamp(21px, 2vw, 27px); line-height: 1.4; letter-spacing: -.025em; margin-top: 24px; max-width: 490px; font-weight: 500; }
 .copy .description { color: var(--fg-muted); line-height: 1.75; font-size: 16px; margin-top: 18px; max-width: 485px; }
 .copy > :global(.text-link) { margin-top: 28px; font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 28px; }
+.actions + :global(.text-link) { margin-top: 22px; }
 .services { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .services a { font-size: 12px; line-height: 1.4; padding: 7px 11px; border: 1px solid var(--border-strong); color: var(--fg-muted); background: var(--surface); border-radius: 999px; transition: color .2s, border-color .2s; }
 .services a:hover { color: var(--brand-ink); border-color: var(--brand); }
@@ -52,6 +54,8 @@
   .copy .headline { font-size: 23px; margin-top: 20px; }
   .copy .description { font-size: 15px; margin-top: 16px; }
   .copy > :global(.text-link) { margin-top: 23px; }
+  .actions { margin-top: 24px; }
+  .actions :global(.button) { flex: 1 1 auto; justify-content: center; }
   .services { margin-top: 24px; gap: 7px; }
   .top { margin-bottom: 18px; }
   .visual { border-radius: var(--radius-md, 10px); }

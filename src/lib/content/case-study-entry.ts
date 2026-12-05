@@ -17,8 +17,12 @@ import { A, G, O } from "@mobily/ts-belt";
 import { galleryImages, galleryLayout, studyResults } from "./case-study-media";
 import { DEFAULT_CASE_STUDY_ORDER, DEFAULT_CASE_STUDY_YEAR } from "./constants";
 import { designPalette } from "./design-palette";
+import { discoveryLinks } from "./discovery-links";
 import { optionalText, strings, text } from "./fields";
+import { httpsUrl } from "./https-url";
 import { documentSlug, existingAsset, type TContentDocument } from "./manifest";
+import { pageDesigns } from "./page-designs";
+import { portfolioGroup } from "./portfolio-group";
 import { stackLayers } from "./stack-layers";
 
 const industrySlug = (value: unknown): TIndustrySlug | undefined =>
@@ -74,6 +78,11 @@ export const toCaseStudy = async (
 		coverAlt: optionalText(data.coverAlt),
 		coverCaption: optionalText(data.coverCaption),
 		sharingImage: existingAsset(data.sharingImage),
+		liveUrl: httpsUrl(data.liveUrl),
+		sourceUrl: httpsUrl(data.sourceUrl),
+		pageDesigns: pageDesigns(data.pageDesigns),
+		discovery: discoveryLinks(data.discovery),
+		portfolioGroup: portfolioGroup(data.portfolioGroup),
 		gallery: galleryImages(data.gallery),
 		results: studyResults(data.results),
 		featured: data.featured === true,
