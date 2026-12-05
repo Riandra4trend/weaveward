@@ -72,6 +72,16 @@ export const covers = [
 		screens: [{ html: "continuum-knowledge-resilience.html" }],
 	},
 	{
+		slug: "digital-wedding-invitation-generator",
+		layout: "phones",
+		accent: "#8c2f39",
+		screens: [
+			{ image: "invitation-istana-angsa-cover.png" },
+			{ image: "invitation-bali-klasik-cover.png" },
+			{ image: "invitation-istana-angsa-opened.png" },
+		],
+	},
+	{
 		slug: "finance-tax-regulatory-research-assistant",
 		layout: "browser",
 		title: "RAG Finance · Research chat",
