@@ -77,12 +77,25 @@ describe("pageDesigns", (): void => {
 		},
 	);
 
-	it.each(["", "rooms", "//example.com", "/a b", "/../secret", 4])(
-		"drops an entry with the path %s",
-		(path: unknown): void => {
-			expect(pageDesigns([{ ...HOME, path }])).toBeUndefined();
+	it.each(["/rooms/?q=bali", "#/", "#/deals/42"])(
+		"keeps the page path %s, including hash routes of single-page apps",
+		(path: string): void => {
+			expect(pageDesigns([{ ...HOME, path }])?.[0]?.path).toBe(path);
 		},
 	);
+
+	it.each([
+		"",
+		"rooms",
+		"#register",
+		"//example.com",
+		"/a b",
+		"/../secret",
+		"#/../secret",
+		4,
+	])("drops an entry with the path %s", (path: unknown): void => {
+		expect(pageDesigns([{ ...HOME, path }])).toBeUndefined();
+	});
 
 	it("drops an entry without a page name and keeps the valid ones in order", (): void => {
 		const designs = pageDesigns([

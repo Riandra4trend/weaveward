@@ -10,7 +10,7 @@ import { A, G, S } from "@mobily/ts-belt";
 import { record, records, text, uniqueTrimmed } from "./fields";
 import { existingAsset } from "./manifest";
 
-const PAGE_PATH = /^\/(?!\/)\S*$/;
+const PAGE_PATH = /^(?:\/(?!\/)|#\/)\S*$/;
 
 const PARENT_SEGMENT = "..";
 
