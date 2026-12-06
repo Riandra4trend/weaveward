@@ -60,7 +60,7 @@ export const site = {
 	legalName: "Weaveward",
 	tagline: "Software and AI built around the way your business runs",
 	description:
-		"Weaveward designs and builds web apps, mobile apps, business systems, AI and computer vision for companies in Indonesia.",
+		"Weaveward designs and builds websites, web apps, mobile apps, business systems, AI and computer vision for companies in Indonesia.",
 	url: trimTrailingSlash(process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL_DEFAULT),
 	locale: "en",
 	timeZone: "Asia/Jakarta",

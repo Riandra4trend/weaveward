@@ -7,6 +7,7 @@ import { WORK_MESSAGE } from "@/messages";
 import { A } from "@mobily/ts-belt";
 import Image from "next/image";
 import type { FC, MouseEvent, ReactElement } from "react";
+import { EXTERNAL_REL, EXTERNAL_TARGET } from "@/shared/external-link";
 import { useLightbox } from "../_hooks/use-lightbox";
 import styles from "./gallery.module.css";
 import { Lightbox } from "./lightbox";
@@ -17,10 +18,6 @@ export type TGalleryGridProps = {
 };
 
 const THUMBNAIL_SIZES = "(max-width: 640px) 100vw, 400px";
-
-const EXTERNAL_TARGET = "_blank";
-
-const EXTERNAL_REL = "noopener noreferrer";
 
 const DIALOG_POPUP = "dialog";
 

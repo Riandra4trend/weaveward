@@ -61,7 +61,7 @@ describe("llmsText", (): void => {
 	});
 
 	it("lists every page with its Markdown twin", (): void => {
-		expect(entries("Services")).toBe(8);
+		expect(entries("Services")).toBe(9);
 		expect(entries("Industries")).toBe(7);
 		expect(entries("Case studies")).toBe(A.length(PRERENDERED_CASE_STUDIES));
 		expect(entries("Articles")).toBe(LLMS_ARTICLE_LIMIT);

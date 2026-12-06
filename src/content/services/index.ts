@@ -13,9 +13,11 @@ import { dedicatedDevelopmentTeamService } from "./dedicated-development-team";
 import { itConsultingService } from "./it-consulting";
 import { mobileAppsService } from "./mobile-apps";
 import { webAppsService } from "./web-apps";
+import { websiteDevelopmentService } from "./website-development";
 
 export const SERVICE_BY_SLUG: Readonly<Record<TServiceSlug, TService>> = {
 	[SERVICE_SLUG.WEB_APPS]: webAppsService,
+	[SERVICE_SLUG.WEBSITE_DEVELOPMENT]: websiteDevelopmentService,
 	[SERVICE_SLUG.MOBILE_APPS]: mobileAppsService,
 	[SERVICE_SLUG.BUSINESS_SYSTEMS]: businessSystemsService,
 	[SERVICE_SLUG.AI_SOLUTIONS]: aiSolutionsService,

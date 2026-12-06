@@ -10,6 +10,10 @@ export const optionalText = (value: unknown): string | undefined =>
 export const strings = (value: unknown): string[] =>
 	G.isArray(value) ? [...A.filter(value, G.isString)] : [];
 
+export const uniqueTrimmed = (value: unknown): string[] => [
+	...A.uniq(A.filter(A.map(strings(value), S.trim), S.isNotEmpty)),
+];
+
 export const record = (value: unknown): Record<string, unknown> =>
 	G.isObject(value) ? value : {};
 

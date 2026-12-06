@@ -5,8 +5,20 @@ import type {
 } from "@/lib/case-study/types";
 import { A, O } from "@mobily/ts-belt";
 import type { FC, ReactElement } from "react";
-import { GALLERY_SECTION_ID, PROJECT_STORY_ID } from "../_constants/ids";
-import { studyNavItems, type TStudyNavItem } from "../_utils/navigation";
+import {
+	DISCOVERY_SECTION_ID,
+	GALLERY_SECTION_ID,
+	PAGE_DESIGNS_SECTION_ID,
+	PROJECT_STORY_ID,
+} from "../_constants/ids";
+import {
+	hasDiscovery,
+	studyNavItems,
+	type TStudyNavItem,
+} from "../_utils/navigation";
+import { isNonEmptyViews, pageDesignViews } from "../_utils/page-designs";
+import { DiscoverySection } from "./discovery-section";
+import { PageDesignsSection } from "./page-designs-section";
 import { SectionBody } from "./section-body";
 import { SectionNav } from "./section-nav";
 import { StudyGallery } from "./study-gallery";
@@ -41,6 +53,7 @@ const StudyResults: FC<TStudyStoryProps> = (props): ReactElement => (
 export const StudyStory: FC<TStudyStoryProps> = (props): ReactElement => {
 	const study = props.study;
 	const navItems = studyNavItems(study);
+	const designs = pageDesignViews(study);
 	return (
 		<section id={PROJECT_STORY_ID} className="section">
 			<div className="container">
@@ -59,6 +72,18 @@ export const StudyStory: FC<TStudyStoryProps> = (props): ReactElement => {
 									<SectionBody section={section} study={study} />
 								</StudySection>
 							),
+						)}
+						{isNonEmptyViews(designs) && (
+							<PageDesignsSection
+								designs={designs}
+								position={positionOf(navItems, PAGE_DESIGNS_SECTION_ID)}
+							/>
+						)}
+						{hasDiscovery(study) && (
+							<DiscoverySection
+								study={study}
+								position={positionOf(navItems, DISCOVERY_SECTION_ID)}
+							/>
 						)}
 						{A.isNotEmpty(study.gallery) && (
 							<StudyGallery

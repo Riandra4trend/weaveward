@@ -15,7 +15,7 @@ export const ServiceCatalog: FC = (): ReactElement => (
 				title={SERVICE_MESSAGE.CATALOG_TITLE}
 				description={SERVICE_MESSAGE.CATALOG_DESCRIPTION}
 			/>
-			<div className="grid-3">
+			<div className="grid-3 service-catalog-grid">
 				{A.mapWithIndex(
 					services,
 					(index: number, service: TService): ReactElement => (

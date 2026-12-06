@@ -1,8 +1,13 @@
 import { D } from "@mobily/ts-belt";
-import type { TDesignSwatch, TStackLayers } from "./case-study-types";
+import type {
+	TCaseStudyShowcase,
+	TDesignSwatch,
+	TStackLayers,
+} from "./case-study-types";
 
 export const SERVICE_SLUG = {
 	WEB_APPS: "web-apps",
+	WEBSITE_DEVELOPMENT: "website-development",
 	MOBILE_APPS: "mobile-apps",
 	BUSINESS_SYSTEMS: "business-systems",
 	AI_SOLUTIONS: "ai-solutions",
@@ -16,6 +21,7 @@ export type TServiceSlug = (typeof SERVICE_SLUG)[keyof typeof SERVICE_SLUG];
 
 export const SERVICE_SLUGS = [
 	SERVICE_SLUG.WEB_APPS,
+	SERVICE_SLUG.WEBSITE_DEVELOPMENT,
 	SERVICE_SLUG.MOBILE_APPS,
 	SERVICE_SLUG.BUSINESS_SYSTEMS,
 	SERVICE_SLUG.AI_SOLUTIONS,
@@ -49,6 +55,7 @@ export const INDUSTRY_SLUGS = [
 
 export const ICON_NAME = {
 	WEB: "web",
+	DEVICES: "devices",
 	MOBILE: "mobile",
 	SYSTEMS: "systems",
 	AI: "ai",
@@ -132,7 +139,7 @@ export type TResult = { value: string; label: string };
 
 export type TTocItem = { id: string; text: string };
 
-export type TCaseStudy = {
+export type TCaseStudy = TCaseStudyShowcase & {
 	slug: string;
 	title: string;
 	project: string;

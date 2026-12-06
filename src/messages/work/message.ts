@@ -27,6 +27,7 @@ export const WORK_MESSAGE = {
 	SERVICE_MOBILE_APPS: "Mobile apps",
 	SERVICE_BUSINESS_SYSTEMS: "Business systems",
 	SERVICE_AI_SOLUTIONS: "AI solutions",
+	SERVICE_WEBSITE_DEVELOPMENT: "Website development",
 	SERVICE_COMPUTER_VISION: "Computer vision",
 	SERVICE_DATA_DASHBOARDS: "Data & dashboards",
 	SERVICE_IT_CONSULTING: "IT consulting",
@@ -35,6 +36,10 @@ export const WORK_MESSAGE = {
 	EXPLORE_BUILD: "Explore the build",
 	PREVIEW_CAPTION: "Project preview",
 	VIEW_LARGER: "View larger",
+	OPEN_LIVE_DEMO: "Open live demo",
+	VIEW_SOURCE: "View source",
+	FACT_LIVE_DEMO: "Live demo",
+	FACT_SOURCE: "Source",
 	VIEW_LARGER_LABEL: (alt: string): string => `View larger: ${alt}`,
 	SHARE_TITLE: (project: string, title: string): string =>
 		`${project}: ${title}`,
@@ -80,4 +85,37 @@ export const WORK_MESSAGE = {
 	ARTICLE_THUMBNAIL_ALT_SUFFIX: "editorial illustration",
 	ARTICLE_BROWSE_LINK_SUFFIX: "(browse articles)",
 	MARKDOWN_TABLE_LABEL: "Scrollable table",
+	PAGE_DESIGNS_TITLE: "Page designs",
+	PAGE_DESIGNS_INTRO:
+		"Each page of the live demo, captured in full at laptop, iPad and mobile widths. Choose a page and a device, then scroll inside the frame to see the whole layout.",
+	PAGE_PICKER_LABEL: "Pages",
+	PAGE_SELECT_LABEL: "Page",
+	DEVICE_TABS_LABEL: "Device",
+	DEVICE_LAPTOP: "Laptop",
+	DEVICE_TABLET: "iPad",
+	DEVICE_MOBILE: "Mobile",
+	PAGE_DESIGN_VIEWPORT_LABEL: (page: string, device: string): string =>
+		`${page} page on ${device}, scrollable full-page capture`,
+	PAGE_DESIGN_ALT: (page: string, device: string): string =>
+		`Full-page capture of the ${page} page at ${device} width`,
+	PAGE_DESIGN_JSON_LD: "JSON-LD types on this page",
+	OPEN_PAGE_LIVE: "Open this page live",
+	DISCOVERY_TITLE: "Search and AI discovery",
+	DISCOVERY_INTRO:
+		"How the demo is built to be crawled by search engines and read by AI assistants. These are properties of the code, not a promise of rankings.",
+	DISCOVERY_SEO_TITLE: "SEO friendly",
+	DISCOVERY_SEO_BODY:
+		"Semantic HTML with one h1 per page, a unique title and description on every page, canonical URLs, an XML sitemap and robots.txt.",
+	DISCOVERY_GEO_TITLE: "GEO ready",
+	DISCOVERY_GEO_BODY:
+		"llms.txt and llms-full.txt give AI assistants a plain-text map of the site, robots.txt names search and AI crawlers, and the copy answers first, with prices, policies and hours in plain text.",
+	DISCOVERY_DATA_TITLE_ALL: "Structured data on every page",
+	DISCOVERY_DATA_TITLE: "Structured data",
+	DISCOVERY_DATA_BODY: (pages: number, total: number): string =>
+		`JSON-LD in application/ld+json script tags on ${pages} of the ${total} pages shown above, using these schema.org types:`,
+	DISCOVERY_FILES_LABEL: "Open the files on the live demo",
+	DISCOVERY_LLMS_TXT: "llms.txt",
+	DISCOVERY_LLMS_FULL_TXT: "llms-full.txt",
+	DISCOVERY_SITEMAP: "sitemap.xml",
+	DISCOVERY_ROBOTS: "robots.txt",
 } as const;

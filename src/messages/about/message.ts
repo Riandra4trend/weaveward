@@ -19,7 +19,7 @@ export const ABOUT_MESSAGE = {
 	PERSPECTIVE_TITLE: "Technology should help the business do its work.",
 	PERSPECTIVE_PARAGRAPHS: [
 		"Business needs rarely fit neatly into a single tool. A customer experience connects to an internal workflow. A dashboard depends on reliable data. An AI application needs an interface, a process, and a way to review its output.",
-		"Weaveward brings those parts together. Our services span web applications, mobile applications, business systems, AI, data analytics, computer vision, and IT consulting.",
+		"Weaveward brings those parts together. Our services span web applications, websites, mobile applications, business systems, AI, data analytics, computer vision, and IT consulting.",
 		"Whether you are exploring an idea or improving an established operation, we start with what needs to work better. Then we design a practical way forward, with clear scope and room to evolve.",
 	],
 	PERSPECTIVE_LINK: "Explore our capabilities",

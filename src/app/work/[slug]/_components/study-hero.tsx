@@ -12,6 +12,7 @@ import Link from "next/link";
 import type { FC, ReactElement } from "react";
 import { SERVICE_LABEL } from "../../_constants/service-labels";
 import { PROJECT_STORY_ID } from "../_constants/ids";
+import { EXTERNAL_REL, EXTERNAL_TARGET } from "@/shared/external-link";
 import { AtAGlance } from "./at-a-glance";
 import styles from "./hero.module.css";
 
@@ -24,10 +25,6 @@ const PREVIEW_SIZES = "(max-width: 900px) 100vw, 55vw";
 const PREVIEW_PRIORITY = "high";
 
 const PREVIEW_LOADING = "eager";
-
-const EXTERNAL_TARGET = "_blank";
-
-const EXTERNAL_REL = "noopener noreferrer";
 
 const StudyPreview: FC<TStudyHeroProps> = (props): ReactElement => {
 	const study = props.study;
@@ -70,6 +67,31 @@ const StudyPreview: FC<TStudyHeroProps> = (props): ReactElement => {
 	);
 };
 
+const StudyLinks: FC<TStudyHeroProps> = (props): ReactElement => (
+	<div className={styles.actions}>
+		{props.study.liveUrl && (
+			<a
+				href={props.study.liveUrl}
+				target={EXTERNAL_TARGET}
+				rel={EXTERNAL_REL}
+				className="button button-primary"
+			>
+				{WORK_MESSAGE.OPEN_LIVE_DEMO} <Arrow />
+			</a>
+		)}
+		{props.study.sourceUrl && (
+			<a
+				href={props.study.sourceUrl}
+				target={EXTERNAL_TARGET}
+				rel={EXTERNAL_REL}
+				className="button button-secondary"
+			>
+				{WORK_MESSAGE.VIEW_SOURCE}
+			</a>
+		)}
+	</div>
+);
+
 export const StudyHero: FC<TStudyHeroProps> = (props): ReactElement => {
 	const study = props.study;
 	return (
@@ -90,6 +112,7 @@ export const StudyHero: FC<TStudyHeroProps> = (props): ReactElement => {
 						<h1>{study.project}</h1>
 						<p className={styles.headline}>{study.title}</p>
 						<p className={styles.description}>{study.summary}</p>
+						{(study.liveUrl || study.sourceUrl) && <StudyLinks study={study} />}
 						<a href={anchorPath(PROJECT_STORY_ID)} className="text-link">
 							{WORK_MESSAGE.EXPLORE_BUILD} <Arrow />
 						</a>

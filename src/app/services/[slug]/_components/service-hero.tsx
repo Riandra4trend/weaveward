@@ -12,6 +12,7 @@ import { ServiceHeroPanel } from "./service-hero-panel";
 
 export type TServiceHeroProps = {
 	service: TService;
+	hasPortfolio: boolean;
 };
 
 export const ServiceHero: FC<TServiceHeroProps> = (props): ReactElement => (
@@ -36,6 +37,14 @@ export const ServiceHero: FC<TServiceHeroProps> = (props): ReactElement => (
 					>
 						{SERVICE_MESSAGE.DISCUSS_PROJECT} <Arrow />
 					</Link>
+					{props.hasPortfolio && (
+						<a
+							href={anchorPath(SERVICE_SECTION_ID.PORTFOLIO)}
+							className="button button-secondary"
+						>
+							{SERVICE_MESSAGE.SEE_PORTFOLIO}
+						</a>
+					)}
 					<Link
 						href={anchorPath(SERVICE_SECTION_ID.WHAT_WE_BUILD)}
 						className="text-link"

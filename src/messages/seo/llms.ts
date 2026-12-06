@@ -1,7 +1,7 @@
 export const SEO_LLMS_MESSAGE = {
 	TITLE: "llms.txt",
 	OVERVIEW:
-		"Weaveward is an IT services company that designs and builds software and AI for businesses in Indonesia: web apps, mobile apps, business systems, AI solutions, data analytics dashboards, computer vision and IT consulting, plus dedicated development teams for ongoing monthly delivery.",
+		"Weaveward is an IT services company that designs and builds software and AI for businesses in Indonesia: web apps, websites, mobile apps, business systems, AI solutions, data analytics dashboards, computer vision and IT consulting, plus dedicated development teams for ongoing monthly delivery.",
 	MARKDOWN_NOTE:
 		"Every page listed here has a Markdown version at its address plus .md (the home page is /index.md), and the HTML pages return that version to requests that accept text/markdown.",
 	CONTACT_LEAD: "Contact:",

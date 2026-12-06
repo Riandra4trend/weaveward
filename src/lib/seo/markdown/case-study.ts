@@ -23,6 +23,8 @@ export const caseStudyMarkdown = (
 			value: serviceNames(study.services),
 		},
 		{ label: WORK_MESSAGE.GLANCE_TECHNOLOGIES, value: commaList(study.stack) },
+		{ label: WORK_MESSAGE.FACT_LIVE_DEMO, value: study.liveUrl ?? "" },
+		{ label: WORK_MESSAGE.FACT_SOURCE, value: study.sourceUrl ?? "" },
 	],
 	body: S.trim(normalizeNewlines(markdown)),
 });

@@ -18,6 +18,7 @@ import { ServiceDeliverables } from "./_components/service-deliverables";
 import { ServiceFaq } from "./_components/service-faq";
 import { ServiceHero } from "./_components/service-hero";
 import { ServiceStack } from "./_components/service-stack";
+import { WebsitePortfolioSection } from "./_components/website-portfolio-section";
 import { serviceCtaDescription } from "./_utils/service-copy";
 import { serviceJsonLd } from "./_utils/service-json-ld";
 import { loadServiceRelated } from "./_utils/service-related";
@@ -63,7 +64,10 @@ const ServicePage: FC<TServicePageProps> = async (
 	return (
 		<div className="company-page">
 			<JsonLd data={serviceJsonLd(service)} />
-			<ServiceHero service={service} />
+			<ServiceHero
+				service={service}
+				hasPortfolio={A.isNotEmpty(related.portfolio)}
+			/>
 			<ProblemSection
 				eyebrow={SERVICE_MESSAGE.PROBLEMS_EYEBROW}
 				title={SERVICE_MESSAGE.PROBLEMS_TITLE}
@@ -78,7 +82,10 @@ const ServicePage: FC<TServicePageProps> = async (
 				title={SERVICE_MESSAGE.DETAIL_PROCESS_TITLE}
 				description={SERVICE_MESSAGE.DETAIL_PROCESS_DESCRIPTION}
 			/>
-			{A.isNotEmpty(related.studies) && (
+			{A.isNotEmpty(related.portfolio) && (
+				<WebsitePortfolioSection groups={related.portfolio} />
+			)}
+			{A.isEmpty(related.portfolio) && A.isNotEmpty(related.studies) && (
 				<RelatedWorkSection
 					eyebrow={SERVICE_MESSAGE.WORK_EYEBROW}
 					title={SERVICE_MESSAGE.WORK_TITLE}
