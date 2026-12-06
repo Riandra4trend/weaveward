@@ -37,6 +37,40 @@ export const covers = [
 		screens: [{ html: "ai-video-clipper.html" }],
 	},
 	{
+		slug: "arang-dining-restaurant-website",
+		layout: "devices",
+		title: "Arang Dining Room · Senopati",
+		accent: "#e2683c",
+		tone: "dark",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "armada-logistics-freight-website",
+		layout: "devices",
+		title: "Armada Logistics · Freight",
+		accent: "#ff6a13",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "arunika-residences-property-website",
+		layout: "devices",
+		title: "Arunika Residences · BSD City",
+		accent: "#b08d57",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "ball-auto-labelling-cvat",
 		layout: "browser",
 		title: "CVAT · Annotation job",
@@ -113,6 +147,17 @@ export const covers = [
 		screens: [{ html: "football-coach-ai.html" }],
 	},
 	{
+		slug: "inapura-hotel-booking-platform",
+		layout: "devices",
+		title: "Inapura · Hotels in Indonesia",
+		accent: "#0b4f6c",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "it-skill-meter-ai-interview-practice",
 		layout: "browser",
 		title: "IT Skill Meter · Hasil interview",
@@ -120,11 +165,78 @@ export const covers = [
 		screens: [{ html: "it-skill-meter-ai-interview-practice.html" }],
 	},
 	{
+		slug: "jelajah-trips-tours-marketplace",
+		layout: "devices",
+		title: "Jelajah Trips · Tours and activities",
+		accent: "#f26b1d",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "kala-sparkling-3d-product-story",
+		layout: "devices",
+		title: "Kala Sparkling · Botanical soda",
+		accent: "#f6c333",
+		tone: "dark",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "kasira-pos-erp",
+		layout: "devices",
+		title: "Kasira POS · Register",
+		accent: "#059669",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "kirana-atelier-batik-fashion-store",
+		layout: "devices",
+		title: "Kirana Atelier · Batik ready-to-wear",
+		accent: "#26345c",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "last-mile-delivery-fleet-optimization",
 		layout: "browser",
 		title: "Logistics Intelligent · Control tower",
 		accent: "#2563eb",
 		screens: [{ html: "last-mile-delivery-fleet-optimization.html" }],
+	},
+	{
+		slug: "lentera-academy-course-website",
+		layout: "devices",
+		title: "Lentera Academy · Courses",
+		accent: "#3730a3",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "lereng-coffee-roasters-online-store",
+		layout: "devices",
+		title: "Lereng Coffee Roasters · Shop",
+		accent: "#c2552d",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
 	},
 	{
 		slug: "llm-gateway-evaluation-platform",
@@ -157,6 +269,29 @@ export const covers = [
 		screens: [{ html: "motor-insurance-claim-triage.html" }],
 	},
 	{
+		slug: "niaga-sales-erp",
+		layout: "devices",
+		title: "Niaga Sales ERP · Dashboard",
+		accent: "#1e3a8a",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "nyala-electronics-store",
+		layout: "devices",
+		title: "Nyala · Electronics",
+		accent: "#3ddcff",
+		tone: "dark",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "payment-ledger-reconciliation",
 		layout: "browser",
 		title: "Ledger & Reconciliation · Workbench",
@@ -164,11 +299,44 @@ export const covers = [
 		screens: [{ image: "screen-1.png" }],
 	},
 	{
+		slug: "petik-fresh-online-grocery",
+		layout: "devices",
+		title: "Petik Fresh Market · Groceries",
+		accent: "#1f8a4c",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "predictive-maintenance-asset-health",
 		layout: "browser",
 		title: "Asset Health Monitor · F-401A",
 		accent: "#d92d20",
 		screens: [{ image: "screen-2.png" }],
+	},
+	{
+		slug: "rekah-dental-clinic-website",
+		layout: "devices",
+		title: "Rekah Dental · Kemang and Dago",
+		accent: "#0e7c74",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "relasi-crm-sales-pipeline",
+		layout: "devices",
+		title: "Relasi CRM · Pipeline",
+		accent: "#4f46e5",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
 	},
 	{
 		slug: "retail-cctv-ai",
@@ -188,11 +356,33 @@ export const covers = [
 		],
 	},
 	{
+		slug: "ruang-living-3d-furniture-store",
+		layout: "devices",
+		title: "Ruang Living · Furniture in 3D",
+		accent: "#c66b4a",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "rukisa-wedding-photo-sharing",
 		layout: "browser",
 		title: "Rukisa · Couple dashboard",
 		accent: "#58695b",
 		screens: [{ html: "rukisa-wedding-photo-sharing.html" }],
+	},
+	{
+		slug: "seri-skin-skincare-store",
+		layout: "devices",
+		title: "Seri Skin · Clean skincare",
+		accent: "#9cb59a",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
 	},
 	{
 		slug: "spatial-digital-twin",
@@ -207,6 +397,17 @@ export const covers = [
 		title: "Text-to-SQL Copilot · Workspace",
 		accent: "#4338ca",
 		screens: [{ image: "screen-1.png" }],
+	},
+	{
+		slug: "threadform-3d-tshirt-configurator",
+		layout: "devices",
+		title: "Threadform · Design your tee",
+		accent: "#ff4f1f",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
 	},
 	{
 		slug: "trayek-intercity-bus-booking",
