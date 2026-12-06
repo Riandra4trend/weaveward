@@ -2,7 +2,7 @@
 title: "A shirt you design in 3D, priced live before you order."
 slug: threadform-3d-tshirt-configurator
 project: "Threadform"
-summary: "A print-on-demand streetwear store concept with a 3D t-shirt configurator for prints, text and sizes, live price tiers, saved and shared designs and a working bag and checkout, designed for laptop, iPad and phone, with JSON-LD on every page and an llms.txt."
+summary: "A print-on-demand streetwear store concept that opens on a 3D clothes rack of cloth-simulated garments, with a configurator for prints, text and sizes, live price tiers, saved and shared designs and a working bag and checkout, designed for laptop, iPad and phone, with JSON-LD on every page and an llms.txt."
 client: ""
 industry: "Fashion retail"
 industrySlug: retail
@@ -10,13 +10,13 @@ services: [website-development, web-apps]
 portfolioGroup: 3d-experiences
 year: 2026
 status: "Concept"
-stack: ["Astro", "TypeScript", "three.js", "DecalGeometry", "GSAP ScrollTrigger", "Canvas 2D", "SVG", "FileReader", "CSS custom properties", "localStorage", "Schema.org JSON-LD", "llms.txt", "GitHub Pages"]
+stack: ["Astro", "TypeScript", "three.js", "GLTFLoader", "Blender cloth simulation", "glTF", "Meshopt compression", "GSAP ScrollTrigger", "Canvas 2D", "SVG", "FileReader", "CSS custom properties", "localStorage", "Schema.org JSON-LD", "llms.txt", "GitHub Pages"]
 stackLayers:
-  frontend: ["Astro 7", "TypeScript", "Hand-written CSS with design tokens", "three.js", "GSAP ScrollTrigger", "Canvas 2D", "Unbounded, Inter and Pirata One"]
+  frontend: ["Astro 7", "TypeScript", "Hand-written CSS with design tokens", "three.js with GLTFLoader and the Meshopt decoder", "GSAP ScrollTrigger", "Canvas 2D", "Unbounded, Inter and Pirata One"]
   backend: []
-  data: ["TypeScript data modules", "localStorage", "URL hash share links"]
+  data: ["TypeScript data modules", "Garment patterns and print zones in one JSON spec", "Simulated garments as GLB with baked occlusion", "localStorage", "URL hash share links"]
   ai: []
-  infrastructure: ["Static generation", "@astrojs/sitemap", "GitHub Pages"]
+  infrastructure: ["Blender 4.5 cloth simulation at build time", "glTF-Transform with Meshopt compression", "Static generation", "@astrojs/sitemap", "GitHub Pages"]
 designPalette:
   - name: "Paper"
     hex: "#f2f1ec"
@@ -44,14 +44,17 @@ results:
     label: "Static pages generated: home, configurator, shop, eight product pages, bulk orders, size guide, bag, checkout, confirmation, about, FAQ, credits and a 404 page"
     source: "sites/threadform-studio build output"
   - value: "4"
-    label: "Garments built procedurally in code, a classic tee, a boxy tee, a long sleeve and a hoodie with hood, pocket and drawcords"
-    source: "sites/threadform-studio/src/scene/garment.ts"
+    label: "Garments drafted as sewing patterns and hung on a hanger by cloth simulation in Blender: a classic tee, a boxy tee, a long sleeve and a hoodie with hood, pocket and drawstrings"
+    source: "sites/threadform-studio/tools/garments/build.py"
   - value: "6"
     label: "Original print graphics drawn as SVG in code for the configurator"
     source: "sites/threadform-studio/src/data/graphics.ts"
+  - value: "1 MB"
+    label: "All four simulated garments and the hanger together, after quantization and Meshopt compression"
+    source: "sites/threadform-studio/public/models"
 featured: false
 order: 440
-evidence: ["weaveward-showcase: sites/threadform-studio/README.md", "weaveward-showcase: sites/threadform-studio/showcase.json", "weaveward-showcase: sites/threadform-studio/package.json", "weaveward-showcase: sites/threadform-studio/astro.config.mjs", "weaveward-showcase: sites/threadform-studio/src/scene/garment.ts", "weaveward-showcase: sites/threadform-studio/src/scene/stage.ts", "weaveward-showcase: sites/threadform-studio/src/scene/prints.ts", "weaveward-showcase: sites/threadform-studio/src/scene/viewer.ts", "weaveward-showcase: sites/threadform-studio/src/scene/story.ts", "weaveward-showcase: sites/threadform-studio/src/scripts/configurator.ts", "weaveward-showcase: sites/threadform-studio/src/lib/design.ts", "weaveward-showcase: sites/threadform-studio/src/data/catalog.ts", "weaveward-showcase: sites/threadform-studio/src/data/graphics.ts", "weaveward-showcase: sites/threadform-studio/src/data/model-credits.json", "weaveward-showcase: sites/threadform-studio/src/pages/customize.astro", "weaveward-showcase: sites/threadform-studio/src/pages/index.astro", "weaveward-showcase: sites/threadform-studio/src/layouts/BaseLayout.astro", "weaveward-showcase: sites/threadform-studio/src/pages/robots.txt.ts"]
+evidence: ["weaveward-showcase: sites/threadform-studio/README.md", "weaveward-showcase: sites/threadform-studio/showcase.json", "weaveward-showcase: sites/threadform-studio/package.json", "weaveward-showcase: sites/threadform-studio/astro.config.mjs", "weaveward-showcase: sites/threadform-studio/tools/garments/build.py", "weaveward-showcase: sites/threadform-studio/tools/garments/pack.mjs", "weaveward-showcase: sites/threadform-studio/src/data/garment-spec.json", "weaveward-showcase: sites/threadform-studio/src/data/garment-models.json", "weaveward-showcase: sites/threadform-studio/public/models", "weaveward-showcase: sites/threadform-studio/src/scene/garment.ts", "weaveward-showcase: sites/threadform-studio/src/scene/rack.ts", "weaveward-showcase: sites/threadform-studio/src/scene/stage.ts", "weaveward-showcase: sites/threadform-studio/src/scene/prints.ts", "weaveward-showcase: sites/threadform-studio/src/scene/viewer.ts", "weaveward-showcase: sites/threadform-studio/src/scene/story.ts", "weaveward-showcase: sites/threadform-studio/src/scripts/configurator.ts", "weaveward-showcase: sites/threadform-studio/src/lib/design.ts", "weaveward-showcase: sites/threadform-studio/src/data/catalog.ts", "weaveward-showcase: sites/threadform-studio/src/data/graphics.ts", "weaveward-showcase: sites/threadform-studio/src/data/model-credits.json", "weaveward-showcase: sites/threadform-studio/src/pages/customize.astro", "weaveward-showcase: sites/threadform-studio/src/pages/index.astro", "weaveward-showcase: sites/threadform-studio/src/layouts/BaseLayout.astro", "weaveward-showcase: sites/threadform-studio/src/pages/robots.txt.ts"]
 liveUrl: "https://riandra4trend.github.io/weaveward-showcase/threadform-studio/"
 sourceUrl: "https://github.com/Riandra4trend/weaveward-showcase/tree/main/sites/threadform-studio"
 discovery:
@@ -62,42 +65,42 @@ discovery:
 pageDesigns:
   - page: "Home"
     path: "/"
-    summary: "The 3D scroll story with the spinning shirt, then drops and best sellers, how it works, fabric facts, bulk teaser, reviews and FAQ."
+    summary: "The clothes rack hero, then the scroll story of one hanging garment, drops and best sellers, how it works, fabric facts, bulk teaser, reviews and FAQ."
     jsonLd: ["ClothingStore", "WebSite", "SearchAction", "WebPage", "ItemList", "FAQPage"]
     laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/home-laptop.webp", width: 1200, height: 6667 }
     tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/home-tablet.webp", width: 820, height: 9000 }
     mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/home-mobile.webp", width: 480, height: 11077 }
-  - page: "Home, hero"
+  - page: "Home, rack"
     path: "/"
-    summary: "The opening screen: a black Bandung Block tee spinning slowly on the halftone stage beside the bold headline."
+    summary: "The first screen: eight drops on hangers along a clothes rail, the Kawung Tee turned to face the visitor with its name, meta line and actions under it."
     jsonLd: ["ClothingStore", "WebSite", "WebPage", "ItemList", "FAQPage"]
     laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/home-hero-laptop.webp", width: 1200, height: 750 }
     tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/home-hero-tablet.webp", width: 820, height: 1180 }
     mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/home-hero-mobile.webp", width: 480, height: 1039 }
-  - page: "Home, colour chapter"
+  - page: "Home, rack moved to a hoodie"
     path: "/"
-    summary: "The pick your colour chapter, with the hoodie switched to Blaze Orange as the reader scrolls."
+    summary: "The rack after moving along the rail: the Gunungan Hoodie faces the visitor with its back print while the tees turn side-on."
     jsonLd: ["ClothingStore", "WebSite", "WebPage", "ItemList", "FAQPage"]
-    laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/home-colour-laptop.webp", width: 1200, height: 750 }
-    tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/home-colour-tablet.webp", width: 820, height: 1180 }
-    mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/home-colour-mobile.webp", width: 480, height: 1039 }
+    laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/home-rack-hoodie-laptop.webp", width: 1200, height: 750 }
+    tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/home-rack-hoodie-tablet.webp", width: 820, height: 1180 }
+    mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/home-rack-hoodie-mobile.webp", width: 480, height: 1039 }
   - page: "Home, print chapter"
     path: "/"
-    summary: "The add your print chapter, with the boxy tee turned to show its Ombak back print."
+    summary: "The add your print chapter, with the hanging boxy tee turned to show its Ombak back print."
     jsonLd: ["ClothingStore", "WebSite", "WebPage", "ItemList", "FAQPage"]
     laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/home-print-laptop.webp", width: 1200, height: 750 }
     tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/home-print-tablet.webp", width: 820, height: 1180 }
     mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/home-print-mobile.webp", width: 480, height: 1039 }
   - page: "Customise"
     path: "/customize/"
-    summary: "The 3D configurator with garment, weight, colour, print zones, preset graphics, upload, text, placement map, print method, sizes and live tier pricing, followed by the steps, pricing tables and FAQ."
+    summary: "The 3D configurator around a garment on its hanger with garment, weight, colour, print zones, preset graphics, upload, text, placement map, print method, sizes and live tier pricing, followed by the steps, pricing tables and FAQ."
     jsonLd: ["ClothingStore", "WebSite", "WebPage", "BreadcrumbList", "HowTo", "HowToStep", "Product", "AggregateOffer", "FAQPage"]
-    laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/customize-laptop.webp", width: 1200, height: 3852 }
-    tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/customize-tablet.webp", width: 820, height: 6492 }
+    laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/customize-laptop.webp", width: 1200, height: 3875 }
+    tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/customize-tablet.webp", width: 820, height: 6519 }
     mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/customize-mobile.webp", width: 480, height: 9398 }
   - page: "Customise, designed shirt"
     path: "/customize/"
-    summary: "A Blaze Orange tee with the Ombak graphic placed on the front, shown in 3D beside the placement map."
+    summary: "A Blaze Orange tee on its hanger with the Ombak graphic placed on the front, the print following the folds, beside the placement map."
     jsonLd: ["ClothingStore", "WebSite", "WebPage", "BreadcrumbList", "HowTo", "Product", "AggregateOffer", "FAQPage"]
     laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/customize-designed-laptop.webp", width: 1200, height: 750 }
     tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/customize-designed-tablet.webp", width: 820, height: 1180 }
@@ -111,7 +114,7 @@ pageDesigns:
     mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/shop-mobile.webp", width: 480, height: 8623 }
   - page: "Product"
     path: "/products/ombak-boxy/"
-    summary: "One drop with a small 3D preview in the product colour, renders and a photo, size picker, add to bag, Customise this, story, measurements and reviews."
+    summary: "One drop with a small 3D preview of the garment on its hanger in the product colour, renders and a photo, size picker, add to bag, Customise this, story, measurements and reviews."
     jsonLd: ["ClothingStore", "WebSite", "ItemPage", "BreadcrumbList", "Product", "Offer", "AggregateRating", "Review"]
     laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/product-laptop.webp", width: 1200, height: 3698 }
     tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/product-tablet.webp", width: 820, height: 5581 }
@@ -167,14 +170,14 @@ pageDesigns:
     mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/faq-mobile.webp", width: 480, height: 7093 }
   - page: "Credits"
     path: "/credits/"
-    summary: "How the procedural 3D garments were made and which model libraries were checked, plus photo, font and library credits."
+    summary: "How the garments were cut as sewing patterns and simulated in Blender, which model libraries were checked, plus photo, font and library credits."
     jsonLd: ["ClothingStore", "WebSite", "WebPage", "BreadcrumbList"]
-    laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/credits-laptop.webp", width: 1200, height: 4634 }
-    tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/credits-tablet.webp", width: 820, height: 7670 }
+    laptop: { src: "/work/threadform-3d-tshirt-configurator/pages/credits-laptop.webp", width: 1200, height: 5138 }
+    tablet: { src: "/work/threadform-3d-tshirt-configurator/pages/credits-tablet.webp", width: 820, height: 8287 }
     mobile: { src: "/work/threadform-3d-tshirt-configurator/pages/credits-mobile.webp", width: 480, height: 11077 }
 galleryLayout: landscape
 cover: "/work/threadform-3d-tshirt-configurator/interface-preview.png"
-coverAlt: "Threadform on a laptop, an iPad and a phone: the home page with the headline Spin it. Style it. Print it., a black tee with a Bandung print turning on a halftone stage, a Made in Bandung sticker and the Start designing and Shop drops buttons."
+coverAlt: "Threadform on a laptop, an iPad and a phone: the home page with the headline Spin it. Style it. Print it. above a clothes rack of cloth-simulated tees and hoodies, the orange Kawung Tee turned to face the viewer with its name, price and the Customise this and View drop buttons under the rail."
 coverCaption: "Captured from the live demo · Fictional brand, products and prices."
 sharingImage: "/work/threadform-3d-tshirt-configurator/interface-preview.png"
 ---
@@ -189,8 +192,9 @@ A store that replaces that loop has to let people place their own artwork and te
 
 Threadform is a concept print-on-demand streetwear studio in Bandung that prints heavyweight tees, boxy tees, long sleeves and hoodies its customers design themselves. The brand, people, products, prices and reviews are invented, and nothing can be ordered or paid.
 
-- **Garments built in code.** No suitable openly licensed shirt or hoodie model was found in Poly Haven or the Khronos glTF Sample Assets, so all four garments are generated in three.js, with that search recorded on the credits page
-- **Three print zones.** Front, back and left sleeve each take up to four layers, projected onto the 3D garment and mirrored in a 2D placement map you can drag, resize and rotate
+- **Garments sewn and hung in Blender.** No suitable openly licensed shirt or hoodie model was found in Poly Haven or the Khronos glTF Sample Assets, so all four garments are drafted as sewing patterns and hung on a hanger by cloth simulation, with that search recorded on the credits page
+- **A clothes rack as the first screen.** The eight drops hang side-on from one rail and the focused one turns to face you; drag, swipe, the wheel, arrow keys, buttons or a tap move along it, and every garment swings on its hook as the rail moves
+- **Three print zones.** Front, back and left sleeve each take up to four layers, printed in cloth space so they follow every fold, and kept in step with a 2D placement map you can drag, resize and rotate
 - **Graphics, uploads and text.** Six original SVG graphics, PNG or JPG uploads that are read in the browser and never sent anywhere, and text in Unbounded, Inter or Pirata Gothic that bends into an arch or a smile
 - **Live tier pricing.** DTG or screen print, sizes S to XXL and a price per piece that drops at 12, 24 and 48 pieces, with a nudge telling you how many more pieces reach the next tier
 - **Designs that travel.** Undo and redo, an autosaved draft, My designs saved on the device, share links that carry the design in the URL and bag lines that reopen in the configurator
@@ -199,13 +203,19 @@ Threadform is a concept print-on-demand streetwear studio in Bandung that prints
 
 ## How it works
 
-### Shirts from superellipses
+### Garments from sewing patterns
 
-The torso is swept from keyframed superellipse rings with monotone cubic interpolation, so the silhouette never overshoots, and gets a scooped neckline, shoulder slope, hem ripple and soft folds. Sleeves follow a bending centre line, and the hoodie adds a hood, rib bands, a kangaroo pocket and drawcords. Cotton is a MeshPhysicalMaterial with sheen and a knit normal map generated in a canvas, lit by studio lights and a RoomEnvironment, with a contact shadow rendered from the garment's depth and blurred twice.
+A Blender script drafts each garment as a flat pattern from measurements in one JSON file, the same file that sets the print zones on the site: front and back with their sleeves, the collar band, cuffs and hem band, and for the hoodie the three pieces of its hood. It meshes the pattern with a constrained Delaunay triangulation, welds the pieces at the seams and lets Blender's cloth solver hang the garment on a hanger, with a slim form inside for a worn garment's depth, so the folds, the drape and the hanging sleeves all come from the simulation. The hood falls behind the neck; once the cloth has settled, the kangaroo pocket is lifted off the front as a second layer and two drawstrings are laid down the chest. Ambient occlusion is baked into vertex colours, and each GLB carries three sets of coordinates: one for the knit at real scale, a panel atlas and a sleeve chart in pattern centimetres. Quantization and Meshopt compression bring each garment to about a quarter of a megabyte.
+
+In the browser, cotton is a MeshPhysicalMaterial with sheen, the baked occlusion and knit and rib normal maps drawn into canvases at real scale. A key light rakes across the folds from the upper front left, with a fill and a rim, and all three follow the camera so a back or side view is lit as well as the front; a low RoomEnvironment and a contact shadow rendered from the garment's depth and blurred twice finish the stage.
+
+### A rack that swings
+
+The rack lays the eight garments out from their real depths in the model manifest: side-on garments press together like clothes on a full rail, and the focused one gets room from its own half width plus its neighbour's depth, so nothing covers it. A drop with only a back print turns to show it. Each garment is a pendulum on its hook, a spring and damper driven by the rail's acceleration with a slightly different period per garment, so they lag, swing and settle when the rail moves. Drag and swipe carry inertia and snap to a garment, the wheel only takes sideways movement so the page still scrolls, and the focused drop's name, garment, colour and price are announced politely to screen readers.
 
 ### One drawing, two views
 
-Each zone's layers are drawn into a canvas by a single function that handles graphics, uploads and curved text, setting each letter along an arc. That canvas textures a DecalGeometry projection on the 3D garment and also feeds the 2D placement map, so the two always agree. The map supports drag, a resize handle, a rotate handle that snaps to 45 degrees and keyboard control with arrows, brackets, plus, minus and Delete.
+Each zone's layers are drawn into a canvas by a single function that handles graphics, uploads and curved text, setting each letter along an arc. On the garment that canvas textures an overlay built in cloth space: the garment's own triangles inside the zone get coordinates from the pattern, so the print follows every fold, reads the right way round and stops cleanly at the zone's edge. The same canvas feeds the 2D placement map, so the two always agree. The map supports drag, a resize handle, a rotate handle that snaps to 45 degrees and keyboard control with arrows, brackets, plus, minus and Delete.
 
 ### Pricing by the piece
 
@@ -219,8 +229,8 @@ Every change is pushed onto a history stack, while drags and sliders count as on
 
 The 3D does the selling, but the configurator never depends on it.
 
-- **Rendering only when needed.** The pixel ratio is capped at 2, or 1.5 on phones, frames render only while something moves, viewers pause off screen and are disposed when the page is left, and three.js loads only when WebGL works
-- **Posters for reduced motion and no WebGL.** The layout sets the 3D class only when WebGL is available and reduced motion is not requested; otherwise the home story shows posters exported from the same scene, and the configurator shows plain renders while every control, the placement map and pricing keep working
+- **Rendering only when needed.** The pixel ratio is capped at 2, or 1.5 on phones, frames render only while something moves, each model loads once and its geometry is shared by every garment on the rack, viewers pause off screen and are disposed when the page is left, and three.js loads only when WebGL works
+- **Posters for reduced motion and no WebGL.** The layout sets the 3D class only when WebGL is available and reduced motion is not requested; otherwise the home page shows a poster of the rack with every drop as a card, exported from the same scene like the story posters, and the configurator shows plain renders while every control, the placement map and pricing keep working
 - **Artwork stays private.** Uploads are read with FileReader into a canvas on the device and kept out of share links, and the configurator warns when an image is under 1200 pixels and may print soft
 - **Search and AI discovery.** Every page has a unique title, description and canonical URL, Open Graph tags and one JSON-LD graph with a ClothingStore and a WebSite with a SearchAction; the configurator adds a HowTo with HowToStep nodes, a Product per garment with an AggregateOffer for its price range and an FAQPage; product pages carry an ItemPage, Product, Offer, AggregateRating and Review, with CollectionPage, ContactPage with an OfferCatalog, AboutPage, CheckoutPage and BreadcrumbList elsewhere; the sitemap leaves out the bag and checkout, robots.txt names search and AI crawlers, and llms.txt and llms-full.txt are generated from the same data as the pages, with prices, tiers, couriers, payments, returns, sizes and every product
 - **Ready for a real launch.** The public demo is set to noindex because the brand is fictional; a client build flips one setting and the same markup becomes indexable
@@ -229,11 +239,11 @@ The 3D does the selling, but the configurator never depends on it.
 
 Loud streetwear graphics on paper, with the shirt as the hero.
 
-- **Colour.** Paper and card surfaces, ink for text, thick borders and offset shadows, electric orange for buttons and stickers with a deeper orange ink for text that holds AA contrast, and a halftone stage behind every garment
+- **Colour.** Paper and card surfaces, ink for text, thick borders and offset shadows, electric orange for buttons and stickers with a deeper orange ink for text that holds AA contrast, and a halftone stage behind the configurator and product previews
 - **Typography.** Unbounded for heavy, tight headlines, Inter Variable for body text and controls, and Pirata One as a blackletter option in the text tool, all self-hosted from Fontsource
-- **Layouts per device.** On a laptop the headline sits on the left and the 3D stage fills the right half, and the configurator puts its controls beside the viewer; on an iPad and a phone the stage moves above the copy, the navigation collapses into a menu, shop filters open in a full-height sheet and product pages gain a sticky buy bar
-- **Components.** Offset-shadow buttons, the configurator tabs, colour swatches, the placement map with handles, a tier meter, product cards and a quick view dialog, with keyboard control for every placement action and the hero spin and scroll story replaced by posters when the device asks for reduced motion
+- **Layouts per device.** On a laptop the headline and intro sit above a rack that runs the full width, with the focused drop's name and actions under the rail, and the configurator puts its controls beside the viewer; on an iPad and a phone the rack frames the focused garment large with its neighbours cut by the edges, the navigation collapses into a menu, shop filters open in a full-height sheet and product pages gain a sticky buy bar
+- **Components.** Offset-shadow buttons, the rack controls and position counter, the configurator tabs, colour swatches, the placement map with handles, a tier meter, product cards and a quick view dialog, with keyboard control for every placement action and the rack and scroll story replaced by posters when the device asks for reduced motion
 
 ## Where this fits
 
-Print shops, merchandise suppliers, uniform makers and clothing labels that sell made-to-order pieces can use the same pattern: a garment built in code, a configurator that prices every choice live, and designs people can save and share. See our [website development](/services/website-development) and [web apps](/services/web-apps) services, more work in [retail](/industries/retail), or [talk to us about your store](/contact).
+Print shops, merchandise suppliers, uniform makers and clothing labels that sell made-to-order pieces can use the same pattern: garments simulated from their own sewing patterns, a configurator that prices every choice live, and designs people can save and share. See our [website development](/services/website-development) and [web apps](/services/web-apps) services, more work in [retail](/industries/retail), or [talk to us about your store](/contact).
