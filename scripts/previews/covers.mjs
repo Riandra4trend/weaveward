@@ -280,6 +280,17 @@ export const covers = [
 		],
 	},
 	{
+		slug: "nusa-erp-hr-payroll-accounting",
+		layout: "devices",
+		title: "Nusa ERP · Home",
+		accent: "#0c1a3d",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "nyala-electronics-store",
 		layout: "devices",
 		title: "Nyala · Electronics",
