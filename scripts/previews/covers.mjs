@@ -78,6 +78,17 @@ export const covers = [
 		screens: [{ html: "ball-auto-labelling-cvat.html" }],
 	},
 	{
+		slug: "busana-raya-modest-fashion-marketplace",
+		layout: "devices",
+		title: "Busana Raya · Modest fashion marketplace",
+		accent: "#0e6b50",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "call-quality-assurance-ai",
 		layout: "browser",
 		title: "Call Quality AI · Call review",
@@ -147,6 +158,28 @@ export const covers = [
 		screens: [{ html: "football-coach-ai.html" }],
 	},
 	{
+		slug: "gerak-sportswear-activewear-store",
+		layout: "devices",
+		title: "GERAK · Activewear",
+		accent: "#1f3fd1",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
+		slug: "hollm-copier-parts-app",
+		layout: "devices",
+		title: "HOLLM · Sparepart fotocopy",
+		accent: "#687a62",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "inapura-hotel-booking-platform",
 		layout: "devices",
 		title: "Inapura · Hotels in Indonesia",
@@ -210,11 +243,33 @@ export const covers = [
 		],
 	},
 	{
+		slug: "kurasi-lokal-accessory-marketplace",
+		layout: "devices",
+		title: "Kurasi · Indonesian labels",
+		accent: "#1b2b4b",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "last-mile-delivery-fleet-optimization",
 		layout: "browser",
 		title: "Logistics Intelligent · Control tower",
 		accent: "#2563eb",
 		screens: [{ html: "last-mile-delivery-fleet-optimization.html" }],
+	},
+	{
+		slug: "lelap-homewear-daster-reseller-store",
+		layout: "devices",
+		title: "Lelap · Homewear",
+		accent: "#5b4a8b",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
 	},
 	{
 		slug: "lentera-academy-course-website",
@@ -267,6 +322,17 @@ export const covers = [
 		title: "Claim Triage · Workbench",
 		accent: "#4338ca",
 		screens: [{ html: "motor-insurance-claim-triage.html" }],
+	},
+	{
+		slug: "mungil-kids-babywear-store",
+		layout: "devices",
+		title: "Mungil · Babywear",
+		accent: "#3c5a80",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
 	},
 	{
 		slug: "niaga-sales-erp",
@@ -328,6 +394,17 @@ export const covers = [
 		screens: [{ image: "screen-2.png" }],
 	},
 	{
+		slug: "rayana-studio-rayon-womenswear-store",
+		layout: "devices",
+		title: "Rayana · Rayon sets",
+		accent: "#a4502f",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
+	},
+	{
 		slug: "rekah-dental-clinic-website",
 		layout: "devices",
 		title: "Rekah Dental · Kemang and Dago",
@@ -383,6 +460,17 @@ export const covers = [
 		title: "Rukisa · Couple dashboard",
 		accent: "#58695b",
 		screens: [{ html: "rukisa-wedding-photo-sharing.html" }],
+	},
+	{
+		slug: "sekar-label-hijab-motif-store",
+		layout: "devices",
+		title: "Sekar Label · Printed hijab",
+		accent: "#1e4d4a",
+		screens: [
+			{ image: "cover-laptop.webp" },
+			{ image: "cover-tablet.webp" },
+			{ image: "cover-mobile.webp" },
+		],
 	},
 	{
 		slug: "seri-skin-skincare-store",
