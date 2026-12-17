@@ -96,19 +96,6 @@ export const covers = [
 		screens: [{ image: "screen-2.png" }],
 	},
 	{
-		slug: "calle-crossing-3d-streetwear-lookbook",
-		layout: "devices",
-		title: "CALLE · The Crossing",
-		accent: "#e2261c",
-		tone: "dark",
-		chrome: "dark",
-		screens: [
-			{ image: "cover-laptop.webp" },
-			{ image: "cover-tablet.webp" },
-			{ image: "cover-mobile.webp" },
-		],
-	},
-	{
 		slug: "clinic-queue-appointments",
 		layout: "browser",
 		title: "Clinic Queue · Waiting-room TV",
