@@ -1,18 +1,23 @@
-import { A } from "@mobily/ts-belt";
+import { A, D } from "@mobily/ts-belt";
 import type { Header } from "next/dist/lib/load-custom-routes";
+import { MIDTRANS_ORIGIN } from "../marketplace/constants/midtrans";
 
 export type TResponseHeader = Header["headers"][number];
 
 const CHALLENGES_ORIGIN = "https://challenges.cloudflare.com";
 
+const SOURCE_SEPARATOR = " ";
+
+const MIDTRANS_SOURCES = A.join(D.values(MIDTRANS_ORIGIN), SOURCE_SEPARATOR);
+
 const CSP_DIRECTIVE = {
 	DEFAULT_SRC: "default-src 'self'",
-	SCRIPT_SRC: `script-src 'self' 'unsafe-inline' ${CHALLENGES_ORIGIN}`,
+	SCRIPT_SRC: `script-src 'self' 'unsafe-inline' ${CHALLENGES_ORIGIN} ${MIDTRANS_SOURCES}`,
 	STYLE_SRC: "style-src 'self' 'unsafe-inline'",
-	IMG_SRC: "img-src 'self' data: blob:",
+	IMG_SRC: `img-src 'self' data: blob: ${MIDTRANS_SOURCES}`,
 	FONT_SRC: "font-src 'self'",
-	CONNECT_SRC: `connect-src 'self' ${CHALLENGES_ORIGIN}`,
-	FRAME_SRC: `frame-src ${CHALLENGES_ORIGIN}`,
+	CONNECT_SRC: `connect-src 'self' ${CHALLENGES_ORIGIN} ${MIDTRANS_SOURCES}`,
+	FRAME_SRC: `frame-src ${CHALLENGES_ORIGIN} ${MIDTRANS_SOURCES}`,
 	FRAME_ANCESTORS: "frame-ancestors 'none'",
 	OBJECT_SRC: "object-src 'none'",
 	BASE_URI: "base-uri 'self'",

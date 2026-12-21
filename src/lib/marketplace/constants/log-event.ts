@@ -1,0 +1,31 @@
+export const MARKETPLACE_LOG_EVENT = {
+	STORAGE_UNAVAILABLE: "marketplace.storage_unavailable",
+	LOCAL_DATABASE_OPENED: "marketplace.local_database_opened",
+	LOCAL_MIGRATION_APPLIED: "marketplace.local_migration_applied",
+	FILE_STORED: "marketplace.file_stored",
+	FILE_DELETED: "marketplace.file_deleted",
+	PRODUCT_SAVED: "marketplace.product_saved",
+	PRODUCT_ARCHIVED: "marketplace.product_archived",
+	ORDER_CREATED: "marketplace.order_created",
+	ORDER_STATUS_CHANGED: "marketplace.order_status_changed",
+	ORDER_TRANSITION_IGNORED: "marketplace.order_transition_ignored",
+	PAYMENT_EVENT_RECORDED: "marketplace.payment_event_recorded",
+	PAYMENT_EVENT_DUPLICATE: "marketplace.payment_event_duplicate",
+	PAYMENT_SIGNATURE_INVALID: "marketplace.payment_signature_invalid",
+	PAYMENT_AMOUNT_MISMATCH: "marketplace.payment_amount_mismatch",
+	ENTITLEMENT_GRANTED: "marketplace.entitlement_granted",
+	ENTITLEMENT_REVOKED: "marketplace.entitlement_revoked",
+	DELIVERY_ATTEMPTED: "marketplace.delivery_attempted",
+	DELIVERY_FAILED: "marketplace.delivery_failed",
+	EMAIL_SENT: "marketplace.email_sent",
+	EMAIL_FAILED: "marketplace.email_failed",
+	EMAIL_SKIPPED: "marketplace.email_skipped",
+	CUSTOMER_REGISTERED: "marketplace.customer_registered",
+	CUSTOMER_LOGGED_IN: "marketplace.customer_logged_in",
+	CUSTOMER_LOGIN_FAILED: "marketplace.customer_login_failed",
+	RATE_LIMITED: "marketplace.rate_limited",
+	MISCONFIGURED: "marketplace.misconfigured",
+} as const;
+
+export type TMarketplaceLogEvent =
+	(typeof MARKETPLACE_LOG_EVENT)[keyof typeof MARKETPLACE_LOG_EVENT];

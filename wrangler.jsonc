@@ -27,6 +27,9 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [
+    { "binding": "MARKETPLACE_FILES", "bucket_name": "weaveward-marketplace-files" }
+  ],
   // Non-secret runtime values only. Secrets are Worker secrets, and NEXT_PUBLIC_*
   // values are fixed at build time (docs/operations/credentials.md).
   "vars": {
@@ -46,6 +49,9 @@
         "database_id": "c09ed54a-9c44-49bb-9c34-cdfa8c748ef3",
         "migrations_dir": "migrations"
       }
+    ],
+    "r2_buckets": [
+      { "binding": "MARKETPLACE_FILES", "bucket_name": "weaveward-marketplace-files-preview" }
     ]
   },
   "observability": {

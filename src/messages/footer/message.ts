@@ -8,6 +8,7 @@ export const FOOTER_MESSAGE = {
 	INDUSTRIES: "Industries",
 	ARTICLES: "Articles",
 	ABOUT: "About Weaveward",
+	MARKETPLACE: "Marketplace",
 	CONTACT: "Contact",
 	CONTACT_HEADING: "Have something in mind?",
 	CONTACT_INTRO_FIRST: "Start with a conversation.",

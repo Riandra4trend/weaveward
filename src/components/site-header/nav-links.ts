@@ -28,6 +28,7 @@ export const NAV_LINKS: readonly TNavLink[] = [
 	{ href: ROUTE.INDUSTRIES, label: NAV_MESSAGE.INDUSTRIES },
 	{ href: ROUTE.ARTICLES, label: NAV_MESSAGE.ARTICLES },
 	{ href: ROUTE.ABOUT, label: NAV_MESSAGE.ABOUT },
+	{ href: ROUTE.MARKETPLACE, label: NAV_MESSAGE.MARKETPLACE },
 ];
 
 export const NAV_CTA: TNavLink = {

@@ -7,5 +7,6 @@ export const NAV_MESSAGE = {
 	INDUSTRIES: "Industries",
 	ARTICLES: "Articles",
 	ABOUT: "About",
+	MARKETPLACE: "Marketplace",
 	CTA: "Let’s talk",
 } as const;

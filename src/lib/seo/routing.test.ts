@@ -126,4 +126,30 @@ describe("SEO redirects and headers", (): void => {
 		expect((await probe(`${SITE}/api/cms-media/abc`)).robots).toBeNull();
 		expect((await probe(`${SITE}/services`)).robots).toBeNull();
 	});
+
+	it.each([
+		"/marketplace/cart",
+		"/marketplace/cart/item",
+		"/marketplace/checkout",
+		"/marketplace/checkout/pay",
+		"/marketplace/orders",
+		"/marketplace/orders/WW-1",
+		"/marketplace/account",
+		"/marketplace/account/login",
+		"/api/marketplace/products",
+		"/api/marketplace/admin/orders",
+	])(
+		"marks private marketplace path %s noindex",
+		async (path: string): Promise<void> => {
+			expect((await probe(`${SITE}${path}`)).robots).toBe("noindex, nofollow");
+		},
+	);
+
+	it("keeps public marketplace pages indexable", async (): Promise<void> => {
+		expect((await probe(`${SITE}/marketplace`)).robots).toBeNull();
+		expect((await probe(`${SITE}/marketplace/catalog`)).robots).toBeNull();
+		expect(
+			(await probe(`${SITE}/marketplace/products/starter-kit`)).robots,
+		).toBeNull();
+	});
 });

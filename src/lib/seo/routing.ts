@@ -146,6 +146,13 @@ export const seoRedirects = (): Redirect[] => [
 	},
 ];
 
+const PRIVATE_MARKETPLACE_ROUTES: readonly string[] = [
+	ROUTE.MARKETPLACE_CART,
+	ROUTE.MARKETPLACE_CHECKOUT,
+	ROUTE.MARKETPLACE_ORDERS,
+	ROUTE.MARKETPLACE_ACCOUNT,
+];
+
 export const seoHeaders = (): Header[] => [
 	{ source: ROUTE.HOME, headers: [VARY_ACCEPT] },
 	{ source: PAGE_SOURCE, headers: [VARY_ACCEPT] },
@@ -154,4 +161,11 @@ export const seoHeaders = (): Header[] => [
 	{ source: API_OUTSIDE_MEDIA_SOURCE, headers: [NOINDEX_NOFOLLOW] },
 	{ source: ROUTE.HEALTH, headers: [NOINDEX_NOFOLLOW] },
 	{ source: ROUTE.CONTACT_THANK_YOU, headers: [NOINDEX] },
+	...A.map(
+		PRIVATE_MARKETPLACE_ROUTES,
+		(route: string): Header => ({
+			source: `${route}${ANY_PATH}`,
+			headers: [NOINDEX_NOFOLLOW],
+		}),
+	),
 ];

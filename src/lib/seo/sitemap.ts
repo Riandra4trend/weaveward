@@ -31,6 +31,9 @@ const STATIC_PATHS: readonly string[] = [
 	ROUTE.ABOUT,
 	ROUTE.CONTACT,
 	ROUTE.ARTICLES,
+	ROUTE.MARKETPLACE,
+	ROUTE.MARKETPLACE_CATALOG,
+	ROUTE.MARKETPLACE_LICENSES,
 ];
 
 const page = (path: string): TSitemapEntry => ({ url: absoluteUrl(path) });

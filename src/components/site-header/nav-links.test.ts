@@ -44,6 +44,7 @@ describe("navItems", (): void => {
 			NAV_MESSAGE.INDUSTRIES,
 			NAV_MESSAGE.ARTICLES,
 			NAV_MESSAGE.ABOUT,
+			NAV_MESSAGE.MARKETPLACE,
 		]);
 		expect(
 			A.find(

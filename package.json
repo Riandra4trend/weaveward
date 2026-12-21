@@ -1,6 +1,6 @@
 {
   "name": "weaveward",
-  "version": "0.16.1",
+  "version": "0.17.0",
   "private": true,
   "scripts": {
     "portfolio:export": "node scripts/export-portfolio.mjs",
@@ -27,6 +27,7 @@
     "db:migrate:local": "wrangler d1 migrations apply LEADS_DB --local",
     "db:migrate:remote": "wrangler d1 migrations apply LEADS_DB --remote",
     "cms:setup": "node scripts/setup-cms.mjs",
+    "marketplace:seed": "node --import tsx scripts/marketplace/seed.mts",
     "cloudflare:zone": "node --import tsx scripts/cloudflare/zone-setup.mts",
     "cloudflare:bootstrap": "node --import tsx scripts/cloudflare/bootstrap.mts",
     "indexnow": "node --import tsx scripts/indexnow-submit.mts",

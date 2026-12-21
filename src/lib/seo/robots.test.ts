@@ -5,7 +5,17 @@ import { resolveRobots } from "next/dist/build/webpack/loaders/metadata/resolve-
 import { describe, expect, it } from "vitest";
 import { robotsFile, type TRobotsRule } from "./robots";
 
-const DISALLOW = ["/admin", "/api/", "/contact/thank-you", "/health"];
+const DISALLOW = [
+	"/admin",
+	"/api/",
+	"/contact/thank-you",
+	"/health",
+	"/marketplace/cart",
+	"/marketplace/checkout",
+	"/marketplace/orders",
+	"/marketplace/account",
+	"/api/marketplace",
+];
 
 const rulesOf = (): readonly TRobotsRule[] => {
 	const rules = robotsFile().rules;
@@ -54,7 +64,7 @@ describe("robotsFile", (): void => {
 	it("renders the groups and both sitemaps as robots.txt", (): void => {
 		const text = resolveRobots(robotsFile());
 		expect(text).toContain(
-			"User-Agent: GPTBot\nAllow: /\nAllow: /api/cms-media/\nDisallow: /admin\nDisallow: /api/\nDisallow: /contact/thank-you\nDisallow: /health\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n",
+			"User-Agent: GPTBot\nAllow: /\nAllow: /api/cms-media/\nDisallow: /admin\nDisallow: /api/\nDisallow: /contact/thank-you\nDisallow: /health\nDisallow: /marketplace/cart\nDisallow: /marketplace/checkout\nDisallow: /marketplace/orders\nDisallow: /marketplace/account\nDisallow: /api/marketplace\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n",
 		);
 		expect(text.match(/^User-Agent: /gm)).toHaveLength(19);
 		expect(text).toContain(`Sitemap: ${absoluteUrl("/sitemap.xml")}\n`);

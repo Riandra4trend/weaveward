@@ -12,3 +12,16 @@ LEAD_IP_SALT=local-workers-preview-only-change-before-launch
 # To use the owner CMS, add the actual generated CMS_PASSWORD_HASH and
 # CMS_SESSION_SECRET as private local values. See docs/cms.md; hashes in
 # .dev.vars must not retain the dollar-sign escaping used by .env.local.
+# Marketplace: Midtrans sandbox keys for local checkout tests.
+MIDTRANS_SERVER_KEY=
+MIDTRANS_CLIENT_KEY=
+# sandbox or production.
+MIDTRANS_ENVIRONMENT=
+# Order email sender and owner notification address.
+MARKETPLACE_EMAIL_FROM=
+MARKETPLACE_NOTIFICATION_EMAIL=
+# Any long random string; signs marketplace download links.
+MARKETPLACE_DOWNLOAD_SECRET=
+# Node only: SQLite directory (.data/marketplace.sqlite) and private files directory.
+MARKETPLACE_DATA_DIR=
+MARKETPLACE_FILES_DIR=

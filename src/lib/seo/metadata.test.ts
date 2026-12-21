@@ -84,10 +84,10 @@ describe("IndexNow key", (): void => {
 describe("contentSecurityPolicy", (): void => {
 	it("keeps the production policy unchanged", (): void => {
 		expect(contentSecurityPolicy(true)).toBe(
-			"default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+			"default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://app.midtrans.com https://app.sandbox.midtrans.com https://api.midtrans.com https://api.sandbox.midtrans.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://app.midtrans.com https://app.sandbox.midtrans.com https://api.midtrans.com https://api.sandbox.midtrans.com; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://app.midtrans.com https://app.sandbox.midtrans.com https://api.midtrans.com https://api.sandbox.midtrans.com; frame-src https://challenges.cloudflare.com https://app.midtrans.com https://app.sandbox.midtrans.com https://api.midtrans.com https://api.sandbox.midtrans.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
 		);
 		expect(contentSecurityPolicy(false)).toContain(
-			"https://challenges.cloudflare.com 'unsafe-eval';",
+			"https://api.sandbox.midtrans.com 'unsafe-eval';",
 		);
 	});
 });

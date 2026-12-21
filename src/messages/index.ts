@@ -9,6 +9,7 @@ export { HOME_MESSAGE } from "./home/message";
 export { INDUSTRY_MESSAGE } from "./industry/message";
 export { LEAD_MESSAGE } from "./lead/message";
 export { LEGAL_MESSAGE } from "./legal/message";
+export { MARKETPLACE_MESSAGE } from "./marketplace/message";
 export { NAV_MESSAGE } from "./nav/message";
 export { NOT_FOUND_MESSAGE } from "./not-found/message";
 export { SEO_MESSAGE } from "./seo/message";

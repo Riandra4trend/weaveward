@@ -76,7 +76,7 @@ describe("sitemapEntries", (): void => {
 			),
 		);
 		expect(A.length(entries)).toBe(
-			9 +
+			12 +
 				9 +
 				7 +
 				A.length(PRERENDERED_CASE_STUDIES) +
@@ -96,6 +96,10 @@ describe("sitemapEntries", (): void => {
 		expect(find("/services/web-apps")).toEqual({
 			url: absoluteUrl("/services/web-apps"),
 		});
+		expect(find("/marketplace")).toEqual({ url: absoluteUrl("/marketplace") });
+		expect(find("/marketplace/catalog")).toBeDefined();
+		expect(find("/marketplace/licenses")).toBeDefined();
+		expect(find("/marketplace/cart")).toBeUndefined();
 		expect(find("/contact/thank-you")).toBeUndefined();
 		A.forEach(entries, (entry: TSitemapEntry): void => {
 			expect(entry).not.toHaveProperty("changeFrequency");
