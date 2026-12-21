@@ -1,0 +1,31 @@
+export const PRODUCT_FIELD = {
+	SLUG: "slug",
+	NAME: "name",
+	TAGLINE: "tagline",
+	DESCRIPTION: "description",
+	CATEGORY_SLUG: "categorySlug",
+	SOURCE: "source",
+	STUDY_SLUG: "studySlug",
+	STATUS: "status",
+	FEATURED: "featured",
+	SORT_ORDER: "sortOrder",
+	THUMBNAIL: "thumbnail",
+	PREVIEW: "preview",
+	GALLERY: "gallery",
+	LIVE_DEMO_URL: "liveDemoUrl",
+	FIGMA_URL: "figmaUrl",
+	FIGMA_STATUS: "figmaStatus",
+	SOURCE_STATUS: "sourceStatus",
+	REPO_URL: "repoUrl",
+	STACK: "stack",
+	TAGS: "tags",
+	PALETTE: "palette",
+	REVIEW_NOTES: "reviewNotes",
+	PRICES: "prices",
+} as const;
+
+export const SWATCH_FIELD = {
+	NAME: "name",
+	HEX: "hex",
+	ROLE: "role",
+} as const;

@@ -23,6 +23,8 @@ export const SCHEMA_TYPE = {
 	SOFTWARE_APPLICATION: "SoftwareApplication",
 	BLOG_POSTING: "BlogPosting",
 	THING: "Thing",
+	PRODUCT: "Product",
+	OFFER: "Offer",
 } as const;
 
 export type TWebPageType =
@@ -43,6 +45,15 @@ export const SCHEMA_FRAGMENT = {
 	ARTICLE: "#article",
 	CREATIVE_WORK: "#creativework",
 	SOFTWARE: "#software",
+	PRODUCT: "#product",
+} as const;
+
+export const SCHEMA_ITEM_AVAILABILITY = {
+	IN_STOCK: "https://schema.org/InStock",
+} as const;
+
+export const SCHEMA_PRICE_CURRENCY = {
+	IDR: "IDR",
 } as const;
 
 export const AREA_SERVED = "Indonesia";

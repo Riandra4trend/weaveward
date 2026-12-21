@@ -1,0 +1,224 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.chipsOnDark .chip {
+  border-color: rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.14);
+  color: #ffffff;
+}
+
+.shotGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shotGridWide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.shotCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.shot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  box-shadow: 0 0 0 1px var(--border);
+  transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+.shotImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s var(--ease-out);
+}
+.shotPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--fg-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  background: linear-gradient(135deg, var(--brand-soft), var(--bg-subtle));
+}
+.shotOverlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 48px 18px 18px;
+  color: #ffffff;
+  background: linear-gradient(to top, rgb(11 18 32 / 0.86), rgb(11 18 32 / 0));
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  pointer-events: none;
+}
+.overlayName {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.overlayPrice {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.92;
+}
+.shotMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.shotTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.shotTitle {
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+.shotLink {
+  color: var(--fg);
+}
+.shotLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 12px;
+}
+.shotLink:focus-visible {
+  outline: none;
+}
+.shotLink:focus-visible::after {
+  outline: 3px solid var(--brand-ring);
+  outline-offset: 4px;
+}
+.shotPrice {
+  flex-shrink: 0;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.shotSubline {
+  font-size: 13px;
+  color: var(--fg-subtle);
+}
+.shotFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 4px;
+}
+.quickView {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  color: var(--brand-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.quickView:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shotCard:hover .shot,
+  .shotCard:focus-within .shot {
+    box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+  .shotCard:hover .shotImage {
+    transform: scale(1.025);
+  }
+  .shotCard:hover .shotOverlay,
+  .shotCard:focus-within .shotOverlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1050px) {
+  .shotGrid,
+  .shotGridWide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 22px;
+  }
+}
+
+@media (max-width: 800px) {
+  .shotGrid,
+  .shotGridWide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .shot {
+    border-radius: 10px;
+  }
+  .shotTitle {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .shotGrid {
+    gap: 40px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .shotImage,
+  .shotOverlay {
+    transition: none;
+  }
+  .shotCard:hover .shot,
+  .shotCard:focus-within .shot,
+  .shotCard:hover .shotImage {
+    transform: none;
+  }
+}

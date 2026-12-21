@@ -1,0 +1,222 @@
+.page {
+  --mp-subnav-h: 56px;
+  --mp-sticky-gap: 24px;
+  padding-block: 36px 88px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 40px;
+  margin-bottom: 32px;
+}
+.titleBlock {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+  min-width: 0;
+}
+.titleBlock :global(.eyebrow) {
+  margin-bottom: 2px;
+}
+.title {
+  margin: 0;
+  color: var(--fg);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.tagline {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 4px 0 0;
+  color: var(--fg-subtle);
+  font-size: 13px;
+  font-weight: 550;
+}
+.meta > * + *::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 18px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  vertical-align: middle;
+}
+.headerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.newTab {
+  margin-left: -6px;
+  color: var(--fg-subtle);
+  font-weight: 500;
+}
+.externalIcon {
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.textLink:hover {
+  color: var(--brand-hover);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr);
+  grid-template-areas:
+    "gallery panel"
+    "preview panel"
+    "details panel";
+  grid-template-rows: auto auto 1fr;
+  gap: 0 48px;
+}
+.galleryArea {
+  grid-area: gallery;
+  min-width: 0;
+}
+.panelArea {
+  grid-area: panel;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--header-h) + var(--mp-subnav-h) + var(--mp-sticky-gap));
+  max-height: calc(100vh - var(--header-h) - var(--mp-subnav-h) - var(--mp-sticky-gap) * 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: -4px -4px 0;
+  padding: 4px;
+}
+.previewArea {
+  grid-area: preview;
+  min-width: 0;
+  margin-top: 56px;
+}
+.detailsArea {
+  grid-area: details;
+  min-width: 0;
+  margin-top: 56px;
+}
+.noShots {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--brand-soft), var(--bg-subtle));
+  color: var(--fg-subtle);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.related {
+  padding-block: 72px 96px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.relatedTitle {
+  margin: 0 0 32px;
+  color: var(--fg);
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 1050px) and (min-width: 801px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
+    grid-template-areas:
+      "gallery gallery"
+      "preview panel"
+      "details panel";
+    grid-template-rows: auto auto 1fr;
+    gap: 0 32px;
+  }
+  .panelArea,
+  .previewArea,
+  .detailsArea {
+    margin-top: 44px;
+  }
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding-block: 20px 56px;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+  .tagline {
+    font-size: 15px;
+  }
+  .headerLinks :global(.button) {
+    width: 100%;
+  }
+  .headerLinks {
+    width: 100%;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "gallery"
+      "panel"
+      "preview"
+      "details";
+    grid-template-rows: none;
+    gap: 0;
+  }
+  .panelArea {
+    position: static;
+    max-height: none;
+    margin: 32px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .previewArea,
+  .detailsArea {
+    margin-top: 44px;
+  }
+  .related {
+    padding-block: 52px 64px;
+  }
+  .relatedTitle {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-height: 640px) and (min-width: 801px) {
+  .panelArea {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}

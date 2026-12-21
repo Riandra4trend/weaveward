@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { FC, ReactElement } from "react";
-import { CMS_MESSAGE } from "@/messages";
+import { CMS_MESSAGE, MARKETPLACE_MESSAGE } from "@/messages";
 import { ROUTE } from "@/shared/routes";
 import styles from "../admin.module.css";
 import type { TEditorNavigation } from "../_hooks/use-editor-navigation";
@@ -31,6 +31,12 @@ export const WorkspaceSideNav: FC<TWorkspaceSideNavProps> = (
 			<span aria-hidden="true">{CMS_MESSAGE.WORKSPACE.ARTICLES_ICON}</span>{" "}
 			{CMS_MESSAGE.WORKSPACE.ARTICLES}
 		</button>
+		<Link href={ROUTE.ADMIN_MARKETPLACE}>
+			<span aria-hidden="true">
+				{MARKETPLACE_MESSAGE.ADMIN.WORKSPACE_LINK_ICON}
+			</span>{" "}
+			{MARKETPLACE_MESSAGE.ADMIN.WORKSPACE_LINK}
+		</Link>
 		<Link href={ROUTE.ARTICLES} target={NEW_TAB} rel={EXTERNAL_REL}>
 			<span aria-hidden="true">{CMS_MESSAGE.WORKSPACE.OPEN_WEBSITE_ICON}</span>{" "}
 			{CMS_MESSAGE.WORKSPACE.OPEN_WEBSITE}

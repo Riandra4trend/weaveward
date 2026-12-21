@@ -109,6 +109,24 @@ const articleEntry = (article: TArticleSummary): string =>
 		SEO_MESSAGE.MARKDOWN.DATED_NOTE(article.date, article.excerpt),
 	);
 
+export const marketplaceEntries = (): readonly string[] => [
+	linkWithNote(
+		LLMS.MARKETPLACE_LABEL,
+		absoluteUrl(ROUTE.MARKETPLACE),
+		LLMS.MARKETPLACE_NOTE,
+	),
+	linkWithNote(
+		LLMS.MARKETPLACE_CATALOG_LABEL,
+		absoluteUrl(ROUTE.MARKETPLACE_CATALOG),
+		LLMS.MARKETPLACE_CATALOG_NOTE,
+	),
+	linkWithNote(
+		LLMS.MARKETPLACE_LICENSES_LABEL,
+		absoluteUrl(ROUTE.MARKETPLACE_LICENSES),
+		LLMS.MARKETPLACE_LICENSES_NOTE,
+	),
+];
+
 const resourceEntries = (): readonly string[] => [
 	linkWithNote(
 		LLMS.LLMS_FULL_LABEL,
@@ -159,6 +177,7 @@ export const llmsText = (
 		section(LLMS.SECTION_TECHNOLOGY, [
 			twinEntry(LLMS.TECHNOLOGY_LABEL, ROUTE.ABOUT, technologyNames()),
 		]),
+		section(LLMS.SECTION_MARKETPLACE, marketplaceEntries()),
 		section(
 			LLMS.SECTION_ARTICLES,
 			A.map(A.take(articles, LLMS_ARTICLE_LIMIT), articleEntry),

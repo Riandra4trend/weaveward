@@ -13,3 +13,4 @@ export * from "./pricing";
 export * from "./repository";
 export * from "./schema";
 export * from "./storage";
+export * from "./storefront";

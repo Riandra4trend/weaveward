@@ -17,11 +17,15 @@ MIDTRANS_SERVER_KEY=
 MIDTRANS_CLIENT_KEY=
 # sandbox or production.
 MIDTRANS_ENVIRONMENT=
+# true when DANA is activated on the Midtrans merchant account.
+MIDTRANS_DANA_ENABLED=
 # Order email sender and owner notification address.
 MARKETPLACE_EMAIL_FROM=
 MARKETPLACE_NOTIFICATION_EMAIL=
 # Any long random string; signs marketplace download links.
 MARKETPLACE_DOWNLOAD_SECRET=
+# Any long random string; signs guest order links.
+MARKETPLACE_ORDER_SECRET=
 # Node only: SQLite directory (.data/marketplace.sqlite) and private files directory.
 MARKETPLACE_DATA_DIR=
 MARKETPLACE_FILES_DIR=

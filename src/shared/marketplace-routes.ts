@@ -121,9 +121,12 @@ export const adminMarketplaceCustomerPath = (id: string): string =>
 
 export const MARKETPLACE_API_ROUTE = {
 	PRODUCTS: "/api/marketplace/products",
-	QUOTE: "/api/marketplace/quote",
+	QUOTE: "/api/marketplace/checkout/quote",
 	CHECKOUT: "/api/marketplace/checkout",
-	PAYMENT_NOTIFICATION: "/api/marketplace/payments/notification",
+	DISCOUNT_VALIDATE: "/api/marketplace/discounts/validate",
+	ORDER: "/api/marketplace/orders/[number]",
+	ORDER_SYNC: "/api/marketplace/orders/[number]/sync",
+	PAYMENT_NOTIFICATION: "/api/marketplace/payments/midtrans/notification",
 	AUTH_REGISTER: "/api/marketplace/auth/register",
 	AUTH_LOGIN: "/api/marketplace/auth/login",
 	AUTH_LOGOUT: "/api/marketplace/auth/logout",
@@ -141,6 +144,30 @@ export type TMarketplaceApiRoute =
 
 export const marketplaceOrderSyncApiPath = (orderNumber: string): string =>
 	`${MARKETPLACE_PATH.API}/${ORDERS_SEGMENT}/${encodeURIComponent(orderNumber)}/${SYNC_SEGMENT}`;
+
+export const marketplaceOrderApiPath = (orderNumber: string): string =>
+	`${MARKETPLACE_PATH.API}/${ORDERS_SEGMENT}/${encodeURIComponent(orderNumber)}`;
+
+export const MARKETPLACE_ORDER_PARAM = {
+	ACCESS: "access",
+} as const;
+
+export const MARKETPLACE_CHECKOUT_PARAM = {
+	DISCOUNT: "discount",
+} as const;
+
+export const marketplaceCheckoutPath = (discountCode: string | null): string =>
+	discountCode
+		? `${MARKETPLACE_PATH.CHECKOUT}${QUERY_SEPARATOR}${new URLSearchParams({ [MARKETPLACE_CHECKOUT_PARAM.DISCOUNT]: discountCode }).toString()}`
+		: MARKETPLACE_PATH.CHECKOUT;
+
+export const withOrderAccess = (
+	path: string,
+	accessToken: string | null,
+): string =>
+	accessToken
+		? `${path}${QUERY_SEPARATOR}${new URLSearchParams({ [MARKETPLACE_ORDER_PARAM.ACCESS]: accessToken }).toString()}`
+		: path;
 
 export const marketplaceDownloadApiPath = (token: string): string =>
 	`${MARKETPLACE_PATH.API}/${DOWNLOADS_SEGMENT}/${encodeURIComponent(token)}`;

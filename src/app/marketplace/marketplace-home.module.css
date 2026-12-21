@@ -1,0 +1,341 @@
+.hero {
+  padding-block: 32px 80px;
+  background:
+    radial-gradient(60% 80% at 100% 0%, var(--brand-soft), transparent 70%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+  margin-top: 24px;
+}
+.heroCopy h1 {
+  max-width: 720px;
+}
+.heroLead {
+  max-width: 600px;
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.search {
+  display: flex;
+  gap: 8px;
+  max-width: 600px;
+  margin-top: 32px;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.search:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 15px;
+}
+.searchInput:focus {
+  outline: none;
+}
+.searchButton {
+  min-height: 44px;
+  border-radius: 8px;
+}
+.heroFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--fg-muted);
+}
+.heroFacts > span {
+  font-weight: 600;
+  color: var(--fg);
+}
+.heroFacts :global(.text-link) {
+  min-height: 44px;
+}
+.offers {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.offer {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.offer p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.offerIndex {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+.offerTitle {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.band {
+  padding-block: 88px;
+}
+.bandSoft {
+  background: var(--bg-subtle);
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.categoryTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 140px;
+  padding: 24px 24px 56px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--fg);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.categoryTile:hover {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.categoryName {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.categoryCount {
+  color: var(--brand-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.categoryDescription {
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.categoryArrow {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  color: var(--brand);
+}
+
+.steps :global(.section-heading) {
+  max-width: 640px;
+}
+.stepList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  padding-top: 24px;
+  border-top: 1px solid var(--ink-border);
+}
+.step p {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.licenseCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--brand-soft), var(--surface) 70%);
+}
+.licenseBody p {
+  margin-bottom: 24px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.faqLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.empty {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 56px 40px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 24px;
+  background: var(--bg-subtle);
+  text-align: center;
+}
+.empty p:not(:global(.eyebrow)) {
+  margin: 18px auto 28px;
+  max-width: 540px;
+  line-height: 1.8;
+}
+.empty :global(.button-row) {
+  justify-content: center;
+}
+
+@media (max-width: 1050px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .offers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .offer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .band {
+    padding-block: 72px;
+  }
+  .stepList {
+    gap: 24px;
+  }
+  .licenseCard {
+    gap: 32px;
+    padding: 40px;
+  }
+  .faqLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    padding-block: 20px 56px;
+  }
+  .heroGrid {
+    margin-top: 8px;
+  }
+  .heroLead {
+    font-size: 16px;
+  }
+  .search {
+    flex-direction: column;
+    padding: 8px;
+  }
+  .searchButton {
+    width: 100%;
+  }
+  .offers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .offer {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding: 18px;
+  }
+  .band {
+    padding-block: 56px;
+  }
+  .categories {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .categoryTile {
+    min-height: 0;
+    padding: 18px 56px 18px 18px;
+  }
+  .categoryArrow {
+    left: auto;
+    right: 18px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .stepList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 36px;
+  }
+  .licenseCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+  .licenseBody :global(.button) {
+    width: 100%;
+  }
+  .empty {
+    padding: 40px 22px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoryTile {
+    transition: none;
+  }
+  .categoryTile:hover {
+    transform: none;
+  }
+}

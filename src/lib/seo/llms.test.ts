@@ -54,6 +54,7 @@ describe("llmsText", (): void => {
 			"## Industries",
 			"## Case studies",
 			"## Technology",
+			"## Marketplace",
 			"## Articles",
 			"## Machine-readable resources",
 			"## Optional",
@@ -79,6 +80,19 @@ describe("llmsText", (): void => {
 		expect(text).toContain(`(${absoluteUrl("/privacy.md")})`);
 		expect(text).not.toContain(EM_DASH);
 	});
+
+	it("lists the marketplace without Markdown twins", (): void => {
+		expect(entries("Marketplace")).toBe(3);
+		for (const path of [
+			"/marketplace",
+			"/marketplace/catalog",
+			"/marketplace/licenses",
+		]) {
+			expect(section("Marketplace")).toContain(`(${absoluteUrl(path)}): `);
+		}
+		expect(section("Marketplace")).not.toContain(".md)");
+		expect(section("Marketplace")).toContain("Midtrans");
+	});
 });
 
 describe("llmsFullText", (): void => {
@@ -90,8 +104,11 @@ describe("llmsFullText", (): void => {
 		expect(full.startsWith("# Weaveward\n\n> ")).toBe(true);
 		expect(outsideFences(full).match(/^# /gm)).toHaveLength(1);
 		expect(
-			full.match(/^## (Company|Services|Industries|Case studies|Articles)$/gm),
-		).toHaveLength(5);
+			full.match(
+				/^## (Company|Services|Industries|Case studies|Marketplace|Articles)$/gm,
+			),
+		).toHaveLength(6);
+		expect(full).toContain(`(${absoluteUrl("/marketplace/licenses")}): `);
 		expect(full).toContain("### Web apps");
 		expect(full).toContain("### Retail Solutions");
 		expect(full).toContain(

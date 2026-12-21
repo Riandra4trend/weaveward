@@ -79,7 +79,7 @@ describe("marketplace routes", (): void => {
 
 	it("builds API paths", (): void => {
 		expect(MARKETPLACE_API_ROUTE.PAYMENT_NOTIFICATION).toBe(
-			"/api/marketplace/payments/notification",
+			"/api/marketplace/payments/midtrans/notification",
 		);
 		expect(marketplaceOrderSyncApiPath("WW-1")).toBe(
 			"/api/marketplace/orders/WW-1/sync",

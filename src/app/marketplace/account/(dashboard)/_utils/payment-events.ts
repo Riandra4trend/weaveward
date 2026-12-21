@@ -1,0 +1,69 @@
+import { D, O, pipe } from "@mobily/ts-belt";
+import { MIDTRANS_TRANSACTION_STATUS } from "@/lib/marketplace/constants/midtrans";
+import { MARKETPLACE_MESSAGE } from "@/messages";
+import { ACCOUNT_TONE } from "../../_constants/account-dom";
+import type { TStatusCopy } from "../../_utils/account-labels";
+
+const ORDERS = MARKETPLACE_MESSAGE.ACCOUNT_ORDERS;
+
+const EVENT_COPY: Readonly<Record<string, TStatusCopy>> = {
+	[MIDTRANS_TRANSACTION_STATUS.CAPTURE]: {
+		label: ORDERS.EVENT_CAPTURE,
+		tone: ACCOUNT_TONE.POSITIVE,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.SETTLEMENT]: {
+		label: ORDERS.EVENT_SETTLEMENT,
+		tone: ACCOUNT_TONE.POSITIVE,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.PENDING]: {
+		label: ORDERS.EVENT_PENDING,
+		tone: ACCOUNT_TONE.WARNING,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.DENY]: {
+		label: ORDERS.EVENT_DENY,
+		tone: ACCOUNT_TONE.NEGATIVE,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.CANCEL]: {
+		label: ORDERS.EVENT_CANCEL,
+		tone: ACCOUNT_TONE.NEGATIVE,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.EXPIRE]: {
+		label: ORDERS.EVENT_EXPIRE,
+		tone: ACCOUNT_TONE.NEUTRAL,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.FAILURE]: {
+		label: ORDERS.EVENT_FAILURE,
+		tone: ACCOUNT_TONE.NEGATIVE,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.REFUND]: {
+		label: ORDERS.EVENT_REFUND,
+		tone: ACCOUNT_TONE.NEUTRAL,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.PARTIAL_REFUND]: {
+		label: ORDERS.EVENT_PARTIAL_REFUND,
+		tone: ACCOUNT_TONE.NEUTRAL,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.CHARGEBACK]: {
+		label: ORDERS.EVENT_CHARGEBACK,
+		tone: ACCOUNT_TONE.NEGATIVE,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.PARTIAL_CHARGEBACK]: {
+		label: ORDERS.EVENT_PARTIAL_CHARGEBACK,
+		tone: ACCOUNT_TONE.NEGATIVE,
+	},
+	[MIDTRANS_TRANSACTION_STATUS.AUTHORIZE]: {
+		label: ORDERS.EVENT_AUTHORIZE,
+		tone: ACCOUNT_TONE.NEUTRAL,
+	},
+};
+
+const OTHER_EVENT: TStatusCopy = {
+	label: ORDERS.EVENT_OTHER,
+	tone: ACCOUNT_TONE.NEUTRAL,
+};
+
+export const paymentEventCopy = (transactionStatus: string): TStatusCopy =>
+	pipe(
+		D.get(EVENT_COPY, transactionStatus),
+		O.getWithDefault<TStatusCopy>(OTHER_EVENT),
+	);

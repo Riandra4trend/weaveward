@@ -9,6 +9,14 @@ await fs.mkdir(output, { recursive: true });
 const errors = [];
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.on("pageerror", (error) => errors.push(error.message));
+const marketplaceProductRoutes = async () => {
+	const catalog = await fetch(`${base}/marketplace/catalog`).catch(() => null);
+	if (!catalog?.ok) return [];
+	const product = (await catalog.text()).match(
+		/href="(\/marketplace\/products\/[^"?#]+)"/,
+	);
+	return product ? [product[1]] : [];
+};
 const routes = [
 	"/",
 	"/services",
@@ -30,6 +38,10 @@ const routes = [
 	"/blog/what-is-digital-transformation-smes",
 	"/privacy",
 	"/terms",
+	"/marketplace",
+	"/marketplace/catalog",
+	"/marketplace/licenses",
+	...(await marketplaceProductRoutes()),
 ];
 try {
 	for (const width of [1440, 360]) {
@@ -181,6 +193,10 @@ try {
 	assert.ok(
 		(await sitemap.text()).includes("/blog/category/ai"),
 		"Sitemap should list the category hubs",
+	);
+	assert.ok(
+		(await sitemap.text()).includes("/marketplace/licenses"),
+		"Sitemap should list the marketplace pages",
 	);
 	const categoryQuery = await page.request.get(`${base}/blog?category=ai`, {
 		maxRedirects: 0,

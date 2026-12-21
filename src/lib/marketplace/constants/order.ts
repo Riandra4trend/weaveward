@@ -122,6 +122,10 @@ export const EMAIL_TEMPLATE = {
 	FILE_DELIVERY: "file_delivery",
 	PRODUCT_UPDATE: "product_update",
 	OWNER_TASK: "owner_task",
+	WELCOME: "welcome",
+	ORDER_PENDING: "order_pending",
+	PAYMENT_FAILED: "payment_failed",
+	PAYMENT_EXPIRED: "payment_expired",
 } as const;
 
 export type TEmailTemplate =

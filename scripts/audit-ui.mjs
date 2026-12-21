@@ -12,6 +12,14 @@ if (runContactFixture) {
 		"Contact fixtures are restricted to a local development server.",
 	);
 }
+const marketplaceProductRoutes = async () => {
+	const catalog = await fetch(`${base}/marketplace/catalog`).catch(() => null);
+	if (!catalog?.ok) return [];
+	const product = (await catalog.text()).match(
+		/href="(\/marketplace\/products\/[^"?#]+)"/,
+	);
+	return product ? [product[1]] : [];
+};
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 const context = await browser.newContext({
 	viewport: { width: 1440, height: 1000 },
@@ -29,6 +37,10 @@ try {
 		"/work/last-mile-delivery-fleet-optimization",
 		"/contact",
 		"/about",
+		"/marketplace",
+		"/marketplace/catalog",
+		"/marketplace/licenses",
+		...(await marketplaceProductRoutes()),
 	]) {
 		await page.goto(`${base}${route}`, { waitUntil: "load" });
 		await page.locator("h1").waitFor();

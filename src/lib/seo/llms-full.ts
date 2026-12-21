@@ -5,13 +5,13 @@ import type { TCaseStudy, TIndustry, TService } from "@/content/types";
 import type { TArticleSource, TCaseStudySource } from "@/lib/content";
 import { SEO_MESSAGE } from "@/messages";
 import { A } from "@mobily/ts-belt";
-import { llmsOverview } from "./llms";
+import { llmsOverview, marketplaceEntries } from "./llms";
 import { articleMarkdown } from "./markdown/article";
 import { caseStudyMarkdown } from "./markdown/case-study";
 import { aboutMarkdown } from "./markdown/company";
 import { contactMarkdown } from "./markdown/contact";
 import { renderMarkdownSection } from "./markdown/document";
-import { blocks, heading, quote } from "./markdown/format";
+import { blocks, bulletList, heading, quote } from "./markdown/format";
 import { industryMarkdown } from "./markdown/industry";
 import { serviceMarkdown } from "./markdown/service";
 
@@ -53,6 +53,8 @@ export const llmsFullText = (input: TLlmsFullInput): string => {
 				ENTRY_LEVEL,
 			),
 		),
+		heading(GROUP_LEVEL, LLMS.SECTION_MARKETPLACE),
+		bulletList(marketplaceEntries()),
 		heading(GROUP_LEVEL, LLMS.SECTION_ARTICLES),
 		...A.map(input.articles, (source: TArticleSource): string =>
 			renderMarkdownSection(

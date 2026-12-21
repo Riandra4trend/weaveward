@@ -20,6 +20,7 @@ export type THttpStatus = (typeof HTTP_STATUS)[keyof typeof HTTP_STATUS];
 
 export const HTTP_HEADER = {
 	ACCEPT: "accept",
+	AUTHORIZATION: "Authorization",
 	CACHE_CONTROL: "Cache-Control",
 	CF_CONNECTING_IP: "cf-connecting-ip",
 	CF_RAY: "cf-ray",
