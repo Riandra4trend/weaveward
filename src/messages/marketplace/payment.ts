@@ -16,6 +16,8 @@ export const MARKETPLACE_PAYMENT_MESSAGE = {
 	GATEWAY_FAILED:
 		"The payment provider did not accept the request. Please try again.",
 	SIGNATURE_INVALID: "The payment notification signature is not valid.",
+	SIGNATURE_NOT_CONFIGURED:
+		"Payment notifications cannot be verified yet. Please retry later.",
 	ORDER_ACCESS_NOT_CONFIGURED: "Order links are not configured yet.",
 	TYPE_CARD: "Card",
 	TYPE_BANK_TRANSFER: "Virtual account",

@@ -1,10 +1,18 @@
+import { A, O } from "@mobily/ts-belt";
 import { z } from "zod";
+import { logger } from "@/lib/logger";
 import { MARKETPLACE_MESSAGE } from "@/messages";
 import { CONTENT_TYPE, HTTP_HEADER, HTTP_STATUS } from "@/shared/http";
-import { MIDTRANS_PATH } from "../constants";
+import { MARKETPLACE_LOG_EVENT, MIDTRANS_PATH } from "../constants";
 import { marketplacePaymentError } from "../errors";
 import { requireMidtransServerKey, type TMidtransConfig } from "./config";
-import { MIDTRANS_AUTH, MIDTRANS_STATUS_CODE } from "./constants";
+import {
+	MIDTRANS_AUTH,
+	MIDTRANS_KEY_SCOPE,
+	MIDTRANS_OPERATION,
+	MIDTRANS_STATUS_CODE,
+	type TMidtransOperation,
+} from "./constants";
 import type { TSnapTransactionRequest } from "./snap-payload";
 
 export type TMidtransFetch = (
@@ -83,6 +91,42 @@ const gatewayFailed = (reply: TMidtransReply): never => {
 	});
 };
 
+const replyStatusCodeSchema = z.object({ status_code: z.coerce.string() });
+
+const KEY_REJECTED_STATUSES: readonly string[] = [
+	String(HTTP_STATUS.UNAUTHORIZED),
+	String(HTTP_STATUS.FORBIDDEN),
+];
+
+const rejectUnauthorizedKey = (
+	reply: TMidtransReply,
+	operation: TMidtransOperation,
+): void => {
+	const bodyCode = replyStatusCodeSchema.safeParse(reply.body);
+	const codes = [
+		String(reply.status),
+		bodyCode.success ? bodyCode.data.status_code : "",
+	];
+	const rejected = O.toNullable(
+		A.find(codes, (code: string): boolean =>
+			A.includes(KEY_REJECTED_STATUSES, code),
+		),
+	);
+	if (rejected === null) {
+		return;
+	}
+	logger.error(MARKETPLACE_LOG_EVENT.MIDTRANS_KEY_REJECTED, {
+		operation,
+		status: rejected,
+		requiredScope: MIDTRANS_KEY_SCOPE[operation],
+		body: reply.body,
+	});
+	throw marketplacePaymentError(
+		MARKETPLACE_MESSAGE.ERROR.PAYMENT_NOT_CONFIGURED,
+		{ status: rejected, operation },
+	);
+};
+
 export const createSnapTransaction = async (
 	config: TMidtransConfig,
 	request: TSnapTransactionRequest,
@@ -97,6 +141,7 @@ export const createSnapTransaction = async (
 			body: JSON.stringify(request),
 		},
 	);
+	rejectUnauthorizedKey(reply, MIDTRANS_OPERATION.SNAP_WRITE);
 	const parsed = snapTransactionSchema.safeParse(reply.body);
 	return parsed.success && reply.status < HTTP_STATUS.BAD_REQUEST
 		? parsed.data
@@ -122,6 +167,7 @@ export const fetchMidtransStatus = async (
 		`${config.apiOrigin}${MIDTRANS_PATH.STATUS_PREFIX}${encodeURIComponent(orderNumber)}${MIDTRANS_PATH.STATUS_SUFFIX}`,
 		{ method: HTTP_METHOD.GET, headers: midtransHeaders(config) },
 	);
+	rejectUnauthorizedKey(reply, MIDTRANS_OPERATION.STATUS_READ);
 	if (reply.status === HTTP_STATUS.NOT_FOUND) {
 		return null;
 	}

@@ -3,7 +3,7 @@ import {
 	designLine,
 	fakeMidtrans,
 	seedProduct,
-	TEST_SERVER_KEY,
+	TEST_SIGNATURE_SECRET,
 	type TFakeMidtrans,
 } from "../checkout/test-fixtures";
 import { DISCOUNT_KIND } from "../constants";
@@ -72,6 +72,7 @@ export const statusReply = (
 export const signedNotification = async (
 	gross: string,
 	transactionStatus: string,
+	secret: string = TEST_SIGNATURE_SECRET,
 ): Promise<Record<string, string>> => ({
 	order_id: TEST_ORDER_NUMBER,
 	status_code: STATUS_OK,
@@ -79,6 +80,6 @@ export const signedNotification = async (
 	transaction_status: transactionStatus,
 	signature_key: await midtransSignature(
 		{ orderId: TEST_ORDER_NUMBER, statusCode: STATUS_OK, grossAmount: gross },
-		TEST_SERVER_KEY,
+		secret,
 	),
 });

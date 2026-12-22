@@ -14,6 +14,9 @@ LEAD_IP_SALT=local-workers-preview-only-change-before-launch
 # .dev.vars must not retain the dollar-sign escaping used by .env.local.
 # Marketplace: Midtrans sandbox keys for local checkout tests.
 MIDTRANS_SERVER_KEY=
+# Midtrans Signature Secret Key (verifies notifications; not the Server Key).
+MIDTRANS_SIGNATURE_SECRET_KEY=
+MIDTRANS_SIGNATURE_SECRET_KEY_PREVIOUS=
 MIDTRANS_CLIENT_KEY=
 # sandbox or production.
 MIDTRANS_ENVIRONMENT=

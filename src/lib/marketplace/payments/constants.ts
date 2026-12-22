@@ -53,6 +53,20 @@ export const MIDTRANS_AUTH = {
 	SEPARATOR: ":",
 } as const;
 
+export const MIDTRANS_OPERATION = {
+	SNAP_WRITE: "snap_transaction_create",
+	STATUS_READ: "transaction_status_read",
+} as const;
+
+export type TMidtransOperation =
+	(typeof MIDTRANS_OPERATION)[keyof typeof MIDTRANS_OPERATION];
+
+export const MIDTRANS_KEY_SCOPE: Readonly<Record<TMidtransOperation, string>> =
+	{
+		[MIDTRANS_OPERATION.SNAP_WRITE]: "Snap Write",
+		[MIDTRANS_OPERATION.STATUS_READ]: "Core API Read",
+	};
+
 export const FREE_ORDER_PAYMENT_TYPE = "free";
 
 export const MIDTRANS_PAYMENT_TYPE = {

@@ -1,3 +1,4 @@
+import { A } from "@mobily/ts-belt";
 import { z } from "zod";
 import { ERROR_CODE } from "@/lib/http";
 import { logger } from "@/lib/logger";
@@ -9,8 +10,14 @@ import {
 	type TPaymentEventOrigin,
 } from "../constants";
 import { EMarketplacePaymentError, marketplaceInvalid } from "../errors";
-import { verifyMidtransSignature } from "../midtrans-signature";
-import { requireMidtransServerKey } from "./config";
+import {
+	type TMidtransSignatureInput,
+	verifyMidtransSignature,
+} from "../midtrans-signature";
+import {
+	requireMidtransServerKey,
+	requireMidtransSignatureSecrets,
+} from "./config";
 import { PAYMENT_OUTCOME } from "./constants";
 import { fetchMidtransStatus, type TMidtransStatus } from "./midtrans-api";
 import { processMidtransStatus } from "./process-status";
@@ -31,19 +38,34 @@ const signatureRejected = (): EMarketplacePaymentError =>
 		message: MARKETPLACE_MESSAGE.PAYMENT.SIGNATURE_INVALID,
 	});
 
+const signatureMatches = async (
+	input: TMidtransSignatureInput,
+	secrets: readonly string[],
+): Promise<boolean> =>
+	A.some(
+		await Promise.all(
+			A.map(
+				secrets,
+				(secret: string): Promise<boolean> =>
+					verifyMidtransSignature(input, secret),
+			),
+		),
+		(matched: boolean): boolean => matched,
+	);
+
 const statusSignatureValid = (
 	status: TMidtransStatus,
-	serverKey: string,
+	secrets: readonly string[],
 ): Promise<boolean> =>
 	status.signature_key
-		? verifyMidtransSignature(
+		? signatureMatches(
 				{
 					orderId: status.order_id,
 					statusCode: status.status_code,
 					grossAmount: status.gross_amount,
 					signatureKey: status.signature_key,
 				},
-				serverKey,
+				secrets,
 			)
 		: Promise.resolve(false);
 
@@ -67,7 +89,7 @@ const confirmAndProcess = async (
 	}
 	const signatureValid =
 		notificationVerified ||
-		(await statusSignatureValid(status, context.config.serverKey));
+		(await statusSignatureValid(status, context.config.signatureSecretKeys));
 	return processMidtransStatus(context, status, { origin, signatureValid });
 };
 
@@ -75,7 +97,7 @@ export const handleMidtransNotification = async (
 	context: TPaymentContext,
 	body: unknown,
 ): Promise<TPaymentResult> => {
-	const serverKey = requireMidtransServerKey(context.config);
+	const secrets = requireMidtransSignatureSecrets(context.config);
 	const parsed = midtransNotificationSchema.safeParse(body);
 	if (!parsed.success) {
 		throw marketplaceInvalid(MARKETPLACE_MESSAGE.ERROR.INVALID_INPUT);
@@ -86,14 +108,14 @@ export const handleMidtransNotification = async (
 		statusCode: notification.status_code,
 		transactionStatus: notification.transaction_status,
 	});
-	const valid = await verifyMidtransSignature(
+	const valid = await signatureMatches(
 		{
 			orderId: notification.order_id,
 			statusCode: notification.status_code,
 			grossAmount: notification.gross_amount,
 			signatureKey: notification.signature_key,
 		},
-		serverKey,
+		secrets,
 	);
 	if (!valid) {
 		logger.warn(MARKETPLACE_LOG_EVENT.PAYMENT_SIGNATURE_INVALID, {

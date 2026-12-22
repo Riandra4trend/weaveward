@@ -20,18 +20,18 @@ export type TMidtransSignedFields = Omit<
 
 export const midtransSignature = (
 	fields: TMidtransSignedFields,
-	serverKey: string,
+	signatureSecretKey: string,
 ): Promise<string> =>
 	sha512Hex(
-		`${fields.orderId}${fields.statusCode}${fields.grossAmount}${serverKey}`,
+		`${fields.orderId}${fields.statusCode}${fields.grossAmount}${signatureSecretKey}`,
 	);
 
 export const verifyMidtransSignature = async (
 	input: TMidtransSignatureInput,
-	serverKey: string,
+	signatureSecretKey: string,
 ): Promise<boolean> =>
-	serverKey !== "" &&
+	signatureSecretKey !== "" &&
 	textsMatch(
 		S.toLowerCase(input.signatureKey),
-		await midtransSignature(input, serverKey),
+		await midtransSignature(input, signatureSecretKey),
 	);

@@ -19,6 +19,8 @@ import type { TMarketplaceProduct } from "../schema/product";
 import { TEST_NOW } from "../test-database";
 
 export const TEST_SERVER_KEY = "SB-Mid-server-test";
+export const TEST_SIGNATURE_SECRET = "signature-secret-current";
+export const TEST_PREVIOUS_SIGNATURE_SECRET = "signature-secret-previous";
 
 export const TEST_PRICES = {
 	DESIGN: 449_000,
@@ -28,6 +30,7 @@ export const TEST_PRICES = {
 
 export const TEST_MIDTRANS_CONFIG: TMidtransConfig = {
 	serverKey: TEST_SERVER_KEY,
+	signatureSecretKeys: [TEST_SIGNATURE_SECRET, TEST_PREVIOUS_SIGNATURE_SECRET],
 	clientKey: "SB-Mid-client-test",
 	environment: MIDTRANS_ENVIRONMENT.SANDBOX,
 	apiOrigin: "https://api.sandbox.midtrans.com",

@@ -44,6 +44,7 @@ export const MARKETPLACE_LOG_EVENT = {
 	SNAP_TRANSACTION_FAILED: "marketplace.snap_transaction_failed",
 	DISCOUNT_REDEEM_FAILED: "marketplace.discount_redeem_failed",
 	FULFILMENT_FAILED: "marketplace.fulfilment_failed",
+	MIDTRANS_KEY_REJECTED: "marketplace.midtrans_key_rejected",
 } as const;
 
 export type TMarketplaceLogEvent =

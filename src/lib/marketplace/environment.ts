@@ -10,6 +10,8 @@ export type TMarketplaceEnvironment = {
 	LEADS_DB?: TMarketplaceDatabase;
 	MARKETPLACE_FILES?: TMarketplaceBucket;
 	MIDTRANS_SERVER_KEY?: string;
+	MIDTRANS_SIGNATURE_SECRET_KEY?: string;
+	MIDTRANS_SIGNATURE_SECRET_KEY_PREVIOUS?: string;
 	MIDTRANS_CLIENT_KEY?: string;
 	MIDTRANS_ENVIRONMENT?: string;
 	MIDTRANS_DANA_ENABLED?: string;

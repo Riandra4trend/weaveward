@@ -1,6 +1,10 @@
+import { A, S } from "@mobily/ts-belt";
 import { match } from "ts-pattern";
+import { logger } from "@/lib/logger";
 import { MARKETPLACE_MESSAGE } from "@/messages";
 import {
+	MARKETPLACE_ENV_KEY,
+	MARKETPLACE_LOG_EVENT,
 	MIDTRANS_ENVIRONMENT,
 	MIDTRANS_ORIGIN,
 	MIDTRANS_PATH,
@@ -12,6 +16,7 @@ import { DANA_ENABLED_VALUE } from "./constants";
 
 export type TMidtransConfig = {
 	serverKey: string;
+	signatureSecretKeys: string[];
 	clientKey: string;
 	environment: TMidtransEnvironment;
 	apiOrigin: string;
@@ -55,6 +60,15 @@ export const midtransConfigFrom = (
 		.exhaustive();
 	return {
 		serverKey: env.MIDTRANS_SERVER_KEY ?? "",
+		signatureSecretKeys: [
+			...A.filter(
+				[
+					env.MIDTRANS_SIGNATURE_SECRET_KEY ?? "",
+					env.MIDTRANS_SIGNATURE_SECRET_KEY_PREVIOUS ?? "",
+				],
+				S.isNotEmpty,
+			),
+		],
 		clientKey: env.MIDTRANS_CLIENT_KEY ?? "",
 		environment,
 		apiOrigin: origins.api,
@@ -62,6 +76,7 @@ export const midtransConfigFrom = (
 		danaEnabled: env.MIDTRANS_DANA_ENABLED === DANA_ENABLED_VALUE,
 	};
 };
+
 export const requireMidtransServerKey = (config: TMidtransConfig): string => {
 	if (config.serverKey === "") {
 		throw marketplaceUnavailable(
@@ -69,6 +84,20 @@ export const requireMidtransServerKey = (config: TMidtransConfig): string => {
 		);
 	}
 	return config.serverKey;
+};
+
+export const requireMidtransSignatureSecrets = (
+	config: TMidtransConfig,
+): readonly string[] => {
+	if (A.isEmpty(config.signatureSecretKeys)) {
+		logger.error(MARKETPLACE_LOG_EVENT.MISCONFIGURED, {
+			missing: MARKETPLACE_ENV_KEY.MIDTRANS_SIGNATURE_SECRET_KEY,
+		});
+		throw marketplaceUnavailable(
+			MARKETPLACE_MESSAGE.PAYMENT.SIGNATURE_NOT_CONFIGURED,
+		);
+	}
+	return config.signatureSecretKeys;
 };
 
 export const snapClientConfig = (
