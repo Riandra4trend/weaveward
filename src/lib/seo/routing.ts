@@ -18,6 +18,7 @@ import {
 	PATH_SEPARATOR,
 	ROUTE,
 } from "../../shared/routes";
+import { renamedRedirects } from "./renamed-redirects";
 
 export type TRewriteRules = {
 	beforeFiles: Rewrite[];
@@ -144,6 +145,7 @@ export const seoRedirects = (): Redirect[] => [
 		destination: `${ROUTE.ARTICLES}${ANY_PATH}`,
 		permanent: true,
 	},
+	...renamedRedirects(),
 ];
 
 const PRIVATE_MARKETPLACE_ROUTES: readonly string[] = [

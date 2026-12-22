@@ -1,6 +1,6 @@
 {
   "name": "weaveward",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "scripts": {
     "portfolio:export": "node scripts/export-portfolio.mjs",
@@ -29,6 +29,7 @@
     "cms:setup": "node scripts/setup-cms.mjs",
     "marketplace:seed": "node --import tsx scripts/marketplace/seed.mts",
     "marketplace:files": "node --import tsx scripts/marketplace/files.mts",
+    "marketplace:rename": "node --import tsx scripts/marketplace/rename-products.mts",
     "cloudflare:zone": "node --import tsx scripts/cloudflare/zone-setup.mts",
     "cloudflare:bootstrap": "node --import tsx scripts/cloudflare/bootstrap.mts",
     "indexnow": "node --import tsx scripts/indexnow-submit.mts",

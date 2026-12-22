@@ -47,13 +47,13 @@ const CONTENT: TGeneratedContent = {
 			cover: COVER,
 			gallery: [{ src: "/missing.png", alt: "x" }],
 		}),
-		study("hollm-copier-parts-app", {
+		study("fusera-copier-parts-app", {
 			portfolioGroup: "e-commerce",
-			sourceUrl: `${SHOWCASE}hollm`,
+			sourceUrl: `${SHOWCASE}fusera`,
 		}),
-		study("kasira-pos-erp", {
+		study("etalasa-pos-erp", {
 			portfolioGroup: "business-systems",
-			sourceUrl: `${SHOWCASE}kasira`,
+			sourceUrl: `${SHOWCASE}etalasa`,
 		}),
 		study("rukisa-wedding-photo-sharing", {}),
 		study("competition-management-system", {}),
@@ -103,8 +103,8 @@ describe("seedPlan", (): void => {
 			A.map(plan, (seed: TSeedProduct): string => seed.input.slug),
 		).toEqual([
 			"shop",
-			"hollm-copier-parts-app",
-			"kasira-pos-erp",
+			"fusera-copier-parts-app",
+			"etalasa-pos-erp",
 			"rukisa-wedding-photo-sharing",
 			"tpl-clinic",
 		]);
@@ -121,7 +121,7 @@ describe("seedPlan", (): void => {
 		expect(shop?.input.repoUrl).toBe(`${SHOWCASE}shop`);
 		expect(shop?.input.thumbnail).toBe(COVER);
 		expect(shop?.input.gallery).toEqual([]);
-		expect(bySlug(plan, "hollm-copier-parts-app")?.input.figmaStatus).toBe(
+		expect(bySlug(plan, "fusera-copier-parts-app")?.input.figmaStatus).toBe(
 			ASSET_STATUS.REVIEW,
 		);
 		const rukisa = bySlug(plan, "rukisa-wedding-photo-sharing");
@@ -133,10 +133,10 @@ describe("seedPlan", (): void => {
 		expect(bySlug(plan, "shop")?.prices).toEqual(
 			DEFAULT_PRICES_IDR[PRICE_PROFILE.WEBSITE],
 		);
-		expect(bySlug(plan, "hollm-copier-parts-app")?.prices).toEqual(
+		expect(bySlug(plan, "fusera-copier-parts-app")?.prices).toEqual(
 			DEFAULT_PRICES_IDR[PRICE_PROFILE.BUSINESS_APP],
 		);
-		expect(bySlug(plan, "kasira-pos-erp")?.input.categorySlug).toBe(
+		expect(bySlug(plan, "etalasa-pos-erp")?.input.categorySlug).toBe(
 			CATEGORY_SLUG.BUSINESS_APP,
 		);
 	});

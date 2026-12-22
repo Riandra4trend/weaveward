@@ -12,12 +12,12 @@ export const SEED_STUDY = {
 		"rukisa-wedding-photo-sharing",
 		"continuum-knowledge-resilience",
 	],
-	FIGMA_PROVENANCE: ["hollm-copier-parts-app"],
+	FIGMA_PROVENANCE: ["fusera-copier-parts-app"],
 	BUSINESS_APP_PRICING: [
-		"hollm-copier-parts-app",
-		"kasira-pos-erp",
-		"niaga-sales-erp",
-		"relasi-crm-sales-pipeline",
+		"fusera-copier-parts-app",
+		"etalasa-pos-erp",
+		"omzeta-sales-erp",
+		"rangkula-crm-sales-pipeline",
 	],
 	SHOWCASE_SOURCE_PREFIX:
 		"https://github.com/Riandra4trend/weaveward-showcase/",

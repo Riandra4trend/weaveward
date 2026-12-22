@@ -2,7 +2,6 @@ import { createHash, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { A } from "@mobily/ts-belt";
-import { match } from "ts-pattern";
 import { PRODUCT_STATUS } from "../../src/lib/marketplace/constants/product";
 import {
 	type TFileProductRow,
@@ -20,11 +19,7 @@ import {
 	ROOT,
 	targetOf,
 } from "./cli.mjs";
-import {
-	openLocalBackend,
-	openWranglerBackend,
-	type TFilesBackend,
-} from "./files-backend.mjs";
+import { openBackend, type TFilesBackend } from "./files-backend.mjs";
 import { FILES_FLAG, FILES_MESSAGE } from "./files-messages.mjs";
 import { packageFiles, type TPackageFile } from "./files-source.mjs";
 import {
@@ -36,7 +31,7 @@ import {
 	slugRowSchema,
 } from "./files-store.mjs";
 import { printTable, type TReportRow } from "./files-report.mjs";
-import { SEED_TARGET, type TSeedTarget } from "./messages.mjs";
+import type { TSeedTarget } from "./messages.mjs";
 import { buildSeedPlan, readTemplates } from "./seed-source.mjs";
 
 type TFilesOptions = {
@@ -57,19 +52,6 @@ const parseOptions = (args: readonly string[]): TFilesOptions => ({
 	),
 	publish: A.includes(args, FILES_FLAG.PUBLISH),
 });
-
-const openBackend = (target: TSeedTarget): Promise<TFilesBackend> =>
-	match(target)
-		.with(SEED_TARGET.LOCAL, (): Promise<TFilesBackend> => openLocalBackend())
-		.with(
-			SEED_TARGET.D1_LOCAL,
-			async (): Promise<TFilesBackend> => openWranglerBackend(false),
-		)
-		.with(
-			SEED_TARGET.D1_REMOTE,
-			async (): Promise<TFilesBackend> => openWranglerBackend(true),
-		)
-		.exhaustive();
 
 const seedMissingTemplates = async (backend: TFilesBackend): Promise<void> => {
 	const templates = await readTemplates();

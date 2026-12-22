@@ -37,9 +37,9 @@ export const covers = [
 		screens: [{ html: "ai-video-clipper.html" }],
 	},
 	{
-		slug: "arang-dining-restaurant-website",
+		slug: "vahni-restaurant-website",
 		layout: "devices",
-		title: "Arang Dining Room · Senopati",
+		title: "Vahni · Senopati",
 		accent: "#e2683c",
 		tone: "dark",
 		screens: [
@@ -49,9 +49,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "armada-logistics-freight-website",
+		slug: "galiung-freight-website",
 		layout: "devices",
-		title: "Armada Logistics · Freight",
+		title: "Galiung · Freight",
 		accent: "#ff6a13",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -60,9 +60,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "arunika-residences-property-website",
+		slug: "bhanuloka-residences-property-website",
 		layout: "devices",
-		title: "Arunika Residences · BSD City",
+		title: "Bhanuloka Residences · BSD City",
 		accent: "#b08d57",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -78,9 +78,9 @@ export const covers = [
 		screens: [{ html: "ball-auto-labelling-cvat.html" }],
 	},
 	{
-		slug: "busana-raya-modest-fashion-marketplace",
+		slug: "ummara-modest-fashion-marketplace",
 		layout: "devices",
-		title: "Busana Raya · Modest fashion marketplace",
+		title: "Ummara · Modest fashion marketplace",
 		accent: "#0e6b50",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -158,9 +158,9 @@ export const covers = [
 		screens: [{ html: "football-coach-ai.html" }],
 	},
 	{
-		slug: "gerak-sportswear-activewear-store",
+		slug: "ancang-athletics-activewear-store",
 		layout: "devices",
-		title: "GERAK · Activewear",
+		title: "Ancang Athletics · Activewear",
 		accent: "#1f3fd1",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -169,9 +169,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "hollm-copier-parts-app",
+		slug: "fusera-copier-parts-app",
 		layout: "devices",
-		title: "HOLLM · Sparepart fotocopy",
+		title: "Fusera · Sparepart fotocopy",
 		accent: "#687a62",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -198,9 +198,9 @@ export const covers = [
 		screens: [{ html: "it-skill-meter-ai-interview-practice.html" }],
 	},
 	{
-		slug: "jelajah-trips-tours-marketplace",
+		slug: "ubeka-tours-marketplace",
 		layout: "devices",
-		title: "Jelajah Trips · Tours and activities",
+		title: "Ubeka · Tours and activities",
 		accent: "#f26b1d",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -209,9 +209,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "kala-sparkling-3d-product-story",
+		slug: "sodasari-3d-product-story",
 		layout: "devices",
-		title: "Kala Sparkling · Botanical soda",
+		title: "Sodasari · Botanical soda",
 		accent: "#f6c333",
 		tone: "dark",
 		screens: [
@@ -221,9 +221,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "kasira-pos-erp",
+		slug: "etalasa-pos-erp",
 		layout: "devices",
-		title: "Kasira POS · Register",
+		title: "Etalasa · Register",
 		accent: "#059669",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -232,9 +232,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "kirana-atelier-batik-fashion-store",
+		slug: "isen-batik-fashion-store",
 		layout: "devices",
-		title: "Kirana Atelier · Batik ready-to-wear",
+		title: "Isen · Batik ready-to-wear",
 		accent: "#26345c",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -243,9 +243,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "kurasi-lokal-accessory-marketplace",
+		slug: "kurasa-accessory-marketplace",
 		layout: "devices",
-		title: "Kurasi · Indonesian labels",
+		title: "Kurasa · Indonesian labels",
 		accent: "#1b2b4b",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -272,9 +272,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "lentera-academy-course-website",
+		slug: "dianara-academy-course-website",
 		layout: "devices",
-		title: "Lentera Academy · Courses",
+		title: "Dianara Academy · Courses",
 		accent: "#3730a3",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -283,9 +283,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "lereng-coffee-roasters-online-store",
+		slug: "cirangga-coffee-online-store",
 		layout: "devices",
-		title: "Lereng Coffee Roasters · Shop",
+		title: "Cirangga Coffee · Shop",
 		accent: "#c2552d",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -324,9 +324,9 @@ export const covers = [
 		screens: [{ html: "motor-insurance-claim-triage.html" }],
 	},
 	{
-		slug: "mungil-kids-babywear-store",
+		slug: "dekapa-babywear-store",
 		layout: "devices",
-		title: "Mungil · Babywear",
+		title: "Dekapa · Babywear",
 		accent: "#3c5a80",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -335,9 +335,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "niaga-sales-erp",
+		slug: "omzeta-sales-erp",
 		layout: "devices",
-		title: "Niaga Sales ERP · Dashboard",
+		title: "Omzeta · Dashboard",
 		accent: "#1e3a8a",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -357,9 +357,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "nyala-electronics-store",
+		slug: "nyalaq-electronics-store",
 		layout: "devices",
-		title: "Nyala · Electronics",
+		title: "Nyalaq · Electronics",
 		accent: "#3ddcff",
 		tone: "dark",
 		screens: [
@@ -376,9 +376,9 @@ export const covers = [
 		screens: [{ image: "screen-1.png" }],
 	},
 	{
-		slug: "petik-fresh-online-grocery",
+		slug: "zayur-online-grocery",
 		layout: "devices",
-		title: "Petik Fresh Market · Groceries",
+		title: "Zayur · Groceries",
 		accent: "#1f8a4c",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -394,9 +394,9 @@ export const covers = [
 		screens: [{ image: "screen-2.png" }],
 	},
 	{
-		slug: "rayana-studio-rayon-womenswear-store",
+		slug: "pawestri-rayon-womenswear-store",
 		layout: "devices",
-		title: "Rayana · Rayon sets",
+		title: "Pawestri · Rayon sets",
 		accent: "#a4502f",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -405,9 +405,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "rekah-dental-clinic-website",
+		slug: "esemia-dental-clinic-website",
 		layout: "devices",
-		title: "Rekah Dental · Kemang and Dago",
+		title: "Esemia Dental · Kemang and Dago",
 		accent: "#0e7c74",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -416,9 +416,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "relasi-crm-sales-pipeline",
+		slug: "rangkula-crm-sales-pipeline",
 		layout: "devices",
-		title: "Relasi CRM · Pipeline",
+		title: "Rangkula · Pipeline",
 		accent: "#4f46e5",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -444,9 +444,9 @@ export const covers = [
 		],
 	},
 	{
-		slug: "ruang-living-3d-furniture-store",
+		slug: "mantingan-3d-furniture-store",
 		layout: "devices",
-		title: "Ruang Living · Furniture in 3D",
+		title: "Mantingan · Furniture in 3D",
 		accent: "#c66b4a",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -462,9 +462,9 @@ export const covers = [
 		screens: [{ html: "rukisa-wedding-photo-sharing.html" }],
 	},
 	{
-		slug: "sekar-label-hijab-motif-store",
+		slug: "lukisa-hijab-motif-store",
 		layout: "devices",
-		title: "Sekar Label · Printed hijab",
+		title: "Lukisa · Printed hijab",
 		accent: "#1e4d4a",
 		screens: [
 			{ image: "cover-laptop.webp" },
@@ -498,9 +498,9 @@ export const covers = [
 		screens: [{ image: "screen-1.png" }],
 	},
 	{
-		slug: "threadform-3d-tshirt-configurator",
+		slug: "sablonaut-3d-tshirt-configurator",
 		layout: "devices",
-		title: "Threadform · Design your tee",
+		title: "Sablonaut · Design your tee",
 		accent: "#ff4f1f",
 		screens: [
 			{ image: "cover-laptop.webp" },

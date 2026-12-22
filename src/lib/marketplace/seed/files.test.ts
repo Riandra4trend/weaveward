@@ -14,10 +14,8 @@ const HASH = "ABCDEF0123456789abcdef0123456789abcdef0123456789abcdef0123456789";
 
 describe("showcaseSlugFromSource", () => {
 	it("maps site and app folders to the showcase slug", () => {
-		expect(showcaseSlugFromSource(`${SHOWCASE}/sites/arang-dining`)).toBe(
-			"arang-dining",
-		);
-		expect(showcaseSlugFromSource(`${SHOWCASE}/apps/hollm/`)).toBe("hollm");
+		expect(showcaseSlugFromSource(`${SHOWCASE}/sites/vahni`)).toBe("vahni");
+		expect(showcaseSlugFromSource(`${SHOWCASE}/apps/fusera/`)).toBe("fusera");
 	});
 
 	it("rejects other repositories, folders and missing urls", () => {

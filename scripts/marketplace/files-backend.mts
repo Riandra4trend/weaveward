@@ -2,12 +2,14 @@ import { spawnSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { A } from "@mobily/ts-belt";
+import { match } from "ts-pattern";
 import { z } from "zod";
 import { MARKETPLACE_LOCAL } from "../../src/lib/marketplace/constants/runtime";
 import { openMigratedSqlite } from "../../src/lib/marketplace/database/local";
 import { createLocalFileStorage } from "../../src/lib/marketplace/storage/local";
 import { DATABASE_BINDING, dataDirectory, ROOT, UTF8 } from "./cli.mjs";
 import { FILES_MESSAGE } from "./files-messages.mjs";
+import { SEED_TARGET, type TSeedTarget } from "./messages.mjs";
 
 export type TObjectUpload = {
 	key: string;
@@ -132,3 +134,16 @@ export const openWranglerBackend = (remote: boolean): TFilesBackend => {
 		close: (): void => undefined,
 	};
 };
+
+export const openBackend = (target: TSeedTarget): Promise<TFilesBackend> =>
+	match(target)
+		.with(SEED_TARGET.LOCAL, (): Promise<TFilesBackend> => openLocalBackend())
+		.with(
+			SEED_TARGET.D1_LOCAL,
+			async (): Promise<TFilesBackend> => openWranglerBackend(false),
+		)
+		.with(
+			SEED_TARGET.D1_REMOTE,
+			async (): Promise<TFilesBackend> => openWranglerBackend(true),
+		)
+		.exhaustive();

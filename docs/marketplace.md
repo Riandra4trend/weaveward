@@ -199,9 +199,9 @@ npm run marketplace:seed -- --target d1-remote
 
 - Source: case studies in `src/content/generated.json` that list `web-apps` or `website-development`, plus the optional templates manifest `src/content/marketplace/templates.json` (`templatesManifestSchema`: slug, name, category, tagline, summary, highlights, palette, typography, stack, pages with key, name, path and device captures, liveUrl, optional figmaUrl, designObjectKey and sourceObjectKey, both keys validated by `fileKeySchema`)
 - Never seeded: IT Skill Meter and Competition Management System. Rukisa and Continuum stay draft with the note that they need co-founder approval
-- Case studies reuse the cover, page designs, existing gallery images, live URL, stack and palette. Studies from `weaveward-showcase` get `source_status` available and their source URL as `repo_url`. Figma is `pending` everywhere except HOLLM, which is `review` until the owner confirms the provenance of the Figma file. No study has an uploaded `.fig` file or source ZIP yet
+- Case studies reuse the cover, page designs, existing gallery images, live URL, stack and palette. Studies from `weaveward-showcase` get `source_status` available and their source URL as `repo_url`. Figma is `pending` everywhere except Fusera, which is `review` until the owner confirms the provenance of the Figma file. No study has an uploaded `.fig` file or source ZIP yet
 - Templates get `figma_status` available when the manifest gives a `designObjectKey`, `source_status` available when it gives a `sourceObjectKey`, otherwise pending
-- Prices: business app pricing for HOLLM, Kasira, Niaga, Relasi and any business-app or web-application category; website pricing otherwise
+- Prices: business app pricing for Fusera, Etalasa, Omzeta, Rangkula and any business-app or web-application category; website pricing otherwise
 - A product is published only when at least one option is purchasable under the availability rule, so it needs an uploaded file. Otherwise it is draft with review notes that name the missing file (for example "Missing file: the source ZIP is not uploaded yet"). Showcase products also carry a note that the uploaded source ZIP must ship placeholder images and photo credits instead of the Pexels photos. With today's content every seeded product is draft until files are uploaded
 - Re-running is idempotent by slug. Without `--reset` it refreshes only media and links (study slug, thumbnail, preview, gallery, live demo, repository, stack, tags, palette) and inserts missing prices; admin-edited copy, statuses and prices stay. `--reset` overwrites them with the seed values
 - Uploaded files are never cleared by the seed: `design_object_key`, `design_file_size`, `source_object_key` and `source_file_size` only change when the seed supplies a value (`COALESCE`), with or without `--reset`
@@ -218,8 +218,23 @@ npm run marketplace:files -- --target d1-remote
 
 - Reads the packaged files from the templates repository (`--templates-repo`, default `../weaveward-templates`): `packages-out/<slug>.zip` for templates, `packages-out/existing/<showcaseSlug>.zip` for showcase projects, and `figma-exports/<slug>.fig` once its `<slug>.json` metadata exists. Only files that exist are processed, so it is safe to re-run while exports are still running
 - Showcase products map to their package through the study source URL (`.../weaveward-showcase/tree/main/(sites|apps)/<showcaseSlug>`, `showcaseSlugFromSource` in `seed/files.ts`); templates map by slug
-- Files are stored under `products/<productSlug>/source-v<hash>.zip` and `products/<productSlug>/design-v<hash>.fig`, where the version is the first 12 hex characters of the SHA-256 of the bytes. Identical bytes keep the same key and are not uploaded again; new bytes get a new key and the replaced object is deleted after the database update
-- Sets the object keys and sizes, `source_status` and `figma_status` available (HOLLM's design stays `review` until the owner confirms its provenance), and removes the review notes about the now uploaded files. It never fills `figma_url`: the export metadata URL is the owner's private draft, which buyers cannot open. When a product's `figma_url` equals its export URL (set by older runs), the run clears it. Set a real shared view link in the admin product editor instead
+- Files are stored under `products/<productSlug>/source-v<hash>.zip` and `products/<productSlug>/design-v<hash>.fig`, where the version is the first 12 hex characters of the SHA-256 of the bytes. Identical bytes keep the same key and are not uploaded again; new bytes get a new key and the replaced object is deleted after the database update. A renamed product also owns the objects under its former slugs (`RENAMED_PRODUCT_SLUG`), so the first run after a rename uploads under the new slug and deletes the old objects
+- Sets the object keys and sizes, `source_status` and `figma_status` available (Fusera's design stays `review` until the owner confirms its provenance), and removes the review notes about the now uploaded files. It never fills `figma_url`: the export metadata URL is the owner's private draft, which buyers cannot open. When a product's `figma_url` equals its export URL (set by older runs), the run clears it. Set a real shared view link in the admin product editor instead
 - Seeds missing templates first when `templates.json` lists slugs that are not in the database
 - `--publish` publishes draft products that are now purchasable and stamps `published_at`. It never unpublishes and never publishes Rukisa or Continuum (co-founder approval). Without the flag the table marks them `would publish`
 - `local` writes `.data/marketplace-files/` and `.data/marketplace.sqlite` directly. `d1-local` and `d1-remote` run `wrangler r2 object put weaveward-marketplace-files/<key>` and `wrangler d1 execute LEADS_DB --file .data/marketplace-files.sql` with `--local` or `--remote`
+
+## Renaming products
+
+```powershell
+npm run marketplace:rename
+npm run marketplace:rename -- --target d1-local
+npm run marketplace:rename -- --target d1-remote
+```
+
+- One-off migration for databases seeded before the showcase projects and templates were renamed. `src/shared/renamed-slugs.ts` maps each old slug to its new one: `RENAMED_WORK_SLUG` for the studies (and their showcase products), `RENAMED_TEMPLATE_SLUG` for the templates, and `RENAMED_PRODUCT_SLUG` for both
+- Renames each product in place (`slug`, `name` from the current seed plan, and `study_slug`), so ids, prices, orders, entitlements, deliveries and uploaded file keys stay attached. Order items keep the slug and name they were bought under
+- When the seed already inserted a product under the new slug and it has no order items or entitlements, that duplicate and its prices are removed first. A sold duplicate stops the run on the unique slug instead of merging two sold products
+- Idempotent: products already on their new slug are left alone. `local` runs in one transaction on `.data/marketplace.sqlite`; the D1 targets run `wrangler d1 execute LEADS_DB --file .data/marketplace-files.sql` with `--local` or `--remote`
+- Run it before `marketplace:seed`, then `marketplace:files` to upload the renamed packages
+- `seoRedirects` sends `/work/<old>` (and its `.md` twin) and `/marketplace/products/<old>` to the new slug with a permanent redirect (`src/lib/seo/renamed-redirects.ts`)

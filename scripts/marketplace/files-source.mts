@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { A, D } from "@mobily/ts-belt";
 import { z } from "zod";
 import { PRODUCT_SOURCE } from "../../src/lib/marketplace/constants/product";
 import { httpsUrlSchema } from "../../src/lib/marketplace/schema/media";
@@ -12,6 +13,7 @@ import {
 	type TDeliverableKind,
 } from "../../src/lib/marketplace/seed/files";
 import type { TFileProductRow } from "../../src/lib/marketplace/seed/files-plan";
+import { RENAMED_PRODUCT_SLUG } from "../../src/shared/renamed-slugs";
 import { exists, UTF8 } from "./cli.mjs";
 
 export type TPackageFile = {
@@ -36,6 +38,14 @@ const figmaMetadataSchema = z.object({
 	fileUrl: httpsUrlSchema.optional().catch(undefined),
 });
 
+const formerSlugsOf = (productSlug: string): readonly string[] =>
+	D.keys(
+		D.filter(
+			RENAMED_PRODUCT_SLUG,
+			(renamed: string): boolean => renamed === productSlug,
+		),
+	);
+
 const packageFile = async (
 	file: string,
 	productSlug: string,
@@ -48,7 +58,10 @@ const packageFile = async (
 				keyFor: (contentHash: string): string =>
 					deliverableKey(productSlug, kind, contentHash),
 				ownsKey: (key: string): boolean =>
-					isProductDeliverableKey(productSlug, key),
+					A.some(
+						[productSlug, ...formerSlugsOf(productSlug)],
+						(slug: string): boolean => isProductDeliverableKey(slug, key),
+					),
 			}
 		: null;
 
