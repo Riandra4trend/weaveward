@@ -9,6 +9,7 @@ import {
 	type TCatalogSort,
 } from "../constants";
 import { marketplaceDatabase, type TMarketplaceDatabase } from "../database";
+import { marketplaceEnvironment } from "../environment";
 import { getProductListing, listProducts } from "../repository/catalog";
 import {
 	listCategories,
@@ -30,6 +31,7 @@ import type {
 	TStorefrontLicense,
 	TStorefrontProductPage,
 } from "./types";
+import { TEMPLATE_PREVIEWS_LIVE, visibleLiveDemoUrl } from "./live-demo";
 import {
 	categoryNames,
 	type TCategoryNames,
@@ -154,7 +156,14 @@ export const loadStorefrontProductPage = cache(
 		]);
 		const names = categoryNames(categories);
 		return {
-			product: toStorefrontProduct(listing, names, releases),
+			product: {
+				...toStorefrontProduct(listing, names, releases),
+				liveDemoUrl: visibleLiveDemoUrl(
+					listing.liveDemoUrl,
+					marketplaceEnvironment().env.MARKETPLACE_TEMPLATE_PREVIEWS_LIVE ===
+						TEMPLATE_PREVIEWS_LIVE,
+				),
+			},
 			licenses: A.map(licenses, toStorefrontLicense),
 			related: await relatedCards(db, listing, names),
 		};

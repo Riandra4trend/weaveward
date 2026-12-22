@@ -9,9 +9,10 @@ import { marketplaceNotFound } from "../errors";
 import { handleOrderStatusChange, sendOrderConfirmation } from "../fulfilment";
 import { midtransConfigFrom } from "../payments/config";
 import type { TPaymentContext } from "../payments/types";
+import { listOrderDeliveries } from "../repository/deliveries";
 import { getOrderWithItems } from "../repository/orders";
 import { canViewOrder, type TOrderViewer } from "./order-access";
-import { orderView, type TOrderView } from "./order-view";
+import { orderEmailSent, orderView, type TOrderView } from "./order-view";
 import type { TCheckoutContext } from "./start-checkout";
 
 export const marketplaceOrderSecret = (): string =>
@@ -69,6 +70,7 @@ export const findViewableOrder = async (
 	return orderView(
 		order,
 		viewer.customerId !== null && viewer.customerId === order.customerId,
+		orderEmailSent(await listOrderDeliveries(db, order.id)),
 		now,
 	);
 };

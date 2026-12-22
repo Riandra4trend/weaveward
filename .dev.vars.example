@@ -29,3 +29,5 @@ MARKETPLACE_ORDER_SECRET=
 # Node only: SQLite directory (.data/marketplace.sqlite) and private files directory.
 MARKETPLACE_DATA_DIR=
 MARKETPLACE_FILES_DIR=
+# true once templates.weaveward.com is deployed; shows Live demo on template products.
+MARKETPLACE_TEMPLATE_PREVIEWS_LIVE=

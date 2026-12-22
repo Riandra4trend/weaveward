@@ -40,6 +40,23 @@ export type TOrderStatusCopy = {
 	tone: TOrderTone;
 };
 
+const paidBody = (order: TOrderView): string =>
+	match([order.owned, order.emailSent])
+		.with([true, true], (): string => RECEIPT.BODY_PAID_OWNER)
+		.with([false, true], (): string => RECEIPT.BODY_PAID_GUEST(order.email))
+		.with([true, false], (): string => RECEIPT.BODY_PAID_OWNER_UNSENT)
+		.otherwise((): string => RECEIPT.BODY_PAID_GUEST_UNSENT(order.email));
+
+export const deliveryDetail = (order: TOrderView): string =>
+	match(order.status)
+		.with(ORDER_STATUS.PAID, (): string =>
+			order.emailSent
+				? RECEIPT.STEP_DELIVERY_DONE
+				: RECEIPT.STEP_DELIVERY_UNSENT,
+		)
+		.with(ORDER_STATUS.PENDING, (): string => RECEIPT.STEP_DELIVERY_WAITING)
+		.otherwise((): string => RECEIPT.STEP_DELIVERY_STOPPED);
+
 export const orderStatusCopy = (order: TOrderView): TOrderStatusCopy =>
 	match(order.status)
 		.with(
@@ -55,9 +72,7 @@ export const orderStatusCopy = (order: TOrderView): TOrderStatusCopy =>
 			ORDER_STATUS.PAID,
 			(): TOrderStatusCopy => ({
 				headline: RECEIPT.HEADLINE_PAID,
-				body: order.owned
-					? RECEIPT.BODY_PAID_OWNER
-					: RECEIPT.BODY_PAID_GUEST(order.email),
+				body: paidBody(order),
 				payment: RECEIPT.STEP_PAYMENT_DONE,
 				tone: ORDER_TONE.POSITIVE,
 			}),

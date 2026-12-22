@@ -1,10 +1,10 @@
 import { A } from "@mobily/ts-belt";
-import { match } from "ts-pattern";
 import type { FC, ReactElement } from "react";
 import type { TOrderView } from "@/lib/marketplace/checkout/order-view";
 import { ORDER_STATUS } from "@/lib/marketplace/constants/order";
 import { MARKETPLACE_MESSAGE } from "@/messages";
 import {
+	deliveryDetail,
 	formatOrderDate,
 	ORDER_TONE,
 	orderStatusCopy,
@@ -58,10 +58,7 @@ const timelineSteps = (order: TOrderView): TTimelineStep[] => {
 		{
 			key: STEP_KEY.DELIVERY,
 			title: RECEIPT.STEP_DELIVERY,
-			detail: match(order.status)
-				.with(ORDER_STATUS.PAID, (): string => RECEIPT.STEP_DELIVERY_DONE)
-				.with(ORDER_STATUS.PENDING, (): string => RECEIPT.STEP_DELIVERY_WAITING)
-				.otherwise((): string => RECEIPT.STEP_DELIVERY_STOPPED),
+			detail: deliveryDetail(order),
 			tone: paid ? ORDER_TONE.POSITIVE : ORDER_TONE.NEUTRAL,
 			done: paid,
 			current: paid,

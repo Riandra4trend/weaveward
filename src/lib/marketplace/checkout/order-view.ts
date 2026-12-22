@@ -1,11 +1,14 @@
 import { A } from "@mobily/ts-belt";
 import {
+	DELIVERY_CHANNEL,
+	DELIVERY_STATUS,
 	ORDER_STATUS,
 	type TLicenseTier,
 	type TOrderStatus,
 	type TPurchaseOption,
 } from "../constants";
 import { SNAP_EXPIRY } from "../payments/constants";
+import type { TMarketplaceDelivery } from "../schema/fulfilment";
 import type {
 	TMarketplaceOrderItem,
 	TMarketplaceOrderWithItems,
@@ -38,6 +41,7 @@ export type TOrderView = {
 	redirectUrl: string | null;
 	paymentExpiresAt: number;
 	owned: boolean;
+	emailSent: boolean;
 	items: TOrderViewItem[];
 };
 
@@ -53,9 +57,28 @@ const viewItem = (item: TMarketplaceOrderItem): TOrderViewItem => ({
 	lineTotalIdr: item.lineTotalIdr,
 });
 
+export const orderEmailSent = (
+	deliveries: readonly TMarketplaceDelivery[],
+): boolean => {
+	const emails = A.filter(
+		deliveries,
+		(delivery: TMarketplaceDelivery): boolean =>
+			delivery.channel === DELIVERY_CHANNEL.EMAIL,
+	);
+	return (
+		A.isNotEmpty(emails) &&
+		A.every(
+			emails,
+			(delivery: TMarketplaceDelivery): boolean =>
+				delivery.status === DELIVERY_STATUS.SENT,
+		)
+	);
+};
+
 export const orderView = (
 	order: TMarketplaceOrderWithItems,
 	owned: boolean,
+	emailSent: boolean,
 	now: number,
 ): TOrderView => {
 	const paymentExpiresAt = order.createdAt + SNAP_EXPIRY.MS;
@@ -75,6 +98,7 @@ export const orderView = (
 		snapToken: payable ? order.midtransSnapToken : null,
 		redirectUrl: payable ? order.midtransRedirectUrl : null,
 		paymentExpiresAt,
+		emailSent,
 		owned,
 		items: [...A.map(order.items, viewItem)],
 	};

@@ -30,7 +30,9 @@ export const MarketplaceNav: FC = (): ReactElement => {
 					aria-current={ariaCurrent(nav.homeCurrent)}
 				>
 					<span className={styles.homeMark} aria-hidden="true" />
-					{MARKETPLACE_MESSAGE.STOREFRONT.NAV_HOME}
+					<span className={styles.compactHidden}>
+						{MARKETPLACE_MESSAGE.STOREFRONT.NAV_HOME}
+					</span>
 				</Link>
 				<ul className={styles.links}>
 					{A.map(
@@ -66,7 +68,7 @@ export const MarketplaceNav: FC = (): ReactElement => {
 							aria-label={nav.cartLabel}
 						>
 							<span className={styles.cartIcon} aria-hidden="true" />
-							{nav.cart.label}
+							<span className={styles.compactHidden}>{nav.cart.label}</span>
 							{nav.cartCount > 0 && (
 								<span className={styles.count} aria-hidden="true">
 									{nav.cartCount}

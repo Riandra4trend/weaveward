@@ -16,10 +16,12 @@ export const MARKETPLACE_RECEIPT_MESSAGE = {
 	STEP_PAYMENT_REFUNDED: "Payment refunded",
 	STEP_DELIVERY_WAITING: "Starts after payment",
 	STEP_DELIVERY_DONE: "Files and download links sent by email",
+	STEP_DELIVERY_UNSENT:
+		"Files ready in your account. The email is not sent yet.",
 	STEP_DELIVERY_STOPPED: "Not delivered",
 	PAY_BEFORE: (date: string): string => `Complete payment before ${date}`,
 	HEADLINE_PENDING: "Complete your payment",
-	HEADLINE_PAID: "Payment received. Your files are on the way.",
+	HEADLINE_PAID: "Payment received. Your files are ready.",
 	HEADLINE_FAILED: "Your payment did not go through",
 	HEADLINE_EXPIRED: "This payment window has expired",
 	HEADLINE_CANCELLED: "This order was cancelled",
@@ -30,6 +32,10 @@ export const MARKETPLACE_RECEIPT_MESSAGE = {
 		"We emailed your receipt and files. You can also download them any time from your account.",
 	BODY_PAID_GUEST: (email: string): string =>
 		`We emailed your receipt, files and download links to ${email}.`,
+	BODY_PAID_OWNER_UNSENT:
+		"Your files are ready in your account downloads. We could not send the email yet; our team has been notified and will retry.",
+	BODY_PAID_GUEST_UNSENT: (email: string): string =>
+		`Your files are ready. We could not email them to ${email} yet; our team has been notified and will retry. Create an account with this email to download them now.`,
 	BODY_FAILED:
 		"The payment was declined or could not be completed. Start a new checkout to try another method.",
 	BODY_EXPIRED:

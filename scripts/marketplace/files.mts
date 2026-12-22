@@ -128,7 +128,7 @@ const updateProduct = async (
 		packageSlugFor(product),
 	);
 	const update = applyDeliverables(product, {
-		figmaUrl: files.figmaUrl,
+		exportFigmaUrl: files.exportFigmaUrl,
 		design: files.design
 			? await storeFile(
 					backend,

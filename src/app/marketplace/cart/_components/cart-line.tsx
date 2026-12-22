@@ -36,6 +36,8 @@ export const CartLine: FC<TCartLineProps> = (props): ReactElement => {
 						alt=""
 						fill
 						sizes={THUMB_SIZES}
+						loading="lazy"
+						unoptimized
 						className={styles.thumbImage}
 					/>
 				) : null}

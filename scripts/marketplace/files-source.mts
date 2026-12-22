@@ -24,7 +24,7 @@ export type TPackageFile = {
 export type TPackageFiles = {
 	design: TPackageFile | null;
 	source: TPackageFile | null;
-	figmaUrl: string | null;
+	exportFigmaUrl: string | null;
 };
 
 const PACKAGES_FOLDER = "packages-out";
@@ -74,7 +74,7 @@ export const packageFiles = async (
 	packageSlug: string | null,
 ): Promise<TPackageFiles> => {
 	if (packageSlug === null) {
-		return { design: null, source: null, figmaUrl: null };
+		return { design: null, source: null, exportFigmaUrl: null };
 	}
 	const figmaBase = path.join(repo, FIGMA_FOLDER, packageSlug);
 	const metadataFile = `${figmaBase}${METADATA_EXTENSION}`;
@@ -88,7 +88,7 @@ export const packageFiles = async (
 					DELIVERABLE_KIND.DESIGN,
 				)
 			: null,
-		figmaUrl: exported
+		exportFigmaUrl: exported
 			? (figmaMetadataSchema.parse(
 					JSON.parse(await readFile(metadataFile, UTF8)),
 				).fileUrl ?? null)

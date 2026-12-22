@@ -38,7 +38,7 @@ export type TStoredDeliverable = {
 export type TProductDeliverables = {
 	design: TStoredDeliverable | null;
 	source: TStoredDeliverable | null;
-	figmaUrl: string | null;
+	exportFigmaUrl: string | null;
 };
 
 export type TFilesUpdate = {
@@ -103,7 +103,10 @@ export const applyDeliverables = (
 ): TFilesUpdate => {
 	const withFiles: TFileProductRow = {
 		...product,
-		figmaUrl: product.figmaUrl ?? deliverables.figmaUrl,
+		figmaUrl:
+			product.figmaUrl === deliverables.exportFigmaUrl
+				? null
+				: product.figmaUrl,
 		...(deliverables.design
 			? {
 					designObjectKey: deliverables.design.key,

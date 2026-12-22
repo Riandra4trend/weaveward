@@ -37,6 +37,7 @@ All are listed, empty, in `.env.example` and `.dev.vars.example`. Names are cons
 | `MARKETPLACE_ORDER_SECRET` | Secret for the HMAC-SHA256 guest order access token (`?access=`) on order pages and order APIs |
 | `MARKETPLACE_DATA_DIR` | Node only: folder holding `marketplace.sqlite` (default `.data`) |
 | `MARKETPLACE_FILES_DIR` | Node only: local file storage (default `.data/marketplace-files`) |
+| `MARKETPLACE_TEMPLATE_PREVIEWS_LIVE` | `true` once `templates.weaveward.com` is deployed. Until then product pages hide the Live demo button for live demo URLs on that host (the in-page device previews stay); the stored URLs are kept |
 
 The Content Security Policy already allows `app.midtrans.com`, `app.sandbox.midtrans.com`, `api.midtrans.com` and `api.sandbox.midtrans.com` for scripts, frames, connections and images.
 
@@ -216,7 +217,7 @@ npm run marketplace:files -- --target d1-remote
 - Reads the packaged files from the templates repository (`--templates-repo`, default `../weaveward-templates`): `packages-out/<slug>.zip` for templates, `packages-out/existing/<showcaseSlug>.zip` for showcase projects, and `figma-exports/<slug>.fig` once its `<slug>.json` metadata exists. Only files that exist are processed, so it is safe to re-run while exports are still running
 - Showcase products map to their package through the study source URL (`.../weaveward-showcase/tree/main/(sites|apps)/<showcaseSlug>`, `showcaseSlugFromSource` in `seed/files.ts`); templates map by slug
 - Files are stored under `products/<productSlug>/source-v<hash>.zip` and `products/<productSlug>/design-v<hash>.fig`, where the version is the first 12 hex characters of the SHA-256 of the bytes. Identical bytes keep the same key and are not uploaded again; new bytes get a new key and the replaced object is deleted after the database update
-- Sets the object keys and sizes, `source_status` and `figma_status` available (HOLLM's design stays `review` until the owner confirms its provenance), fills `figma_url` from the export metadata when empty, and removes the review notes about the now uploaded files
+- Sets the object keys and sizes, `source_status` and `figma_status` available (HOLLM's design stays `review` until the owner confirms its provenance), and removes the review notes about the now uploaded files. It never fills `figma_url`: the export metadata URL is the owner's private draft, which buyers cannot open. When a product's `figma_url` equals its export URL (set by older runs), the run clears it. Set a real shared view link in the admin product editor instead
 - Seeds missing templates first when `templates.json` lists slugs that are not in the database
 - `--publish` publishes draft products that are now purchasable and stamps `published_at`. It never unpublishes and never publishes Rukisa or Continuum (co-founder approval). Without the flag the table marks them `would publish`
 - `local` writes `.data/marketplace-files/` and `.data/marketplace.sqlite` directly. `d1-local` and `d1-remote` run `wrangler r2 object put weaveward-marketplace-files/<key>` and `wrangler d1 execute LEADS_DB --file .data/marketplace-files.sql` with `--local` or `--remote`

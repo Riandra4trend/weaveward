@@ -20,6 +20,7 @@ export type TMarketplaceEnvironment = {
 	MARKETPLACE_ORDER_SECRET?: string;
 	MARKETPLACE_DATA_DIR?: string;
 	MARKETPLACE_FILES_DIR?: string;
+	MARKETPLACE_TEMPLATE_PREVIEWS_LIVE?: string;
 	NEXT_PUBLIC_SITE_URL?: string;
 	TRUST_PROXY?: string;
 };

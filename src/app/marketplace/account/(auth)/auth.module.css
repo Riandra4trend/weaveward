@@ -141,6 +141,7 @@
 }
 .valueTitle {
   position: relative;
+  color: var(--ink-fg);
   font-size: clamp(26px, 2.8vw, 36px);
   font-weight: 700;
   letter-spacing: -0.02em;
