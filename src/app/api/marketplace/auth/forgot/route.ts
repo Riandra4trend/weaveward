@@ -1,11 +1,17 @@
+import { after } from "next/server";
 import { handleRoute } from "@/lib/http";
+import { logger } from "@/lib/logger";
 import { authDeps } from "@/lib/marketplace/auth/deps";
 import {
 	accountContext,
 	accountJson,
 	readAccountInput,
 } from "@/lib/marketplace/auth/http";
-import { requestPasswordReset } from "@/lib/marketplace/auth/reset";
+import {
+	reservePasswordReset,
+	sendPasswordReset,
+} from "@/lib/marketplace/auth/reset";
+import { MARKETPLACE_LOG_EVENT } from "@/lib/marketplace/constants";
 import { forgotInputSchema } from "@/lib/marketplace/auth/schema";
 import {
 	marketplaceClientAddress,
@@ -21,12 +27,21 @@ export const POST = async (request: Request): Promise<Response> => {
 	return handleRoute(context, async (): Promise<Response> => {
 		requireMarketplaceOrigin(request);
 		const input = await readAccountInput(request, forgotInputSchema);
-		await requestPasswordReset(
-			await authDeps(),
+		const deps = await authDeps();
+		const now = Date.now();
+		await reservePasswordReset(
+			deps,
 			input,
 			marketplaceClientAddress(request),
-			Date.now(),
+			now,
 		);
+		after(async (): Promise<void> => {
+			try {
+				await sendPasswordReset(deps, input, now);
+			} catch (error) {
+				logger.error(MARKETPLACE_LOG_EVENT.EMAIL_FAILED, { error });
+			}
+		});
 		return accountJson({ accepted: true }, HTTP_STATUS.ACCEPTED);
 	});
 };

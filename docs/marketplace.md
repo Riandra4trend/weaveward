@@ -203,3 +203,20 @@ npm run marketplace:seed -- --target d1-remote
 - Re-running is idempotent by slug. Without `--reset` it refreshes only media and links (study slug, thumbnail, preview, gallery, live demo, repository, stack, tags, palette) and inserts missing prices; admin-edited copy, statuses and prices stay. `--reset` overwrites them with the seed values
 - Uploaded files are never cleared by the seed: `design_object_key`, `design_file_size`, `source_object_key` and `source_file_size` only change when the seed supplies a value (`COALESCE`), with or without `--reset`
 - `local` writes `.data/marketplace.sqlite` directly and prints counts by source and status. The D1 targets write `.data/marketplace-seed.sql` and run `wrangler d1 execute LEADS_DB --local|--remote --file`; apply `npm run db:migrate:local` or `db:migrate:remote` first
+
+## Connecting deliverable files
+
+```powershell
+npm run marketplace:files
+npm run marketplace:files -- --publish
+npm run marketplace:files -- --target d1-local --templates-repo ../weaveward-templates
+npm run marketplace:files -- --target d1-remote
+```
+
+- Reads the packaged files from the templates repository (`--templates-repo`, default `../weaveward-templates`): `packages-out/<slug>.zip` for templates, `packages-out/existing/<showcaseSlug>.zip` for showcase projects, and `figma-exports/<slug>.fig` once its `<slug>.json` metadata exists. Only files that exist are processed, so it is safe to re-run while exports are still running
+- Showcase products map to their package through the study source URL (`.../weaveward-showcase/tree/main/(sites|apps)/<showcaseSlug>`, `showcaseSlugFromSource` in `seed/files.ts`); templates map by slug
+- Files are stored under `products/<productSlug>/source-v<hash>.zip` and `products/<productSlug>/design-v<hash>.fig`, where the version is the first 12 hex characters of the SHA-256 of the bytes. Identical bytes keep the same key and are not uploaded again; new bytes get a new key and the replaced object is deleted after the database update
+- Sets the object keys and sizes, `source_status` and `figma_status` available (HOLLM's design stays `review` until the owner confirms its provenance), fills `figma_url` from the export metadata when empty, and removes the review notes about the now uploaded files
+- Seeds missing templates first when `templates.json` lists slugs that are not in the database
+- `--publish` publishes draft products that are now purchasable and stamps `published_at`. It never unpublishes and never publishes Rukisa or Continuum (co-founder approval). Without the flag the table marks them `would publish`
+- `local` writes `.data/marketplace-files/` and `.data/marketplace.sqlite` directly. `d1-local` and `d1-remote` run `wrangler r2 object put weaveward-marketplace-files/<key>` and `wrangler d1 execute LEADS_DB --file .data/marketplace-files.sql` with `--local` or `--remote`

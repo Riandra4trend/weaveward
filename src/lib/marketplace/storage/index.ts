@@ -1,5 +1,6 @@
 import "server-only";
 import path from "node:path";
+import { A } from "@mobily/ts-belt";
 import { MARKETPLACE_MESSAGE } from "@/messages";
 import { MARKETPLACE_LOCAL } from "../constants";
 import { marketplaceEnvironment } from "../environment";
@@ -21,10 +22,13 @@ export type {
 
 export const localFilesDirectory = (configured: string | undefined): string =>
 	configured ||
-	path.join(
-		process.cwd(),
-		MARKETPLACE_LOCAL.DATA_FOLDER,
-		MARKETPLACE_LOCAL.FILES_FOLDER,
+	A.join(
+		[
+			process.cwd(),
+			MARKETPLACE_LOCAL.DATA_FOLDER,
+			MARKETPLACE_LOCAL.FILES_FOLDER,
+		],
+		path.sep,
 	);
 
 export const marketplaceFileStorage = (): TMarketplaceFileStorage => {

@@ -1,5 +1,6 @@
 import "server-only";
 import path from "node:path";
+import { A } from "@mobily/ts-belt";
 import { MARKETPLACE_LOCAL } from "../constants";
 import { marketplaceEnvironment } from "../environment";
 import { marketplaceUnavailable } from "../errors";
@@ -20,7 +21,8 @@ export { sqliteMarketplaceDatabase } from "./sqlite";
 const localDatabases = new Map<string, Promise<TMarketplaceDatabase>>();
 
 export const localDataDirectory = (configured: string | undefined): string =>
-	configured || path.join(process.cwd(), MARKETPLACE_LOCAL.DATA_FOLDER);
+	configured ||
+	A.join([process.cwd(), MARKETPLACE_LOCAL.DATA_FOLDER], path.sep);
 
 export const openLocalMarketplaceDatabase = (
 	dataDirectory: string,

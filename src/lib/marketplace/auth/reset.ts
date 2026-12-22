@@ -23,7 +23,7 @@ import { RATE_SUBJECT, reserveAuthAttempt } from "./rate-limit";
 import type { TForgotInput, TResetInput } from "./schema";
 import { issueAuthToken, redeemAuthToken } from "./tokens";
 
-export const requestPasswordReset = async (
+export const reservePasswordReset = async (
 	deps: TAuthDeps,
 	input: TForgotInput,
 	clientAddress: string,
@@ -39,6 +39,13 @@ export const requestPasswordReset = async (
 		],
 		now,
 	);
+};
+
+export const sendPasswordReset = async (
+	deps: TAuthDeps,
+	input: TForgotInput,
+	now: number,
+): Promise<void> => {
 	const customer = await getCustomerByEmail(deps.db, input.email);
 	if (!customer || customer.status !== CUSTOMER_STATUS.ACTIVE) {
 		return;
@@ -50,6 +57,16 @@ export const requestPasswordReset = async (
 		now,
 	);
 	await sendPasswordResetEmail(deps, toCustomerSummary(customer), token, now);
+};
+
+export const requestPasswordReset = async (
+	deps: TAuthDeps,
+	input: TForgotInput,
+	clientAddress: string,
+	now: number,
+): Promise<void> => {
+	await reservePasswordReset(deps, input, clientAddress, now);
+	await sendPasswordReset(deps, input, now);
 };
 
 export const resetCustomerPassword = async (

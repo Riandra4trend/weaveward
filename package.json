@@ -28,6 +28,7 @@
     "db:migrate:remote": "wrangler d1 migrations apply LEADS_DB --remote",
     "cms:setup": "node scripts/setup-cms.mjs",
     "marketplace:seed": "node --import tsx scripts/marketplace/seed.mts",
+    "marketplace:files": "node --import tsx scripts/marketplace/files.mts",
     "cloudflare:zone": "node --import tsx scripts/cloudflare/zone-setup.mts",
     "cloudflare:bootstrap": "node --import tsx scripts/cloudflare/bootstrap.mts",
     "indexnow": "node --import tsx scripts/indexnow-submit.mts",
