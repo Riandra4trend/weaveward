@@ -94,5 +94,7 @@ export const orderEmailInput = (
 	discountIdr: context.order.discountIdr,
 	totalIdr: context.order.totalIdr,
 	actionUrl,
+	orderedAt: context.order.createdAt,
 	paidAt: context.order.paidAt,
+	paymentType: context.order.paymentType,
 });

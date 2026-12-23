@@ -6,16 +6,16 @@ export const MARKETPLACE_EMAIL_DELIVERY_MESSAGE = {
 	SOURCE_HEADING: "Your source code is ready",
 	BUNDLE_HEADING: "Your design and source files are ready",
 	ATTACHED_BODY:
-		"The files are attached to this email. The download links below work for 72 hours, and you can create fresh links in your dashboard at any time.",
+		"The files are attached to this email and can also be downloaded below. Download links work for 72 hours, and you can create fresh ones in your account at any time.",
 	LINKS_BODY:
-		"Download your files with the links below. They work for 72 hours, and you can create fresh links in your dashboard at any time.",
+		"Download your files below. The links work for 72 hours, and you can create fresh ones in your account at any time.",
 	FILES_HEADING: "Your files",
-	FILE_DESIGN: "{product}: Figma design file (.fig)",
-	FILE_SOURCE: "{product}: source code (ZIP)",
+	FILE_KIND_DESIGN: "Figma design file",
+	FILE_KIND_SOURCE: "Source code",
 	FILE_DOWNLOAD: "Download",
+	FILE_PREPARING: "Preparing",
 	FILE_EXPIRES: "Link expires {date}",
-	FILE_PENDING:
-		"{product}: this file is being prepared. We will email you as soon as it is ready.",
+	FILE_PENDING: "We will email you as soon as it is ready.",
 	DESIGN_HOW_HEADING: "Open the design in Figma",
 	DESIGN_HOW_STEPS: [
 		"Open Figma in your browser or the desktop app and go to Drafts",
@@ -29,15 +29,21 @@ export const MARKETPLACE_EMAIL_DELIVERY_MESSAGE = {
 		"Copy .env.example to .env and fill in your own values before you start",
 	],
 	LICENSE_NOTE:
-		"Your license terms are listed in your dashboard under Licenses. Keep this email as proof of purchase.",
+		"Your license terms are listed in your account under Licenses. Keep this email as proof of purchase.",
+	UPDATE_EYEBROW: "Product update",
 	UPDATE_SUBJECT: "{product} {version} is available",
-	UPDATE_HEADING: "A new version of {product} is out",
+	UPDATE_HEADING: "{product} {version} is ready to download",
 	UPDATE_BODY:
-		"Version {version} of a product you own is available. Download the latest files from your dashboard.",
+		"A new version of a product you own is available. The latest files are waiting in your account.",
+	UPDATE_SUMMARY_PRODUCT: "Product",
+	UPDATE_SUMMARY_VERSION: "Version",
 	UPDATE_NOTES_HEADING: "What changed",
 	UPDATE_ACTION: "Get the update",
-	UPDATE_UNSUBSCRIBE:
-		"You can turn off product update emails in your account settings.",
+	UPDATE_REASON:
+		"You received this email because you own {product} and product update emails are on. You can turn them off in your account settings.",
+	OWNER_EYEBROW: "Marketplace admin",
+	OWNER_REASON:
+		"You received this email because this address is set as the Weaveward Marketplace notification address.",
 	OWNER_MISSING_FILE_SUBJECT: "Action needed: missing file for order {number}",
 	OWNER_MISSING_FILE_HEADING: "A paid order is missing a file",
 	OWNER_MISSING_FILE_BODY:

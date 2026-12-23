@@ -1,4 +1,3 @@
-import { D, O, pipe } from "@mobily/ts-belt";
 import { match } from "ts-pattern";
 import { site } from "@/content/site";
 import type { TOrderView } from "@/lib/marketplace/checkout/order-view";
@@ -6,14 +5,9 @@ import {
 	ORDER_STATUS,
 	type TOrderStatus,
 } from "@/lib/marketplace/constants/order";
-import {
-	FREE_ORDER_PAYMENT_TYPE,
-	MIDTRANS_PAYMENT_TYPE,
-} from "@/lib/marketplace/payments/constants";
 import { MARKETPLACE_MESSAGE } from "@/messages";
 
 const RECEIPT = MARKETPLACE_MESSAGE.RECEIPT;
-const PAYMENT = MARKETPLACE_MESSAGE.PAYMENT;
 const ORDER_TIME_ZONE = "Asia/Jakarta";
 
 const DATE_FORMAT = new Intl.DateTimeFormat(site.locale, {
@@ -114,25 +108,6 @@ export const orderStatusCopy = (order: TOrderView): TOrderStatusCopy =>
 			}),
 		)
 		.exhaustive();
-
-const PAYMENT_TYPE_LABEL: Readonly<Record<string, string>> = {
-	[MIDTRANS_PAYMENT_TYPE.CARD]: PAYMENT.TYPE_CARD,
-	[MIDTRANS_PAYMENT_TYPE.BANK_TRANSFER]: PAYMENT.TYPE_BANK_TRANSFER,
-	[MIDTRANS_PAYMENT_TYPE.ECHANNEL]: PAYMENT.TYPE_ECHANNEL,
-	[MIDTRANS_PAYMENT_TYPE.QRIS]: PAYMENT.TYPE_QRIS,
-	[MIDTRANS_PAYMENT_TYPE.GOPAY]: PAYMENT.TYPE_GOPAY,
-	[MIDTRANS_PAYMENT_TYPE.SHOPEEPAY]: PAYMENT.TYPE_SHOPEEPAY,
-	[MIDTRANS_PAYMENT_TYPE.DANA]: PAYMENT.TYPE_DANA,
-	[FREE_ORDER_PAYMENT_TYPE]: PAYMENT.TYPE_FREE,
-};
-
-export const paymentTypeLabel = (paymentType: string | null): string =>
-	paymentType === null
-		? PAYMENT.TYPE_NONE
-		: pipe(
-				D.get(PAYMENT_TYPE_LABEL, paymentType),
-				O.getWithDefault<string>(PAYMENT.TYPE_OTHER),
-			);
 
 export const isOrderClosed = (status: TOrderStatus): boolean =>
 	status === ORDER_STATUS.FAILED ||

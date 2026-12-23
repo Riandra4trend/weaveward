@@ -6,110 +6,143 @@ import {
 	escapeHtml,
 	type TEmailBlock,
 	type TEmailDocument,
-	type TEmailLink,
-	type TEmailRow,
 } from "./blocks";
+import {
+	EMAIL_SUPPORT_ADDRESS,
+	emailCompanyLine,
+	emailFooterLinks,
+	emailHomeUrl,
+	emailLogoUrl,
+	type TEmailFooterLink,
+} from "./footer";
+import {
+	buttonHtml,
+	filesHtml,
+	joinHtml,
+	listHtml,
+	presentationTable,
+	receiptHtml,
+	securityHtml,
+	summaryHtml,
+} from "./html-parts";
+import {
+	EMAIL_LOGO,
+	EMAIL_OUTLOOK_FONT,
+	EMAIL_SIZE,
+	EMAIL_STYLE as S,
+} from "./theme";
 
-const FONT =
-	"font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const COPY = MARKETPLACE_MESSAGE.EMAIL;
+const PREHEADER_FILLER = "&#847;&zwnj;&nbsp;";
+const PREHEADER_FILLER_COUNT = 80;
+const LINK_SEPARATOR = "&nbsp;&nbsp;&#183;&nbsp;&nbsp;";
+const SENTENCE_END = ".";
 
-const STYLE = {
-	BODY: `margin:0;padding:0;background:#f5f7fb;color:#0e1726;${FONT}`,
-	WRAPPER: "width:100%;background:#f5f7fb;padding:32px 12px",
-	CARD: "max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e4e9f0;border-radius:16px",
-	HEADER: "padding:28px 32px 0",
-	BRAND:
-		"font-size:18px;font-weight:800;color:#0e1726;letter-spacing:-0.01em;margin:0",
-	TAGLINE: "font-size:13px;color:#475467;margin:4px 0 0",
-	CONTENT: "padding:24px 32px 32px",
-	TITLE:
-		"font-size:24px;line-height:1.3;font-weight:800;margin:0 0 16px;color:#0e1726",
-	SUBTITLE: "font-size:16px;font-weight:700;margin:24px 0 8px;color:#0e1726",
-	TEXT: "font-size:15px;line-height:1.6;margin:0 0 16px;color:#1f2a3d",
-	NOTE: "font-size:13px;line-height:1.6;margin:0 0 12px;color:#475467",
-	BUTTON:
-		"display:inline-block;background:#0066fb;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:10px;min-height:20px",
-	BUTTON_WRAP: "margin:8px 0 20px",
-	FALLBACK:
-		"font-size:12px;line-height:1.5;color:#475467;margin:0 0 20px;word-break:break-all",
-	LIST: "margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.6;color:#1f2a3d",
-	TABLE: "width:100%;border-collapse:collapse;margin:0 0 20px",
-	CELL: "padding:10px 0;border-bottom:1px solid #e4e9f0;font-size:14px;vertical-align:top",
-	CELL_VALUE:
-		"padding:10px 0 10px 12px;border-bottom:1px solid #e4e9f0;font-size:14px;text-align:right;white-space:nowrap;vertical-align:top",
-	DETAIL: "display:block;font-size:12px;color:#475467;margin-top:2px",
-	LINK_BOX:
-		"border:1px solid #e4e9f0;border-radius:12px;padding:14px 16px;margin:0 0 12px",
-	LINK_TITLE: "font-size:14px;font-weight:700;margin:0 0 6px;color:#0e1726",
-	LINK: "color:#0059e0;font-weight:700;font-size:14px",
-	FOOTER:
-		"max-width:600px;margin:16px auto 0;padding:0 16px;font-size:12px;line-height:1.6;color:#475467;text-align:center",
-	PREHEADER:
-		"display:none;max-height:0;overflow:hidden;opacity:0;color:transparent",
-} as const;
+const HEAD_CSS = joinHtml([
+	":root{color-scheme:light;supported-color-schemes:light}",
+	"body{margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}",
+	"table,td{border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt}",
+	"img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic}",
+	"a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}",
+	"u+#body a{color:inherit;text-decoration:none}",
+	"@media (max-width:620px){.ww-gutter{padding-left:24px!important;padding-right:24px!important}.ww-title{font-size:24px!important;line-height:31px!important}}",
+]);
 
-const NO_SEPARATOR = "";
-
-const join = (parts: readonly string[]): string => A.join(parts, NO_SEPARATOR);
-
-const rowHtml = (row: TEmailRow): string => {
-	const weight = row.strong ? ";font-weight:800" : "";
-	const detail = row.detail
-		? `<span style="${STYLE.DETAIL}">${escapeHtml(row.detail)}</span>`
-		: "";
-	return `<tr><td style="${STYLE.CELL}${weight}">${escapeHtml(row.label)}${detail}</td><td style="${STYLE.CELL_VALUE}${weight}">${escapeHtml(row.value)}</td></tr>`;
-};
-
-const linkHtml = (link: TEmailLink): string => {
-	const action = link.href
-		? `<a href="${escapeHtml(link.href)}" style="${STYLE.LINK}">${escapeHtml(link.action)}</a> `
-		: "";
-	return `<div style="${STYLE.LINK_BOX}"><p style="${STYLE.LINK_TITLE}">${escapeHtml(link.label)}</p><p style="${STYLE.NOTE};margin:0">${action}${escapeHtml(link.note)}</p></div>`;
-};
+const OUTLOOK_HEAD = `<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><style>body,table,td,p,a,h1,h2,span{font-family:${EMAIL_OUTLOOK_FONT}!important}</style><![endif]-->`;
 
 const blockHtml = (block: TEmailBlock): string =>
 	match(block)
 		.with(
 			{ kind: EMAIL_BLOCK.PARAGRAPH },
-			(value): string =>
-				`<p style="${STYLE.TEXT}">${escapeHtml(value.text)}</p>`,
+			(value): string => `<p style="${S.TEXT}">${escapeHtml(value.text)}</p>`,
 		)
 		.with(
 			{ kind: EMAIL_BLOCK.HEADING },
 			(value): string =>
-				`<h2 style="${STYLE.SUBTITLE}">${escapeHtml(value.text)}</h2>`,
+				`<h2 style="${S.SECTION}">${escapeHtml(value.text)}</h2>`,
 		)
 		.with(
 			{ kind: EMAIL_BLOCK.NOTE },
-			(value): string =>
-				`<p style="${STYLE.NOTE}">${escapeHtml(value.text)}</p>`,
+			(value): string => `<p style="${S.NOTE}">${escapeHtml(value.text)}</p>`,
 		)
-		.with({ kind: EMAIL_BLOCK.BUTTON }, (value): string => {
-			const href = escapeHtml(value.href);
-			return `<p style="${STYLE.BUTTON_WRAP}"><a href="${href}" style="${STYLE.BUTTON}">${escapeHtml(value.label)}</a></p><p style="${STYLE.FALLBACK}">${escapeHtml(MARKETPLACE_MESSAGE.EMAIL.LINK_FALLBACK)} ${href}</p>`;
-		})
-		.with(
-			{ kind: EMAIL_BLOCK.STEPS },
-			(value): string =>
-				`<ol style="${STYLE.LIST}">${join(A.map(value.items, (item: string): string => `<li>${escapeHtml(item)}</li>`))}</ol>`,
+		.with({ kind: EMAIL_BLOCK.BUTTON }, (value): string =>
+			buttonHtml(value.label, value.href, value.fallback),
 		)
-		.with(
-			{ kind: EMAIL_BLOCK.ROWS },
-			(value): string =>
-				`<table role="presentation" style="${STYLE.TABLE}">${join(A.map(value.rows, rowHtml))}</table>`,
+		.with({ kind: EMAIL_BLOCK.STEPS }, (value): string =>
+			listHtml(value.items, true),
 		)
-		.with({ kind: EMAIL_BLOCK.LINKS }, (value): string =>
-			join(A.map(value.links, linkHtml)),
+		.with({ kind: EMAIL_BLOCK.BULLETS }, (value): string =>
+			listHtml(value.items, false),
+		)
+		.with({ kind: EMAIL_BLOCK.SUMMARY }, (value): string =>
+			summaryHtml(value.rows),
+		)
+		.with({ kind: EMAIL_BLOCK.RECEIPT }, (value): string =>
+			receiptHtml(
+				value.heading,
+				value.amountHeading,
+				value.lines,
+				value.totals,
+			),
+		)
+		.with({ kind: EMAIL_BLOCK.FILES }, (value): string =>
+			filesHtml(value.files),
+		)
+		.with({ kind: EMAIL_BLOCK.SECURITY }, (value): string =>
+			securityHtml(value.title, value.items),
 		)
 		.exhaustive();
 
-export const renderEmailHtml = (document: TEmailDocument): string =>
-	join([
-		`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${escapeHtml(document.subject)}</title></head>`,
-		`<body style="${STYLE.BODY}"><div style="${STYLE.PREHEADER}">${escapeHtml(document.preheader)}</div>`,
-		`<div role="article" aria-label="${escapeHtml(document.subject)}" style="${STYLE.WRAPPER}"><div style="${STYLE.CARD}">`,
-		`<div style="${STYLE.HEADER}"><p style="${STYLE.BRAND}">${escapeHtml(MARKETPLACE_MESSAGE.EMAIL.BRAND)}</p><p style="${STYLE.TAGLINE}">${escapeHtml(MARKETPLACE_MESSAGE.EMAIL.BRAND_TAGLINE)}</p></div>`,
-		`<div style="${STYLE.CONTENT}"><h1 style="${STYLE.TITLE}">${escapeHtml(document.heading)}</h1><p style="${STYLE.TEXT}">${escapeHtml(document.greeting)}</p>`,
-		join(A.map(document.blocks, blockHtml)),
-		`</div></div><div style="${STYLE.FOOTER}"><p style="margin:0 0 4px">${escapeHtml(MARKETPLACE_MESSAGE.EMAIL.FOOTER_HELP)}</p><p style="margin:0">${escapeHtml(MARKETPLACE_MESSAGE.EMAIL.FOOTER)}</p></div></div></body></html>`,
+const headHtml = (subject: string): string =>
+	`<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="x-apple-disable-message-reformatting"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${escapeHtml(subject)}</title>${OUTLOOK_HEAD}<style>${HEAD_CSS}</style></head>`;
+
+const headerHtml = (origin: string): string =>
+	`<tr><td class="ww-gutter" style="${S.HEADER}">${presentationTable(
+		S.TABLE,
+		`<tr><td style="${S.HEADER_LOGO}"><a href="${escapeHtml(emailHomeUrl(origin))}" target="_blank" style="text-decoration:none"><img src="${escapeHtml(emailLogoUrl(origin))}" width="${EMAIL_LOGO.WIDTH}" height="${EMAIL_LOGO.HEIGHT}" alt="${escapeHtml(COPY.BRAND)}" style="${S.LOGO}"></a></td><td style="${S.HEADER_LABEL}">${escapeHtml(COPY.BRAND_PRODUCT)}</td></tr>`,
+	)}</td></tr>`;
+
+const footerLink = (link: TEmailFooterLink): string =>
+	`<a href="${escapeHtml(link.href)}" target="_blank" style="${S.FOOTER_LINK}">${escapeHtml(link.label)}</a>`;
+
+const footerHtml = (origin: string, reason: string): string =>
+	`<tr><td class="ww-gutter" style="${S.FOOTER}">${presentationTable(
+		S.TABLE,
+		`<tr><td style="${S.FOOTER_RULE}">${joinHtml([
+			`<p style="${S.FOOTER_BRAND}">${escapeHtml(COPY.PRODUCT_NAME)}</p>`,
+			`<p style="${S.FOOTER_TEXT}">${escapeHtml(COPY.FOOTER_ABOUT)}</p>`,
+			`<p style="${S.FOOTER_LINKS}">${A.join(A.map(emailFooterLinks(origin), footerLink), LINK_SEPARATOR)}</p>`,
+			`<p style="${S.FOOTER_TEXT}">${escapeHtml(COPY.FOOTER_SUPPORT)} <a href="mailto:${EMAIL_SUPPORT_ADDRESS}" style="${S.FOOTER_INLINE_LINK}">${EMAIL_SUPPORT_ADDRESS}</a>${SENTENCE_END}</p>`,
+			`<p style="${S.FOOTER_SMALL}">${escapeHtml(reason)}</p>`,
+			`<p style="${S.FOOTER_SMALL}">${escapeHtml(emailCompanyLine())}</p>`,
+		])}</td></tr>`,
+	)}</td></tr>`;
+
+const contentHtml = (document: TEmailDocument): string =>
+	`<tr><td class="ww-gutter" style="${S.CONTENT}">${joinHtml([
+		`<p style="${S.EYEBROW}">${escapeHtml(document.eyebrow)}</p>`,
+		`<h1 class="ww-title" style="${S.TITLE}">${escapeHtml(document.heading)}</h1>`,
+		document.greeting
+			? `<p style="${S.GREETING}">${escapeHtml(document.greeting)}</p>`
+			: "",
+		...A.map(document.blocks, blockHtml),
+	])}</td></tr>`;
+
+export const renderEmailHtml = (
+	document: TEmailDocument,
+	origin: string,
+): string =>
+	joinHtml([
+		'<!DOCTYPE html><html lang="en" dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">',
+		headHtml(document.subject),
+		`<body id="body" style="${S.BODY}">`,
+		`<div style="${S.PREHEADER}">${escapeHtml(document.preheader)}${joinHtml(A.make(PREHEADER_FILLER_COUNT, PREHEADER_FILLER))}</div>`,
+		`<div role="article" aria-roledescription="email" aria-label="${escapeHtml(document.subject)}" lang="en" dir="ltr" style="${S.OUTER}">`,
+		`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="${S.OUTER}"><tr><td align="center" style="padding:0">`,
+		`<!--[if mso]><table role="presentation" width="${EMAIL_SIZE.WIDTH}" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->`,
+		`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="${S.COLUMN}">`,
+		headerHtml(origin),
+		contentHtml(document),
+		footerHtml(origin, document.reason),
+		"</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></div></body></html>",
 	]);

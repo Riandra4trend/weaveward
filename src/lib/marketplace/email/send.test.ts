@@ -88,7 +88,7 @@ describe("marketplace email sending", (): void => {
 		const content = email();
 		expect(content.html).not.toContain("<script>");
 		expect(content.html).toContain("Atlas &lt;script&gt;");
-		expect(content.html).not.toMatch(/<img/i);
+		expect(content.html).toContain("Hi &lt;b&gt;Ayu&lt;/b&gt;,");
 		expect(content.text).toContain("Faster checkout");
 		expect(content.text).toContain(
 			"https://weaveward.test/marketplace/account/updates",

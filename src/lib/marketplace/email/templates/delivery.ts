@@ -7,13 +7,17 @@ import {
 	type TDeliveryKind,
 	type TEntitlementKind,
 } from "../../constants";
-import { fillMessage, formatMarketplaceDateTime } from "../format";
+import {
+	fillMessage,
+	formatFileSize,
+	formatMarketplaceDateTime,
+} from "../format";
 import {
 	EMAIL_BLOCK,
 	type TEmailBlock,
-	type TEmailLink,
+	type TEmailFile,
 } from "../layout/blocks";
-import { renderEmail } from "../layout/text";
+import { renderEmail } from "../layout/render";
 import type { TEmailContent } from "../types";
 import { emailGreeting } from "./account";
 
@@ -24,6 +28,8 @@ export type TFileDeliveryKind = Exclude<
 
 export type TDeliveryEmailFile = {
 	productName: string;
+	fileName: string;
+	sizeBytes: number | null;
 	kind: TEntitlementKind;
 	url: string | null;
 	expiresAt: number | null;
@@ -41,6 +47,8 @@ export type TDeliveryEmailInput = {
 type TDeliveryCopy = { subject: string; heading: string };
 
 const COPY = MARKETPLACE_MESSAGE.EMAIL_DELIVERY;
+const EMAIL_COPY = MARKETPLACE_MESSAGE.EMAIL;
+const DETAIL_SEPARATOR = " · ";
 
 const kindCopy = (kind: TFileDeliveryKind): TDeliveryCopy =>
 	match(kind)
@@ -67,26 +75,28 @@ const kindCopy = (kind: TFileDeliveryKind): TDeliveryCopy =>
 		)
 		.exhaustive();
 
-const fileLink = (file: TDeliveryEmailFile): TEmailLink => {
-	const label = fillMessage(
-		file.kind === ENTITLEMENT_KIND.DESIGN ? COPY.FILE_DESIGN : COPY.FILE_SOURCE,
-		{ product: file.productName },
-	);
-	return file.url && file.expiresAt !== null
-		? {
-				label,
-				href: file.url,
-				action: COPY.FILE_DOWNLOAD,
-				note: fillMessage(COPY.FILE_EXPIRES, {
+const fileRow = (file: TDeliveryEmailFile): TEmailFile => {
+	const kind =
+		file.kind === ENTITLEMENT_KIND.DESIGN
+			? COPY.FILE_KIND_DESIGN
+			: COPY.FILE_KIND_SOURCE;
+	const status =
+		file.url !== null && file.expiresAt !== null
+			? fillMessage(COPY.FILE_EXPIRES, {
 					date: formatMarketplaceDateTime(file.expiresAt),
-				}),
-			}
-		: {
-				label,
-				href: null,
-				action: COPY.FILE_DOWNLOAD,
-				note: fillMessage(COPY.FILE_PENDING, { product: file.productName }),
-			};
+				})
+			: COPY.FILE_PENDING;
+	const href = file.expiresAt === null ? null : file.url;
+	return {
+		title: file.productName,
+		detail:
+			file.sizeBytes === null
+				? file.fileName
+				: `${file.fileName}${DETAIL_SEPARATOR}${formatFileSize(file.sizeBytes)}`,
+		note: `${kind}${DETAIL_SEPARATOR}${status}`,
+		href,
+		action: href === null ? COPY.FILE_PREPARING : COPY.FILE_DOWNLOAD,
+	};
 };
 
 const hasKind = (
@@ -120,19 +130,24 @@ export const fileDeliveryEmail = (
 	return renderEmail({
 		subject: fillMessage(copy.subject, { number: input.orderNumber }),
 		preheader: body,
+		eyebrow: fillMessage(EMAIL_COPY.EYEBROW_ORDER, {
+			number: input.orderNumber,
+		}),
 		heading: copy.heading,
 		greeting: emailGreeting(input.name),
 		blocks: [
 			{ kind: EMAIL_BLOCK.PARAGRAPH, text: body },
 			{ kind: EMAIL_BLOCK.HEADING, text: COPY.FILES_HEADING },
-			{ kind: EMAIL_BLOCK.LINKS, links: A.map(input.files, fileLink) },
+			{ kind: EMAIL_BLOCK.FILES, files: A.map(input.files, fileRow) },
 			...howToBlocks(input.files),
 			{
 				kind: EMAIL_BLOCK.BUTTON,
-				label: MARKETPLACE_MESSAGE.EMAIL.DASHBOARD_ACTION,
+				label: EMAIL_COPY.DASHBOARD_ACTION,
 				href: input.dashboardUrl,
+				fallback: false,
 			},
 			{ kind: EMAIL_BLOCK.NOTE, text: COPY.LICENSE_NOTE },
 		],
+		reason: EMAIL_COPY.REASON_ORDER,
 	});
 };

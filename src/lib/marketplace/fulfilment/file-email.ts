@@ -19,7 +19,11 @@ import type {
 	TMarketplaceEntitlement,
 } from "../schema/fulfilment";
 import { grantedFile } from "./access";
-import { loadAttachments, type TNamedDeliveryFile } from "./attachments";
+import {
+	attachmentFilename,
+	loadAttachments,
+	type TNamedDeliveryFile,
+} from "./attachments";
 import type { TFulfilmentDeps } from "./deps";
 import { downloadLinkFor } from "./links";
 import type { TOrderContext } from "./order-context";
@@ -73,6 +77,11 @@ const emailFile = async (
 		: null;
 	return {
 		productName: resolved.productName,
+		fileName: attachmentFilename(
+			resolved.productSlug,
+			resolved.entitlement.kind,
+		),
+		sizeBytes: resolved.file?.size ?? null,
 		kind: resolved.entitlement.kind,
 		url: link?.url ?? null,
 		expiresAt: link?.expiresAt ?? null,

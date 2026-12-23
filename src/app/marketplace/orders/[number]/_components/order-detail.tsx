@@ -4,14 +4,11 @@ import type { FC, ReactElement } from "react";
 import type { TOrderView } from "@/lib/marketplace/checkout/order-view";
 import { ORDER_STATUS } from "@/lib/marketplace/constants/order";
 import type { TSnapClientConfig } from "@/lib/marketplace/payments/config";
+import { paymentTypeLabel } from "@/lib/marketplace/payments/payment-type-label";
 import { MARKETPLACE_MESSAGE } from "@/messages";
 import { useOrderActions } from "../_hooks/use-order-actions";
 import { useOrderStatus } from "../_hooks/use-order-status";
-import {
-	formatOrderDate,
-	orderStatusCopy,
-	paymentTypeLabel,
-} from "../_utils/order-copy";
+import { formatOrderDate, orderStatusCopy } from "../_utils/order-copy";
 import styles from "../order.module.css";
 import { OrderActions } from "./order-actions";
 import { OrderItems } from "./order-items";

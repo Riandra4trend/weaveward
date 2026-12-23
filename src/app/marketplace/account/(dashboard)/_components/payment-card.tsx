@@ -10,9 +10,9 @@ import {
 	formatMarketplaceDate,
 	formatMarketplaceDateTime,
 } from "@/lib/marketplace/email/format";
+import { paymentTypeLabel } from "@/lib/marketplace/payments/payment-type-label";
 import { MARKETPLACE_MESSAGE } from "@/messages";
 import { marketplaceOrderPath } from "@/shared/marketplace-routes";
-import { paymentTypeLabel } from "../../../orders/[number]/_utils/order-copy";
 import { StatusBadge } from "../../_components/status-badge";
 import { ORDER_STATUS_COPY } from "../../_utils/account-labels";
 import { paymentEventCopy } from "../_utils/payment-events";
