@@ -1,12 +1,10 @@
-import { createHash, randomUUID } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { A } from "@mobily/ts-belt";
 import { PRODUCT_STATUS } from "../../src/lib/marketplace/constants/product";
 import {
 	type TFileProductRow,
 	type TFilesUpdate,
-	type TStoredDeliverable,
 	applyDeliverables,
 	packageSlugFor,
 } from "../../src/lib/marketplace/seed/files-plan";
@@ -21,7 +19,7 @@ import {
 } from "./cli.mjs";
 import { openBackend, type TFilesBackend } from "./files-backend.mjs";
 import { FILES_FLAG, FILES_MESSAGE } from "./files-messages.mjs";
-import { packageFiles, type TPackageFile } from "./files-source.mjs";
+import { packageFiles } from "./files-source.mjs";
 import {
 	PRODUCT_SLUGS_SQL,
 	PRODUCTS_SQL,
@@ -30,6 +28,7 @@ import {
 	productUpdateSql,
 	slugRowSchema,
 } from "./files-store.mjs";
+import { removeObject, storeFile } from "./files-upload.mjs";
 import { printTable, type TReportRow } from "./files-report.mjs";
 import type { TSeedTarget } from "./messages.mjs";
 import { buildSeedPlan, readTemplates } from "./seed-source.mjs";
@@ -40,8 +39,6 @@ type TFilesOptions = {
 	publish: boolean;
 };
 
-const SHA256 = "sha256";
-const HEX = "hex";
 const DEFAULT_TEMPLATES_REPO = path.join("..", "weaveward-templates");
 
 const parseOptions = (args: readonly string[]): TFilesOptions => ({
@@ -73,29 +70,6 @@ const seedMissingTemplates = async (backend: TFilesBackend): Promise<void> => {
 			newId: randomUUID,
 		}),
 	);
-};
-
-const storeFile = async (
-	backend: TFilesBackend,
-	file: TPackageFile,
-	currentKey: string | null,
-	replaced: string[],
-): Promise<TStoredDeliverable> => {
-	const bytes = await readFile(file.path);
-	const key = file.keyFor(createHash(SHA256).update(bytes).digest(HEX));
-	if (key !== currentKey || !(await backend.objectStored(key))) {
-		await backend.putObject({
-			key,
-			file: file.path,
-			bytes,
-			contentType: file.contentType,
-		});
-		console.log(FILES_MESSAGE.UPLOADED(key, bytes.length));
-	}
-	if (currentKey !== null && currentKey !== key && file.ownsKey(currentKey)) {
-		replaced.push(currentKey);
-	}
-	return { key, size: bytes.length };
 };
 
 const updateProduct = async (
@@ -166,8 +140,7 @@ const run = async (): Promise<void> => {
 		}
 		console.log(FILES_MESSAGE.UPDATED(A.length(statements)));
 		for (const key of replaced) {
-			await backend.deleteObject(key);
-			console.log(FILES_MESSAGE.REMOVED(key));
+			await removeObject(backend, key);
 		}
 		printTable(rows, options.publish);
 	} finally {

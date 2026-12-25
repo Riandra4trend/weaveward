@@ -57,5 +57,9 @@ export const MARKETPLACE_ADMIN_OVERVIEW_MESSAGE = {
 	REVIEW_OPEN: "Open {name} in the editor",
 	REVIEW_EMPTY_TITLE: "Nothing to review",
 	REVIEW_EMPTY_DESCRIPTION: "Drafts with review notes are listed here.",
+	STORAGE_TITLE: "File storage",
+	STORAGE_USED: "Storage used {used} of {cap}",
+	STORAGE_LEAD:
+		"Uploads that would take the stored files past {cap} are refused, so file storage stays on the free 10 GB tier.",
 	ELLIPSIS: "...",
 } as const;

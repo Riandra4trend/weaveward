@@ -7,4 +7,5 @@ export const OVERVIEW_SECTION_ID = {
 	BY_LICENSE: "overview-by-license",
 	RECENT: "overview-recent",
 	REVIEW: "overview-review",
+	STORAGE: "overview-storage",
 } as const;

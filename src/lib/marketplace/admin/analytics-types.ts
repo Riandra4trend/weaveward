@@ -37,4 +37,5 @@ export type TAdminOverview = {
 	failedDeliveries: number;
 	reviewQueue: TReviewItem[];
 	reviewQueueTotal: number;
+	storedBytes: number;
 };

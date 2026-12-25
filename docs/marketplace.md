@@ -15,10 +15,20 @@ Everything server side is importable from `@/lib/marketplace` (the barrel import
 - `marketplaceEnvironment()` in `src/lib/marketplace/environment.ts` follows the CMS pattern: Cloudflare context when present, `process.env` in Node, `503` inside Workers without a context
 - `marketplaceDatabase(): Promise<TMarketplaceDatabase>` in `src/lib/marketplace/database/index.ts` returns D1, the cached local SQLite database, or throws `503`. `node:sqlite` is imported lazily because it does not exist in `workerd`
 - `TMarketplaceDatabase` (`database/types.ts`) is the D1 shape: `prepare(sql).bind(...).first/all/run` plus an atomic `batch(statements)`. `sqliteMarketplaceDatabase(db)` adapts a `DatabaseSync` to it
-- `marketplaceFileStorage(): TMarketplaceFileStorage` in `storage/index.ts` returns R2 or the local folder. The interface is `put({ key, contentType, bytes })`, `get(key)` (with a `ReadableStream` body), `head(key)` and `delete(key)`. Keys are validated by `fileKeySchema` (lowercase segments, no `..`)
+- `marketplaceFileStorage(): TMarketplaceFileStorage` in `storage/index.ts` returns R2 or the local folder, wrapped by the storage cap (below). The interface is `put({ key, contentType, bytes })`, `get(key)` (with a `ReadableStream` body), `head(key)` and `delete(key)`. Keys are validated by `fileKeySchema` (lowercase segments, no `..`)
 - Tests use `openMarketplaceTestDatabase()` and `TEST_NOW` from `src/lib/marketplace/test-database.ts`: an in-memory database with every migration and the seed rows
 
 All repository functions take the database first and an explicit `now` (milliseconds) last, so they are deterministic in tests. Money is always an integer number of rupiah (`*_idr`), because Midtrans charges IDR only.
+
+## Storage cap
+
+R2 stays inside its free 10 GB: new files are refused once the stored total would pass `MARKETPLACE_STORAGE_CAP.BYTES` (9.6 GiB, `Math.floor(9.6 * 1024 ** 3)` bytes, in `constants/runtime.ts`).
+
+- Migration `0005_storage_usage.sql` adds `mp_storage_objects` (`key` primary key, `size` in bytes, `created_at`), one row per stored object. There is no backfill: production started with an empty bucket, and objects stored before the migration are not counted
+- `createCappedFileStorage(storage, database, clock, capBytes?)` in `storage/capped.ts` wraps the R2 or local storage. Every `put` first runs one query (`STORAGE_SQL.USAGE` in `storage/quota.ts`) for the stored total and the current size of that key, then checks `projectedStorageBytes(usage, size) = total - existing + size` with `fitsStorageCap(projected)` (a total equal to the cap is allowed). Replacing a key therefore counts only the size change. Over the cap it logs `marketplace.storage_cap_reached` and throws `marketplaceStorageFull(capGigabytes)`: an `EMarketplaceStorageError` with code `STORAGE_FULL`, status `507` and `MARKETPLACE_MESSAGE.ERROR.STORAGE_FULL`, which the admin upload panels show as is. After a successful write the row is upserted by key; `delete` removes the object, then the row
+- Local file storage uses the same guard against the local SQLite database, so `next dev` refuses uploads the way production does
+- The check and the write are not one transaction. Two uploads at the same moment can both pass, which is acceptable for a single owner uploading through the admin
+- `readStoredBytes(db)` (`storage/usage.ts`) feeds the admin overview
 
 ## Environment keys
 
@@ -62,6 +72,7 @@ All tables are prefixed `mp_`; timestamps are integer milliseconds.
 | `mp_email_log` | Every email attempt, including `skipped` when email is not configured, with `attachment_count` and `attachment_bytes` (both 0 when only links were sent) |
 | `mp_product_releases` | Version history and notes per product |
 | `mp_rate_limits` | Rate-limit reservations by bucket |
+| `mp_storage_objects` | Stored file objects and their sizes in bytes, for the storage cap |
 
 The admin-editable license terms seeded by the migration are a starting point; the owner should review them before launch.
 
@@ -79,7 +90,7 @@ The admin-editable license terms seeded by the migration are a starting point; t
 - `catalog.ts`: `CATALOG_FILTER` (e-commerce, company-profile, web-application, existing, template, design, source, bundle), the lookups `CATALOG_FILTER_CATEGORIES`, `CATALOG_FILTER_SOURCES`, `CATALOG_FILTER_OPTIONS`, `CATALOG_SORT` (featured, popular, newest, price-asc, price-desc), `CATALOG_PAGING`
 - `pricing.ts`: `PRICE_PROFILE`, `DEFAULT_PRICES_IDR`, `DEFAULT_LICENSE_MULTIPLIER_BP`, `ORDER_LIMIT`
 - `midtrans.ts`: `MIDTRANS_ENVIRONMENT`, `MIDTRANS_ORIGIN`, `MIDTRANS_PATH`, `MIDTRANS_TRANSACTION_STATUS`, `MIDTRANS_FRAUD_STATUS`
-- `runtime.ts`: `MARKETPLACE_ENV_KEY`, `MARKETPLACE_COOKIE` (`weaveward_mp` session, `weaveward_mp_cart`), `MARKETPLACE_SESSION`, `MARKETPLACE_TOKEN_LIFETIME_MS` (verify 24h, reset 1h, download 72h), `MARKETPLACE_EMAIL_ATTACHMENT_LIMIT_BYTES` (15 MB), `MARKETPLACE_LOCAL`, `MARKETPLACE_RATE_LIMIT`, `MARKETPLACE_RATE_BUCKET`
+- `runtime.ts`: `MARKETPLACE_ENV_KEY`, `MARKETPLACE_COOKIE` (`weaveward_mp` session, `weaveward_mp_cart`), `MARKETPLACE_SESSION`, `MARKETPLACE_TOKEN_LIFETIME_MS` (verify 24h, reset 1h, download 72h), `MARKETPLACE_EMAIL_ATTACHMENT_LIMIT_BYTES` (15 MB), `MARKETPLACE_STORAGE_CAP` (9.6 GiB), `MARKETPLACE_LOCAL`, `MARKETPLACE_RATE_LIMIT`, `MARKETPLACE_RATE_BUCKET`
 - `log-event.ts`: `MARKETPLACE_LOG_EVENT` for `logger`
 
 Copy lives in `src/messages/marketplace/` (`MARKETPLACE_MESSAGE.CATALOG`, `.ORDER`, `.ERROR`, `.SEED`); add new feature files there and register them in `message.ts`.
@@ -98,7 +109,7 @@ Each input has a zod schema, a `z.infer` type and, where defaults exist, a `...V
 
 ## Errors (`src/lib/marketplace/errors.ts`)
 
-`EMarketplaceError`, `EMarketplaceStorageError` and `EMarketplacePaymentError` extend `EAppError`, so `handleRoute` and `toErrorResponse` map them. Factories: `marketplaceInvalid(message, fields?)`, `marketplaceUnauthorized()`, `marketplaceForbidden()`, `marketplaceNotFound(message)`, `marketplaceConflict(message)`, `marketplaceRateLimited(retryAfterSeconds)`, `marketplaceUnavailable(message, cause?)`, `marketplaceStorageError(cause?)`, `marketplacePaymentError(message, cause?)`.
+`EMarketplaceError`, `EMarketplaceStorageError` and `EMarketplacePaymentError` extend `EAppError`, so `handleRoute` and `toErrorResponse` map them. Factories: `marketplaceInvalid(message, fields?)`, `marketplaceUnauthorized()`, `marketplaceForbidden()`, `marketplaceNotFound(message)`, `marketplaceConflict(message)`, `marketplaceRateLimited(retryAfterSeconds)`, `marketplaceUnavailable(message, cause?)`, `marketplaceStorageError(cause?)`, `marketplaceStorageFull(capGigabytes)` (`507`), `marketplacePaymentError(message, cause?)`.
 
 ## Repositories (`src/lib/marketplace/repository/`)
 
@@ -167,9 +178,9 @@ The cart, checkout and order pages live in `src/app/marketplace/{cart,checkout,o
 
 The owner manages the marketplace at `/admin/marketplace` (linked from the CMS workspace navigation). Every page calls `getAdminState()` and redirects to the CMS login; every API under `/api/marketplace/admin/**` runs through `adminRoute` in `src/lib/marketplace/admin/http.ts`, which applies `requireCmsOrigin` to every non-GET request and `requireCmsAuth` to all of them. Logic lives in `src/lib/marketplace/admin/` (server barrel `@/lib/marketplace/admin`; `api-route.ts` and `constants.ts` are client safe).
 
-- Overview: paid revenue today, 7 and 30 days and all time on Asia/Jakarta calendar days (`analytics.ts`, `analytics-aggregate.ts`), orders by status, average order value, top products, sales by option and license (line totals before discounts), 30 day revenue chart with a table fallback, recent orders, failed deliveries and the review queue (draft products with review notes)
+- Overview: paid revenue today, 7 and 30 days and all time on Asia/Jakarta calendar days (`analytics.ts`, `analytics-aggregate.ts`), orders by status, average order value, top products, sales by option and license (line totals before discounts), 30 day revenue chart with a table fallback, recent orders, failed deliveries, file storage ("Storage used X of 9.6 GB" from `mp_storage_objects`) and the review queue (draft products with review notes)
 - Products: list with search, status, source and category filters; editor for copy, catalog fields, palette, links, asset statuses, prices per option (`null` removes the option), review notes and status. `assertStatusAllowed` in `publish-guard.ts` refuses `published` unless at least one option is purchasable and explains, per option, what is missing (Figma or source status, uploaded file, price). Removing the last deliverable file of a published product is refused the same way
-- Uploads: `POST /api/marketplace/admin/products/[id]/uploads?kind=...` takes the raw file as the body (no multipart, read into a single buffer of the declared `Content-Length`). Images (`thumbnail`, `gallery`, `capture`) must be PNG, JPEG or WebP whose bytes match the declared type, at most 5 MB, and are stored under `media/products/<slug>/`; they are served publicly with an immutable cache by `GET /api/marketplace/media/[...key]`, which only serves keys under `media/` with an image content type. Design files must be `.fig` (Figma `fig-kiwi` header or a ZIP container) and source files `.zip` (ZIP local header), at most 95 MB, stored privately under `products/<slug>/`; the product's object key and size are updated at once and the replaced object is deleted
+- Uploads: `POST /api/marketplace/admin/products/[id]/uploads?kind=...` takes the raw file as the body (no multipart, read into a single buffer of the declared `Content-Length`). Images (`thumbnail`, `gallery`, `capture`) must be PNG, JPEG or WebP whose bytes match the declared type, at most 5 MB, and are stored under `media/products/<slug>/`; they are served publicly with an immutable cache by `GET /api/marketplace/media/[...key]`, which only serves keys under `media/` with an image content type. Design files must be `.fig` (Figma `fig-kiwi` header or a ZIP container) and source files `.zip` (ZIP local header), at most 95 MB, stored privately under `products/<slug>/`; the product's object key and size are updated at once and the replaced object is deleted. An upload that would pass the storage cap is refused with `507` and the storage full message, and the product is left unchanged
 - Releases: version and notes per product; with "notify buyers" the release goes through `sendProductUpdateEmails` from the fulfilment module
 - Orders: filters by status, Jakarta date range and order number or email; detail with items, totals, raw payment events, entitlements, deliveries and the order's email log. Resending a delivery calls `retryDelivery`; "mark refunded" only applies to paid orders, keeps the payment fields and revokes every entitlement of the order (the money itself is refunded in the Midtrans dashboard)
 - Customers: search and status filter; detail with orders, entitlements (grant only for paid orders, revoke with a reason, only for the customer's own or unclaimed email purchases), verification state and active session count. Disabling a customer also deletes every session; "sign out everywhere" deletes them without disabling
@@ -223,7 +234,8 @@ npm run marketplace:files -- --target d1-remote
 - Sets the object keys and sizes, `source_status` and `figma_status` available (Fusera's design stays `review` until the owner confirms its provenance), and removes the review notes about the now uploaded files. It never fills `figma_url`: the export metadata URL is the owner's private draft, which buyers cannot open. When a product's `figma_url` equals its export URL (set by older runs), the run clears it. Set a real shared view link in the admin product editor instead
 - Seeds missing templates first when `templates.json` lists slugs that are not in the database
 - `--publish` publishes draft products that are now purchasable and stamps `published_at`. It never unpublishes and never publishes Rukisa or Continuum (co-founder approval). Without the flag the table marks them `would publish`
-- `local` writes `.data/marketplace-files/` and `.data/marketplace.sqlite` directly. `d1-local` and `d1-remote` run `wrangler r2 object put weaveward-marketplace-files/<key>` and `wrangler d1 execute LEADS_DB --file .data/marketplace-files.sql` with `--local` or `--remote`
+- `local` writes `.data/marketplace-files/` and `.data/marketplace.sqlite` directly. `d1-local` and `d1-remote` run `wrangler r2 object put weaveward-marketplace-files/<key>` and `wrangler d1 execute LEADS_DB --file .data/marketplace-files.sql` with `--local` or `--remote`; apply `npm run db:migrate:local` or `db:migrate:remote` first, because the run reads `mp_storage_objects`
+- Storage cap: before each upload the run computes the same projected total from `mp_storage_objects` (`wrangler d1 execute --json --command` for the D1 targets, the SQLite file for `local`). Over the cap it prints `Skipped <key> ...` with the projected total and the cap, uploads nothing for that file and leaves the product's key, size and status as they were. Every upload upserts its row right after the object is written, and every removed replaced object deletes its row
 
 ## Renaming products
 

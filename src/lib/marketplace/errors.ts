@@ -83,6 +83,15 @@ export const marketplaceStorageError = (
 		cause,
 	});
 
+export const marketplaceStorageFull = (
+	capGigabytes: number,
+): EMarketplaceStorageError =>
+	new EMarketplaceStorageError({
+		code: ERROR_CODE.STORAGE_FULL,
+		status: HTTP_STATUS.INSUFFICIENT_STORAGE,
+		message: MARKETPLACE_MESSAGE.ERROR.STORAGE_FULL(capGigabytes),
+	});
+
 export const marketplacePaymentError = (
 	message: string,
 	cause?: unknown,

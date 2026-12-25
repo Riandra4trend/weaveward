@@ -32,6 +32,14 @@ export const FILES_MESSAGE = {
 		`${count} templates are not in the database yet; running the seed first.`,
 	UPLOADED: (key: string, size: number): string =>
 		`Uploaded ${key} (${size} bytes)`,
+	OVER_CAP: (
+		key: string,
+		size: number,
+		projectedBytes: number,
+		capBytes: number,
+		capGigabytes: number,
+	): string =>
+		`Skipped ${key} (${size} bytes): stored files would total ${projectedBytes} bytes, over the ${capGigabytes} GB storage cap (${capBytes} bytes). Remove unused files, then re-run.`,
 	REMOVED: (key: string): string => `Removed replaced object ${key}`,
 	UPDATED: (count: number): string => `Updated ${count} products.`,
 	PUBLISH_HINT: (count: number): string =>

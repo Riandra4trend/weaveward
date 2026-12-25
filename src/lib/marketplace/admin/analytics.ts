@@ -9,6 +9,7 @@ import {
 import type { TMarketplaceDatabase } from "../database/types";
 import { listOrders } from "../repository/orders";
 import type { TCountRow } from "../repository/shared";
+import { readStoredBytes } from "../storage/usage";
 import {
 	averageOrderValue,
 	fillRevenueDays,
@@ -178,5 +179,6 @@ export const adminOverview = async (
 		),
 		reviewQueue: await reviewQueue(db),
 		reviewQueueTotal: await countOf(db, SQL.REVIEW_COUNT, PRODUCT_STATUS.DRAFT),
+		storedBytes: await readStoredBytes(db),
 	};
 };

@@ -3,6 +3,8 @@ export const MARKETPLACE_ERROR_MESSAGE = {
 	DATABASE_NOT_CONFIGURED: "Marketplace storage is not configured.",
 	FILES_NOT_CONFIGURED: "Marketplace file storage is not configured.",
 	STORAGE_FAILED: "Marketplace storage failed. Please try again.",
+	STORAGE_FULL: (capGigabytes: number): string =>
+		`File storage is full. This upload would take the stored files past ${capGigabytes} GB, the limit that keeps file storage free, so it was not saved. Remove files you no longer need and try again.`,
 	PAYMENT_NOT_CONFIGURED: "Online payment is not configured yet.",
 	DOWNLOAD_NOT_CONFIGURED: "Marketplace downloads are not configured.",
 	INVALID_INPUT: "Please check the highlighted fields.",

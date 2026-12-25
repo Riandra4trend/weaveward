@@ -17,6 +17,7 @@ import { SalesBars } from "./_overview/sales-bars";
 import { overviewSales } from "./_overview/sales-rows";
 import { OVERVIEW_SECTION_ID } from "./_overview/section-ids";
 import { StatusLinks } from "./_overview/status-links";
+import { StorageCard } from "./_overview/storage-card";
 import { requireAdminPage } from "./_utils/require-admin";
 import styles from "./marketplace-admin.module.css";
 
@@ -54,6 +55,7 @@ const MarketplaceOverviewPage: FC = async (): Promise<ReactElement> => {
 				<FailedDeliveriesCard count={overview.failedDeliveries} />
 				<StatusLinks statuses={overview.statuses} />
 			</div>
+			<StorageCard storedBytes={overview.storedBytes} />
 			<RevenueChart
 				days={overview.revenueByDay}
 				hasSales={overview.revenue.paidOrders > 0}

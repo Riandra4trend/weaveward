@@ -14,6 +14,7 @@ export const HTTP_STATUS = {
 	TOO_MANY_REQUESTS: 429,
 	INTERNAL_SERVER_ERROR: 500,
 	SERVICE_UNAVAILABLE: 503,
+	INSUFFICIENT_STORAGE: 507,
 } as const;
 
 export type THttpStatus = (typeof HTTP_STATUS)[keyof typeof HTTP_STATUS];

@@ -4,6 +4,7 @@ export const MARKETPLACE_LOG_EVENT = {
 	LOCAL_MIGRATION_APPLIED: "marketplace.local_migration_applied",
 	FILE_STORED: "marketplace.file_stored",
 	FILE_DELETED: "marketplace.file_deleted",
+	STORAGE_CAP_REACHED: "marketplace.storage_cap_reached",
 	PRODUCT_SAVED: "marketplace.product_saved",
 	PRODUCT_ARCHIVED: "marketplace.product_archived",
 	ORDER_CREATED: "marketplace.order_created",
