@@ -41,6 +41,8 @@ describe("Renamed project redirects", (): void => {
 			"/marketplace/products/fusera-copier-parts-app",
 		],
 		["/marketplace/products/laku-linen", "/marketplace/products/ademaya"],
+		["/marketplace/products/ngejreng", "/marketplace/products/gincora"],
+		["/marketplace/products/galak", "/marketplace/products/gincora"],
 	])(
 		"permanently redirects %s to %s",
 		async (from: string, to: string): Promise<void> => {

@@ -52,8 +52,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Newsreader",
-				"body": "Karla"
+				"heading": "Cormorant Garamond",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -71,17 +71,17 @@
 					"laptop": {
 						"src": "/marketplace/ademaya/home-laptop.webp",
 						"width": 1200,
-						"height": 5577
+						"height": 5846
 					},
 					"tablet": {
 						"src": "/marketplace/ademaya/home-tablet.webp",
 						"width": 820,
-						"height": 8489
+						"height": 8800
 					},
 					"mobile": {
 						"src": "/marketplace/ademaya/home-mobile.webp",
 						"width": 480,
-						"height": 10777
+						"height": 11077
 					}
 				},
 				{
@@ -91,17 +91,17 @@
 					"laptop": {
 						"src": "/marketplace/ademaya/shop-laptop.webp",
 						"width": 1200,
-						"height": 5373
+						"height": 5448
 					},
 					"tablet": {
 						"src": "/marketplace/ademaya/shop-tablet.webp",
 						"width": 820,
-						"height": 5892
+						"height": 6020
 					},
 					"mobile": {
 						"src": "/marketplace/ademaya/shop-mobile.webp",
 						"width": 480,
-						"height": 9513
+						"height": 9569
 					}
 				},
 				{
@@ -111,17 +111,17 @@
 					"laptop": {
 						"src": "/marketplace/ademaya/product-laptop.webp",
 						"width": 1200,
-						"height": 5453
+						"height": 5564
 					},
 					"tablet": {
 						"src": "/marketplace/ademaya/product-tablet.webp",
 						"width": 820,
-						"height": 7361
+						"height": 7556
 					},
 					"mobile": {
 						"src": "/marketplace/ademaya/product-mobile.webp",
 						"width": 480,
-						"height": 9707
+						"height": 9984
 					}
 				},
 				{
@@ -131,17 +131,17 @@
 					"laptop": {
 						"src": "/marketplace/ademaya/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1493
+						"height": 1541
 					},
 					"tablet": {
 						"src": "/marketplace/ademaya/checkout-tablet.webp",
 						"width": 820,
-						"height": 2473
+						"height": 2530
 					},
 					"mobile": {
 						"src": "/marketplace/ademaya/checkout-mobile.webp",
 						"width": 480,
-						"height": 3991
+						"height": 4092
 					}
 				},
 				{
@@ -151,17 +151,17 @@
 					"laptop": {
 						"src": "/marketplace/ademaya/care-guide-laptop.webp",
 						"width": 1200,
-						"height": 4471
+						"height": 4756
 					},
 					"tablet": {
 						"src": "/marketplace/ademaya/care-guide-tablet.webp",
 						"width": 820,
-						"height": 6124
+						"height": 6619
 					},
 					"mobile": {
 						"src": "/marketplace/ademaya/care-guide-mobile.webp",
 						"width": 480,
-						"height": 9463
+						"height": 10158
 					}
 				}
 			],
@@ -174,48 +174,48 @@
 			"tagline": "Clothes engineered for the commute",
 			"summary": "Komuta is a fictional Jakarta workwear label that drafts 24 numbered patterns in Kemang and cuts them in Pulogadung for people who commute by KRL, ojek and TransJakarta. The template lets shoppers switch the shop between a photo grid and a parts-catalogue list, convert body measurements into a size per family, read fabric specs as a data strip and check out with Indonesian couriers and payments.",
 			"highlights": [
-				"Swiss grid with an exposed 12-column ruler, black 1 px rules between every region and no rounded corners",
-				"Oversized pattern numbers such as P-014 on every card that slide in as the card enters the viewport",
-				"Shop grid and list toggle kept in the URL and localStorage: 4, 3 or 2 photo columns or a dense parts table",
+				"Editorial menswear layout: a four-up commute photo row, short copy columns and one oversized uppercase title",
+				"Instrument Sans headlines at weight 500, Inter for reading and JetBrains Mono for pattern numbers and specs",
+				"Shop grid and list toggle kept in the URL and localStorage: 4, 3 or 2 photo columns or a hairline parts table",
 				"Measurement converter in cm or inches with a size per family, highlighted garment rows and saved measurements",
 				"Fabric data strip with weight, stretch and wrinkle score, plus reviews with height, size worn and fit feedback",
-				"Bag drawer with a black rule header, KOMUTA10 promo, free Jakarta hemming and a four-step QRIS-ready checkout"
+				"Bag drawer, KOMUTA10 promo, free Jakarta hemming and a four-step checkout with QRIS, virtual accounts and e-wallets"
 			],
 			"palette": [
 				{
-					"name": "White",
+					"name": "Paper",
 					"hex": "#FFFFFF",
-					"role": "Page ground and cards"
+					"role": "Page ground"
 				},
 				{
-					"name": "Black",
+					"name": "Ink",
 					"hex": "#111111",
-					"role": "Text, 1 px rules, footer and selected states"
-				},
-				{
-					"name": "Signal",
-					"hex": "#E63322",
-					"role": "The primary action button only"
-				},
-				{
-					"name": "Signal ink",
-					"hex": "#C8281A",
-					"role": "Sale prices and error messages at small sizes"
+					"role": "Text, secondary buttons and selected states"
 				},
 				{
 					"name": "Concrete",
-					"hex": "#EFEFEF",
-					"role": "Photo ground, table zebra rows and input wells"
+					"hex": "#F4F4F4",
+					"role": "Photo ground, summary panels and the footer"
+				},
+				{
+					"name": "Rule grey",
+					"hex": "#D1D5DB",
+					"role": "Hairlines between rows and sections"
 				},
 				{
 					"name": "Graphite",
-					"hex": "#767676",
-					"role": "Metadata and secondary text on white"
+					"hex": "#6B6B6B",
+					"role": "Metadata, pattern numbers and field borders"
+				},
+				{
+					"name": "Signal red",
+					"hex": "#B3261E",
+					"role": "The primary button and sale prices only"
 				}
 			],
 			"typography": {
-				"heading": "Syne",
-				"body": "Work Sans"
+				"heading": "Instrument Sans",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -233,12 +233,12 @@
 					"laptop": {
 						"src": "/marketplace/komuta/home-laptop.webp",
 						"width": 1200,
-						"height": 5728
+						"height": 5742
 					},
 					"tablet": {
 						"src": "/marketplace/komuta/home-tablet.webp",
 						"width": 820,
-						"height": 9000
+						"height": 7443
 					},
 					"mobile": {
 						"src": "/marketplace/komuta/home-mobile.webp",
@@ -253,17 +253,17 @@
 					"laptop": {
 						"src": "/marketplace/komuta/shop-laptop.webp",
 						"width": 1200,
-						"height": 3273
+						"height": 3264
 					},
 					"tablet": {
 						"src": "/marketplace/komuta/shop-tablet.webp",
 						"width": 820,
-						"height": 4958
+						"height": 5212
 					},
 					"mobile": {
 						"src": "/marketplace/komuta/shop-mobile.webp",
 						"width": 480,
-						"height": 8065
+						"height": 8188
 					}
 				},
 				{
@@ -273,17 +273,17 @@
 					"laptop": {
 						"src": "/marketplace/komuta/product-laptop.webp",
 						"width": 1200,
-						"height": 4718
+						"height": 4409
 					},
 					"tablet": {
 						"src": "/marketplace/komuta/product-tablet.webp",
 						"width": 820,
-						"height": 6587
+						"height": 6269
 					},
 					"mobile": {
 						"src": "/marketplace/komuta/product-mobile.webp",
 						"width": 480,
-						"height": 10086
+						"height": 9300
 					}
 				},
 				{
@@ -293,17 +293,17 @@
 					"laptop": {
 						"src": "/marketplace/komuta/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1643
+						"height": 1566
 					},
 					"tablet": {
 						"src": "/marketplace/komuta/checkout-tablet.webp",
 						"width": 820,
-						"height": 2184
+						"height": 2198
 					},
 					"mobile": {
 						"src": "/marketplace/komuta/checkout-mobile.webp",
 						"width": 480,
-						"height": 3422
+						"height": 3227
 					}
 				},
 				{
@@ -313,17 +313,17 @@
 					"laptop": {
 						"src": "/marketplace/komuta/size-guide-laptop.webp",
 						"width": 1200,
-						"height": 4459
+						"height": 4010
 					},
 					"tablet": {
 						"src": "/marketplace/komuta/size-guide-tablet.webp",
 						"width": 820,
-						"height": 6426
+						"height": 6047
 					},
 					"mobile": {
 						"src": "/marketplace/komuta/size-guide-mobile.webp",
 						"width": 480,
-						"height": 10089
+						"height": 8976
 					}
 				}
 			],
@@ -381,8 +381,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Cinzel",
-				"body": "Raleway"
+				"heading": "Playfair Display",
+				"body": "Montserrat"
 			},
 			"stack": [
 				"Astro 7",
@@ -421,7 +421,7 @@
 					"laptop": {
 						"src": "/marketplace/aesan/shop-laptop.webp",
 						"width": 1200,
-						"height": 6610
+						"height": 6667
 					},
 					"tablet": {
 						"src": "/marketplace/aesan/shop-tablet.webp",
@@ -441,17 +441,17 @@
 					"laptop": {
 						"src": "/marketplace/aesan/product-laptop.webp",
 						"width": 1200,
-						"height": 4363
+						"height": 4470
 					},
 					"tablet": {
 						"src": "/marketplace/aesan/product-tablet.webp",
 						"width": 820,
-						"height": 6747
+						"height": 6817
 					},
 					"mobile": {
 						"src": "/marketplace/aesan/product-mobile.webp",
 						"width": 480,
-						"height": 10585
+						"height": 10865
 					}
 				},
 				{
@@ -461,17 +461,17 @@
 					"laptop": {
 						"src": "/marketplace/aesan/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1542
+						"height": 1580
 					},
 					"tablet": {
 						"src": "/marketplace/aesan/checkout-tablet.webp",
 						"width": 820,
-						"height": 2683
+						"height": 2706
 					},
 					"mobile": {
 						"src": "/marketplace/aesan/checkout-mobile.webp",
 						"width": 480,
-						"height": 4223
+						"height": 4300
 					}
 				},
 				{
@@ -481,17 +481,17 @@
 					"laptop": {
 						"src": "/marketplace/aesan/bespoke-laptop.webp",
 						"width": 1200,
-						"height": 3735
+						"height": 3738
 					},
 					"tablet": {
 						"src": "/marketplace/aesan/bespoke-tablet.webp",
 						"width": 820,
-						"height": 5420
+						"height": 5464
 					},
 					"mobile": {
 						"src": "/marketplace/aesan/bespoke-mobile.webp",
 						"width": 480,
-						"height": 9226
+						"height": 9216
 					}
 				}
 			],
@@ -504,7 +504,7 @@
 			"tagline": "Couture discipline, ready to wear",
 			"summary": "Wibhawa is a fictional Jakarta luxury house that makes evening wear, tailoring and day pieces with couture construction in runs of under twenty, and fits clients at a private salon in Menteng. The template presents the store as a lookbook first, one look per screen, with a fade gallery and detail mode, a noir bag drawer with packaging and gift notes, salon appointment booking and an Indonesian checkout.",
 			"highlights": [
-				"A full-width Italiana wordmark on the home page that shrinks into the header as you scroll",
+				"A full-width Cormorant Garamond wordmark on the home page that shrinks into the header as you scroll",
 				"One look per screen shop with arrow keys, a look counter and swipe, plus a quiet three-column index view",
 				"Slow cross-fade product gallery with a detail mode of stitch close-ups and colour swatches that change the look",
 				"Private salon booking: service, a Jakarta calendar with Mondays closed, time slots and stylists",
@@ -544,7 +544,7 @@
 				}
 			],
 			"typography": {
-				"heading": "Italiana",
+				"heading": "Cormorant Garamond",
 				"body": "Montserrat"
 			},
 			"stack": [
@@ -603,17 +603,17 @@
 					"laptop": {
 						"src": "/marketplace/wibhawa/product-laptop.webp",
 						"width": 1200,
-						"height": 4450
+						"height": 4463
 					},
 					"tablet": {
 						"src": "/marketplace/wibhawa/product-tablet.webp",
 						"width": 820,
-						"height": 6372
+						"height": 6365
 					},
 					"mobile": {
 						"src": "/marketplace/wibhawa/product-mobile.webp",
 						"width": 480,
-						"height": 9294
+						"height": 9172
 					}
 				},
 				{
@@ -623,7 +623,7 @@
 					"laptop": {
 						"src": "/marketplace/wibhawa/checkout-laptop.webp",
 						"width": 1200,
-						"height": 2043
+						"height": 2062
 					},
 					"tablet": {
 						"src": "/marketplace/wibhawa/checkout-tablet.webp",
@@ -633,7 +633,7 @@
 					"mobile": {
 						"src": "/marketplace/wibhawa/checkout-mobile.webp",
 						"width": 480,
-						"height": 4486
+						"height": 4484
 					}
 				},
 				{
@@ -643,17 +643,17 @@
 					"laptop": {
 						"src": "/marketplace/wibhawa/appointments-laptop.webp",
 						"width": 1200,
-						"height": 4755
+						"height": 4743
 					},
 					"tablet": {
 						"src": "/marketplace/wibhawa/appointments-tablet.webp",
 						"width": 820,
-						"height": 6910
+						"height": 6877
 					},
 					"mobile": {
 						"src": "/marketplace/wibhawa/appointments-mobile.webp",
 						"width": 480,
-						"height": 11024
+						"height": 11020
 					}
 				}
 			],
@@ -711,8 +711,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Literata",
-				"body": "Hanken Grotesk"
+				"heading": "Poppins",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -731,17 +731,17 @@
 					"laptop": {
 						"src": "/marketplace/rupaneka/home-laptop.webp",
 						"width": 1200,
-						"height": 4548
+						"height": 4423
 					},
 					"tablet": {
 						"src": "/marketplace/rupaneka/home-tablet.webp",
 						"width": 820,
-						"height": 7012
+						"height": 6903
 					},
 					"mobile": {
 						"src": "/marketplace/rupaneka/home-mobile.webp",
 						"width": 480,
-						"height": 9872
+						"height": 9759
 					}
 				},
 				{
@@ -751,7 +751,7 @@
 					"laptop": {
 						"src": "/marketplace/rupaneka/shop-laptop.webp",
 						"width": 1200,
-						"height": 5354
+						"height": 5365
 					},
 					"tablet": {
 						"src": "/marketplace/rupaneka/shop-tablet.webp",
@@ -761,7 +761,7 @@
 					"mobile": {
 						"src": "/marketplace/rupaneka/shop-mobile.webp",
 						"width": 480,
-						"height": 9390
+						"height": 9552
 					}
 				},
 				{
@@ -771,17 +771,17 @@
 					"laptop": {
 						"src": "/marketplace/rupaneka/product-laptop.webp",
 						"width": 1200,
-						"height": 4243
+						"height": 4242
 					},
 					"tablet": {
 						"src": "/marketplace/rupaneka/product-tablet.webp",
 						"width": 820,
-						"height": 7739
+						"height": 7757
 					},
 					"mobile": {
 						"src": "/marketplace/rupaneka/product-mobile.webp",
 						"width": 480,
-						"height": 10274
+						"height": 10314
 					}
 				},
 				{
@@ -791,17 +791,17 @@
 					"laptop": {
 						"src": "/marketplace/rupaneka/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1382
+						"height": 1376
 					},
 					"tablet": {
 						"src": "/marketplace/rupaneka/checkout-tablet.webp",
 						"width": 820,
-						"height": 2474
+						"height": 2469
 					},
 					"mobile": {
 						"src": "/marketplace/rupaneka/checkout-mobile.webp",
 						"width": 480,
-						"height": 3951
+						"height": 3937
 					}
 				},
 				{
@@ -811,17 +811,17 @@
 					"laptop": {
 						"src": "/marketplace/rupaneka/fit-finder-laptop.webp",
 						"width": 1200,
-						"height": 1668
+						"height": 1634
 					},
 					"tablet": {
 						"src": "/marketplace/rupaneka/fit-finder-tablet.webp",
 						"width": 820,
-						"height": 2597
+						"height": 2538
 					},
 					"mobile": {
 						"src": "/marketplace/rupaneka/fit-finder-mobile.webp",
 						"width": 480,
-						"height": 4245
+						"height": 4213
 					}
 				}
 			],
@@ -884,8 +884,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Young Serif",
-				"body": "Nunito Sans"
+				"heading": "Comfortaa",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -903,12 +903,12 @@
 					"laptop": {
 						"src": "/marketplace/halimun/home-laptop.webp",
 						"width": 1200,
-						"height": 6354
+						"height": 6278
 					},
 					"tablet": {
 						"src": "/marketplace/halimun/home-tablet.webp",
 						"width": 820,
-						"height": 7643
+						"height": 7564
 					},
 					"mobile": {
 						"src": "/marketplace/halimun/home-mobile.webp",
@@ -923,17 +923,17 @@
 					"laptop": {
 						"src": "/marketplace/halimun/shop-laptop.webp",
 						"width": 1200,
-						"height": 4710
+						"height": 4722
 					},
 					"tablet": {
 						"src": "/marketplace/halimun/shop-tablet.webp",
 						"width": 820,
-						"height": 6718
+						"height": 6931
 					},
 					"mobile": {
 						"src": "/marketplace/halimun/shop-mobile.webp",
 						"width": 480,
-						"height": 9446
+						"height": 9572
 					}
 				},
 				{
@@ -943,17 +943,17 @@
 					"laptop": {
 						"src": "/marketplace/halimun/product-laptop.webp",
 						"width": 1200,
-						"height": 4358
+						"height": 4338
 					},
 					"tablet": {
 						"src": "/marketplace/halimun/product-tablet.webp",
 						"width": 820,
-						"height": 6101
+						"height": 6205
 					},
 					"mobile": {
 						"src": "/marketplace/halimun/product-mobile.webp",
 						"width": 480,
-						"height": 10368
+						"height": 10453
 					}
 				},
 				{
@@ -963,17 +963,17 @@
 					"laptop": {
 						"src": "/marketplace/halimun/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1617
+						"height": 1625
 					},
 					"tablet": {
 						"src": "/marketplace/halimun/checkout-tablet.webp",
 						"width": 820,
-						"height": 2707
+						"height": 2701
 					},
 					"mobile": {
 						"src": "/marketplace/halimun/checkout-mobile.webp",
 						"width": 480,
-						"height": 3460
+						"height": 3486
 					}
 				},
 				{
@@ -983,17 +983,17 @@
 					"laptop": {
 						"src": "/marketplace/halimun/colour-match-laptop.webp",
 						"width": 1200,
-						"height": 2389
+						"height": 2385
 					},
 					"tablet": {
 						"src": "/marketplace/halimun/colour-match-tablet.webp",
 						"width": 820,
-						"height": 4272
+						"height": 4281
 					},
 					"mobile": {
 						"src": "/marketplace/halimun/colour-match-mobile.webp",
 						"width": 480,
-						"height": 6820
+						"height": 6927
 					}
 				}
 			],
@@ -1051,8 +1051,8 @@
 				}
 			],
 			"typography": {
-				"heading": "DM Serif Display",
-				"body": "Public Sans"
+				"heading": "Playfair Display",
+				"body": "Instrument Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -1090,7 +1090,7 @@
 					"laptop": {
 						"src": "/marketplace/lontar/shop-laptop.webp",
 						"width": 1200,
-						"height": 5889
+						"height": 5892
 					},
 					"tablet": {
 						"src": "/marketplace/lontar/shop-tablet.webp",
@@ -1100,7 +1100,7 @@
 					"mobile": {
 						"src": "/marketplace/lontar/shop-mobile.webp",
 						"width": 480,
-						"height": 10423
+						"height": 10351
 					}
 				},
 				{
@@ -1110,17 +1110,17 @@
 					"laptop": {
 						"src": "/marketplace/lontar/product-laptop.webp",
 						"width": 1200,
-						"height": 4182
+						"height": 4185
 					},
 					"tablet": {
 						"src": "/marketplace/lontar/product-tablet.webp",
 						"width": 820,
-						"height": 7636
+						"height": 7594
 					},
 					"mobile": {
 						"src": "/marketplace/lontar/product-mobile.webp",
 						"width": 480,
-						"height": 9577
+						"height": 9525
 					}
 				},
 				{
@@ -1130,17 +1130,17 @@
 					"laptop": {
 						"src": "/marketplace/lontar/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1861
+						"height": 1863
 					},
 					"tablet": {
 						"src": "/marketplace/lontar/checkout-tablet.webp",
 						"width": 820,
-						"height": 2136
+						"height": 2138
 					},
 					"mobile": {
 						"src": "/marketplace/lontar/checkout-mobile.webp",
 						"width": 480,
-						"height": 3657
+						"height": 3660
 					}
 				},
 				{
@@ -1150,12 +1150,12 @@
 					"laptop": {
 						"src": "/marketplace/lontar/weavers-laptop.webp",
 						"width": 1200,
-						"height": 5020
+						"height": 5018
 					},
 					"tablet": {
 						"src": "/marketplace/lontar/weavers-tablet.webp",
 						"width": 820,
-						"height": 7876
+						"height": 7870
 					},
 					"mobile": {
 						"src": "/marketplace/lontar/weavers-mobile.webp",
@@ -1385,8 +1385,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Libre Caslon Display",
-				"body": "Libre Franklin"
+				"heading": "Playfair Display",
+				"body": "Poppins"
 			},
 			"stack": [
 				"Astro 7",
@@ -1409,7 +1409,7 @@
 					"tablet": {
 						"src": "/marketplace/pusakara/home-tablet.webp",
 						"width": 820,
-						"height": 8291
+						"height": 8421
 					},
 					"mobile": {
 						"src": "/marketplace/pusakara/home-mobile.webp",
@@ -1429,12 +1429,12 @@
 					"tablet": {
 						"src": "/marketplace/pusakara/shop-tablet.webp",
 						"width": 820,
-						"height": 6776
+						"height": 6786
 					},
 					"mobile": {
 						"src": "/marketplace/pusakara/shop-mobile.webp",
 						"width": 480,
-						"height": 10766
+						"height": 10935
 					}
 				},
 				{
@@ -1444,12 +1444,12 @@
 					"laptop": {
 						"src": "/marketplace/pusakara/product-laptop.webp",
 						"width": 1200,
-						"height": 4743
+						"height": 4763
 					},
 					"tablet": {
 						"src": "/marketplace/pusakara/product-tablet.webp",
 						"width": 820,
-						"height": 6000
+						"height": 6069
 					},
 					"mobile": {
 						"src": "/marketplace/pusakara/product-mobile.webp",
@@ -1469,12 +1469,12 @@
 					"tablet": {
 						"src": "/marketplace/pusakara/checkout-tablet.webp",
 						"width": 820,
-						"height": 2662
+						"height": 2672
 					},
 					"mobile": {
 						"src": "/marketplace/pusakara/checkout-mobile.webp",
 						"width": 480,
-						"height": 4654
+						"height": 4730
 					}
 				},
 				{
@@ -1484,12 +1484,12 @@
 					"laptop": {
 						"src": "/marketplace/pusakara/authenticity-laptop.webp",
 						"width": 1200,
-						"height": 5625
+						"height": 5648
 					},
 					"tablet": {
 						"src": "/marketplace/pusakara/authenticity-tablet.webp",
 						"width": 820,
-						"height": 7706
+						"height": 8090
 					},
 					"mobile": {
 						"src": "/marketplace/pusakara/authenticity-mobile.webp",
@@ -1557,8 +1557,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Bebas Neue",
-				"body": "Barlow"
+				"heading": "Freeman",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -1596,7 +1596,7 @@
 					"laptop": {
 						"src": "/marketplace/brisikk/shop-laptop.webp",
 						"width": 1200,
-						"height": 6443
+						"height": 6587
 					},
 					"tablet": {
 						"src": "/marketplace/brisikk/shop-tablet.webp",
@@ -1616,17 +1616,17 @@
 					"laptop": {
 						"src": "/marketplace/brisikk/product-laptop.webp",
 						"width": 1200,
-						"height": 4011
+						"height": 4137
 					},
 					"tablet": {
 						"src": "/marketplace/brisikk/product-tablet.webp",
 						"width": 820,
-						"height": 5697
+						"height": 5957
 					},
 					"mobile": {
 						"src": "/marketplace/brisikk/product-mobile.webp",
 						"width": 480,
-						"height": 9174
+						"height": 9458
 					}
 				},
 				{
@@ -1636,17 +1636,17 @@
 					"laptop": {
 						"src": "/marketplace/brisikk/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1518
+						"height": 1558
 					},
 					"tablet": {
 						"src": "/marketplace/brisikk/checkout-tablet.webp",
 						"width": 820,
-						"height": 2640
+						"height": 2639
 					},
 					"mobile": {
 						"src": "/marketplace/brisikk/checkout-mobile.webp",
 						"width": 480,
-						"height": 3719
+						"height": 3878
 					}
 				},
 				{
@@ -1656,17 +1656,17 @@
 					"laptop": {
 						"src": "/marketplace/brisikk/raffle-laptop.webp",
 						"width": 1200,
-						"height": 3149
+						"height": 3199
 					},
 					"tablet": {
 						"src": "/marketplace/brisikk/raffle-tablet.webp",
 						"width": 820,
-						"height": 5530
+						"height": 5629
 					},
 					"mobile": {
 						"src": "/marketplace/brisikk/raffle-mobile.webp",
 						"width": 480,
-						"height": 7412
+						"height": 7675
 					}
 				}
 			],
@@ -1724,8 +1724,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Gilda Display",
-				"body": "Mulish"
+				"heading": "Baskervville",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -1763,12 +1763,12 @@
 					"laptop": {
 						"src": "/marketplace/kesawan/shop-laptop.webp",
 						"width": 1200,
-						"height": 5136
+						"height": 5135
 					},
 					"tablet": {
 						"src": "/marketplace/kesawan/shop-tablet.webp",
 						"width": 820,
-						"height": 8657
+						"height": 8764
 					},
 					"mobile": {
 						"src": "/marketplace/kesawan/shop-mobile.webp",
@@ -1788,7 +1788,7 @@
 					"tablet": {
 						"src": "/marketplace/kesawan/product-tablet.webp",
 						"width": 820,
-						"height": 7749
+						"height": 7777
 					},
 					"mobile": {
 						"src": "/marketplace/kesawan/product-mobile.webp",
@@ -1803,17 +1803,17 @@
 					"laptop": {
 						"src": "/marketplace/kesawan/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1828
+						"height": 1833
 					},
 					"tablet": {
 						"src": "/marketplace/kesawan/checkout-tablet.webp",
 						"width": 820,
-						"height": 2753
+						"height": 2755
 					},
 					"mobile": {
 						"src": "/marketplace/kesawan/checkout-mobile.webp",
 						"width": 480,
-						"height": 4474
+						"height": 4501
 					}
 				},
 				{
@@ -1823,12 +1823,12 @@
 					"laptop": {
 						"src": "/marketplace/kesawan/measure-laptop.webp",
 						"width": 1200,
-						"height": 4978
+						"height": 5028
 					},
 					"tablet": {
 						"src": "/marketplace/kesawan/measure-tablet.webp",
 						"width": 820,
-						"height": 6733
+						"height": 6829
 					},
 					"mobile": {
 						"src": "/marketplace/kesawan/measure-mobile.webp",
@@ -1844,55 +1844,60 @@
 			"name": "Piksi",
 			"category": "e-commerce",
 			"tagline": "Tiny pixels, big mischief",
-			"summary": "Piksi is a fictional Malang streetwear studio that makes Y2K baby tees, track jackets, cargo skirts and patch jackets covered in original pixel art and three mascot characters. The template lets shoppers browse a retro OS desktop of product windows, filter by mascot, colour and size, design a custom patch jacket by dragging patches onto it and check out with Indonesian couriers and payments.",
+			"summary": "Piksi is a fictional Malang streetwear studio that makes Y2K baby tees, track jackets, cargo skirts and patch jackets covered in original pixel art and three mascot characters. The template lets shoppers browse a white, pink and ultramarine shop with two-tone headlines and street photography, filter by mascot, colour and size, design a custom patch jacket by dragging patches onto it and check out with Indonesian couriers and payments.",
 			"highlights": [
-				"Retro OS desktop: every section is a window with a title bar, working minimise and closable promo windows",
-				"Start-menu mega menu, browser-tab navigation on laptops and a taskbar bottom nav on phones",
+				"Two-tone Unbounded headlines in slate, pink and ultramarine on white, with Work Sans body and mono file-name captions",
+				"Mega menu from the Shop link, pill search, and a bottom bar with menu, shop, search, customiser and account on phones",
 				"Patch jacket customiser: drag 10 original patches onto front and back, arrow-key moves, live price and saved designs",
-				"Product windows with filename names, mascot, colour, size and price filters and sort kept in the URL",
-				"Downloads-window bag drawer, PIKSI2K promo, free shipping bar and a setup-wizard checkout with QRIS",
-				"Piksi, a pixel pixie perched in the hero title bar, follows the pointer with her eyes; static for reduced motion"
+				"Dense product grid with mascot, colour, size and price filters as pills and sort kept in the URL",
+				"Bag drawer, PIKSI2K promo, free shipping bar and a four-step checkout with QRIS, virtual accounts and e-wallets",
+				"Piksi, a pink pixel pixie peeking over the mascot section, follows the pointer with her eyes; static for reduced motion"
 			],
 			"palette": [
 				{
-					"name": "Desktop",
-					"hex": "#C9D6F2",
-					"role": "Page ground with a dotted desktop pattern"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground, cards and inputs"
 				},
 				{
 					"name": "Ink",
-					"hex": "#111111",
-					"role": "Text, borders, bevels and hard pixel shadows"
+					"hex": "#010101",
+					"role": "Text, outline buttons and selected pills"
 				},
 				{
-					"name": "Pink",
-					"hex": "#FF7AC6",
-					"role": "Primary buttons with ink text, stickers and highlights"
+					"name": "Hot pink",
+					"hex": "#EC4A7B",
+					"role": "Accent half of two-tone headlines, the wordmark and progress bars"
 				},
 				{
-					"name": "Window",
-					"hex": "#FFFFFF",
-					"role": "Window panels, inputs and cards"
+					"name": "Pink deep",
+					"hex": "#C42A5A",
+					"role": "Primary buttons with white text, small pink text and the bag count"
 				},
 				{
-					"name": "Blue",
-					"hex": "#3949FF",
-					"role": "Title bars with white text, links on white and selected states"
+					"name": "Blush",
+					"hex": "#FBC7D5",
+					"role": "Mascot section, badges and the hero arrow pill"
 				},
 				{
-					"name": "Lemon",
-					"hex": "#FFE66D",
-					"role": "Notifications, badges and tooltips with ink text"
+					"name": "Ultramarine",
+					"hex": "#060097",
+					"role": "Announcement bar, footer, links and focus rings"
 				},
 				{
-					"name": "Face",
-					"hex": "#EEF2FC",
-					"role": "Button faces, toolbars and status bars"
+					"name": "Mist",
+					"hex": "#F4F4F4",
+					"role": "Photo grounds, search field and soft panels"
+				},
+				{
+					"name": "Slate",
+					"hex": "#67768E",
+					"role": "Grey half of two-tone headlines and muted text"
 				}
 			],
 			"typography": {
-				"heading": "Archivo Black",
-				"body": "Space Mono"
+				"heading": "Unbounded",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -1910,17 +1915,17 @@
 					"laptop": {
 						"src": "/marketplace/piksi/home-laptop.webp",
 						"width": 1200,
-						"height": 5497
+						"height": 4833
 					},
 					"tablet": {
 						"src": "/marketplace/piksi/home-tablet.webp",
 						"width": 820,
-						"height": 7810
+						"height": 6583
 					},
 					"mobile": {
 						"src": "/marketplace/piksi/home-mobile.webp",
 						"width": 480,
-						"height": 11077
+						"height": 9989
 					}
 				},
 				{
@@ -1930,17 +1935,17 @@
 					"laptop": {
 						"src": "/marketplace/piksi/shop-laptop.webp",
 						"width": 1200,
-						"height": 5812
+						"height": 3923
 					},
 					"tablet": {
 						"src": "/marketplace/piksi/shop-tablet.webp",
 						"width": 820,
-						"height": 6519
+						"height": 5947
 					},
 					"mobile": {
 						"src": "/marketplace/piksi/shop-mobile.webp",
 						"width": 480,
-						"height": 9983
+						"height": 8661
 					}
 				},
 				{
@@ -1950,17 +1955,17 @@
 					"laptop": {
 						"src": "/marketplace/piksi/product-laptop.webp",
 						"width": 1200,
-						"height": 3077
+						"height": 2898
 					},
 					"tablet": {
 						"src": "/marketplace/piksi/product-tablet.webp",
 						"width": 820,
-						"height": 4960
+						"height": 3857
 					},
 					"mobile": {
 						"src": "/marketplace/piksi/product-mobile.webp",
 						"width": 480,
-						"height": 7729
+						"height": 7314
 					}
 				},
 				{
@@ -1970,17 +1975,17 @@
 					"laptop": {
 						"src": "/marketplace/piksi/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1363
+						"height": 1502
 					},
 					"tablet": {
 						"src": "/marketplace/piksi/checkout-tablet.webp",
 						"width": 820,
-						"height": 2552
+						"height": 2880
 					},
 					"mobile": {
 						"src": "/marketplace/piksi/checkout-mobile.webp",
 						"width": 480,
-						"height": 4177
+						"height": 4471
 					}
 				},
 				{
@@ -1990,17 +1995,17 @@
 					"laptop": {
 						"src": "/marketplace/piksi/custom-laptop.webp",
 						"width": 1200,
-						"height": 2294
+						"height": 2242
 					},
 					"tablet": {
 						"src": "/marketplace/piksi/custom-tablet.webp",
 						"width": 820,
-						"height": 3492
+						"height": 3375
 					},
 					"mobile": {
 						"src": "/marketplace/piksi/custom-mobile.webp",
 						"width": 480,
-						"height": 6331
+						"height": 6378
 					}
 				}
 			],
@@ -2058,8 +2063,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Darker Grotesque",
-				"body": "IBM Plex Mono"
+				"heading": "Montserrat",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -2097,17 +2102,17 @@
 					"laptop": {
 						"src": "/marketplace/welirang/shop-laptop.webp",
 						"width": 1200,
-						"height": 4224
+						"height": 4222
 					},
 					"tablet": {
 						"src": "/marketplace/welirang/shop-tablet.webp",
 						"width": 820,
-						"height": 6342
+						"height": 6326
 					},
 					"mobile": {
 						"src": "/marketplace/welirang/shop-mobile.webp",
 						"width": 480,
-						"height": 9895
+						"height": 9754
 					}
 				},
 				{
@@ -2117,12 +2122,12 @@
 					"laptop": {
 						"src": "/marketplace/welirang/product-laptop.webp",
 						"width": 1200,
-						"height": 5360
+						"height": 5163
 					},
 					"tablet": {
 						"src": "/marketplace/welirang/product-tablet.webp",
 						"width": 820,
-						"height": 8414
+						"height": 8153
 					},
 					"mobile": {
 						"src": "/marketplace/welirang/product-mobile.webp",
@@ -2137,17 +2142,17 @@
 					"laptop": {
 						"src": "/marketplace/welirang/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1425
+						"height": 1381
 					},
 					"tablet": {
 						"src": "/marketplace/welirang/checkout-tablet.webp",
 						"width": 820,
-						"height": 2415
+						"height": 2372
 					},
 					"mobile": {
 						"src": "/marketplace/welirang/checkout-mobile.webp",
 						"width": 480,
-						"height": 3663
+						"height": 3445
 					}
 				},
 				{
@@ -2157,17 +2162,17 @@
 					"laptop": {
 						"src": "/marketplace/welirang/layering-laptop.webp",
 						"width": 1200,
-						"height": 3201
+						"height": 3141
 					},
 					"tablet": {
 						"src": "/marketplace/welirang/layering-tablet.webp",
 						"width": 820,
-						"height": 5732
+						"height": 5561
 					},
 					"mobile": {
 						"src": "/marketplace/welirang/layering-mobile.webp",
 						"width": 480,
-						"height": 7515
+						"height": 7173
 					}
 				}
 			],
@@ -2180,58 +2185,53 @@
 			"tagline": "Canvas, rubber and heat, made in Cibaduyut",
 			"summary": "Vulcara is a fictional Bandung maker of vulcanised canvas sneakers that builds every pair on its own Cibaduyut line and documents each step, names its 28 craftspeople and publishes the cost of a pair. The template lets shoppers follow the ten-step build, filter low tops, high tops, slip-ons and kids pairs, turn a shoe through 24 frames, convert foot length to a size and check out with Indonesian couriers and payments.",
 			"highlights": [
-				"Home hero is a ten-step process strip: scroll-snapping with arrow keys on laptops, a vertical timeline on phones",
+				"Full-bleed factory hero with a centred Freeman headline and a mono On the line today ticker along its foot",
 				"Rotating strip on product pages: 24 drawn frames of the shoe, scrubbed by drag or slider and recoloured per swatch",
-				"Build log card per product with batch number, cure date, stitcher and inspector by name",
+				"Build log spec sheet per product with batch number, cure date, stitcher and inspector by name",
 				"Size guide converts foot length in cm to EU, UK, US and Vulcara sizes with the half size down rule for high tops",
-				"Bag drawer styled as a kraft shoebox label, VULCA10 promo and free shipping progress from Rp 500.000",
+				"Ten build steps as a photo carousel with arrow keys, a step rail and swipe on phones",
 				"Open costing: the Rp 359.000 price of a pair split into eight lines, plus all 28 people on the line"
 			],
 			"palette": [
 				{
-					"name": "Canvas",
-					"hex": "#F2EDE4",
-					"role": "Page ground"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground and buttons on dark bands"
 				},
 				{
-					"name": "Carbon",
-					"hex": "#1D1D1B",
-					"role": "Text, primary buttons and dark bands"
+					"name": "Ink",
+					"hex": "#111111",
+					"role": "Text, primary buttons, the footer and dark bands"
 				},
 				{
-					"name": "Foxing blue",
+					"name": "Tile",
+					"hex": "#F5F5F5",
+					"role": "Product tiles, panels and the bag summary"
+				},
+				{
+					"name": "Grey",
+					"hex": "#707072",
+					"role": "Secondary text and form borders"
+				},
+				{
+					"name": "Signal red",
+					"hex": "#E2261C",
+					"role": "Sale, low stock, the bag count and the ticker dot"
+				},
+				{
+					"name": "Heritage cobalt",
 					"hex": "#2D5DA8",
-					"role": "Links, stripe accents and selected states"
+					"role": "The logo stripe only"
 				},
 				{
-					"name": "Foxing red",
-					"hex": "#E04A2F",
-					"role": "Stripe accents, low-stock dots and large accents"
-				},
-				{
-					"name": "Kraft",
-					"hex": "#C7A26B",
-					"role": "Box textures, labels, the bag drawer and badges"
-				},
-				{
-					"name": "Canvas deep",
-					"hex": "#E6DCCC",
-					"role": "Photo grounds and section bands"
-				},
-				{
-					"name": "Paper",
-					"hex": "#FBF8F2",
-					"role": "Cards, labels and form fields"
-				},
-				{
-					"name": "Red deep",
-					"hex": "#B8361D",
-					"role": "Small low-stock and error text"
+					"name": "Hairline",
+					"hex": "#E5E5E5",
+					"role": "Dividers between rows and sections"
 				}
 			],
 			"typography": {
-				"heading": "Oswald",
-				"body": "Merriweather Sans"
+				"heading": "Freeman",
+				"body": "Instrument Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -2250,17 +2250,17 @@
 					"laptop": {
 						"src": "/marketplace/vulcara/home-laptop.webp",
 						"width": 1200,
-						"height": 5918
+						"height": 6573
 					},
 					"tablet": {
 						"src": "/marketplace/vulcara/home-tablet.webp",
 						"width": 820,
-						"height": 8953
+						"height": 8975
 					},
 					"mobile": {
 						"src": "/marketplace/vulcara/home-mobile.webp",
 						"width": 480,
-						"height": 11077
+						"height": 11004
 					}
 				},
 				{
@@ -2270,17 +2270,17 @@
 					"laptop": {
 						"src": "/marketplace/vulcara/shop-laptop.webp",
 						"width": 1200,
-						"height": 5125
+						"height": 5445
 					},
 					"tablet": {
 						"src": "/marketplace/vulcara/shop-tablet.webp",
 						"width": 820,
-						"height": 8944
+						"height": 9000
 					},
 					"mobile": {
 						"src": "/marketplace/vulcara/shop-mobile.webp",
 						"width": 480,
-						"height": 7573
+						"height": 7930
 					}
 				},
 				{
@@ -2290,17 +2290,17 @@
 					"laptop": {
 						"src": "/marketplace/vulcara/product-laptop.webp",
 						"width": 1200,
-						"height": 4090
+						"height": 4409
 					},
 					"tablet": {
 						"src": "/marketplace/vulcara/product-tablet.webp",
 						"width": 820,
-						"height": 6494
+						"height": 6625
 					},
 					"mobile": {
 						"src": "/marketplace/vulcara/product-mobile.webp",
 						"width": 480,
-						"height": 9978
+						"height": 10310
 					}
 				},
 				{
@@ -2310,17 +2310,17 @@
 					"laptop": {
 						"src": "/marketplace/vulcara/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1545
+						"height": 1514
 					},
 					"tablet": {
 						"src": "/marketplace/vulcara/checkout-tablet.webp",
 						"width": 820,
-						"height": 2721
+						"height": 2652
 					},
 					"mobile": {
 						"src": "/marketplace/vulcara/checkout-mobile.webp",
 						"width": 480,
-						"height": 3927
+						"height": 3790
 					}
 				},
 				{
@@ -2330,17 +2330,17 @@
 					"laptop": {
 						"src": "/marketplace/vulcara/size-guide-laptop.webp",
 						"width": 1200,
-						"height": 3764
+						"height": 3676
 					},
 					"tablet": {
 						"src": "/marketplace/vulcara/size-guide-tablet.webp",
 						"width": 820,
-						"height": 6631
+						"height": 6685
 					},
 					"mobile": {
 						"src": "/marketplace/vulcara/size-guide-mobile.webp",
 						"width": 480,
-						"height": 10519
+						"height": 10666
 					}
 				}
 			],
@@ -2398,8 +2398,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Big Shoulders Display",
-				"body": "Chivo"
+				"heading": "system-ui",
+				"body": "system-ui"
 			},
 			"stack": [
 				"Astro 7",
@@ -2417,12 +2417,12 @@
 					"laptop": {
 						"src": "/marketplace/bursole/home-laptop.webp",
 						"width": 1200,
-						"height": 4442
+						"height": 4383
 					},
 					"tablet": {
 						"src": "/marketplace/bursole/home-tablet.webp",
 						"width": 820,
-						"height": 7637
+						"height": 7506
 					},
 					"mobile": {
 						"src": "/marketplace/bursole/home-mobile.webp",
@@ -2437,17 +2437,17 @@
 					"laptop": {
 						"src": "/marketplace/bursole/shop-laptop.webp",
 						"width": 1200,
-						"height": 2681
+						"height": 2689
 					},
 					"tablet": {
 						"src": "/marketplace/bursole/shop-tablet.webp",
 						"width": 820,
-						"height": 5316
+						"height": 5317
 					},
 					"mobile": {
 						"src": "/marketplace/bursole/shop-mobile.webp",
 						"width": 480,
-						"height": 8113
+						"height": 8162
 					}
 				},
 				{
@@ -2457,17 +2457,17 @@
 					"laptop": {
 						"src": "/marketplace/bursole/product-laptop.webp",
 						"width": 1200,
-						"height": 3412
+						"height": 3396
 					},
 					"tablet": {
 						"src": "/marketplace/bursole/product-tablet.webp",
 						"width": 820,
-						"height": 4958
+						"height": 4920
 					},
 					"mobile": {
 						"src": "/marketplace/bursole/product-mobile.webp",
 						"width": 480,
-						"height": 7599
+						"height": 7607
 					}
 				},
 				{
@@ -2477,17 +2477,17 @@
 					"laptop": {
 						"src": "/marketplace/bursole/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1344
+						"height": 1385
 					},
 					"tablet": {
 						"src": "/marketplace/bursole/checkout-tablet.webp",
 						"width": 820,
-						"height": 2459
+						"height": 2456
 					},
 					"mobile": {
 						"src": "/marketplace/bursole/checkout-mobile.webp",
 						"width": 480,
-						"height": 3513
+						"height": 3553
 					}
 				},
 				{
@@ -2497,17 +2497,17 @@
 					"laptop": {
 						"src": "/marketplace/bursole/authentication-laptop.webp",
 						"width": 1200,
-						"height": 3392
+						"height": 3369
 					},
 					"tablet": {
 						"src": "/marketplace/bursole/authentication-tablet.webp",
 						"width": 820,
-						"height": 5271
+						"height": 5313
 					},
 					"mobile": {
 						"src": "/marketplace/bursole/authentication-mobile.webp",
 						"width": 480,
-						"height": 8558
+						"height": 8545
 					}
 				}
 			],
@@ -2570,8 +2570,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Albert Sans",
-				"body": "Spline Sans Mono"
+				"heading": "Instrument Sans",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -2589,12 +2589,12 @@
 					"laptop": {
 						"src": "/marketplace/persenta/home-laptop.webp",
 						"width": 1200,
-						"height": 5410
+						"height": 5389
 					},
 					"tablet": {
 						"src": "/marketplace/persenta/home-tablet.webp",
 						"width": 820,
-						"height": 7536
+						"height": 7535
 					},
 					"mobile": {
 						"src": "/marketplace/persenta/home-mobile.webp",
@@ -2609,17 +2609,17 @@
 					"laptop": {
 						"src": "/marketplace/persenta/shop-laptop.webp",
 						"width": 1200,
-						"height": 3393
+						"height": 3391
 					},
 					"tablet": {
 						"src": "/marketplace/persenta/shop-tablet.webp",
 						"width": 820,
-						"height": 5062
+						"height": 5078
 					},
 					"mobile": {
 						"src": "/marketplace/persenta/shop-mobile.webp",
 						"width": 480,
-						"height": 8146
+						"height": 8129
 					}
 				},
 				{
@@ -2629,12 +2629,12 @@
 					"laptop": {
 						"src": "/marketplace/persenta/product-laptop.webp",
 						"width": 1200,
-						"height": 5833
+						"height": 5849
 					},
 					"tablet": {
 						"src": "/marketplace/persenta/product-tablet.webp",
 						"width": 820,
-						"height": 7918
+						"height": 7920
 					},
 					"mobile": {
 						"src": "/marketplace/persenta/product-mobile.webp",
@@ -2649,17 +2649,17 @@
 					"laptop": {
 						"src": "/marketplace/persenta/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1425
+						"height": 1423
 					},
 					"tablet": {
 						"src": "/marketplace/persenta/checkout-tablet.webp",
 						"width": 820,
-						"height": 2383
+						"height": 2379
 					},
 					"mobile": {
 						"src": "/marketplace/persenta/checkout-mobile.webp",
 						"width": 480,
-						"height": 3630
+						"height": 3623
 					}
 				},
 				{
@@ -2737,8 +2737,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Marcellus",
-				"body": "Lato"
+				"heading": "Cormorant Garamond",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -2756,12 +2756,12 @@
 					"laptop": {
 						"src": "/marketplace/jampi/home-laptop.webp",
 						"width": 1200,
-						"height": 5867
+						"height": 6125
 					},
 					"tablet": {
 						"src": "/marketplace/jampi/home-tablet.webp",
 						"width": 820,
-						"height": 8642
+						"height": 8943
 					},
 					"mobile": {
 						"src": "/marketplace/jampi/home-mobile.webp",
@@ -2776,7 +2776,7 @@
 					"laptop": {
 						"src": "/marketplace/jampi/shop-laptop.webp",
 						"width": 1200,
-						"height": 5137
+						"height": 5263
 					},
 					"tablet": {
 						"src": "/marketplace/jampi/shop-tablet.webp",
@@ -2796,12 +2796,12 @@
 					"laptop": {
 						"src": "/marketplace/jampi/product-laptop.webp",
 						"width": 1200,
-						"height": 4708
+						"height": 4863
 					},
 					"tablet": {
 						"src": "/marketplace/jampi/product-tablet.webp",
 						"width": 820,
-						"height": 7282
+						"height": 7411
 					},
 					"mobile": {
 						"src": "/marketplace/jampi/product-mobile.webp",
@@ -2816,17 +2816,17 @@
 					"laptop": {
 						"src": "/marketplace/jampi/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1512
+						"height": 1554
 					},
 					"tablet": {
 						"src": "/marketplace/jampi/checkout-tablet.webp",
 						"width": 820,
-						"height": 2427
+						"height": 2514
 					},
 					"mobile": {
 						"src": "/marketplace/jampi/checkout-mobile.webp",
 						"width": 480,
-						"height": 3658
+						"height": 3762
 					}
 				},
 				{
@@ -2836,17 +2836,17 @@
 					"laptop": {
 						"src": "/marketplace/jampi/routine-laptop.webp",
 						"width": 1200,
-						"height": 2747
+						"height": 2882
 					},
 					"tablet": {
 						"src": "/marketplace/jampi/routine-tablet.webp",
 						"width": 820,
-						"height": 4114
+						"height": 4342
 					},
 					"mobile": {
 						"src": "/marketplace/jampi/routine-mobile.webp",
 						"width": 480,
-						"height": 7828
+						"height": 8247
 					}
 				}
 			],
@@ -2904,8 +2904,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Familjen Grotesk",
-				"body": "Atkinson Hyperlegible"
+				"heading": "Playfair Display",
+				"body": "Instrument Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -2963,17 +2963,17 @@
 					"laptop": {
 						"src": "/marketplace/hikayat/product-laptop.webp",
 						"width": 1200,
-						"height": 4067
+						"height": 4082
 					},
 					"tablet": {
 						"src": "/marketplace/hikayat/product-tablet.webp",
 						"width": 820,
-						"height": 7007
+						"height": 7024
 					},
 					"mobile": {
 						"src": "/marketplace/hikayat/product-mobile.webp",
 						"width": 480,
-						"height": 9772
+						"height": 9738
 					}
 				},
 				{
@@ -2983,17 +2983,17 @@
 					"laptop": {
 						"src": "/marketplace/hikayat/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1513
+						"height": 1511
 					},
 					"tablet": {
 						"src": "/marketplace/hikayat/checkout-tablet.webp",
 						"width": 820,
-						"height": 2809
+						"height": 2802
 					},
 					"mobile": {
 						"src": "/marketplace/hikayat/checkout-mobile.webp",
 						"width": 480,
-						"height": 4159
+						"height": 4154
 					}
 				},
 				{
@@ -3003,12 +3003,12 @@
 					"laptop": {
 						"src": "/marketplace/hikayat/care-service-laptop.webp",
 						"width": 1200,
-						"height": 4659
+						"height": 4650
 					},
 					"tablet": {
 						"src": "/marketplace/hikayat/care-service-tablet.webp",
 						"width": 820,
-						"height": 7542
+						"height": 7584
 					},
 					"mobile": {
 						"src": "/marketplace/hikayat/care-service-mobile.webp",
@@ -3026,8 +3026,8 @@
 			"tagline": "Every kilometre counts, so every shoe is measured",
 			"summary": "Odomi is a fictional running specialist in Simpang Lima, Semarang, that measures every shoe it sells for stack, drop, weight and stiffness and matches runners to shoes with data rather than hype. The template lets runners take a seven-question shoe finder, filter and plot the shop by the numbers, compare up to four shoes in a spec table kept in the URL and check out with Indonesian couriers and payments.",
 			"highlights": [
-				"Quiz-first home with an SVG hero sneaker that tilts in 3D toward the pointer, and a seven-question ranked shoe finder",
-				"Every product card shows stack, drop and weight bars on one shop-wide scale plus a cushioned to responsive slider",
+				"Full-bleed running photo hero with a lab read-out that follows the pointer, and a seven-question ranked shoe finder",
+				"Every product card shows stack, drop and weight as mono spec lines on one shop-wide scale plus a feel tick",
 				"Shop grid or cushioning versus weight scatter chart with focusable dots, a table fallback and filters kept in the URL",
 				"Stack and drop side profile drawn to scale in SVG with dimension lines, heel, forefoot, drop and plate",
 				"Compare up to four shoes in a spec table with best-in-row highlights, shareable through the URL",
@@ -3035,44 +3035,44 @@
 			],
 			"palette": [
 				{
-					"name": "Air",
-					"hex": "#F7FAFC",
-					"role": "Page ground"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground and cards"
 				},
 				{
-					"name": "Midnight",
-					"hex": "#0F172A",
-					"role": "Text, primary buttons and dark panels"
+					"name": "Ink",
+					"hex": "#111111",
+					"role": "Text, primary pills, selected states and the studio block"
 				},
 				{
-					"name": "Teal",
-					"hex": "#00C2A8",
-					"role": "Data highlights, chart fills and selected chips"
+					"name": "Snow",
+					"hex": "#F5F5F5",
+					"role": "Product tiles, panels and the finder step panel"
 				},
 				{
-					"name": "Coral",
-					"hex": "#FF5A5F",
-					"role": "Race and sale cues, comparison highlights"
+					"name": "Line",
+					"hex": "#E5E5E5",
+					"role": "Hairlines, spec bar tracks and chart gridlines"
 				},
 				{
-					"name": "Track",
-					"hex": "#E2E8F0",
-					"role": "Panels, chart gridlines and borders"
+					"name": "Grey",
+					"hex": "#707072",
+					"role": "Muted text and labels"
 				},
 				{
-					"name": "Gold",
-					"hex": "#FFD166",
-					"role": "Best match badges and score rings"
+					"name": "Run orange",
+					"hex": "#FF7334",
+					"role": "Accent: progress lines, active markers, race badges and the book button"
 				},
 				{
-					"name": "Teal ink",
-					"hex": "#00695F",
-					"role": "Small teal text that meets AA on air"
+					"name": "Orange ink",
+					"hex": "#B03B06",
+					"role": "Small orange text that meets AA on white"
 				}
 			],
 			"typography": {
-				"heading": "Tilt Warp",
-				"body": "Be Vietnam Pro"
+				"heading": "Instrument Sans",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -3090,7 +3090,7 @@
 					"laptop": {
 						"src": "/marketplace/odomi/home-laptop.webp",
 						"width": 1200,
-						"height": 6667
+						"height": 6482
 					},
 					"tablet": {
 						"src": "/marketplace/odomi/home-tablet.webp",
@@ -3110,17 +3110,17 @@
 					"laptop": {
 						"src": "/marketplace/odomi/shop-laptop.webp",
 						"width": 1200,
-						"height": 5463
+						"height": 5345
 					},
 					"tablet": {
 						"src": "/marketplace/odomi/shop-tablet.webp",
 						"width": 820,
-						"height": 9000
+						"height": 8521
 					},
 					"mobile": {
 						"src": "/marketplace/odomi/shop-mobile.webp",
 						"width": 480,
-						"height": 10609
+						"height": 10034
 					}
 				},
 				{
@@ -3130,12 +3130,12 @@
 					"laptop": {
 						"src": "/marketplace/odomi/product-laptop.webp",
 						"width": 1200,
-						"height": 5181
+						"height": 4807
 					},
 					"tablet": {
 						"src": "/marketplace/odomi/product-tablet.webp",
 						"width": 820,
-						"height": 8781
+						"height": 8193
 					},
 					"mobile": {
 						"src": "/marketplace/odomi/product-mobile.webp",
@@ -3150,17 +3150,17 @@
 					"laptop": {
 						"src": "/marketplace/odomi/checkout-payment-laptop.webp",
 						"width": 1200,
-						"height": 1599
+						"height": 1552
 					},
 					"tablet": {
 						"src": "/marketplace/odomi/checkout-payment-tablet.webp",
 						"width": 820,
-						"height": 2519
+						"height": 2470
 					},
 					"mobile": {
 						"src": "/marketplace/odomi/checkout-payment-mobile.webp",
 						"width": 480,
-						"height": 4055
+						"height": 3919
 					}
 				},
 				{
@@ -3170,17 +3170,17 @@
 					"laptop": {
 						"src": "/marketplace/odomi/shoe-finder-results-laptop.webp",
 						"width": 1200,
-						"height": 2163
+						"height": 2043
 					},
 					"tablet": {
 						"src": "/marketplace/odomi/shoe-finder-results-tablet.webp",
 						"width": 820,
-						"height": 3656
+						"height": 3667
 					},
 					"mobile": {
 						"src": "/marketplace/odomi/shoe-finder-results-mobile.webp",
 						"width": 480,
-						"height": 6032
+						"height": 5930
 					}
 				}
 			],
@@ -3238,8 +3238,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Alfa Slab One",
-				"body": "Red Hat Text"
+				"heading": "Playfair Display",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -3277,7 +3277,7 @@
 					"laptop": {
 						"src": "/marketplace/hulubalang/shop-laptop.webp",
 						"width": 1200,
-						"height": 6623
+						"height": 6593
 					},
 					"tablet": {
 						"src": "/marketplace/hulubalang/shop-tablet.webp",
@@ -3297,12 +3297,12 @@
 					"laptop": {
 						"src": "/marketplace/hulubalang/product-laptop.webp",
 						"width": 1200,
-						"height": 5507
+						"height": 5584
 					},
 					"tablet": {
 						"src": "/marketplace/hulubalang/product-tablet.webp",
 						"width": 820,
-						"height": 7944
+						"height": 8334
 					},
 					"mobile": {
 						"src": "/marketplace/hulubalang/product-mobile.webp",
@@ -3317,17 +3317,17 @@
 					"laptop": {
 						"src": "/marketplace/hulubalang/checkout-laptop.webp",
 						"width": 1200,
-						"height": 2144
+						"height": 2161
 					},
 					"tablet": {
 						"src": "/marketplace/hulubalang/checkout-tablet.webp",
 						"width": 820,
-						"height": 3123
+						"height": 3160
 					},
 					"mobile": {
 						"src": "/marketplace/hulubalang/checkout-mobile.webp",
 						"width": 480,
-						"height": 4369
+						"height": 4382
 					}
 				},
 				{
@@ -3337,17 +3337,17 @@
 					"laptop": {
 						"src": "/marketplace/hulubalang/barbershops-laptop.webp",
 						"width": 1200,
-						"height": 3048
+						"height": 3107
 					},
 					"tablet": {
 						"src": "/marketplace/hulubalang/barbershops-tablet.webp",
 						"width": 820,
-						"height": 8004
+						"height": 7614
 					},
 					"mobile": {
 						"src": "/marketplace/hulubalang/barbershops-mobile.webp",
 						"width": 480,
-						"height": 10446
+						"height": 10608
 					}
 				}
 			],
@@ -3405,8 +3405,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Gloock",
-				"body": "Lexend Deca"
+				"heading": "Baskervville",
+				"body": "Instrument Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -3424,12 +3424,12 @@
 					"laptop": {
 						"src": "/marketplace/tanahayu/home-laptop.webp",
 						"width": 1200,
-						"height": 6359
+						"height": 6332
 					},
 					"tablet": {
 						"src": "/marketplace/tanahayu/home-tablet.webp",
 						"width": 820,
-						"height": 8806
+						"height": 8693
 					},
 					"mobile": {
 						"src": "/marketplace/tanahayu/home-mobile.webp",
@@ -3444,7 +3444,7 @@
 					"laptop": {
 						"src": "/marketplace/tanahayu/shop-laptop.webp",
 						"width": 1200,
-						"height": 5396
+						"height": 4885
 					},
 					"tablet": {
 						"src": "/marketplace/tanahayu/shop-tablet.webp",
@@ -3464,12 +3464,12 @@
 					"laptop": {
 						"src": "/marketplace/tanahayu/product-laptop.webp",
 						"width": 1200,
-						"height": 5775
+						"height": 5701
 					},
 					"tablet": {
 						"src": "/marketplace/tanahayu/product-tablet.webp",
 						"width": 820,
-						"height": 8397
+						"height": 8350
 					},
 					"mobile": {
 						"src": "/marketplace/tanahayu/product-mobile.webp",
@@ -3484,17 +3484,17 @@
 					"laptop": {
 						"src": "/marketplace/tanahayu/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1989
+						"height": 2000
 					},
 					"tablet": {
 						"src": "/marketplace/tanahayu/checkout-tablet.webp",
 						"width": 820,
-						"height": 2892
+						"height": 2906
 					},
 					"mobile": {
 						"src": "/marketplace/tanahayu/checkout-mobile.webp",
 						"width": 480,
-						"height": 4489
+						"height": 4527
 					}
 				},
 				{
@@ -3572,8 +3572,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Lora",
-				"body": "Plus Jakarta Sans"
+				"heading": "Montserrat",
+				"body": "Montserrat"
 			},
 			"stack": [
 				"Astro 7",
@@ -3591,7 +3591,7 @@
 					"laptop": {
 						"src": "/marketplace/ekuator/home-laptop.webp",
 						"width": 1200,
-						"height": 5998
+						"height": 6199
 					},
 					"tablet": {
 						"src": "/marketplace/ekuator/home-tablet.webp",
@@ -3611,17 +3611,17 @@
 					"laptop": {
 						"src": "/marketplace/ekuator/shop-laptop.webp",
 						"width": 1200,
-						"height": 3593
+						"height": 3693
 					},
 					"tablet": {
 						"src": "/marketplace/ekuator/shop-tablet.webp",
 						"width": 820,
-						"height": 5790
+						"height": 5843
 					},
 					"mobile": {
 						"src": "/marketplace/ekuator/shop-mobile.webp",
 						"width": 480,
-						"height": 9305
+						"height": 9386
 					}
 				},
 				{
@@ -3631,17 +3631,17 @@
 					"laptop": {
 						"src": "/marketplace/ekuator/product-laptop.webp",
 						"width": 1200,
-						"height": 4141
+						"height": 4205
 					},
 					"tablet": {
 						"src": "/marketplace/ekuator/product-tablet.webp",
 						"width": 820,
-						"height": 7442
+						"height": 7478
 					},
 					"mobile": {
 						"src": "/marketplace/ekuator/product-mobile.webp",
 						"width": 480,
-						"height": 11045
+						"height": 11077
 					}
 				},
 				{
@@ -3651,17 +3651,17 @@
 					"laptop": {
 						"src": "/marketplace/ekuator/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1588
+						"height": 1649
 					},
 					"tablet": {
 						"src": "/marketplace/ekuator/checkout-tablet.webp",
 						"width": 820,
-						"height": 1893
+						"height": 1872
 					},
 					"mobile": {
 						"src": "/marketplace/ekuator/checkout-mobile.webp",
 						"width": 480,
-						"height": 3206
+						"height": 3252
 					}
 				},
 				{
@@ -3671,184 +3671,21 @@
 					"laptop": {
 						"src": "/marketplace/ekuator/sun-finder-laptop.webp",
 						"width": 1200,
-						"height": 2833
+						"height": 2878
 					},
 					"tablet": {
 						"src": "/marketplace/ekuator/sun-finder-tablet.webp",
 						"width": 820,
-						"height": 5287
+						"height": 5292
 					},
 					"mobile": {
 						"src": "/marketplace/ekuator/sun-finder-mobile.webp",
 						"width": 480,
-						"height": 6940
+						"height": 6997
 					}
 				}
 			],
 			"liveUrl": "https://templates.weaveward.com/ekuator/"
-		},
-		{
-			"slug": "ngejreng",
-			"name": "Ngejreng",
-			"category": "e-commerce",
-			"tagline": "Eye-popping colour, made to show",
-			"summary": "Ngejreng is a fictional Jakarta colour brand that mixes bold lip, cheek and eye colour in a Kemang lab: 48 shades built for Indonesian undertones and tested on 30 skin tones. The template lets shoppers browse a full-screen shade wall, dim it by undertone and formula, try shades on three sample models, find their undertone and check out with Indonesian couriers and payments.",
-			"highlights": [
-				"Full-screen shade wall of 48 colour tiles, 8, 6 or 4 columns, with names on hover or tap and a shades-like-this ring",
-				"Undertone, formula, finish, family and price filters dim tiles instead of removing them, all kept in the URL",
-				"Try-on simulation: lip or cheek tint on light, medium and deep sample models via blend modes, with an intensity slider",
-				"Swatch arm strip, shade picker that dims by undertone and reviews filtered by skin tone with wear hours",
-				"Three-question shade finder that saves your undertone and builds a shortlist of two shades per family",
-				"Bag drawer with shade chips and a complete-the-look liner, NGEJRENG20 promo and a four-step QRIS-ready checkout"
-			],
-			"palette": [
-				{
-					"name": "Blush",
-					"hex": "#FFF0F3",
-					"role": "Page ground"
-				},
-				{
-					"name": "Ink",
-					"hex": "#1A0A10",
-					"role": "Text, header, borders, dark bands and the footer"
-				},
-				{
-					"name": "Crimson",
-					"hex": "#D7263D",
-					"role": "Primary buttons and calls to action only"
-				},
-				{
-					"name": "Petal",
-					"hex": "#F49CBB",
-					"role": "Selected chips, the ticker and highlights, never text"
-				},
-				{
-					"name": "Plum",
-					"hex": "#5B1A2E",
-					"role": "Secondary text, hairlines and dark bands"
-				},
-				{
-					"name": "Rose mist",
-					"hex": "#FFC2D1",
-					"role": "Cards, sheets and review band"
-				}
-			],
-			"typography": {
-				"heading": "Abril Fatface",
-				"body": "Poppins"
-			},
-			"stack": [
-				"Astro 7",
-				"TypeScript",
-				"CSS custom properties",
-				"CSS mix-blend-mode",
-				"localStorage",
-				"@astrojs/sitemap",
-				"Fontsource"
-			],
-			"pages": [
-				{
-					"key": "home",
-					"name": "Home",
-					"path": "/",
-					"laptop": {
-						"src": "/marketplace/ngejreng/home-laptop.webp",
-						"width": 1200,
-						"height": 6667
-					},
-					"tablet": {
-						"src": "/marketplace/ngejreng/home-tablet.webp",
-						"width": 820,
-						"height": 9000
-					},
-					"mobile": {
-						"src": "/marketplace/ngejreng/home-mobile.webp",
-						"width": 480,
-						"height": 11077
-					}
-				},
-				{
-					"key": "shop",
-					"name": "Shop, shade wall",
-					"path": "/shop/",
-					"laptop": {
-						"src": "/marketplace/ngejreng/shop-laptop.webp",
-						"width": 1200,
-						"height": 2007
-					},
-					"tablet": {
-						"src": "/marketplace/ngejreng/shop-tablet.webp",
-						"width": 820,
-						"height": 3042
-					},
-					"mobile": {
-						"src": "/marketplace/ngejreng/shop-mobile.webp",
-						"width": 480,
-						"height": 4623
-					}
-				},
-				{
-					"key": "product",
-					"name": "Product",
-					"path": "/products/ngejreng-matte-liquid/",
-					"laptop": {
-						"src": "/marketplace/ngejreng/product-laptop.webp",
-						"width": 1200,
-						"height": 6398
-					},
-					"tablet": {
-						"src": "/marketplace/ngejreng/product-tablet.webp",
-						"width": 820,
-						"height": 9000
-					},
-					"mobile": {
-						"src": "/marketplace/ngejreng/product-mobile.webp",
-						"width": 480,
-						"height": 11077
-					}
-				},
-				{
-					"key": "checkout",
-					"name": "Checkout",
-					"path": "/checkout/",
-					"laptop": {
-						"src": "/marketplace/ngejreng/checkout-laptop.webp",
-						"width": 1200,
-						"height": 1958
-					},
-					"tablet": {
-						"src": "/marketplace/ngejreng/checkout-tablet.webp",
-						"width": 820,
-						"height": 2520
-					},
-					"mobile": {
-						"src": "/marketplace/ngejreng/checkout-mobile.webp",
-						"width": 480,
-						"height": 3865
-					}
-				},
-				{
-					"key": "shade-finder",
-					"name": "Shade finder",
-					"path": "/shade-finder/",
-					"laptop": {
-						"src": "/marketplace/ngejreng/shade-finder-laptop.webp",
-						"width": 1200,
-						"height": 3083
-					},
-					"tablet": {
-						"src": "/marketplace/ngejreng/shade-finder-tablet.webp",
-						"width": 820,
-						"height": 4073
-					},
-					"mobile": {
-						"src": "/marketplace/ngejreng/shade-finder-mobile.webp",
-						"width": 480,
-						"height": 6774
-					}
-				}
-			],
-			"liveUrl": "https://templates.weaveward.com/ngejreng/"
 		},
 		{
 			"slug": "jelipop",
@@ -3902,8 +3739,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Bagel Fat One",
-				"body": "Urbanist"
+				"heading": "Comfortaa",
+				"body": "Poppins"
 			},
 			"stack": [
 				"Astro 7",
@@ -3921,12 +3758,12 @@
 					"laptop": {
 						"src": "/marketplace/jelipop/home-laptop.webp",
 						"width": 1200,
-						"height": 6488
+						"height": 6667
 					},
 					"tablet": {
 						"src": "/marketplace/jelipop/home-tablet.webp",
 						"width": 820,
-						"height": 7787
+						"height": 8002
 					},
 					"mobile": {
 						"src": "/marketplace/jelipop/home-mobile.webp",
@@ -3941,17 +3778,17 @@
 					"laptop": {
 						"src": "/marketplace/jelipop/shop-laptop.webp",
 						"width": 1200,
-						"height": 4263
+						"height": 4341
 					},
 					"tablet": {
 						"src": "/marketplace/jelipop/shop-tablet.webp",
 						"width": 820,
-						"height": 6309
+						"height": 6375
 					},
 					"mobile": {
 						"src": "/marketplace/jelipop/shop-mobile.webp",
 						"width": 480,
-						"height": 9524
+						"height": 9674
 					}
 				},
 				{
@@ -3961,17 +3798,17 @@
 					"laptop": {
 						"src": "/marketplace/jelipop/product-laptop.webp",
 						"width": 1200,
-						"height": 4403
+						"height": 4625
 					},
 					"tablet": {
 						"src": "/marketplace/jelipop/product-tablet.webp",
 						"width": 820,
-						"height": 7005
+						"height": 7236
 					},
 					"mobile": {
 						"src": "/marketplace/jelipop/product-mobile.webp",
 						"width": 480,
-						"height": 10544
+						"height": 11039
 					}
 				},
 				{
@@ -3981,17 +3818,17 @@
 					"laptop": {
 						"src": "/marketplace/jelipop/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1671
+						"height": 1720
 					},
 					"tablet": {
 						"src": "/marketplace/jelipop/checkout-tablet.webp",
 						"width": 820,
-						"height": 2694
+						"height": 2739
 					},
 					"mobile": {
 						"src": "/marketplace/jelipop/checkout-mobile.webp",
 						"width": 480,
-						"height": 4028
+						"height": 4102
 					}
 				},
 				{
@@ -4001,17 +3838,17 @@
 					"laptop": {
 						"src": "/marketplace/jelipop/build-a-kit-laptop.webp",
 						"width": 1200,
-						"height": 4088
+						"height": 4155
 					},
 					"tablet": {
 						"src": "/marketplace/jelipop/build-a-kit-tablet.webp",
 						"width": 820,
-						"height": 6010
+						"height": 6102
 					},
 					"mobile": {
 						"src": "/marketplace/jelipop/build-a-kit-mobile.webp",
 						"width": 480,
-						"height": 9113
+						"height": 9135
 					}
 				}
 			],
@@ -4074,8 +3911,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Caprasimo",
-				"body": "Rethink Sans"
+				"heading": "Unbounded",
+				"body": "Poppins"
 			},
 			"stack": [
 				"Astro 7",
@@ -4093,7 +3930,7 @@
 					"laptop": {
 						"src": "/marketplace/tintarupa/home-laptop.webp",
 						"width": 1200,
-						"height": 6518
+						"height": 6318
 					},
 					"tablet": {
 						"src": "/marketplace/tintarupa/home-tablet.webp",
@@ -4113,7 +3950,7 @@
 					"laptop": {
 						"src": "/marketplace/tintarupa/shop-laptop.webp",
 						"width": 1200,
-						"height": 5655
+						"height": 5275
 					},
 					"tablet": {
 						"src": "/marketplace/tintarupa/shop-tablet.webp",
@@ -4133,12 +3970,12 @@
 					"laptop": {
 						"src": "/marketplace/tintarupa/product-laptop.webp",
 						"width": 1200,
-						"height": 5378
+						"height": 5281
 					},
 					"tablet": {
 						"src": "/marketplace/tintarupa/product-tablet.webp",
 						"width": 820,
-						"height": 8255
+						"height": 8442
 					},
 					"mobile": {
 						"src": "/marketplace/tintarupa/product-mobile.webp",
@@ -4153,17 +3990,17 @@
 					"laptop": {
 						"src": "/marketplace/tintarupa/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1700
+						"height": 1680
 					},
 					"tablet": {
 						"src": "/marketplace/tintarupa/checkout-tablet.webp",
 						"width": 820,
-						"height": 2234
+						"height": 2205
 					},
 					"mobile": {
 						"src": "/marketplace/tintarupa/checkout-mobile.webp",
 						"width": 480,
-						"height": 3738
+						"height": 3765
 					}
 				},
 				{
@@ -4173,12 +4010,12 @@
 					"laptop": {
 						"src": "/marketplace/tintarupa/gift-finder-laptop.webp",
 						"width": 1200,
-						"height": 4440
+						"height": 4201
 					},
 					"tablet": {
 						"src": "/marketplace/tintarupa/gift-finder-tablet.webp",
 						"width": 820,
-						"height": 6019
+						"height": 5955
 					},
 					"mobile": {
 						"src": "/marketplace/tintarupa/gift-finder-mobile.webp",
@@ -4241,8 +4078,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Shippori Mincho",
-				"body": "Zen Kaku Gothic New"
+				"heading": "Cormorant Garamond",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -4300,17 +4137,17 @@
 					"laptop": {
 						"src": "/marketplace/niskala/product-laptop.webp",
 						"width": 1200,
-						"height": 3108
+						"height": 3083
 					},
 					"tablet": {
 						"src": "/marketplace/niskala/product-tablet.webp",
 						"width": 820,
-						"height": 5764
+						"height": 5831
 					},
 					"mobile": {
 						"src": "/marketplace/niskala/product-mobile.webp",
 						"width": 480,
-						"height": 7259
+						"height": 7252
 					}
 				},
 				{
@@ -4320,17 +4157,17 @@
 					"laptop": {
 						"src": "/marketplace/niskala/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1637
+						"height": 1645
 					},
 					"tablet": {
 						"src": "/marketplace/niskala/checkout-tablet.webp",
 						"width": 820,
-						"height": 1869
+						"height": 1854
 					},
 					"mobile": {
 						"src": "/marketplace/niskala/checkout-mobile.webp",
 						"width": 480,
-						"height": 2841
+						"height": 2812
 					}
 				},
 				{
@@ -4413,8 +4250,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Spectral",
-				"body": "Schibsted Grotesk"
+				"heading": "Baskervville",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -4432,12 +4269,12 @@
 					"laptop": {
 						"src": "/marketplace/tekowa/home-laptop.webp",
 						"width": 1200,
-						"height": 6166
+						"height": 6044
 					},
 					"tablet": {
 						"src": "/marketplace/tekowa/home-tablet.webp",
 						"width": 820,
-						"height": 8919
+						"height": 8962
 					},
 					"mobile": {
 						"src": "/marketplace/tekowa/home-mobile.webp",
@@ -4462,7 +4299,7 @@
 					"mobile": {
 						"src": "/marketplace/tekowa/shop-mobile.webp",
 						"width": 480,
-						"height": 11077
+						"height": 8934
 					}
 				},
 				{
@@ -4472,12 +4309,12 @@
 					"laptop": {
 						"src": "/marketplace/tekowa/product-laptop.webp",
 						"width": 1200,
-						"height": 6667
+						"height": 6283
 					},
 					"tablet": {
 						"src": "/marketplace/tekowa/product-tablet.webp",
 						"width": 820,
-						"height": 7229
+						"height": 7410
 					},
 					"mobile": {
 						"src": "/marketplace/tekowa/product-mobile.webp",
@@ -4492,17 +4329,17 @@
 					"laptop": {
 						"src": "/marketplace/tekowa/checkout-laptop.webp",
 						"width": 1200,
-						"height": 2233
+						"height": 2201
 					},
 					"tablet": {
 						"src": "/marketplace/tekowa/checkout-tablet.webp",
 						"width": 820,
-						"height": 2937
+						"height": 3067
 					},
 					"mobile": {
 						"src": "/marketplace/tekowa/checkout-mobile.webp",
 						"width": 480,
-						"height": 4345
+						"height": 4519
 					}
 				},
 				{
@@ -4585,8 +4422,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Ultra",
-				"body": "Nunito"
+				"heading": "Montserrat",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -4604,7 +4441,7 @@
 					"laptop": {
 						"src": "/marketplace/apiapi/home-laptop.webp",
 						"width": 1200,
-						"height": 6103
+						"height": 6533
 					},
 					"tablet": {
 						"src": "/marketplace/apiapi/home-tablet.webp",
@@ -4624,7 +4461,7 @@
 					"laptop": {
 						"src": "/marketplace/apiapi/shop-laptop.webp",
 						"width": 1200,
-						"height": 6358
+						"height": 6513
 					},
 					"tablet": {
 						"src": "/marketplace/apiapi/shop-tablet.webp",
@@ -4644,7 +4481,7 @@
 					"laptop": {
 						"src": "/marketplace/apiapi/product-laptop.webp",
 						"width": 1200,
-						"height": 6432
+						"height": 6449
 					},
 					"tablet": {
 						"src": "/marketplace/apiapi/product-tablet.webp",
@@ -4664,17 +4501,17 @@
 					"laptop": {
 						"src": "/marketplace/apiapi/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1683
+						"height": 1674
 					},
 					"tablet": {
 						"src": "/marketplace/apiapi/checkout-tablet.webp",
 						"width": 820,
-						"height": 2326
+						"height": 2324
 					},
 					"mobile": {
 						"src": "/marketplace/apiapi/checkout-mobile.webp",
 						"width": 480,
-						"height": 3874
+						"height": 3937
 					}
 				},
 				{
@@ -4684,12 +4521,12 @@
 					"laptop": {
 						"src": "/marketplace/apiapi/kit-list-laptop.webp",
 						"width": 1200,
-						"height": 5543
+						"height": 5448
 					},
 					"tablet": {
 						"src": "/marketplace/apiapi/kit-list-tablet.webp",
 						"width": 820,
-						"height": 8943
+						"height": 8915
 					},
 					"mobile": {
 						"src": "/marketplace/apiapi/kit-list-mobile.webp",
@@ -4752,8 +4589,8 @@
 				}
 			],
 			"typography": {
-				"heading": "EB Garamond",
-				"body": "Josefin Sans"
+				"heading": "Cormorant Garamond",
+				"body": "Montserrat"
 			},
 			"stack": [
 				"Astro 7",
@@ -4771,7 +4608,7 @@
 					"laptop": {
 						"src": "/marketplace/syahdu/home-laptop.webp",
 						"width": 1200,
-						"height": 6397
+						"height": 6177
 					},
 					"tablet": {
 						"src": "/marketplace/syahdu/home-tablet.webp",
@@ -4791,7 +4628,7 @@
 					"laptop": {
 						"src": "/marketplace/syahdu/shop-laptop.webp",
 						"width": 1200,
-						"height": 5893
+						"height": 5753
 					},
 					"tablet": {
 						"src": "/marketplace/syahdu/shop-tablet.webp",
@@ -4811,7 +4648,7 @@
 					"laptop": {
 						"src": "/marketplace/syahdu/product-laptop.webp",
 						"width": 1200,
-						"height": 5618
+						"height": 5250
 					},
 					"tablet": {
 						"src": "/marketplace/syahdu/product-tablet.webp",
@@ -4831,17 +4668,17 @@
 					"laptop": {
 						"src": "/marketplace/syahdu/checkout-laptop.webp",
 						"width": 1200,
-						"height": 2527
+						"height": 2299
 					},
 					"tablet": {
 						"src": "/marketplace/syahdu/checkout-tablet.webp",
 						"width": 820,
-						"height": 3299
+						"height": 3110
 					},
 					"mobile": {
 						"src": "/marketplace/syahdu/checkout-mobile.webp",
 						"width": 480,
-						"height": 5498
+						"height": 5322
 					}
 				},
 				{
@@ -4851,17 +4688,17 @@
 					"laptop": {
 						"src": "/marketplace/syahdu/scent-finder-laptop.webp",
 						"width": 1200,
-						"height": 4434
+						"height": 4334
 					},
 					"tablet": {
 						"src": "/marketplace/syahdu/scent-finder-tablet.webp",
 						"width": 820,
-						"height": 5891
+						"height": 6069
 					},
 					"mobile": {
 						"src": "/marketplace/syahdu/scent-finder-mobile.webp",
 						"width": 480,
-						"height": 10740
+						"height": 10527
 					}
 				}
 			],
@@ -4924,8 +4761,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Bitter",
-				"body": "Sarabun"
+				"heading": "Poppins",
+				"body": "Poppins"
 			},
 			"stack": [
 				"Astro 7",
@@ -4943,7 +4780,7 @@
 					"laptop": {
 						"src": "/marketplace/wokita/home-laptop.webp",
 						"width": 1200,
-						"height": 5723
+						"height": 5593
 					},
 					"tablet": {
 						"src": "/marketplace/wokita/home-tablet.webp",
@@ -4963,12 +4800,12 @@
 					"laptop": {
 						"src": "/marketplace/wokita/shop-laptop.webp",
 						"width": 1200,
-						"height": 4603
+						"height": 4498
 					},
 					"tablet": {
 						"src": "/marketplace/wokita/shop-tablet.webp",
 						"width": 820,
-						"height": 7847
+						"height": 5841
 					},
 					"mobile": {
 						"src": "/marketplace/wokita/shop-mobile.webp",
@@ -4983,12 +4820,12 @@
 					"laptop": {
 						"src": "/marketplace/wokita/product-laptop.webp",
 						"width": 1200,
-						"height": 5323
+						"height": 5231
 					},
 					"tablet": {
 						"src": "/marketplace/wokita/product-tablet.webp",
 						"width": 820,
-						"height": 7296
+						"height": 6859
 					},
 					"mobile": {
 						"src": "/marketplace/wokita/product-mobile.webp",
@@ -5003,17 +4840,17 @@
 					"laptop": {
 						"src": "/marketplace/wokita/checkout-laptop.webp",
 						"width": 1200,
-						"height": 2232
+						"height": 2181
 					},
 					"tablet": {
 						"src": "/marketplace/wokita/checkout-tablet.webp",
 						"width": 820,
-						"height": 3102
+						"height": 2817
 					},
 					"mobile": {
 						"src": "/marketplace/wokita/checkout-mobile.webp",
 						"width": 480,
-						"height": 4972
+						"height": 4976
 					}
 				},
 				{
@@ -5023,12 +4860,12 @@
 					"laptop": {
 						"src": "/marketplace/wokita/recipes-laptop.webp",
 						"width": 1200,
-						"height": 4945
+						"height": 4913
 					},
 					"tablet": {
 						"src": "/marketplace/wokita/recipes-tablet.webp",
 						"width": 820,
-						"height": 7265
+						"height": 6915
 					},
 					"mobile": {
 						"src": "/marketplace/wokita/recipes-mobile.webp",
@@ -5091,8 +4928,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Prata",
-				"body": "Commissioner"
+				"heading": "Baskervville",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -5111,7 +4948,7 @@
 					"laptop": {
 						"src": "/marketplace/kanoman/home-laptop.webp",
 						"width": 1200,
-						"height": 6650
+						"height": 6552
 					},
 					"tablet": {
 						"src": "/marketplace/kanoman/home-tablet.webp",
@@ -5131,7 +4968,7 @@
 					"laptop": {
 						"src": "/marketplace/kanoman/shop-laptop.webp",
 						"width": 1200,
-						"height": 6569
+						"height": 6667
 					},
 					"tablet": {
 						"src": "/marketplace/kanoman/shop-tablet.webp",
@@ -5151,12 +4988,12 @@
 					"laptop": {
 						"src": "/marketplace/kanoman/product-laptop.webp",
 						"width": 1200,
-						"height": 3853
+						"height": 3940
 					},
 					"tablet": {
 						"src": "/marketplace/kanoman/product-tablet.webp",
 						"width": 820,
-						"height": 6601
+						"height": 6742
 					},
 					"mobile": {
 						"src": "/marketplace/kanoman/product-mobile.webp",
@@ -5171,17 +5008,17 @@
 					"laptop": {
 						"src": "/marketplace/kanoman/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1549
+						"height": 1649
 					},
 					"tablet": {
 						"src": "/marketplace/kanoman/checkout-tablet.webp",
 						"width": 820,
-						"height": 2141
+						"height": 2204
 					},
 					"mobile": {
 						"src": "/marketplace/kanoman/checkout-mobile.webp",
 						"width": 480,
-						"height": 3566
+						"height": 3637
 					}
 				},
 				{
@@ -5191,17 +5028,17 @@
 					"laptop": {
 						"src": "/marketplace/kanoman/will-it-fit-laptop.webp",
 						"width": 1200,
-						"height": 4189
+						"height": 3671
 					},
 					"tablet": {
 						"src": "/marketplace/kanoman/will-it-fit-tablet.webp",
 						"width": 820,
-						"height": 5888
+						"height": 6338
 					},
 					"mobile": {
 						"src": "/marketplace/kanoman/will-it-fit-mobile.webp",
 						"width": 480,
-						"height": 9743
+						"height": 9998
 					}
 				}
 			],
@@ -5215,52 +5052,52 @@
 			"summary": "Rebahna is a fictional Tangerang maker of modular sofas: seat, corner, chaise, ottoman and armrest modules that click together, with washable covers, lift-sized boxes and a 100-night trial. The template is configurator first: shoppers build a sofa on a top-down plan with a live price, fabric tray and delivery dates, then save it or check out with Indonesian couriers and payments.",
 			"highlights": [
 				"Sofa configurator: add, drag, rotate, snap and remove modules on a top-down plan, with undo and keyboard control",
-				"Live price that counts up or down with a coral flash, set prices for matching layouts and per-module fabric extras",
-				"Illustrative 3/4 preview drawn from the plan in the chosen fabric and leg finish",
-				"Fabric swatch tray with texture close-ups, rub counts, pet-friendly and washable notes",
+				"Live price that counts up or down with a sand flash, set prices for matching layouts and per-module fabric extras",
+				"Full-bleed photo hero under a transparent header, with a centred light serif headline in Cormorant Garamond",
+				"Fabric tray with real fabric photo swatches, texture close-ups, rub counts, claw and washing notes",
 				"Delivery timeline from order to Cikupa workshop to doorstep, dated by fabric lead time, plus a room fit check",
 				"Configured sofas go in the bag as one line with their module list, edit back in the configurator or save to the account"
 			],
 			"palette": [
 				{
-					"name": "Greige",
-					"hex": "#F7F5F2",
-					"role": "Page ground and configurator grid"
-				},
-				{
-					"name": "Graphite",
-					"hex": "#22252A",
-					"role": "Text, primary buttons and the footer"
-				},
-				{
-					"name": "Indigo",
-					"hex": "#3D5A80",
-					"role": "Links, selected modules and the focus ring"
+					"name": "Linen",
+					"hex": "#F6F2E6",
+					"role": "Page ground"
 				},
 				{
 					"name": "Oat",
-					"hex": "#E0C3A0",
-					"role": "Swatch rings, timeline track and warm bands"
+					"hex": "#EFECE4",
+					"role": "Configurator, story and trial bands"
 				},
 				{
-					"name": "Mist blue",
-					"hex": "#98C1D9",
-					"role": "Grid lines, snap guides and highlights (fill only)"
+					"name": "Sand",
+					"hex": "#DDCCB9",
+					"role": "Testimonial band, notes and selected fills"
 				},
 				{
-					"name": "Coral",
-					"hex": "#EE6C4D",
-					"role": "Price change flash and fit warnings, with graphite text"
+					"name": "Espresso",
+					"hex": "#3A291A",
+					"role": "Text, primary buttons, hairlines and the footer"
+				},
+				{
+					"name": "Sage",
+					"hex": "#818B7E",
+					"role": "Plan grid lines and snap guides (fill only)"
+				},
+				{
+					"name": "Mauve brown",
+					"hex": "#82655F",
+					"role": "Status dots and small accents, with white text"
 				},
 				{
 					"name": "White",
 					"hex": "#FFFFFF",
-					"role": "Canvas, cards, summaries and form fields"
+					"role": "Configurator canvas, summaries and form fields"
 				}
 			],
 			"typography": {
-				"heading": "Antic Didone",
-				"body": "Kumbh Sans"
+				"heading": "Cormorant Garamond",
+				"body": "Instrument Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -5299,12 +5136,12 @@
 					"laptop": {
 						"src": "/marketplace/rebahna/shop-laptop.webp",
 						"width": 1200,
-						"height": 4863
+						"height": 5378
 					},
 					"tablet": {
 						"src": "/marketplace/rebahna/shop-tablet.webp",
 						"width": 820,
-						"height": 8295
+						"height": 9000
 					},
 					"mobile": {
 						"src": "/marketplace/rebahna/shop-mobile.webp",
@@ -5319,7 +5156,7 @@
 					"laptop": {
 						"src": "/marketplace/rebahna/product-laptop.webp",
 						"width": 1200,
-						"height": 6641
+						"height": 6667
 					},
 					"tablet": {
 						"src": "/marketplace/rebahna/product-tablet.webp",
@@ -5339,17 +5176,17 @@
 					"laptop": {
 						"src": "/marketplace/rebahna/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1396
+						"height": 1441
 					},
 					"tablet": {
 						"src": "/marketplace/rebahna/checkout-tablet.webp",
 						"width": 820,
-						"height": 2115
+						"height": 2245
 					},
 					"mobile": {
 						"src": "/marketplace/rebahna/checkout-mobile.webp",
 						"width": 480,
-						"height": 3122
+						"height": 3311
 					}
 				},
 				{
@@ -5359,17 +5196,17 @@
 					"laptop": {
 						"src": "/marketplace/rebahna/configure-laptop.webp",
 						"width": 1200,
-						"height": 4687
+						"height": 4558
 					},
 					"tablet": {
 						"src": "/marketplace/rebahna/configure-tablet.webp",
 						"width": 820,
-						"height": 7213
+						"height": 7399
 					},
 					"mobile": {
 						"src": "/marketplace/rebahna/configure-mobile.webp",
 						"width": 480,
-						"height": 10719
+						"height": 11077
 					}
 				}
 			],
@@ -5382,47 +5219,52 @@
 			"tagline": "Brass warmth, honest numbers",
 			"summary": "Bonang is a fictional Jakarta brand that tunes teak and brass headphones, in-ear monitors and speakers and publishes the measured frequency response of every product. The template lets shoppers filter by sound signature, read and overlay curves, compare up to three headphones side by side and check out with Indonesian couriers and payments.",
 			"highlights": [
-				"A measured frequency curve under every product photo, drawn in as it scrolls into view",
-				"Product charts with labelled bands, a dB readout on hover or arrow keys and a second-product overlay",
+				"A measured frequency curve under every product photo, drawn in gold hairline as it scrolls into view",
+				"Product charts with labelled bands, a dB readout that follows the pointer or arrow keys and a second-product overlay",
 				"Compare page: overlay up to three curves, a spec table with differences highlighted, save and add to bag",
-				"Rack-panel shop filters with brass knob toggles, signature pills and every filter kept in the URL",
+				"Sticky shop filter column with square switches, signature tags and every filter kept in the URL",
 				"Listening room mode: a dark section describing how five track types sound on each product",
 				"Bag drawer with a cable and case suggestion, BONANG10 promo and a four-step QRIS-ready checkout"
 			],
 			"palette": [
 				{
-					"name": "Cream",
-					"hex": "#F1ECE4",
-					"role": "Page ground"
+					"name": "Night",
+					"hex": "#0A0A0A",
+					"role": "Page ground and the full-bleed hero"
 				},
 				{
-					"name": "Ink",
-					"hex": "#1C1B19",
-					"role": "Text, primary buttons and dark listening-room sections"
+					"name": "Coal",
+					"hex": "#111111",
+					"role": "Cards, panels, form fields and the listening room band"
 				},
 				{
-					"name": "Brass",
-					"hex": "#D98E04",
-					"role": "Graph lines, selected tags, knobs and focus rings"
+					"name": "Char",
+					"hex": "#1A1A1A",
+					"role": "Raised bands, hover fills and photo placeholders"
 				},
 				{
-					"name": "Walnut",
-					"hex": "#6B4F3A",
-					"role": "Links, secondary buttons and rack panels"
+					"name": "Parchment",
+					"hex": "#E8E4D3",
+					"role": "Text, outline buttons and the solid primary button"
 				},
 				{
-					"name": "Stone",
-					"hex": "#A9A397",
-					"role": "Graph grid lines, hairlines and disabled states"
+					"name": "Antique gold",
+					"hex": "#C9A96E",
+					"role": "Frequency curves, small labels, prices and focus rings"
 				},
 				{
-					"name": "Paper",
-					"hex": "#FAF7F2",
-					"role": "Cards, charts and form fields"
+					"name": "Ash",
+					"hex": "#6B6B6B",
+					"role": "Graph lines, hairlines and disabled states"
+				},
+				{
+					"name": "Mist",
+					"hex": "#F3F3F3",
+					"role": "The QRIS sample plate"
 				}
 			],
 			"typography": {
-				"heading": "Instrument Serif",
+				"heading": "Cormorant Garamond",
 				"body": "Inter"
 			},
 			"stack": [
@@ -5441,7 +5283,7 @@
 					"laptop": {
 						"src": "/marketplace/bonang/home-laptop.webp",
 						"width": 1200,
-						"height": 6498
+						"height": 6667
 					},
 					"tablet": {
 						"src": "/marketplace/bonang/home-tablet.webp",
@@ -5461,7 +5303,7 @@
 					"laptop": {
 						"src": "/marketplace/bonang/shop-laptop.webp",
 						"width": 1200,
-						"height": 5563
+						"height": 5983
 					},
 					"tablet": {
 						"src": "/marketplace/bonang/shop-tablet.webp",
@@ -5481,7 +5323,7 @@
 					"laptop": {
 						"src": "/marketplace/bonang/product-laptop.webp",
 						"width": 1200,
-						"height": 5949
+						"height": 5936
 					},
 					"tablet": {
 						"src": "/marketplace/bonang/product-tablet.webp",
@@ -5501,17 +5343,17 @@
 					"laptop": {
 						"src": "/marketplace/bonang/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1626
+						"height": 1597
 					},
 					"tablet": {
 						"src": "/marketplace/bonang/checkout-tablet.webp",
 						"width": 820,
-						"height": 2150
+						"height": 2136
 					},
 					"mobile": {
 						"src": "/marketplace/bonang/checkout-mobile.webp",
 						"width": 480,
-						"height": 3511
+						"height": 3573
 					}
 				},
 				{
@@ -5521,17 +5363,17 @@
 					"laptop": {
 						"src": "/marketplace/bonang/compare-laptop.webp",
 						"width": 1200,
-						"height": 3431
+						"height": 3390
 					},
 					"tablet": {
 						"src": "/marketplace/bonang/compare-tablet.webp",
 						"width": 820,
-						"height": 4681
+						"height": 4696
 					},
 					"mobile": {
 						"src": "/marketplace/bonang/compare-mobile.webp",
 						"width": 480,
-						"height": 7115
+						"height": 7201
 					}
 				}
 			],
@@ -5546,7 +5388,7 @@
 			"highlights": [
 				"Ergonomic calculator hero: enter your height and a side-view SVG figure shows desk, seat and screen heights",
 				"Desk setup builder checks every desk, chair and arm against your numbers and adds the whole setup to the bag",
-				"Spec rows in Red Hat Mono under every card, with tooltips that explain each number",
+				"Spec rows in JetBrains Mono under every card, with tooltips that explain each number",
 				"Compare tray for up to three desks or chairs, with a side-by-side spec table",
 				"Height range slider on desk pages animates the frame from lowest to highest along a ruler",
 				"Bag drawer with a setup checklist, XIKU10 promo and a four-step QRIS-ready checkout"
@@ -5589,8 +5431,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Red Hat Display",
-				"body": "Red Hat Mono"
+				"heading": "Instrument Sans",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -5609,12 +5451,12 @@
 					"laptop": {
 						"src": "/marketplace/xiku/home-laptop.webp",
 						"width": 1200,
-						"height": 5551
+						"height": 5644
 					},
 					"tablet": {
 						"src": "/marketplace/xiku/home-tablet.webp",
 						"width": 820,
-						"height": 9000
+						"height": 8400
 					},
 					"mobile": {
 						"src": "/marketplace/xiku/home-mobile.webp",
@@ -5629,12 +5471,12 @@
 					"laptop": {
 						"src": "/marketplace/xiku/shop-laptop.webp",
 						"width": 1200,
-						"height": 5007
+						"height": 4909
 					},
 					"tablet": {
 						"src": "/marketplace/xiku/shop-tablet.webp",
 						"width": 820,
-						"height": 9000
+						"height": 8902
 					},
 					"mobile": {
 						"src": "/marketplace/xiku/shop-mobile.webp",
@@ -5649,12 +5491,12 @@
 					"laptop": {
 						"src": "/marketplace/xiku/product-laptop.webp",
 						"width": 1200,
-						"height": 5110
+						"height": 5242
 					},
 					"tablet": {
 						"src": "/marketplace/xiku/product-tablet.webp",
 						"width": 820,
-						"height": 8262
+						"height": 7885
 					},
 					"mobile": {
 						"src": "/marketplace/xiku/product-mobile.webp",
@@ -5669,17 +5511,17 @@
 					"laptop": {
 						"src": "/marketplace/xiku/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1612
+						"height": 1648
 					},
 					"tablet": {
 						"src": "/marketplace/xiku/checkout-tablet.webp",
 						"width": 820,
-						"height": 2484
+						"height": 2723
 					},
 					"mobile": {
 						"src": "/marketplace/xiku/checkout-mobile.webp",
 						"width": 480,
-						"height": 3457
+						"height": 3451
 					}
 				},
 				{
@@ -5689,17 +5531,17 @@
 					"laptop": {
 						"src": "/marketplace/xiku/ergonomics-laptop.webp",
 						"width": 1200,
-						"height": 4407
+						"height": 3931
 					},
 					"tablet": {
 						"src": "/marketplace/xiku/ergonomics-tablet.webp",
 						"width": 820,
-						"height": 6681
+						"height": 6952
 					},
 					"mobile": {
 						"src": "/marketplace/xiku/ergonomics-mobile.webp",
 						"width": 480,
-						"height": 10385
+						"height": 10772
 					}
 				}
 			],
@@ -5710,66 +5552,55 @@
 			"name": "Pondoq",
 			"category": "e-commerce",
 			"tagline": "A smarter home, one room at a time",
-			"summary": "Pondoq is a fictional Depok brand that designs smart switches, plugs, bulbs, sensors, cameras, locks and a Zigbee hub, and sells them room by room. The template lets shoppers explore a cut-open isometric house, open rooms with device hotspots, add a whole room's starter set, estimate energy savings and check out with Indonesian couriers, installation visits and payments.",
+			"summary": "Pondoq is a fictional Depok brand that designs smart switches, plugs, bulbs, sensors, cameras, locks and a Zigbee hub, and sells them room by room. The template lets shoppers switch the lights in a real living room photo, shop by room with photo hotspots on every device, add a whole room's starter set, estimate energy savings and check out with Indonesian couriers, installation visits and payments.",
 			"highlights": [
-				"Isometric SVG house with six keyboard-navigable rooms that lift on hover, zoom on click and switch to night lighting",
-				"Room pages with numbered device hotspots that open a quick view and add the device filed under that room",
-				"Make this room smart: one tap adds a room's starter set with its combined price and kit saving",
+				"Full-bleed dusk living room hero with a lights switch that dims the real photo to lights off and back on",
+				"Shop by room: a swipeable row of room photographs with each room's devices, energy fact and starter set",
+				"Room pages with numbered hotspots on the room photo that open a quick view and add the device filed under that room",
 				"Energy savings calculator: AC units, hours, bulbs, standby and sample tariffs to monthly kWh, rupiah and devices",
 				"Bag drawer grouped by room with a Zigbee hub check, PONDOQ10 promo and free shipping progress",
 				"Four-step checkout with GoSend same day in Depok and Jakarta, an installation visit and QRIS, VA, e-wallet or card"
 			],
 			"palette": [
 				{
-					"name": "Air",
-					"hex": "#EEF4F8",
-					"role": "Page ground"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground, product grid and form fields"
 				},
 				{
-					"name": "Navy",
-					"hex": "#102A43",
-					"role": "Text, primary buttons and isometric outlines"
+					"name": "Ink",
+					"hex": "#151515",
+					"role": "Text, primary pill buttons, hairlines over lists"
+				},
+				{
+					"name": "Stone",
+					"hex": "#EAE7E0",
+					"role": "Warm section ground for kits, savings, details and panels"
+				},
+				{
+					"name": "Forest",
+					"hex": "#03150E",
+					"role": "The footer, the one dark band"
+				},
+				{
+					"name": "Grey",
+					"hex": "#757575",
+					"role": "Meta text on white, icons and dividers (#595959 for small text)"
 				},
 				{
 					"name": "Lamp",
-					"hex": "#F0B429",
-					"role": "Lights on, savings highlights, hotspots and the lamp button"
-				},
-				{
-					"name": "Eco green",
-					"hex": "#3EBD93",
-					"role": "Savings bars, success and hub check passed"
-				},
-				{
-					"name": "Alert red",
-					"hex": "#D64545",
-					"role": "Security accents and the car in the garage"
-				},
-				{
-					"name": "Wall",
-					"hex": "#BCCCDC",
-					"role": "Isometric walls, dividers and card outlines"
-				},
-				{
-					"name": "Slate",
-					"hex": "#486581",
-					"role": "Secondary text and meta labels"
-				},
-				{
-					"name": "White",
-					"hex": "#FFFFFF",
-					"role": "Cards, panels and form fields"
+					"hex": "#F2B33D",
+					"role": "Lights-on switch state, bag count and product badges only"
 				}
 			],
 			"typography": {
-				"heading": "Exo 2",
-				"body": "Overpass"
+				"heading": "Instrument Sans",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
 				"TypeScript",
 				"CSS custom properties",
-				"Inline SVG isometric drawing",
 				"localStorage",
 				"@astrojs/sitemap",
 				"Fontsource"
@@ -5782,7 +5613,7 @@
 					"laptop": {
 						"src": "/marketplace/pondoq/home-laptop.webp",
 						"width": 1200,
-						"height": 5365
+						"height": 6661
 					},
 					"tablet": {
 						"src": "/marketplace/pondoq/home-tablet.webp",
@@ -5802,17 +5633,17 @@
 					"laptop": {
 						"src": "/marketplace/pondoq/room-laptop.webp",
 						"width": 1200,
-						"height": 3773
+						"height": 4106
 					},
 					"tablet": {
 						"src": "/marketplace/pondoq/room-tablet.webp",
 						"width": 820,
-						"height": 6287
+						"height": 5476
 					},
 					"mobile": {
 						"src": "/marketplace/pondoq/room-mobile.webp",
 						"width": 480,
-						"height": 7904
+						"height": 7749
 					}
 				},
 				{
@@ -5822,17 +5653,17 @@
 					"laptop": {
 						"src": "/marketplace/pondoq/shop-laptop.webp",
 						"width": 1200,
-						"height": 4763
+						"height": 5271
 					},
 					"tablet": {
 						"src": "/marketplace/pondoq/shop-tablet.webp",
 						"width": 820,
-						"height": 5807
+						"height": 5816
 					},
 					"mobile": {
 						"src": "/marketplace/pondoq/shop-mobile.webp",
 						"width": 480,
-						"height": 9044
+						"height": 8919
 					}
 				},
 				{
@@ -5842,17 +5673,17 @@
 					"laptop": {
 						"src": "/marketplace/pondoq/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1383
+						"height": 1643
 					},
 					"tablet": {
 						"src": "/marketplace/pondoq/checkout-tablet.webp",
 						"width": 820,
-						"height": 2310
+						"height": 2314
 					},
 					"mobile": {
 						"src": "/marketplace/pondoq/checkout-mobile.webp",
 						"width": 480,
-						"height": 3412
+						"height": 3499
 					}
 				},
 				{
@@ -5862,17 +5693,17 @@
 					"laptop": {
 						"src": "/marketplace/pondoq/savings-laptop.webp",
 						"width": 1200,
-						"height": 2848
+						"height": 3382
 					},
 					"tablet": {
 						"src": "/marketplace/pondoq/savings-tablet.webp",
 						"width": 820,
-						"height": 4785
+						"height": 4958
 					},
 					"mobile": {
 						"src": "/marketplace/pondoq/savings-mobile.webp",
 						"width": 480,
-						"height": 8054
+						"height": 9137
 					}
 				}
 			],
@@ -5935,8 +5766,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Chakra Petch",
-				"body": "Noto Sans"
+				"heading": "Inter",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -5954,12 +5785,12 @@
 					"laptop": {
 						"src": "/marketplace/steka/home-laptop.webp",
 						"width": 1200,
-						"height": 5659
+						"height": 5683
 					},
 					"tablet": {
 						"src": "/marketplace/steka/home-tablet.webp",
 						"width": 820,
-						"height": 7914
+						"height": 7758
 					},
 					"mobile": {
 						"src": "/marketplace/steka/home-mobile.webp",
@@ -5974,12 +5805,12 @@
 					"laptop": {
 						"src": "/marketplace/steka/shop-laptop.webp",
 						"width": 1200,
-						"height": 4513
+						"height": 4483
 					},
 					"tablet": {
 						"src": "/marketplace/steka/shop-tablet.webp",
 						"width": 820,
-						"height": 7404
+						"height": 7377
 					},
 					"mobile": {
 						"src": "/marketplace/steka/shop-mobile.webp",
@@ -5994,12 +5825,12 @@
 					"laptop": {
 						"src": "/marketplace/steka/product-laptop.webp",
 						"width": 1200,
-						"height": 5188
+						"height": 5135
 					},
 					"tablet": {
 						"src": "/marketplace/steka/product-tablet.webp",
 						"width": 820,
-						"height": 8658
+						"height": 8461
 					},
 					"mobile": {
 						"src": "/marketplace/steka/product-mobile.webp",
@@ -6014,17 +5845,17 @@
 					"laptop": {
 						"src": "/marketplace/steka/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1580
+						"height": 1462
 					},
 					"tablet": {
 						"src": "/marketplace/steka/checkout-tablet.webp",
 						"width": 820,
-						"height": 2262
+						"height": 2068
 					},
 					"mobile": {
 						"src": "/marketplace/steka/checkout-mobile.webp",
 						"width": 480,
-						"height": 3204
+						"height": 3230
 					}
 				},
 				{
@@ -6057,7 +5888,7 @@
 			"tagline": "Medan made, matchday ready",
 			"summary": "Medanero is a fictional Medan label that designs, prints and sews football and futsal kits, releases new designs as numbered fixtures and makes full squad kits with names and numbers. The template lets players follow drops on a fixtures table, filter and preview kits with their own name and number, and lets captains build, price and export a whole team roster before checking out with Indonesian couriers and payments.",
 			"highlights": [
-				"Fixtures-style drop table with upcoming, live and full time statuses and a live countdown to the next kick-off",
+				"Fixtures-style drop table with upcoming, pre-order, live and full time statuses and a countdown to the next kick-off",
 				"Product cards drawn as SVG jersey cutouts on striped pitches with the kit number behind and a Home and Away toggle",
 				"Name and number preview that prints your name and squad number on the back of the kit in the scoreboard font",
 				"Team kit builder: design, two colours, roster with duplicate number checks, tier pricing, CSV export and one bag line",
@@ -6102,8 +5933,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Teko",
-				"body": "Heebo"
+				"heading": "Freeman",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -6127,7 +5958,7 @@
 					"tablet": {
 						"src": "/marketplace/medanero/home-tablet.webp",
 						"width": 820,
-						"height": 8265
+						"height": 8276
 					},
 					"mobile": {
 						"src": "/marketplace/medanero/home-mobile.webp",
@@ -6142,17 +5973,17 @@
 					"laptop": {
 						"src": "/marketplace/medanero/shop-laptop.webp",
 						"width": 1200,
-						"height": 4036
+						"height": 4550
 					},
 					"tablet": {
 						"src": "/marketplace/medanero/shop-tablet.webp",
 						"width": 820,
-						"height": 6186
+						"height": 6249
 					},
 					"mobile": {
 						"src": "/marketplace/medanero/shop-mobile.webp",
 						"width": 480,
-						"height": 9044
+						"height": 9438
 					}
 				},
 				{
@@ -6162,12 +5993,12 @@
 					"laptop": {
 						"src": "/marketplace/medanero/product-laptop.webp",
 						"width": 1200,
-						"height": 4632
+						"height": 4774
 					},
 					"tablet": {
 						"src": "/marketplace/medanero/product-tablet.webp",
 						"width": 820,
-						"height": 7858
+						"height": 8307
 					},
 					"mobile": {
 						"src": "/marketplace/medanero/product-mobile.webp",
@@ -6182,17 +6013,17 @@
 					"laptop": {
 						"src": "/marketplace/medanero/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1408
+						"height": 1398
 					},
 					"tablet": {
 						"src": "/marketplace/medanero/checkout-tablet.webp",
 						"width": 820,
-						"height": 2010
+						"height": 2001
 					},
 					"mobile": {
 						"src": "/marketplace/medanero/checkout-mobile.webp",
 						"width": 480,
-						"height": 3103
+						"height": 3215
 					}
 				},
 				{
@@ -6202,12 +6033,12 @@
 					"laptop": {
 						"src": "/marketplace/medanero/team-kits-laptop.webp",
 						"width": 1200,
-						"height": 4619
+						"height": 4638
 					},
 					"tablet": {
 						"src": "/marketplace/medanero/team-kits-tablet.webp",
 						"width": 820,
-						"height": 7543
+						"height": 7437
 					},
 					"mobile": {
 						"src": "/marketplace/medanero/team-kits-mobile.webp",
@@ -6275,8 +6106,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Cormorant Infant",
-				"body": "Questrial"
+				"heading": "Cormorant Garamond",
+				"body": "Poppins"
 			},
 			"stack": [
 				"Astro 7",
@@ -6314,7 +6145,7 @@
 					"laptop": {
 						"src": "/marketplace/nawasena/shop-laptop.webp",
 						"width": 1200,
-						"height": 5353
+						"height": 5361
 					},
 					"tablet": {
 						"src": "/marketplace/nawasena/shop-tablet.webp",
@@ -6334,12 +6165,12 @@
 					"laptop": {
 						"src": "/marketplace/nawasena/product-laptop.webp",
 						"width": 1200,
-						"height": 5304
+						"height": 5338
 					},
 					"tablet": {
 						"src": "/marketplace/nawasena/product-tablet.webp",
 						"width": 820,
-						"height": 7855
+						"height": 7885
 					},
 					"mobile": {
 						"src": "/marketplace/nawasena/product-mobile.webp",
@@ -6354,17 +6185,17 @@
 					"laptop": {
 						"src": "/marketplace/nawasena/checkout-laptop.webp",
 						"width": 1200,
-						"height": 2043
+						"height": 2057
 					},
 					"tablet": {
 						"src": "/marketplace/nawasena/checkout-tablet.webp",
 						"width": 820,
-						"height": 2684
+						"height": 2721
 					},
 					"mobile": {
 						"src": "/marketplace/nawasena/checkout-mobile.webp",
 						"width": 480,
-						"height": 4002
+						"height": 4052
 					}
 				},
 				{
@@ -6374,7 +6205,7 @@
 					"laptop": {
 						"src": "/marketplace/nawasena/fabric-guide-laptop.webp",
 						"width": 1200,
-						"height": 6438
+						"height": 6497
 					},
 					"tablet": {
 						"src": "/marketplace/nawasena/fabric-guide-tablet.webp",
@@ -6398,7 +6229,7 @@
 			"summary": "Rodara is a fictional Magelang cycling apparel label that designs jerseys, bib shorts, rain layers and accessories for Indonesian heat, humidity and wet-season climbs. The template lets riders plan a whole kit from distance and weather, filter by ride length, compare chamois grades and check out with Indonesian couriers and payments.",
 			"highlights": [
 				"Speed-line design system: 12 degree diagonal cuts that flatten to 8 on the iPad and 6 on phones",
-				"Bike computer ride stats in League Gothic that tick up as they scroll into view",
+				"Bike computer ride stats in Freeman that tick up as they scroll into view",
 				"Kit by ride planner: a 20 to 200 km slider and four skies build a full kit with chamois, fluids and UPF",
 				"Product cards with a best-for distance chip and sun, heat, rain and climb weather icons",
 				"Chamois grade explainer with pad cross-sections and reviews filtered by the ride length they were written on",
@@ -6442,8 +6273,8 @@
 				}
 			],
 			"typography": {
-				"heading": "League Gothic",
-				"body": "Assistant"
+				"heading": "Freeman",
+				"body": "Instrument Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -6461,12 +6292,12 @@
 					"laptop": {
 						"src": "/marketplace/rodara/home-laptop.webp",
 						"width": 1200,
-						"height": 6223
+						"height": 6000
 					},
 					"tablet": {
 						"src": "/marketplace/rodara/home-tablet.webp",
 						"width": 820,
-						"height": 8927
+						"height": 8696
 					},
 					"mobile": {
 						"src": "/marketplace/rodara/home-mobile.webp",
@@ -6481,7 +6312,7 @@
 					"laptop": {
 						"src": "/marketplace/rodara/shop-laptop.webp",
 						"width": 1200,
-						"height": 5956
+						"height": 5878
 					},
 					"tablet": {
 						"src": "/marketplace/rodara/shop-tablet.webp",
@@ -6501,7 +6332,7 @@
 					"laptop": {
 						"src": "/marketplace/rodara/product-laptop.webp",
 						"width": 1200,
-						"height": 6667
+						"height": 6567
 					},
 					"tablet": {
 						"src": "/marketplace/rodara/product-tablet.webp",
@@ -6521,17 +6352,17 @@
 					"laptop": {
 						"src": "/marketplace/rodara/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1991
+						"height": 1948
 					},
 					"tablet": {
 						"src": "/marketplace/rodara/checkout-tablet.webp",
 						"width": 820,
-						"height": 3014
+						"height": 2967
 					},
 					"mobile": {
 						"src": "/marketplace/rodara/checkout-mobile.webp",
 						"width": 480,
-						"height": 3657
+						"height": 3595
 					}
 				},
 				{
@@ -6541,17 +6372,17 @@
 					"laptop": {
 						"src": "/marketplace/rodara/ride-kit-laptop.webp",
 						"width": 1200,
-						"height": 4485
+						"height": 4338
 					},
 					"tablet": {
 						"src": "/marketplace/rodara/ride-kit-tablet.webp",
 						"width": 820,
-						"height": 5934
+						"height": 5755
 					},
 					"mobile": {
 						"src": "/marketplace/rodara/ride-kit-mobile.webp",
 						"width": 480,
-						"height": 9077
+						"height": 8848
 					}
 				}
 			],
@@ -6609,8 +6440,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Fjalla One",
-				"body": "Cabin"
+				"heading": "Montserrat",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -6648,12 +6479,12 @@
 					"laptop": {
 						"src": "/marketplace/elangga/shop-laptop.webp",
 						"width": 1200,
-						"height": 5900
+						"height": 5961
 					},
 					"tablet": {
 						"src": "/marketplace/elangga/shop-tablet.webp",
 						"width": 820,
-						"height": 6967
+						"height": 7095
 					},
 					"mobile": {
 						"src": "/marketplace/elangga/shop-mobile.webp",
@@ -6668,7 +6499,7 @@
 					"laptop": {
 						"src": "/marketplace/elangga/product-laptop.webp",
 						"width": 1200,
-						"height": 6468
+						"height": 6393
 					},
 					"tablet": {
 						"src": "/marketplace/elangga/product-tablet.webp",
@@ -6688,17 +6519,17 @@
 					"laptop": {
 						"src": "/marketplace/elangga/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1639
+						"height": 1624
 					},
 					"tablet": {
 						"src": "/marketplace/elangga/checkout-tablet.webp",
 						"width": 820,
-						"height": 1991
+						"height": 2009
 					},
 					"mobile": {
 						"src": "/marketplace/elangga/checkout-mobile.webp",
 						"width": 480,
-						"height": 3333
+						"height": 3387
 					}
 				},
 				{
@@ -6781,8 +6612,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Yeseva One",
-				"body": "Onest"
+				"heading": "Baskervville",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -6800,12 +6631,12 @@
 					"laptop": {
 						"src": "/marketplace/jinjana/home-laptop.webp",
 						"width": 1200,
-						"height": 5657
+						"height": 5759
 					},
 					"tablet": {
 						"src": "/marketplace/jinjana/home-tablet.webp",
 						"width": 820,
-						"height": 8280
+						"height": 8344
 					},
 					"mobile": {
 						"src": "/marketplace/jinjana/home-mobile.webp",
@@ -6820,17 +6651,17 @@
 					"laptop": {
 						"src": "/marketplace/jinjana/shop-laptop.webp",
 						"width": 1200,
-						"height": 3918
+						"height": 4953
 					},
 					"tablet": {
 						"src": "/marketplace/jinjana/shop-tablet.webp",
 						"width": 820,
-						"height": 5610
+						"height": 5606
 					},
 					"mobile": {
 						"src": "/marketplace/jinjana/shop-mobile.webp",
 						"width": 480,
-						"height": 9142
+						"height": 9146
 					}
 				},
 				{
@@ -6840,12 +6671,12 @@
 					"laptop": {
 						"src": "/marketplace/jinjana/product-laptop.webp",
 						"width": 1200,
-						"height": 5167
+						"height": 5266
 					},
 					"tablet": {
 						"src": "/marketplace/jinjana/product-tablet.webp",
 						"width": 820,
-						"height": 8585
+						"height": 8687
 					},
 					"mobile": {
 						"src": "/marketplace/jinjana/product-mobile.webp",
@@ -6860,17 +6691,17 @@
 					"laptop": {
 						"src": "/marketplace/jinjana/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1448
+						"height": 1466
 					},
 					"tablet": {
 						"src": "/marketplace/jinjana/checkout-tablet.webp",
 						"width": 820,
-						"height": 2547
+						"height": 2567
 					},
 					"mobile": {
 						"src": "/marketplace/jinjana/checkout-mobile.webp",
 						"width": 480,
-						"height": 4054
+						"height": 4078
 					}
 				},
 				{
@@ -6880,17 +6711,17 @@
 					"laptop": {
 						"src": "/marketplace/jinjana/what-fits-laptop.webp",
 						"width": 1200,
-						"height": 3288
+						"height": 3337
 					},
 					"tablet": {
 						"src": "/marketplace/jinjana/what-fits-tablet.webp",
 						"width": 820,
-						"height": 4702
+						"height": 4808
 					},
 					"mobile": {
 						"src": "/marketplace/jinjana/what-fits-mobile.webp",
 						"width": 480,
-						"height": 7466
+						"height": 7551
 					}
 				}
 			],
@@ -6901,55 +6732,50 @@
 			"name": "Binarr",
 			"category": "e-commerce",
 			"tagline": "Bright frames for bright eyes",
-			"summary": "Binarr is a fictional Kemang, Jakarta label that designs bright acetate and titanium frames and sunglasses with every width listed in millimetres and lenses fitted in its own lab. The template lets shoppers compare frames on a shared millimetre ruler against their own width, try face shapes, build lenses with a live price, fill a free home try-on box and check out with Indonesian couriers and payments.",
+			"summary": "Binarr is a fictional Kemang, Jakarta label that designs bright acetate and titanium frames and sunglasses with every width listed in millimetres and lenses fitted in its own lab. The template lets shoppers find their frame width with a slider, compare every frame against it, try face shapes, build lenses with a live price, fill a free home try-on box and check out with Indonesian couriers and payments.",
 			"highlights": [
-				"Original frame drawings at real proportion on one 160 mm scale, with a millimetre ruler on every card and product",
-				"Your current glasses width entered once and shown as a marker on every ruler, plus a within 4 mm shop filter",
-				"Face-shape guide that draws the frame on round, oval, square, heart and long silhouettes at the same scale",
-				"Lens builder with live price, home try-on box tray of four in localStorage and a colour field transition in the shop",
-				"Hero frame with drawn eyes that follow the pointer, glance around on touch screens and hold still with reduced motion",
+				"Clean DTC storefront: full-bleed photo hero under a left scrim, uppercase claims marquee and product shots on tile grey",
+				"Width finder on the home page: a thin slider shows your size band, frames within 4 mm and the closest frame's photo",
+				"Your current glasses width saved once, shown as a difference on every card, a marker on every ruler and a shop filter",
+				"Face-shape guide in fine line drawings at true scale, with eyes that follow the pointer, still with reduced motion",
+				"True-size line drawing on a millimetre ruler for every frame, lens builder with live price, try-on box of four",
 				"Four-step checkout with JNE YES, SiCepat BEST, J&T, AnterAja, GrabExpress, QRIS, virtual accounts, e-wallets and card"
 			],
 			"palette": [
 				{
-					"name": "Paper",
-					"hex": "#FFFDF7",
-					"role": "Page ground"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground, panels and light buttons on photos"
 				},
 				{
 					"name": "Ink",
-					"hex": "#141414",
-					"role": "Text, 3 px outlines and primary buttons"
+					"hex": "#151515",
+					"role": "Text, primary pill buttons and the claims marquee"
+				},
+				{
+					"name": "Tile grey",
+					"hex": "#F2F2F2",
+					"role": "Product photo tiles and thumbnails"
+				},
+				{
+					"name": "Warm stone",
+					"hex": "#EAE7E0",
+					"role": "Quiet bands, summary panels, the face-shape stage and the footer"
+				},
+				{
+					"name": "Grey",
+					"hex": "#757575",
+					"role": "Secondary text on white, eyebrows and meta lines"
 				},
 				{
 					"name": "Tangerine",
-					"hex": "#FF5C39",
-					"role": "Colour fields, sale labels and the active ruler span"
-				},
-				{
-					"name": "Cobalt",
-					"hex": "#3A86FF",
-					"role": "Colour fields and frame colourways"
-				},
-				{
-					"name": "Cobalt deep",
-					"hex": "#1E56C8",
-					"role": "Small links, your-width marker and focus ring"
-				},
-				{
-					"name": "Sunflower",
-					"hex": "#FFBE0B",
-					"role": "Highlight fields, badges and try-on callouts"
-				},
-				{
-					"name": "Mist",
-					"hex": "#E0E0E0",
-					"role": "Ruler ticks, dividers and disabled states"
+					"hex": "#E8542F",
+					"role": "The one accent: badges and the active frame width on sliders and rulers"
 				}
 			],
 			"typography": {
-				"heading": "Unbounded",
-				"body": "Instrument Sans"
+				"heading": "Comfortaa",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -6967,7 +6793,7 @@
 					"laptop": {
 						"src": "/marketplace/binarr/home-laptop.webp",
 						"width": 1200,
-						"height": 5813
+						"height": 6466
 					},
 					"tablet": {
 						"src": "/marketplace/binarr/home-tablet.webp",
@@ -6987,17 +6813,17 @@
 					"laptop": {
 						"src": "/marketplace/binarr/shop-laptop.webp",
 						"width": 1200,
-						"height": 4660
+						"height": 4920
 					},
 					"tablet": {
 						"src": "/marketplace/binarr/shop-tablet.webp",
 						"width": 820,
-						"height": 7526
+						"height": 6883
 					},
 					"mobile": {
 						"src": "/marketplace/binarr/shop-mobile.webp",
 						"width": 480,
-						"height": 5525
+						"height": 10389
 					}
 				},
 				{
@@ -7007,17 +6833,17 @@
 					"laptop": {
 						"src": "/marketplace/binarr/product-laptop.webp",
 						"width": 1200,
-						"height": 3588
+						"height": 4375
 					},
 					"tablet": {
 						"src": "/marketplace/binarr/product-tablet.webp",
 						"width": 820,
-						"height": 6897
+						"height": 6586
 					},
 					"mobile": {
 						"src": "/marketplace/binarr/product-mobile.webp",
 						"width": 480,
-						"height": 8912
+						"height": 9196
 					}
 				},
 				{
@@ -7027,17 +6853,17 @@
 					"laptop": {
 						"src": "/marketplace/binarr/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1533
+						"height": 1483
 					},
 					"tablet": {
 						"src": "/marketplace/binarr/checkout-tablet.webp",
 						"width": 820,
-						"height": 1964
+						"height": 1793
 					},
 					"mobile": {
 						"src": "/marketplace/binarr/checkout-mobile.webp",
 						"width": 480,
-						"height": 2881
+						"height": 2774
 					}
 				},
 				{
@@ -7057,7 +6883,7 @@
 					"mobile": {
 						"src": "/marketplace/binarr/frame-guide-mobile.webp",
 						"width": 480,
-						"height": 10421
+						"height": 10256
 					}
 				}
 			],
@@ -7120,8 +6946,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Tenor Sans",
-				"body": "Crimson Pro"
+				"heading": "Cormorant Garamond",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -7159,17 +6985,17 @@
 					"laptop": {
 						"src": "/marketplace/kriyasa/shop-laptop.webp",
 						"width": 1200,
-						"height": 4130
+						"height": 4157
 					},
 					"tablet": {
 						"src": "/marketplace/kriyasa/shop-tablet.webp",
 						"width": 820,
-						"height": 6433
+						"height": 6475
 					},
 					"mobile": {
 						"src": "/marketplace/kriyasa/shop-mobile.webp",
 						"width": 480,
-						"height": 9586
+						"height": 9467
 					}
 				},
 				{
@@ -7179,17 +7005,17 @@
 					"laptop": {
 						"src": "/marketplace/kriyasa/product-laptop.webp",
 						"width": 1200,
-						"height": 4548
+						"height": 4543
 					},
 					"tablet": {
 						"src": "/marketplace/kriyasa/product-tablet.webp",
 						"width": 820,
-						"height": 7054
+						"height": 7290
 					},
 					"mobile": {
 						"src": "/marketplace/kriyasa/product-mobile.webp",
 						"width": 480,
-						"height": 10231
+						"height": 10294
 					}
 				},
 				{
@@ -7199,17 +7025,17 @@
 					"laptop": {
 						"src": "/marketplace/kriyasa/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1804
+						"height": 1757
 					},
 					"tablet": {
 						"src": "/marketplace/kriyasa/checkout-tablet.webp",
 						"width": 820,
-						"height": 2154
+						"height": 2125
 					},
 					"mobile": {
 						"src": "/marketplace/kriyasa/checkout-mobile.webp",
 						"width": 480,
-						"height": 3271
+						"height": 3217
 					}
 				},
 				{
@@ -7219,17 +7045,17 @@
 					"laptop": {
 						"src": "/marketplace/kriyasa/engrave-laptop.webp",
 						"width": 1200,
-						"height": 4043
+						"height": 4046
 					},
 					"tablet": {
 						"src": "/marketplace/kriyasa/engrave-tablet.webp",
 						"width": 820,
-						"height": 5854
+						"height": 5863
 					},
 					"mobile": {
 						"src": "/marketplace/kriyasa/engrave-mobile.webp",
 						"width": 480,
-						"height": 9327
+						"height": 9394
 					}
 				}
 			],
@@ -7287,8 +7113,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Bellefair",
-				"body": "Inter Tight"
+				"heading": "Baskervville",
+				"body": "Instrument Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -7346,12 +7172,12 @@
 					"laptop": {
 						"src": "/marketplace/emasari/product-laptop.webp",
 						"width": 1200,
-						"height": 5359
+						"height": 5532
 					},
 					"tablet": {
 						"src": "/marketplace/emasari/product-tablet.webp",
 						"width": 820,
-						"height": 7709
+						"height": 7851
 					},
 					"mobile": {
 						"src": "/marketplace/emasari/product-mobile.webp",
@@ -7376,7 +7202,7 @@
 					"mobile": {
 						"src": "/marketplace/emasari/checkout-mobile.webp",
 						"width": 480,
-						"height": 3685
+						"height": 3710
 					}
 				},
 				{
@@ -7386,17 +7212,17 @@
 					"laptop": {
 						"src": "/marketplace/emasari/ring-size-laptop.webp",
 						"width": 1200,
-						"height": 4827
+						"height": 4940
 					},
 					"tablet": {
 						"src": "/marketplace/emasari/ring-size-tablet.webp",
 						"width": 820,
-						"height": 6723
+						"height": 6740
 					},
 					"mobile": {
 						"src": "/marketplace/emasari/ring-size-mobile.webp",
 						"width": 480,
-						"height": 10396
+						"height": 10453
 					}
 				}
 			],
@@ -7407,10 +7233,10 @@
 			"name": "Glintik",
 			"category": "e-commerce",
 			"tagline": "Small shine, stacked your way",
-			"summary": "Glintik is a fictional Bandung studio making tiny 925 silver and 18K gold vermeil studs, huggies, cuffs, thin rings and chains designed to be layered. The template lets shoppers build an ear and ring stack on illustrated anatomy before buying, filter by piercing position, and check out with Indonesian couriers and payments.",
+			"summary": "Glintik is a fictional Bandung studio making tiny 925 silver and 18K gold vermeil studs, huggies, cuffs, thin rings and chains designed to be layered. The template lets shoppers build an ear and ring stack on a photographed ear and hand before buying, filter by piercing position, and check out with Indonesian couriers and payments.",
 			"highlights": [
-				"Live stack builder as the home hero: tap or drag pieces onto lobe, helix, conch, tragus and each finger",
-				"One metal toggle recolours every illustrated piece; left and right ear mirror the whole stack",
+				"Live stack builder right under the photo hero: tap or drag pieces onto lobe, helix, conch, tragus and each finger",
+				"Builder on a photographed ear and hand with hairline hotspots; one toggle recolours every piece",
 				"Stacks saved in localStorage and shareable by URL, then added to the bag as one grouped stack",
 				"Shop filters for category, piercing position, metal, gauge and price kept in the URL, sheet on phones",
 				"Complete the stack on product pages suggests pieces for the positions a piece leaves open",
@@ -7418,39 +7244,39 @@
 			],
 			"palette": [
 				{
-					"name": "Blush white",
-					"hex": "#FDF6F9",
-					"role": "Page ground and button text on plum"
+					"name": "Cream",
+					"hex": "#F5F1EC",
+					"role": "Page ground, hero panel and button text on ink"
 				},
 				{
-					"name": "Plum ink",
-					"hex": "#2A2433",
-					"role": "Text, illustration lines, primary buttons and the footer"
+					"name": "Ink",
+					"hex": "#2B2420",
+					"role": "Text, hotspot rings, primary buttons and the top strip"
 				},
 				{
-					"name": "Rose",
-					"hex": "#E3A6C3",
-					"role": "Gradient stop, selected piercing point and badges with plum text"
+					"name": "Sand",
+					"hex": "#DDCCB9",
+					"role": "Reviews band, newsletter, badges and the empty bag count"
 				},
 				{
-					"name": "Sky",
-					"hex": "#A0C4E8",
-					"role": "Gradient stop and secondary highlights"
+					"name": "Linen",
+					"hex": "#ECE4DA",
+					"role": "Builder stage, footer, photo grounds and quiet asides"
 				},
 				{
-					"name": "Butter",
-					"hex": "#F6D186",
-					"role": "Gradient stop, new tags, glowing drop targets and sparkles"
+					"name": "Mauve brown",
+					"hex": "#82655F",
+					"role": "Accent: link hover, stars, saved hearts and italic numerals"
 				},
 				{
-					"name": "Lilac grey",
-					"hex": "#7C6A8A",
-					"role": "Secondary text, dashed slot rings and soft lines"
+					"name": "Grey",
+					"hex": "#8C8E90",
+					"role": "Decorative hairlines; a darker #5F6164 carries secondary text"
 				},
 				{
-					"name": "Berry",
-					"hex": "#9C2F5E",
-					"role": "Focus ring, errors, link hover and saved hearts"
+					"name": "Mauve deep",
+					"hex": "#6B524C",
+					"role": "Focus ring, eyebrows and secondary text on sand"
 				},
 				{
 					"name": "White",
@@ -7459,8 +7285,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Fahkwang",
-				"body": "Golos Text"
+				"heading": "Playfair Display",
+				"body": "Montserrat"
 			},
 			"stack": [
 				"Astro 7",
@@ -7498,17 +7324,17 @@
 					"laptop": {
 						"src": "/marketplace/glintik/shop-laptop.webp",
 						"width": 1200,
-						"height": 4084
+						"height": 4072
 					},
 					"tablet": {
 						"src": "/marketplace/glintik/shop-tablet.webp",
 						"width": 820,
-						"height": 6545
+						"height": 6382
 					},
 					"mobile": {
 						"src": "/marketplace/glintik/shop-mobile.webp",
 						"width": 480,
-						"height": 10769
+						"height": 10601
 					}
 				},
 				{
@@ -7518,17 +7344,17 @@
 					"laptop": {
 						"src": "/marketplace/glintik/product-laptop.webp",
 						"width": 1200,
-						"height": 4361
+						"height": 4437
 					},
 					"tablet": {
 						"src": "/marketplace/glintik/product-tablet.webp",
 						"width": 820,
-						"height": 6124
+						"height": 6052
 					},
 					"mobile": {
 						"src": "/marketplace/glintik/product-mobile.webp",
 						"width": 480,
-						"height": 9778
+						"height": 9838
 					}
 				},
 				{
@@ -7538,17 +7364,17 @@
 					"laptop": {
 						"src": "/marketplace/glintik/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1580
+						"height": 1557
 					},
 					"tablet": {
 						"src": "/marketplace/glintik/checkout-tablet.webp",
 						"width": 820,
-						"height": 2640
+						"height": 2605
 					},
 					"mobile": {
 						"src": "/marketplace/glintik/checkout-mobile.webp",
 						"width": 480,
-						"height": 4432
+						"height": 4431
 					}
 				},
 				{
@@ -7558,17 +7384,17 @@
 					"laptop": {
 						"src": "/marketplace/glintik/stack-builder-laptop.webp",
 						"width": 1200,
-						"height": 3108
+						"height": 3157
 					},
 					"tablet": {
 						"src": "/marketplace/glintik/stack-builder-tablet.webp",
 						"width": 820,
-						"height": 4686
+						"height": 4410
 					},
 					"mobile": {
 						"src": "/marketplace/glintik/stack-builder-mobile.webp",
 						"width": 480,
-						"height": 9680
+						"height": 9291
 					}
 				}
 			],
@@ -7631,8 +7457,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Oxanium",
-				"body": "IBM Plex Sans Condensed"
+				"heading": "Montserrat",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -7656,7 +7482,7 @@
 					"tablet": {
 						"src": "/marketplace/abisal/home-tablet.webp",
 						"width": 820,
-						"height": 8373
+						"height": 8430
 					},
 					"mobile": {
 						"src": "/marketplace/abisal/home-mobile.webp",
@@ -7671,12 +7497,12 @@
 					"laptop": {
 						"src": "/marketplace/abisal/shop-laptop.webp",
 						"width": 1200,
-						"height": 3620
+						"height": 3632
 					},
 					"tablet": {
 						"src": "/marketplace/abisal/shop-tablet.webp",
 						"width": 820,
-						"height": 6476
+						"height": 6470
 					},
 					"mobile": {
 						"src": "/marketplace/abisal/shop-mobile.webp",
@@ -7691,17 +7517,17 @@
 					"laptop": {
 						"src": "/marketplace/abisal/product-laptop.webp",
 						"width": 1200,
-						"height": 5329
+						"height": 5450
 					},
 					"tablet": {
 						"src": "/marketplace/abisal/product-tablet.webp",
 						"width": 820,
-						"height": 7193
+						"height": 7242
 					},
 					"mobile": {
 						"src": "/marketplace/abisal/product-mobile.webp",
 						"width": 480,
-						"height": 9184
+						"height": 9641
 					}
 				},
 				{
@@ -7711,17 +7537,17 @@
 					"laptop": {
 						"src": "/marketplace/abisal/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1358
+						"height": 1366
 					},
 					"tablet": {
 						"src": "/marketplace/abisal/checkout-tablet.webp",
 						"width": 820,
-						"height": 2310
+						"height": 2301
 					},
 					"mobile": {
 						"src": "/marketplace/abisal/checkout-mobile.webp",
 						"width": 480,
-						"height": 3401
+						"height": 3542
 					}
 				},
 				{
@@ -7731,17 +7557,17 @@
 					"laptop": {
 						"src": "/marketplace/abisal/wrist-fit-laptop.webp",
 						"width": 1200,
-						"height": 2532
+						"height": 2408
 					},
 					"tablet": {
 						"src": "/marketplace/abisal/wrist-fit-tablet.webp",
 						"width": 820,
-						"height": 3760
+						"height": 3789
 					},
 					"mobile": {
 						"src": "/marketplace/abisal/wrist-fit-mobile.webp",
 						"width": 480,
-						"height": 5399
+						"height": 5586
 					}
 				}
 			],
@@ -7754,58 +7580,53 @@
 			"tagline": "Real labels, real discounts, real sizes in stock",
 			"summary": "Obralia is a fictional factory outlet chain in Bandung and Bogor selling overruns, past-season stock and sample runs from Indonesian labels at 50% to 72% off. The template lets shoppers filter by discount depth and their own size, see stock by size at every outlet, reserve for pickup or check out with Indonesian couriers and payments.",
 			"highlights": [
-				"Product cards drawn as torn paper price tags on a string, with a red marker strike and a yellow starburst sticker",
+				"Sport-retail look: photo hero, condensed Freeman headlines, square photo tiles with yellow discount blocks",
 				"My size setting for tops, bottoms and shoes that greys out every tag without stock in your size, saved in localStorage",
 				"Discount depth chips and slider with live counts, plus a my size in stock switch, all kept in the shop URL",
-				"Stock by size and by outlet table on every product page, and a stock checker on the illustrated outlet locator",
+				"Stock by size and by outlet table on every product page, and a stock checker on the photo outlet locator",
 				"Bag with the total saved shown big, OBRAL10 promo, free shipping progress and reserve in outlet pickup",
 				"Four-step checkout: J&T, JNE, SiCepat, AnterAja, GoSend same day, QRIS, BCA, BRI, BNI virtual accounts and e-wallets"
 			],
 			"palette": [
 				{
-					"name": "Receipt",
-					"hex": "#FFFDF2",
-					"role": "Page ground and price tag paper"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground, header and product tile text area"
 				},
 				{
 					"name": "Black",
 					"hex": "#111111",
-					"role": "Text, outlet prices and primary buttons"
+					"role": "Text, primary pills, utility bar and footer"
 				},
 				{
-					"name": "Sticker",
+					"name": "Ash",
+					"hex": "#F5F5F5",
+					"role": "Product photo tiles, search pill and section bands"
+				},
+				{
+					"name": "Grey",
+					"hex": "#707072",
+					"role": "Secondary text, labels and struck original prices"
+				},
+				{
+					"name": "Tag yellow",
 					"hex": "#FFD60A",
-					"role": "Discount stickers, banners and highlights"
+					"role": "Discount blocks, the promo strip and the Friday bins band"
 				},
 				{
-					"name": "Markdown",
+					"name": "Sale red",
 					"hex": "#D00000",
-					"role": "Crossed-out original prices, last one labels and errors"
+					"role": "Outlet prices, last one labels and errors"
 				},
 				{
-					"name": "Blue",
-					"hex": "#3A86FF",
-					"role": "Size in stock chips, selected sizes and map pins"
-				},
-				{
-					"name": "Blue deep",
-					"hex": "#1B5BC7",
-					"role": "Links and small blue text"
-				},
-				{
-					"name": "Concrete",
-					"hex": "#EDEDE9",
-					"role": "Section backgrounds and the filter rail"
-				},
-				{
-					"name": "Kraft",
-					"hex": "#C9A26B",
-					"role": "Warehouse cardboard banners and the outlet map"
+					"name": "Hairline",
+					"hex": "#E5E5E5",
+					"role": "Dividers and table rules"
 				}
 			],
 			"typography": {
-				"heading": "Geologica",
-				"body": "Albert Sans"
+				"heading": "Freeman",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -7823,17 +7644,17 @@
 					"laptop": {
 						"src": "/marketplace/obralia/home-laptop.webp",
 						"width": 1200,
-						"height": 5590
+						"height": 5638
 					},
 					"tablet": {
 						"src": "/marketplace/obralia/home-tablet.webp",
 						"width": 820,
-						"height": 8087
+						"height": 8418
 					},
 					"mobile": {
 						"src": "/marketplace/obralia/home-mobile.webp",
 						"width": 480,
-						"height": 10578
+						"height": 10210
 					}
 				},
 				{
@@ -7843,17 +7664,17 @@
 					"laptop": {
 						"src": "/marketplace/obralia/shop-laptop.webp",
 						"width": 1200,
-						"height": 4614
+						"height": 3858
 					},
 					"tablet": {
 						"src": "/marketplace/obralia/shop-tablet.webp",
 						"width": 820,
-						"height": 7575
+						"height": 9000
 					},
 					"mobile": {
 						"src": "/marketplace/obralia/shop-mobile.webp",
 						"width": 480,
-						"height": 11077
+						"height": 9225
 					}
 				},
 				{
@@ -7863,17 +7684,17 @@
 					"laptop": {
 						"src": "/marketplace/obralia/product-laptop.webp",
 						"width": 1200,
-						"height": 3843
+						"height": 3611
 					},
 					"tablet": {
 						"src": "/marketplace/obralia/product-tablet.webp",
 						"width": 820,
-						"height": 5615
+						"height": 5523
 					},
 					"mobile": {
 						"src": "/marketplace/obralia/product-mobile.webp",
 						"width": 480,
-						"height": 8885
+						"height": 8079
 					}
 				},
 				{
@@ -7883,17 +7704,17 @@
 					"laptop": {
 						"src": "/marketplace/obralia/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1570
+						"height": 1578
 					},
 					"tablet": {
 						"src": "/marketplace/obralia/checkout-tablet.webp",
 						"width": 820,
-						"height": 2783
+						"height": 2812
 					},
 					"mobile": {
 						"src": "/marketplace/obralia/checkout-mobile.webp",
 						"width": 480,
-						"height": 4198
+						"height": 4164
 					}
 				},
 				{
@@ -7903,17 +7724,17 @@
 					"laptop": {
 						"src": "/marketplace/obralia/outlets-laptop.webp",
 						"width": 1200,
-						"height": 2585
+						"height": 2464
 					},
 					"tablet": {
 						"src": "/marketplace/obralia/outlets-tablet.webp",
 						"width": 820,
-						"height": 4069
+						"height": 3508
 					},
 					"mobile": {
 						"src": "/marketplace/obralia/outlets-mobile.webp",
 						"width": 480,
-						"height": 5653
+						"height": 5686
 					}
 				}
 			],
@@ -7926,7 +7747,7 @@
 			"tagline": "Dress watches, kept year by year",
 			"summary": "Warsa is a fictional Jakarta house that designs slim dress watches from its family's watchmaking ledgers kept since 1961, and services every watch it has sold. The template lets shoppers browse the catalogue by decade, configure a strap on a live drawing, engrave the case back, check out with Indonesian couriers and payments, and book a service on a calendar.",
 			"highlights": [
-				"Heritage catalogue layout: ruled pages, folio numbers, Ref. and Year column headers and Forum numerals",
+				"Heritage catalogue layout: ruled pages, folio numbers, Ref. and Year column headers and Baskervville numerals",
 				"Decade timeline that filters the catalogue, swaps the archive print and shifts the sepia tone per era",
 				"Archive prints in sepia that turn to present-day colour on hover, or with a toggle on touch screens",
 				"Strap configurator with a live drawing: colour, leather and buckle with the price updating as you choose",
@@ -7971,8 +7792,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Forum",
-				"body": "Hind"
+				"heading": "Baskervville",
+				"body": "Work Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -7990,7 +7811,7 @@
 					"laptop": {
 						"src": "/marketplace/warsa/home-laptop.webp",
 						"width": 1200,
-						"height": 5977
+						"height": 6123
 					},
 					"tablet": {
 						"src": "/marketplace/warsa/home-tablet.webp",
@@ -8020,7 +7841,7 @@
 					"mobile": {
 						"src": "/marketplace/warsa/shop-mobile.webp",
 						"width": 480,
-						"height": 10869
+						"height": 11077
 					}
 				},
 				{
@@ -8030,17 +7851,17 @@
 					"laptop": {
 						"src": "/marketplace/warsa/product-laptop.webp",
 						"width": 1200,
-						"height": 4703
+						"height": 4788
 					},
 					"tablet": {
 						"src": "/marketplace/warsa/product-tablet.webp",
 						"width": 820,
-						"height": 6735
+						"height": 6810
 					},
 					"mobile": {
 						"src": "/marketplace/warsa/product-mobile.webp",
 						"width": 480,
-						"height": 10356
+						"height": 10725
 					}
 				},
 				{
@@ -8050,17 +7871,17 @@
 					"laptop": {
 						"src": "/marketplace/warsa/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1688
+						"height": 1764
 					},
 					"tablet": {
 						"src": "/marketplace/warsa/checkout-tablet.webp",
 						"width": 820,
-						"height": 2818
+						"height": 2868
 					},
 					"mobile": {
 						"src": "/marketplace/warsa/checkout-mobile.webp",
 						"width": 480,
-						"height": 4309
+						"height": 4479
 					}
 				},
 				{
@@ -8070,12 +7891,12 @@
 					"laptop": {
 						"src": "/marketplace/warsa/service-laptop.webp",
 						"width": 1200,
-						"height": 5058
+						"height": 5166
 					},
 					"tablet": {
 						"src": "/marketplace/warsa/service-tablet.webp",
 						"width": 820,
-						"height": 7541
+						"height": 8091
 					},
 					"mobile": {
 						"src": "/marketplace/warsa/service-mobile.webp",
@@ -8138,8 +7959,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Funnel Display",
-				"body": "Funnel Sans"
+				"heading": "Montserrat",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -8157,7 +7978,7 @@
 					"laptop": {
 						"src": "/marketplace/silikra/home-laptop.webp",
 						"width": 1200,
-						"height": 6209
+						"height": 6218
 					},
 					"tablet": {
 						"src": "/marketplace/silikra/home-tablet.webp",
@@ -8177,12 +7998,12 @@
 					"laptop": {
 						"src": "/marketplace/silikra/service-laptop.webp",
 						"width": 1200,
-						"height": 5887
+						"height": 5850
 					},
 					"tablet": {
 						"src": "/marketplace/silikra/service-tablet.webp",
 						"width": 820,
-						"height": 8108
+						"height": 8184
 					},
 					"mobile": {
 						"src": "/marketplace/silikra/service-mobile.webp",
@@ -8197,17 +8018,17 @@
 					"laptop": {
 						"src": "/marketplace/silikra/work-laptop.webp",
 						"width": 1200,
-						"height": 4109
+						"height": 4372
 					},
 					"tablet": {
 						"src": "/marketplace/silikra/work-tablet.webp",
 						"width": 820,
-						"height": 5605
+						"height": 6137
 					},
 					"mobile": {
 						"src": "/marketplace/silikra/work-mobile.webp",
 						"width": 480,
-						"height": 10151
+						"height": 10302
 					}
 				},
 				{
@@ -8217,12 +8038,12 @@
 					"laptop": {
 						"src": "/marketplace/silikra/case-study-laptop.webp",
 						"width": 1200,
-						"height": 6557
+						"height": 6410
 					},
 					"tablet": {
 						"src": "/marketplace/silikra/case-study-tablet.webp",
 						"width": 820,
-						"height": 8004
+						"height": 7961
 					},
 					"mobile": {
 						"src": "/marketplace/silikra/case-study-mobile.webp",
@@ -8237,7 +8058,7 @@
 					"laptop": {
 						"src": "/marketplace/silikra/platform-laptop.webp",
 						"width": 1200,
-						"height": 6449
+						"height": 6415
 					},
 					"tablet": {
 						"src": "/marketplace/silikra/platform-tablet.webp",
@@ -8258,60 +8079,60 @@
 			"name": "Ewangi",
 			"category": "company-profile",
 			"tagline": "A helping hand for your busywork",
-			"summary": "Ewangi is a fictional Bandung studio that builds workflow automations and AI agents for Indonesian businesses, from invoice processing and chat triage to reconciliations and branch reports, measured in hours saved. The template lets visitors watch a flow run, compare manual and automated steps, read case studies as run logs, estimate payback with an ROI calculator and send a validated enquiry with the estimate attached.",
+			"summary": "Ewangi is a fictional Bandung studio that builds workflow automations and AI agents for Indonesian businesses, from invoice processing and chat triage to reconciliations and branch reports, measured in hours saved. The template, in a clean light studio style, lets visitors read flows step by step, compare manual and automated steps, browse case studies with photos and dated project logs, estimate payback with an ROI calculator and send a validated enquiry with the estimate attached.",
 			"highlights": [
-				"Split home hero with a live automation run, watched by an assistant orb whose eyes follow the cursor and blink",
-				"Flow diagrams of trigger, read, decide, act and notify nodes: a row on laptops, scrolling on iPad, vertical on phones",
-				"Before and after toggle on every service: manual steps versus the automated flow, timed per step with totals",
-				"ROI calculator styled as a terminal panel with sliders, presets, payback timeline and a summary to attach to an enquiry",
-				"Case studies written as run logs with before and after bars, the steps kept with people and a client quote",
-				"Kopi and apricot palette, typewriter log lines and apricot to terracotta gradient-border cards with a cursor glow"
+				"Full-bleed photo hero under a left scrim with white sentence-case Instrument Sans and pill buttons",
+				"Invoice review screen beside four numbered steps: lines posted by the flow and the one gap left for a person",
+				"Flow diagrams as numbered steps on one hairline: a row on laptops, scrolling on iPad, vertical on phones",
+				"Before and after pill toggle on every service: manual steps versus the automated flow, timed with totals",
+				"ROI calculator on one deep green band with white sliders, presets, payback timeline and a summary to attach",
+				"White, warm stone and ink palette with a gold hours-saved seal and card hairlines that follow the cursor"
 			],
 			"palette": [
 				{
-					"name": "Kopi",
-					"hex": "#16100C",
-					"role": "Page ground and ink on light sections"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground, cards and text on the forest band and photos"
 				},
 				{
-					"name": "Susu",
-					"hex": "#F6EEE3",
-					"role": "Text on kopi and the light sections"
+					"name": "Stone",
+					"hex": "#EAE7E0",
+					"role": "Warm bands for hours saved, how we work, principles and the footer"
 				},
 				{
-					"name": "Apricot",
-					"hex": "#F4A259",
-					"role": "Gradient start, primary buttons with kopi text, active nodes, links and glows"
+					"name": "Mist",
+					"hex": "#F5F5F5",
+					"role": "Data tables, review screen summary and quiet panels"
 				},
 				{
-					"name": "Terracotta",
-					"hex": "#D35F3A",
-					"role": "Gradient end, node links, card borders and the orb's shading; deepened to #A8432A for labels and buttons on light sections"
+					"name": "Ink",
+					"hex": "#151515",
+					"role": "Text, primary pill buttons, hairlines and the announcement bar"
 				},
 				{
-					"name": "Butter",
-					"hex": "#F5D496",
-					"role": "Success log lines, outputs and status dots"
+					"name": "Forest",
+					"hex": "#03150E",
+					"role": "The one deep green-black band behind the ROI calculator"
 				},
 				{
-					"name": "Console",
-					"hex": "#2A211B",
-					"role": "Cards, terminal panels and node fills"
+					"name": "Graphite",
+					"hex": "#595959",
+					"role": "Secondary text on white and stone"
 				},
 				{
-					"name": "Chilli",
-					"hex": "#E2553F",
-					"role": "Warnings and manual step markers, on dark only"
+					"name": "Gold",
+					"hex": "#DDA94D",
+					"role": "The hours-saved seal only, as a gradient from #FFF2C6"
 				},
 				{
-					"name": "Latte",
-					"hex": "#C9B9A6",
-					"role": "Secondary text and log annotations on dark"
+					"name": "Brick",
+					"hex": "#A52A1F",
+					"role": "Errors and manual-step markers"
 				}
 			],
 			"typography": {
-				"heading": "Sora",
-				"body": "IBM Plex Mono"
+				"heading": "Instrument Sans",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -8329,7 +8150,7 @@
 					"laptop": {
 						"src": "/marketplace/ewangi/home-laptop.webp",
 						"width": 1200,
-						"height": 6667
+						"height": 6568
 					},
 					"tablet": {
 						"src": "/marketplace/ewangi/home-tablet.webp",
@@ -8349,12 +8170,12 @@
 					"laptop": {
 						"src": "/marketplace/ewangi/service-laptop.webp",
 						"width": 1200,
-						"height": 5800
+						"height": 5265
 					},
 					"tablet": {
 						"src": "/marketplace/ewangi/service-tablet.webp",
 						"width": 820,
-						"height": 8959
+						"height": 7203
 					},
 					"mobile": {
 						"src": "/marketplace/ewangi/service-mobile.webp",
@@ -8369,17 +8190,17 @@
 					"laptop": {
 						"src": "/marketplace/ewangi/case-study-laptop.webp",
 						"width": 1200,
-						"height": 4873
+						"height": 5203
 					},
 					"tablet": {
 						"src": "/marketplace/ewangi/case-study-tablet.webp",
 						"width": 820,
-						"height": 6989
+						"height": 6587
 					},
 					"mobile": {
 						"src": "/marketplace/ewangi/case-study-mobile.webp",
 						"width": 480,
-						"height": 10828
+						"height": 10290
 					}
 				},
 				{
@@ -8389,17 +8210,17 @@
 					"laptop": {
 						"src": "/marketplace/ewangi/contact-laptop.webp",
 						"width": 1200,
-						"height": 2252
+						"height": 2202
 					},
 					"tablet": {
 						"src": "/marketplace/ewangi/contact-tablet.webp",
 						"width": 820,
-						"height": 3412
+						"height": 3539
 					},
 					"mobile": {
 						"src": "/marketplace/ewangi/contact-mobile.webp",
 						"width": 480,
-						"height": 6042
+						"height": 6121
 					}
 				},
 				{
@@ -8409,17 +8230,17 @@
 					"laptop": {
 						"src": "/marketplace/ewangi/roi-laptop.webp",
 						"width": 1200,
-						"height": 3542
+						"height": 3436
 					},
 					"tablet": {
 						"src": "/marketplace/ewangi/roi-tablet.webp",
 						"width": 820,
-						"height": 5201
+						"height": 5210
 					},
 					"mobile": {
 						"src": "/marketplace/ewangi/roi-mobile.webp",
 						"width": 480,
-						"height": 8080
+						"height": 8050
 					}
 				}
 			],
@@ -8482,8 +8303,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Gabarito",
-				"body": "DM Sans"
+				"heading": "Poppins",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -8501,12 +8322,12 @@
 					"laptop": {
 						"src": "/marketplace/nusaneka/home-laptop.webp",
 						"width": 1200,
-						"height": 5395
+						"height": 5401
 					},
 					"tablet": {
 						"src": "/marketplace/nusaneka/home-tablet.webp",
 						"width": 820,
-						"height": 8144
+						"height": 8174
 					},
 					"mobile": {
 						"src": "/marketplace/nusaneka/home-mobile.webp",
@@ -8521,12 +8342,12 @@
 					"laptop": {
 						"src": "/marketplace/nusaneka/shop-laptop.webp",
 						"width": 1200,
-						"height": 3618
+						"height": 3617
 					},
 					"tablet": {
 						"src": "/marketplace/nusaneka/shop-tablet.webp",
 						"width": 820,
-						"height": 4952
+						"height": 4972
 					},
 					"mobile": {
 						"src": "/marketplace/nusaneka/shop-mobile.webp",
@@ -8541,17 +8362,17 @@
 					"laptop": {
 						"src": "/marketplace/nusaneka/product-laptop.webp",
 						"width": 1200,
-						"height": 4012
+						"height": 4021
 					},
 					"tablet": {
 						"src": "/marketplace/nusaneka/product-tablet.webp",
 						"width": 820,
-						"height": 5953
+						"height": 5961
 					},
 					"mobile": {
 						"src": "/marketplace/nusaneka/product-mobile.webp",
 						"width": 480,
-						"height": 10996
+						"height": 11077
 					}
 				},
 				{
@@ -8561,12 +8382,12 @@
 					"laptop": {
 						"src": "/marketplace/nusaneka/promo-laptop.webp",
 						"width": 1200,
-						"height": 4233
+						"height": 4225
 					},
 					"tablet": {
 						"src": "/marketplace/nusaneka/promo-tablet.webp",
 						"width": 820,
-						"height": 5671
+						"height": 5680
 					},
 					"mobile": {
 						"src": "/marketplace/nusaneka/promo-mobile.webp",
@@ -8581,12 +8402,12 @@
 					"laptop": {
 						"src": "/marketplace/nusaneka/special-laptop.webp",
 						"width": 1200,
-						"height": 4696
+						"height": 4761
 					},
 					"tablet": {
 						"src": "/marketplace/nusaneka/special-tablet.webp",
 						"width": 820,
-						"height": 8586
+						"height": 8632
 					},
 					"mobile": {
 						"src": "/marketplace/nusaneka/special-mobile.webp",
@@ -8602,83 +8423,82 @@
 			"name": "Gulira",
 			"category": "e-commerce",
 			"tagline": "Scroll the look, shop the outfit",
-			"summary": "Gulira is a fictional Jakarta fashion marketplace where six creators style pieces from 30 independent Indonesian labels into looks, with every piece tagged and buyable. The template lets shoppers scroll a story feed, tap tagged hotspots, add a whole look to the bag at 10% off, filter the catalogue, save looks to a closet and check out with Indonesian couriers and payments.",
+			"summary": "Gulira is a fictional Jakarta fashion marketplace where six creators style pieces from 30 independent Indonesian labels into looks, with every piece tagged and buyable. The template lets shoppers browse full-length looks in editorial 4-up rows, tap tagged hotspots, add a whole look to the bag at 10% off, filter the catalogue, save looks to a closet and check out with Indonesian couriers and payments.",
 			"highlights": [
-				"App-like feed: 9:16 story cards with progress bars, auto-advancing photos and a bottom tab bar on phones",
-				"Tagged hotspots open a product sheet that keeps the feed in place: slide-up on phones, side panel on iPad and laptop",
+				"Marketplace chrome: grey promo strip, pill search, uppercase category row, and a plain bottom tab bar on phones",
+				"Full-bleed 4-up rows of full-length creator looks with white hotspot dots that open a product sheet",
 				"Shop the whole look: colour and size for every piece in one sheet, added together at 10% off as a set",
-				"Double-tap to like with a heart burst, save looks to a closet and follow creators, all kept in localStorage",
-				"Weekly drop countdown in the right rail and on Explore, with a reminder toggle and a New drop filter",
+				"Save looks to a closet, follow creators and keep a wishlist, all stored in localStorage",
+				"Weekly drop as one line with a live countdown to Thursday 19.00 WIB, a reminder toggle and a New drop filter",
 				"Bag grouped by look with bundle savings, GULIR15, free shipping progress and a four-step QRIS-ready checkout"
 			],
 			"palette": [
 				{
-					"name": "Cloud",
-					"hex": "#F7F7FB",
-					"role": "Page ground"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground, cards and the header"
 				},
 				{
-					"name": "Night",
-					"hex": "#15132B",
-					"role": "Text, tab bar and primary buttons"
+					"name": "Ink",
+					"hex": "#000000",
+					"role": "Headings, primary buttons, active tabs and the wordmark"
 				},
 				{
-					"name": "Violet",
-					"hex": "#6C4BFF",
-					"role": "Brand accent: active states, hotspots and Shop this look"
+					"name": "Charcoal",
+					"hex": "#262626",
+					"role": "Body text"
 				},
 				{
-					"name": "Bubblegum",
-					"hex": "#FF8FAB",
-					"role": "Likes, new drop tags and vibe chips, with night text"
+					"name": "Smoke",
+					"hex": "#F4F4F4",
+					"role": "Promo strip, chips, banner cards and the footer"
 				},
 				{
-					"name": "Mint",
-					"hex": "#00D1B2",
-					"role": "In stock, success and verified creator chips, with night text"
+					"name": "Line",
+					"hex": "#D1D5DB",
+					"role": "Search field and control borders, skeleton fade"
 				},
 				{
-					"name": "Lavender",
-					"hex": "#E9E7FF",
-					"role": "Card backgrounds, label stickers and chips"
+					"name": "Grey",
+					"hex": "#8A8A8A",
+					"role": "Strike-through prices and disabled sizes"
 				},
 				{
-					"name": "Violet deep",
-					"hex": "#5433E6",
-					"role": "Small accent text and links on light grounds"
+					"name": "Oxblood",
+					"hex": "#610303",
+					"role": "The one accent: drop countdown, New drop badge and sale prices"
 				}
 			],
 			"typography": {
-				"heading": "Epilogue",
-				"body": "Figtree"
+				"heading": "system-ui",
+				"body": "system-ui"
 			},
 			"stack": [
 				"Astro 7",
 				"TypeScript",
 				"CSS custom properties",
 				"localStorage",
-				"@astrojs/sitemap",
-				"Fontsource"
+				"@astrojs/sitemap"
 			],
 			"pages": [
 				{
 					"key": "home",
-					"name": "Home feed",
+					"name": "Home",
 					"path": "/",
 					"laptop": {
 						"src": "/marketplace/gulira/home-laptop.webp",
 						"width": 1200,
-						"height": 6615
+						"height": 3448
 					},
 					"tablet": {
 						"src": "/marketplace/gulira/home-tablet.webp",
 						"width": 820,
-						"height": 5579
+						"height": 5209
 					},
 					"mobile": {
 						"src": "/marketplace/gulira/home-mobile.webp",
 						"width": 480,
-						"height": 9940
+						"height": 7948
 					}
 				},
 				{
@@ -8688,17 +8508,17 @@
 					"laptop": {
 						"src": "/marketplace/gulira/shop-laptop.webp",
 						"width": 1200,
-						"height": 4371
+						"height": 4841
 					},
 					"tablet": {
 						"src": "/marketplace/gulira/shop-tablet.webp",
 						"width": 820,
-						"height": 6320
+						"height": 7000
 					},
 					"mobile": {
 						"src": "/marketplace/gulira/shop-mobile.webp",
 						"width": 480,
-						"height": 9846
+						"height": 9918
 					}
 				},
 				{
@@ -8708,17 +8528,17 @@
 					"laptop": {
 						"src": "/marketplace/gulira/product-laptop.webp",
 						"width": 1200,
-						"height": 3723
+						"height": 3908
 					},
 					"tablet": {
 						"src": "/marketplace/gulira/product-tablet.webp",
 						"width": 820,
-						"height": 5269
+						"height": 5138
 					},
 					"mobile": {
 						"src": "/marketplace/gulira/product-mobile.webp",
 						"width": 480,
-						"height": 7678
+						"height": 7136
 					}
 				},
 				{
@@ -8728,12 +8548,12 @@
 					"laptop": {
 						"src": "/marketplace/gulira/special-laptop.webp",
 						"width": 1200,
-						"height": 4025
+						"height": 2627
 					},
 					"tablet": {
 						"src": "/marketplace/gulira/special-tablet.webp",
 						"width": 820,
-						"height": 6652
+						"height": 6264
 					},
 					"mobile": {
 						"src": "/marketplace/gulira/special-mobile.webp",
@@ -8748,17 +8568,17 @@
 					"laptop": {
 						"src": "/marketplace/gulira/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1413
+						"height": 1441
 					},
 					"tablet": {
 						"src": "/marketplace/gulira/checkout-tablet.webp",
 						"width": 820,
-						"height": 2280
+						"height": 2372
 					},
 					"mobile": {
 						"src": "/marketplace/gulira/checkout-mobile.webp",
 						"width": 480,
-						"height": 3089
+						"height": 2959
 					}
 				}
 			],
@@ -8769,60 +8589,55 @@
 			"name": "Larikode",
 			"category": "company-profile",
 			"tagline": "Software shipped one clean commit at a time",
-			"summary": "Larikode is a fictional Yogyakarta software house of 45 engineers and designers that builds web platforms, mobile apps and internal tools for Indonesian companies in small squads that release every week. The template lets visitors read the company as a commit graph, browse case studies written as changelogs, compare engagement models, build an estimate in rupiah and weeks and send a validated enquiry.",
+			"summary": "Larikode is a fictional Yogyakarta software house of 45 engineers and designers that builds web platforms, mobile apps and internal tools for Indonesian companies in small squads that release every week. The template lets visitors meet the studio through photography, read recent releases and case studies written release by release, compare engagement models, build an estimate in rupiah and weeks and send a validated enquiry.",
 			"highlights": [
-				"Commit graph hero with coloured branch lines that draw as you scroll, folding to one line on iPad and a rule on phones",
-				"Case studies written as changelogs with collapsible versions and a diff of metrics: grey before, green after",
+				"Monochrome editorial design: a full-bleed 4-up photo row, short copy columns, hairline rows and one oversized title",
+				"A quiet changelog of recent releases with mono dates, versions and hashes, folding to stacked rows on phones",
+				"Case studies as photo cards and release by release changelogs, with a before and after results table",
 				"Estimate builder for platforms, features and team shape, with a range in rupiah and weeks kept in the URL",
 				"Fixed scope versus dedicated squad comparison with a toggle, plus four engagement models with sample prices",
-				"Code panels with line numbers and a copy button, and a / shortcut that focuses the insights filter",
 				"Enquiry form with error summary, saved draft, attached estimate and a confirmation that says nothing was sent"
 			],
 			"palette": [
 				{
-					"name": "Paper",
-					"hex": "#FAFAF7",
-					"role": "Page ground"
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground and text on black"
 				},
 				{
-					"name": "Terminal",
-					"hex": "#16181D",
-					"role": "Text, primary buttons, footer and terminal panels"
+					"name": "Black",
+					"hex": "#000000",
+					"role": "Headings, primary buttons, section rules and the footer"
 				},
 				{
-					"name": "Merged",
-					"hex": "#3FB950",
-					"role": "Merged commits, success states and branch lines"
+					"name": "Ink",
+					"hex": "#262626",
+					"role": "Body text"
 				},
 				{
-					"name": "In progress",
-					"hex": "#F0883E",
-					"role": "In-progress nodes, tags and highlights"
+					"name": "Concrete",
+					"hex": "#F4F4F4",
+					"role": "Bands, code panels and photo grounds"
 				},
 				{
-					"name": "Diff",
-					"hex": "#E6E6E0",
-					"role": "Borders, hairlines and table rows"
+					"name": "Rule grey",
+					"hex": "#D1D5DB",
+					"role": "Hairlines between rows and form borders"
 				},
 				{
-					"name": "Link",
-					"hex": "#2F81F7",
-					"role": "Branch lines, focus ring and links on terminal"
+					"name": "Graphite",
+					"hex": "#6B6B6B",
+					"role": "Secondary text, labels and dates"
 				},
 				{
-					"name": "Merged text",
-					"hex": "#1F7A34",
-					"role": "Green text on paper at AA contrast"
-				},
-				{
-					"name": "Link text",
-					"hex": "#0B5CD5",
-					"role": "Links and hashes on paper at AA contrast"
+					"name": "Deep green",
+					"hex": "#14532D",
+					"role": "The one accent: released state, after figures and links on hover"
 				}
 			],
 			"typography": {
-				"heading": "Azeret Mono",
-				"body": "Instrument Sans"
+				"heading": "Inter",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -8840,12 +8655,12 @@
 					"laptop": {
 						"src": "/marketplace/larikode/home-laptop.webp",
 						"width": 1200,
-						"height": 6051
+						"height": 6408
 					},
 					"tablet": {
 						"src": "/marketplace/larikode/home-tablet.webp",
 						"width": 820,
-						"height": 7560
+						"height": 9000
 					},
 					"mobile": {
 						"src": "/marketplace/larikode/home-mobile.webp",
@@ -8860,12 +8675,12 @@
 					"laptop": {
 						"src": "/marketplace/larikode/about-laptop.webp",
 						"width": 1200,
-						"height": 6280
+						"height": 6478
 					},
 					"tablet": {
 						"src": "/marketplace/larikode/about-tablet.webp",
 						"width": 820,
-						"height": 7612
+						"height": 9000
 					},
 					"mobile": {
 						"src": "/marketplace/larikode/about-mobile.webp",
@@ -8880,17 +8695,17 @@
 					"laptop": {
 						"src": "/marketplace/larikode/case-study-laptop.webp",
 						"width": 1200,
-						"height": 4287
+						"height": 5167
 					},
 					"tablet": {
 						"src": "/marketplace/larikode/case-study-tablet.webp",
 						"width": 820,
-						"height": 5215
+						"height": 7040
 					},
 					"mobile": {
 						"src": "/marketplace/larikode/case-study-mobile.webp",
 						"width": 480,
-						"height": 8032
+						"height": 8932
 					}
 				},
 				{
@@ -8900,17 +8715,17 @@
 					"laptop": {
 						"src": "/marketplace/larikode/contact-laptop.webp",
 						"width": 1200,
-						"height": 2794
+						"height": 2694
 					},
 					"tablet": {
 						"src": "/marketplace/larikode/contact-tablet.webp",
 						"width": 820,
-						"height": 3510
+						"height": 4579
 					},
 					"mobile": {
 						"src": "/marketplace/larikode/contact-mobile.webp",
 						"width": 480,
-						"height": 5918
+						"height": 7495
 					}
 				},
 				{
@@ -8920,17 +8735,17 @@
 					"laptop": {
 						"src": "/marketplace/larikode/engagements-laptop.webp",
 						"width": 1200,
-						"height": 4663
+						"height": 4278
 					},
 					"tablet": {
 						"src": "/marketplace/larikode/engagements-tablet.webp",
 						"width": 820,
-						"height": 5763
+						"height": 7618
 					},
 					"mobile": {
 						"src": "/marketplace/larikode/engagements-mobile.webp",
 						"width": 480,
-						"height": 10096
+						"height": 11077
 					}
 				}
 			],
@@ -8988,8 +8803,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Libre Baskerville",
-				"body": "Source Sans 3"
+				"heading": "Playfair Display",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -9007,7 +8822,7 @@
 					"laptop": {
 						"src": "/marketplace/dharsana/home-laptop.webp",
 						"width": 1200,
-						"height": 6548
+						"height": 6372
 					},
 					"tablet": {
 						"src": "/marketplace/dharsana/home-tablet.webp",
@@ -9027,12 +8842,12 @@
 					"laptop": {
 						"src": "/marketplace/dharsana/about-laptop.webp",
 						"width": 1200,
-						"height": 5947
+						"height": 5634
 					},
 					"tablet": {
 						"src": "/marketplace/dharsana/about-tablet.webp",
 						"width": 820,
-						"height": 8583
+						"height": 8400
 					},
 					"mobile": {
 						"src": "/marketplace/dharsana/about-mobile.webp",
@@ -9047,17 +8862,17 @@
 					"laptop": {
 						"src": "/marketplace/dharsana/services-laptop.webp",
 						"width": 1200,
-						"height": 4790
+						"height": 4654
 					},
 					"tablet": {
 						"src": "/marketplace/dharsana/services-tablet.webp",
 						"width": 820,
-						"height": 5945
+						"height": 5929
 					},
 					"mobile": {
 						"src": "/marketplace/dharsana/services-mobile.webp",
 						"width": 480,
-						"height": 9809
+						"height": 9484
 					}
 				},
 				{
@@ -9067,12 +8882,12 @@
 					"laptop": {
 						"src": "/marketplace/dharsana/case-study-laptop.webp",
 						"width": 1200,
-						"height": 6005
+						"height": 5402
 					},
 					"tablet": {
 						"src": "/marketplace/dharsana/case-study-tablet.webp",
 						"width": 820,
-						"height": 8101
+						"height": 7955
 					},
 					"mobile": {
 						"src": "/marketplace/dharsana/case-study-mobile.webp",
@@ -9087,17 +8902,17 @@
 					"laptop": {
 						"src": "/marketplace/dharsana/assessment-result-laptop.webp",
 						"width": 1200,
-						"height": 3808
+						"height": 3746
 					},
 					"tablet": {
 						"src": "/marketplace/dharsana/assessment-result-tablet.webp",
 						"width": 820,
-						"height": 4927
+						"height": 4921
 					},
 					"mobile": {
 						"src": "/marketplace/dharsana/assessment-result-mobile.webp",
 						"width": 480,
-						"height": 7703
+						"height": 7536
 					}
 				}
 			],
@@ -9108,49 +8923,59 @@
 			"name": "Gemparr Studio",
 			"category": "company-profile",
 			"tagline": "Loud ideas, made properly",
-			"summary": "Gemparr Studio is a fictional 28 person creative agency in a converted warehouse on Jalan Braga, Bandung, doing branding, campaigns, motion and content for Indonesian brands. The template lets visitors scan the work as giant project names with full-bleed reels, read case studies, services with sample prices, insights and open roles, and brief the studio through a four step brief builder.",
+			"summary": "Gemparr Studio is a fictional 28 person creative agency in a converted warehouse on Jalan Braga, Bandung, doing branding, campaigns, motion and content for Indonesian brands. The template lets visitors scroll a strip of real case frames, read case studies, services with sample prices, insights and open roles, and brief the studio through a four step brief builder.",
 			"highlights": [
-				"Big type kinetic design: edge to edge Bowlby One headlines as marquees at three speeds that pause on hover",
-				"Work index of giant names that floods the screen with each case reel on hover, slides in thumbnails on iPad",
-				"Hero letters with googly eyes that follow the pointer, the last touch on phones, and rest under reduced motion",
-				"Custom round cursor label (View, Play, Drag, Brief us) on laptops with a fine pointer only",
-				"Electric, yellow and pink colour washes flood each section as it scrolls into view",
-				"Four step brief builder with validation, a live summary card and a demo confirmation"
+				"White pages with two-tone Unbounded headlines: a grey lead and a pink close, plus one pink pill per hero",
+				"Hero strip of real case frames that scrolls and drags sideways, each frame opening its case study",
+				"Selected work as large image rows with client and year, each case reel playing while on screen",
+				"Services as cobalt cards with white text and 8 px corners, with sample price ranges in rupiah",
+				"Pink cursor pill (View case, Drag, Brief us) that follows a fine pointer on laptops",
+				"Four step brief builder with validation, a live cobalt summary card and a demo confirmation"
 			],
 			"palette": [
 				{
-					"name": "Offwhite",
-					"hex": "#F2F0EA",
+					"name": "White",
+					"hex": "#FFFFFF",
 					"role": "Page ground"
 				},
 				{
-					"name": "Black",
-					"hex": "#0F0F0F",
-					"role": "Text, dark sections, primary buttons"
+					"name": "Ink",
+					"hex": "#010101",
+					"role": "Body text"
 				},
 				{
-					"name": "Electric",
-					"hex": "#3D5AFE",
-					"role": "Colour washes, cursor label, white text on top"
+					"name": "Hot pink",
+					"hex": "#EC4A7B",
+					"role": "Headline close, numbers and figures at display size"
 				},
 				{
-					"name": "Highlighter",
-					"hex": "#F9E900",
-					"role": "Washes, marquee bands, focus rings, black text only"
+					"name": "Pink ink",
+					"hex": "#C42A5C",
+					"role": "Pink pill buttons, labels and small pink text"
 				},
 				{
-					"name": "Bubble",
-					"hex": "#FF6FD8",
-					"role": "Washes, stickers, hover accents, black text only"
+					"name": "Blush",
+					"hex": "#FBC7D5",
+					"role": "Arrow pill, badges, fact chips, pull quotes"
 				},
 				{
-					"name": "Electric ink",
-					"hex": "#2B45E8",
-					"role": "Small links on the offwhite ground"
+					"name": "Cobalt",
+					"hex": "#11548F",
+					"role": "Service cards, call to action panel, headline lead in sections"
+				},
+				{
+					"name": "Ultramarine",
+					"hex": "#060097",
+					"role": "Links and card hover"
+				},
+				{
+					"name": "Grey",
+					"hex": "#67768E",
+					"role": "Second headline tone and captions"
 				}
 			],
 			"typography": {
-				"heading": "Bowlby One",
+				"heading": "Unbounded",
 				"body": "Inter"
 			},
 			"stack": [
@@ -9175,7 +9000,7 @@
 					"tablet": {
 						"src": "/marketplace/gemparr/home-tablet.webp",
 						"width": 820,
-						"height": 9000
+						"height": 8481
 					},
 					"mobile": {
 						"src": "/marketplace/gemparr/home-mobile.webp",
@@ -9190,17 +9015,17 @@
 					"laptop": {
 						"src": "/marketplace/gemparr/services-laptop.webp",
 						"width": 1200,
-						"height": 4750
+						"height": 3898
 					},
 					"tablet": {
 						"src": "/marketplace/gemparr/services-tablet.webp",
 						"width": 820,
-						"height": 5918
+						"height": 6137
 					},
 					"mobile": {
 						"src": "/marketplace/gemparr/services-mobile.webp",
 						"width": 480,
-						"height": 8102
+						"height": 8065
 					}
 				},
 				{
@@ -9210,17 +9035,17 @@
 					"laptop": {
 						"src": "/marketplace/gemparr/work-laptop.webp",
 						"width": 1200,
-						"height": 3352
+						"height": 5235
 					},
 					"tablet": {
 						"src": "/marketplace/gemparr/work-tablet.webp",
 						"width": 820,
-						"height": 3984
+						"height": 5256
 					},
 					"mobile": {
 						"src": "/marketplace/gemparr/work-mobile.webp",
 						"width": 480,
-						"height": 10255
+						"height": 8304
 					}
 				},
 				{
@@ -9230,17 +9055,17 @@
 					"laptop": {
 						"src": "/marketplace/gemparr/case-study-laptop.webp",
 						"width": 1200,
-						"height": 5925
+						"height": 5318
 					},
 					"tablet": {
 						"src": "/marketplace/gemparr/case-study-tablet.webp",
 						"width": 820,
-						"height": 7351
+						"height": 6318
 					},
 					"mobile": {
 						"src": "/marketplace/gemparr/case-study-mobile.webp",
 						"width": 480,
-						"height": 9584
+						"height": 8832
 					}
 				},
 				{
@@ -9250,17 +9075,17 @@
 					"laptop": {
 						"src": "/marketplace/gemparr/start-a-project-laptop.webp",
 						"width": 1200,
-						"height": 2121
+						"height": 1770
 					},
 					"tablet": {
 						"src": "/marketplace/gemparr/start-a-project-tablet.webp",
 						"width": 820,
-						"height": 3548
+						"height": 3186
 					},
 					"mobile": {
 						"src": "/marketplace/gemparr/start-a-project-mobile.webp",
 						"width": 480,
-						"height": 4897
+						"height": 4588
 					}
 				}
 			],
@@ -9313,8 +9138,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Barlow Condensed",
-				"body": "Roboto"
+				"heading": "Freeman",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -9332,12 +9157,12 @@
 					"laptop": {
 						"src": "/marketplace/ulinkarya/home-laptop.webp",
 						"width": 1200,
-						"height": 6093
+						"height": 6265
 					},
 					"tablet": {
 						"src": "/marketplace/ulinkarya/home-tablet.webp",
 						"width": 820,
-						"height": 7941
+						"height": 8120
 					},
 					"mobile": {
 						"src": "/marketplace/ulinkarya/home-mobile.webp",
@@ -9352,7 +9177,7 @@
 					"laptop": {
 						"src": "/marketplace/ulinkarya/about-laptop.webp",
 						"width": 1200,
-						"height": 6085
+						"height": 6206
 					},
 					"tablet": {
 						"src": "/marketplace/ulinkarya/about-tablet.webp",
@@ -9372,12 +9197,12 @@
 					"laptop": {
 						"src": "/marketplace/ulinkarya/work-laptop.webp",
 						"width": 1200,
-						"height": 4431
+						"height": 4555
 					},
 					"tablet": {
 						"src": "/marketplace/ulinkarya/work-tablet.webp",
 						"width": 820,
-						"height": 6222
+						"height": 7170
 					},
 					"mobile": {
 						"src": "/marketplace/ulinkarya/work-mobile.webp",
@@ -9392,12 +9217,12 @@
 					"laptop": {
 						"src": "/marketplace/ulinkarya/case-study-laptop.webp",
 						"width": 1200,
-						"height": 5019
+						"height": 5135
 					},
 					"tablet": {
 						"src": "/marketplace/ulinkarya/case-study-tablet.webp",
 						"width": 820,
-						"height": 6343
+						"height": 6487
 					},
 					"mobile": {
 						"src": "/marketplace/ulinkarya/case-study-mobile.webp",
@@ -9412,17 +9237,17 @@
 					"laptop": {
 						"src": "/marketplace/ulinkarya/tender-laptop.webp",
 						"width": 1200,
-						"height": 3713
+						"height": 3802
 					},
 					"tablet": {
 						"src": "/marketplace/ulinkarya/tender-tablet.webp",
 						"width": 820,
-						"height": 5609
+						"height": 5675
 					},
 					"mobile": {
 						"src": "/marketplace/ulinkarya/tender-mobile.webp",
 						"width": 480,
-						"height": 9097
+						"height": 9259
 					}
 				}
 			],
@@ -9485,8 +9310,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Noto Serif Display",
-				"body": "Didact Gothic"
+				"heading": "Instrument Sans",
+				"body": "Instrument Sans"
 			},
 			"stack": [
 				"Astro 7",
@@ -9505,7 +9330,7 @@
 					"laptop": {
 						"src": "/marketplace/atapura/home-laptop.webp",
 						"width": 1200,
-						"height": 6128
+						"height": 6185
 					},
 					"tablet": {
 						"src": "/marketplace/atapura/home-tablet.webp",
@@ -9525,17 +9350,17 @@
 					"laptop": {
 						"src": "/marketplace/atapura/services-laptop.webp",
 						"width": 1200,
-						"height": 3607
+						"height": 3617
 					},
 					"tablet": {
 						"src": "/marketplace/atapura/services-tablet.webp",
 						"width": 820,
-						"height": 5074
+						"height": 5076
 					},
 					"mobile": {
 						"src": "/marketplace/atapura/services-mobile.webp",
 						"width": 480,
-						"height": 7290
+						"height": 7291
 					}
 				},
 				{
@@ -9545,17 +9370,17 @@
 					"laptop": {
 						"src": "/marketplace/atapura/work-laptop.webp",
 						"width": 1200,
-						"height": 2837
+						"height": 2858
 					},
 					"tablet": {
 						"src": "/marketplace/atapura/work-tablet.webp",
 						"width": 820,
-						"height": 3798
+						"height": 3993
 					},
 					"mobile": {
 						"src": "/marketplace/atapura/work-mobile.webp",
 						"width": 480,
-						"height": 6351
+						"height": 6372
 					}
 				},
 				{
@@ -9585,17 +9410,17 @@
 					"laptop": {
 						"src": "/marketplace/atapura/process-laptop.webp",
 						"width": 1200,
-						"height": 3883
+						"height": 3875
 					},
 					"tablet": {
 						"src": "/marketplace/atapura/process-tablet.webp",
 						"width": 820,
-						"height": 5822
+						"height": 5846
 					},
 					"mobile": {
 						"src": "/marketplace/atapura/process-mobile.webp",
 						"width": 480,
-						"height": 7359
+						"height": 7473
 					}
 				}
 			],
@@ -9648,8 +9473,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Rajdhani",
-				"body": "Open Sans"
+				"heading": "Montserrat",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -9668,12 +9493,12 @@
 					"laptop": {
 						"src": "/marketplace/bantera/home-laptop.webp",
 						"width": 1200,
-						"height": 6556
+						"height": 6503
 					},
 					"tablet": {
 						"src": "/marketplace/bantera/home-tablet.webp",
 						"width": 820,
-						"height": 8973
+						"height": 9000
 					},
 					"mobile": {
 						"src": "/marketplace/bantera/home-mobile.webp",
@@ -9688,12 +9513,12 @@
 					"laptop": {
 						"src": "/marketplace/bantera/service-laptop.webp",
 						"width": 1200,
-						"height": 6333
+						"height": 6264
 					},
 					"tablet": {
 						"src": "/marketplace/bantera/service-tablet.webp",
 						"width": 820,
-						"height": 8802
+						"height": 8724
 					},
 					"mobile": {
 						"src": "/marketplace/bantera/service-mobile.webp",
@@ -9708,12 +9533,12 @@
 					"laptop": {
 						"src": "/marketplace/bantera/case-study-laptop.webp",
 						"width": 1200,
-						"height": 5422
+						"height": 5337
 					},
 					"tablet": {
 						"src": "/marketplace/bantera/case-study-tablet.webp",
 						"width": 820,
-						"height": 7237
+						"height": 7228
 					},
 					"mobile": {
 						"src": "/marketplace/bantera/case-study-mobile.webp",
@@ -9728,17 +9553,17 @@
 					"laptop": {
 						"src": "/marketplace/bantera/contact-laptop.webp",
 						"width": 1200,
-						"height": 3938
+						"height": 3707
 					},
 					"tablet": {
 						"src": "/marketplace/bantera/contact-tablet.webp",
 						"width": 820,
-						"height": 5300
+						"height": 5331
 					},
 					"mobile": {
 						"src": "/marketplace/bantera/contact-mobile.webp",
 						"width": 480,
-						"height": 8491
+						"height": 8521
 					}
 				},
 				{
@@ -9748,12 +9573,12 @@
 					"laptop": {
 						"src": "/marketplace/bantera/capabilities-laptop.webp",
 						"width": 1200,
-						"height": 5416
+						"height": 5337
 					},
 					"tablet": {
 						"src": "/marketplace/bantera/capabilities-tablet.webp",
 						"width": 820,
-						"height": 7484
+						"height": 7409
 					},
 					"mobile": {
 						"src": "/marketplace/bantera/capabilities-mobile.webp",
@@ -9821,8 +9646,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Wix Madefor Display",
-				"body": "Wix Madefor Text"
+				"heading": "Poppins",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -9859,12 +9684,12 @@
 					"laptop": {
 						"src": "/marketplace/nerapi/about-laptop.webp",
 						"width": 1200,
-						"height": 5263
+						"height": 5231
 					},
 					"tablet": {
 						"src": "/marketplace/nerapi/about-tablet.webp",
 						"width": 820,
-						"height": 7041
+						"height": 7091
 					},
 					"mobile": {
 						"src": "/marketplace/nerapi/about-mobile.webp",
@@ -9879,12 +9704,12 @@
 					"laptop": {
 						"src": "/marketplace/nerapi/service-laptop.webp",
 						"width": 1200,
-						"height": 5743
+						"height": 5721
 					},
 					"tablet": {
 						"src": "/marketplace/nerapi/service-tablet.webp",
 						"width": 820,
-						"height": 7052
+						"height": 7093
 					},
 					"mobile": {
 						"src": "/marketplace/nerapi/service-mobile.webp",
@@ -9899,17 +9724,17 @@
 					"laptop": {
 						"src": "/marketplace/nerapi/case-study-laptop.webp",
 						"width": 1200,
-						"height": 4573
+						"height": 4514
 					},
 					"tablet": {
 						"src": "/marketplace/nerapi/case-study-tablet.webp",
 						"width": 820,
-						"height": 6122
+						"height": 6157
 					},
 					"mobile": {
 						"src": "/marketplace/nerapi/case-study-mobile.webp",
 						"width": 480,
-						"height": 11051
+						"height": 11077
 					}
 				},
 				{
@@ -9919,12 +9744,12 @@
 					"laptop": {
 						"src": "/marketplace/nerapi/pricing-laptop.webp",
 						"width": 1200,
-						"height": 5375
+						"height": 5441
 					},
 					"tablet": {
 						"src": "/marketplace/nerapi/pricing-tablet.webp",
 						"width": 820,
-						"height": 7145
+						"height": 7295
 					},
 					"mobile": {
 						"src": "/marketplace/nerapi/pricing-mobile.webp",
@@ -9942,7 +9767,7 @@
 			"tagline": "Rooted in Indonesia, growing for the long term",
 			"summary": "Wreksa Group is a fictional Jakarta holding company with fourteen subsidiaries in consumer goods, logistics, property, agribusiness and renewable energy, presented with the gravity of an annual report. The template lets investors, partners, journalists and job seekers switch financial years, explore the portfolio, filter the report library, read board profiles and send a validated enquiry.",
 			"highlights": [
-				"Annual report layout: stately Merriweather headings, full-width photography and two-column text with bronze drop caps",
+				"Annual report layout: stately Baskervville headings, full-width photography and two-column text with bronze drop caps",
 				"Financial highlights band with a 2022 to 2026 year switcher that updates four numerals, a note and an SVG bar chart",
 				"Portfolio explorer: pillar cards with green, navy or bronze rules expanding into subsidiaries, stakes and founding years",
 				"Keyboard navigable history timeline from 1987 to 2026 that becomes a horizontal scroller on the iPad and phones",
@@ -9992,8 +9817,8 @@
 				}
 			],
 			"typography": {
-				"heading": "Merriweather",
-				"body": "Noto Sans"
+				"heading": "Baskervville",
+				"body": "Inter"
 			},
 			"stack": [
 				"Astro 7",
@@ -10031,17 +9856,17 @@
 					"laptop": {
 						"src": "/marketplace/wreksa/about-laptop.webp",
 						"width": 1200,
-						"height": 5091
+						"height": 5146
 					},
 					"tablet": {
 						"src": "/marketplace/wreksa/about-tablet.webp",
 						"width": 820,
-						"height": 6647
+						"height": 6706
 					},
 					"mobile": {
 						"src": "/marketplace/wreksa/about-mobile.webp",
 						"width": 480,
-						"height": 10476
+						"height": 10528
 					}
 				},
 				{
@@ -10051,17 +9876,17 @@
 					"laptop": {
 						"src": "/marketplace/wreksa/services-laptop.webp",
 						"width": 1200,
-						"height": 3584
+						"height": 3697
 					},
 					"tablet": {
 						"src": "/marketplace/wreksa/services-tablet.webp",
 						"width": 820,
-						"height": 5482
+						"height": 5560
 					},
 					"mobile": {
 						"src": "/marketplace/wreksa/services-mobile.webp",
 						"width": 480,
-						"height": 9433
+						"height": 9505
 					}
 				},
 				{
@@ -10071,17 +9896,17 @@
 					"laptop": {
 						"src": "/marketplace/wreksa/case-study-laptop.webp",
 						"width": 1200,
-						"height": 4363
+						"height": 4386
 					},
 					"tablet": {
 						"src": "/marketplace/wreksa/case-study-tablet.webp",
 						"width": 820,
-						"height": 6254
+						"height": 6255
 					},
 					"mobile": {
 						"src": "/marketplace/wreksa/case-study-mobile.webp",
 						"width": 480,
-						"height": 9220
+						"height": 9196
 					}
 				},
 				{
@@ -11464,7 +11289,7 @@
 				"Peel the stick: drag, tap or key the tear strip of a promo stick to reveal a code, kept in localStorage",
 				"Hydration calculator: weight, commute, exercise, sweat and a sample Jakarta heat table give sticks a day",
 				"30-day plan that picks the cheapest mix of pouches and boxes and adds it to the bag as a subscription",
-				"Flavour wall of tall stick cards in seven warm colours, pack renders drawn as original SVG",
+				"Flavour wall of tall stick cards in seven warm colours with names printed vertically, pack renders drawn as original SVG",
 				"Pack and plan picker with live price per stick and 15 percent off every 30 days, managed from the account",
 				"Shop filters kept in the URL, mini bag with free shipping progress and a four-step QRIS-ready checkout"
 			],
@@ -11530,7 +11355,7 @@
 					"laptop": {
 						"src": "/marketplace/reguk/home-laptop.webp",
 						"width": 1200,
-						"height": 6664
+						"height": 6553
 					},
 					"tablet": {
 						"src": "/marketplace/reguk/home-tablet.webp",
@@ -11550,17 +11375,17 @@
 					"laptop": {
 						"src": "/marketplace/reguk/shop-laptop.webp",
 						"width": 1200,
-						"height": 3549
+						"height": 3483
 					},
 					"tablet": {
 						"src": "/marketplace/reguk/shop-tablet.webp",
 						"width": 820,
-						"height": 5282
+						"height": 5237
 					},
 					"mobile": {
 						"src": "/marketplace/reguk/shop-mobile.webp",
 						"width": 480,
-						"height": 7938
+						"height": 7910
 					}
 				},
 				{
@@ -11570,17 +11395,17 @@
 					"laptop": {
 						"src": "/marketplace/reguk/product-laptop.webp",
 						"width": 1200,
-						"height": 3555
+						"height": 3481
 					},
 					"tablet": {
 						"src": "/marketplace/reguk/product-tablet.webp",
 						"width": 820,
-						"height": 5483
+						"height": 5430
 					},
 					"mobile": {
 						"src": "/marketplace/reguk/product-mobile.webp",
 						"width": 480,
-						"height": 7138
+						"height": 7105
 					}
 				},
 				{
@@ -11590,17 +11415,17 @@
 					"laptop": {
 						"src": "/marketplace/reguk/checkout-laptop.webp",
 						"width": 1200,
-						"height": 1696
+						"height": 1633
 					},
 					"tablet": {
 						"src": "/marketplace/reguk/checkout-tablet.webp",
 						"width": 820,
-						"height": 2545
+						"height": 2501
 					},
 					"mobile": {
 						"src": "/marketplace/reguk/checkout-mobile.webp",
 						"width": 480,
-						"height": 3662
+						"height": 3634
 					}
 				},
 				{
@@ -11610,17 +11435,17 @@
 					"laptop": {
 						"src": "/marketplace/reguk/hydration-laptop.webp",
 						"width": 1200,
-						"height": 3460
+						"height": 3388
 					},
 					"tablet": {
 						"src": "/marketplace/reguk/hydration-tablet.webp",
 						"width": 820,
-						"height": 5396
+						"height": 5355
 					},
 					"mobile": {
 						"src": "/marketplace/reguk/hydration-mobile.webp",
 						"width": 480,
-						"height": 7730
+						"height": 7706
 					}
 				}
 			],
@@ -13145,6 +12970,174 @@
 				}
 			],
 			"liveUrl": "https://templates.weaveward.com/takar/"
+		},
+		{
+			"slug": "gincora",
+			"name": "Gincora",
+			"category": "e-commerce",
+			"tagline": "Eye-popping colour, made to show",
+			"summary": "Gincora is a fictional Jakarta colour brand that mixes bold lip, cheek and eye colour in a Kemang lab: 48 shades built for Indonesian undertones and tested on 30 skin tones. The template lets shoppers browse a wall of real-texture swatches, dim it by undertone and formula, try shades on three sample models, find their undertone and check out with Indonesian couriers and payments.",
+			"highlights": [
+				"Shade wall of 48 swatch tiles in 8, 6 or 4 columns, each shade laid over a photographed cream texture, with names on tap",
+				"Undertone, formula, finish, family and price filters dim tiles instead of removing them, all kept in the URL",
+				"Try-on simulation: lip or cheek tint on light, medium and deep sample models via blend modes, with an intensity slider",
+				"Swatch arm strip, shade picker that dims by undertone and reviews filtered by skin tone with wear hours",
+				"Three-question shade finder that saves your undertone and builds a shortlist of two shades per family",
+				"Bag drawer with shade chips and a complete-the-look liner, GINCORA20 promo and a four-step QRIS-ready checkout"
+			],
+			"palette": [
+				{
+					"name": "White",
+					"hex": "#FFFFFF",
+					"role": "Page ground, cards and the header"
+				},
+				{
+					"name": "Ink",
+					"hex": "#141414",
+					"role": "Text, headlines, selected filters and hairline accents"
+				},
+				{
+					"name": "Lipstick red",
+					"hex": "#D7263D",
+					"role": "Primary buttons, the second tone in headlines and active nav"
+				},
+				{
+					"name": "Blush",
+					"hex": "#FBC7D5",
+					"role": "The promo bar, the newsletter band and small badges"
+				},
+				{
+					"name": "Cobalt",
+					"hex": "#11548F",
+					"role": "Links, secondary buttons and focus rings"
+				},
+				{
+					"name": "Mist",
+					"hex": "#F4F4F4",
+					"role": "Photo grounds, panels and sheets"
+				},
+				{
+					"name": "Grey",
+					"hex": "#5E5E5E",
+					"role": "Secondary text"
+				}
+			],
+			"typography": {
+				"heading": "Playfair Display",
+				"body": "Poppins"
+			},
+			"stack": [
+				"Astro 7",
+				"TypeScript",
+				"CSS custom properties",
+				"CSS mix-blend-mode",
+				"localStorage",
+				"@astrojs/sitemap",
+				"Fontsource"
+			],
+			"pages": [
+				{
+					"key": "home",
+					"name": "Home",
+					"path": "/",
+					"laptop": {
+						"src": "/marketplace/gincora/home-laptop.webp",
+						"width": 1200,
+						"height": 6239
+					},
+					"tablet": {
+						"src": "/marketplace/gincora/home-tablet.webp",
+						"width": 820,
+						"height": 8765
+					},
+					"mobile": {
+						"src": "/marketplace/gincora/home-mobile.webp",
+						"width": 480,
+						"height": 11077
+					}
+				},
+				{
+					"key": "shop",
+					"name": "Shop, shade wall",
+					"path": "/shop/",
+					"laptop": {
+						"src": "/marketplace/gincora/shop-laptop.webp",
+						"width": 1200,
+						"height": 1673
+					},
+					"tablet": {
+						"src": "/marketplace/gincora/shop-tablet.webp",
+						"width": 820,
+						"height": 2675
+					},
+					"mobile": {
+						"src": "/marketplace/gincora/shop-mobile.webp",
+						"width": 480,
+						"height": 3674
+					}
+				},
+				{
+					"key": "product",
+					"name": "Product",
+					"path": "/products/gincora-matte-liquid/",
+					"laptop": {
+						"src": "/marketplace/gincora/product-laptop.webp",
+						"width": 1200,
+						"height": 5791
+					},
+					"tablet": {
+						"src": "/marketplace/gincora/product-tablet.webp",
+						"width": 820,
+						"height": 9000
+					},
+					"mobile": {
+						"src": "/marketplace/gincora/product-mobile.webp",
+						"width": 480,
+						"height": 10702
+					}
+				},
+				{
+					"key": "checkout",
+					"name": "Checkout",
+					"path": "/checkout/",
+					"laptop": {
+						"src": "/marketplace/gincora/checkout-laptop.webp",
+						"width": 1200,
+						"height": 1524
+					},
+					"tablet": {
+						"src": "/marketplace/gincora/checkout-tablet.webp",
+						"width": 820,
+						"height": 2127
+					},
+					"mobile": {
+						"src": "/marketplace/gincora/checkout-mobile.webp",
+						"width": 480,
+						"height": 2949
+					}
+				},
+				{
+					"key": "shade-finder",
+					"name": "Shade finder",
+					"path": "/shade-finder/",
+					"laptop": {
+						"src": "/marketplace/gincora/shade-finder-laptop.webp",
+						"width": 1200,
+						"height": 2019
+					},
+					"tablet": {
+						"src": "/marketplace/gincora/shade-finder-tablet.webp",
+						"width": 820,
+						"height": 3287
+					},
+					"mobile": {
+						"src": "/marketplace/gincora/shade-finder-mobile.webp",
+						"width": 480,
+						"height": 4992
+					}
+				}
+			],
+			"liveUrl": "https://templates.weaveward.com/gincora/"
 		}
 	]
 }

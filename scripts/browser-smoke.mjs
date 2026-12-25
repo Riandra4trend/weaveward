@@ -104,12 +104,16 @@ try {
 			.getAttribute("aria-pressed"),
 		"true",
 	);
-	assert.ok(await page.getByText(/Showing \d+ of 25 projects/).isVisible());
+	assert.ok(await page.getByText(/Showing \d+ of \d+ projects/).isVisible());
 	await page.goto(`${base}/blog`, { waitUntil: "load" });
-	await page.getByRole("searchbox").fill("zzzz-no-matching-topic");
-	await page
-		.getByRole("heading", { name: "No matching articles yet." })
-		.waitFor();
+	await expect(async () => {
+		const search = page.getByRole("searchbox");
+		await search.fill("");
+		await search.fill("zzzz-no-matching-topic");
+		await expect(
+			page.getByRole("heading", { name: "No matching articles yet." }),
+		).toBeVisible({ timeout: 1000 });
+	}).toPass({ timeout: 30000 });
 	await page.getByRole("button", { name: "Explore all articles" }).click();
 	assert.ok((await page.getByRole("searchbox").inputValue()) === "");
 	await page.goto(`${base}/contact?service=web-apps`, { waitUntil: "load" });

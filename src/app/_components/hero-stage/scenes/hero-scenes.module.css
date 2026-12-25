@@ -107,6 +107,11 @@
 	animation: cvWalk 5s ease-in-out infinite;
 }
 
+.cvBox {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
 .cvBoxNew {
 	transform-box: fill-box;
 	transform-origin: center;
@@ -266,6 +271,10 @@
 	animation: blink 2.4s ease-in-out infinite;
 }
 
+.iotWindowA {
+	animation-delay: 0s;
+}
+
 .iotWindowB {
 	animation-delay: -0.8s;
 }
@@ -301,6 +310,10 @@
 	animation: ping 2.8s ease-out infinite;
 }
 
+.iotPingA {
+	animation-delay: 0s;
+}
+
 .iotPingB {
 	animation-delay: 0.9s;
 }
@@ -318,6 +331,10 @@
 	fill: var(--cyan);
 	opacity: 0;
 	animation: iotPacketA 2.8s ease-in-out infinite;
+}
+
+.iotPacketA {
+	animation-delay: 0s;
 }
 
 .iotPacketB {
@@ -451,6 +468,10 @@
 	animation: aiDot 4.4s ease-in-out infinite;
 }
 
+.aiDotA {
+	animation-delay: 0s;
+}
+
 .aiDotB {
 	animation-delay: 0.15s;
 }
@@ -463,6 +484,10 @@
 	fill: var(--brand);
 	opacity: 0.35;
 	animation: aiChipA 4.4s linear infinite;
+}
+
+.aiChipA {
+	animation-delay: 0s;
 }
 
 .aiChipB {
@@ -478,6 +503,10 @@
 	transform-box: fill-box;
 	transform-origin: left center;
 	animation: aiLineA 4.4s ease-out infinite;
+}
+
+.aiLineA {
+	animation-delay: 0s;
 }
 
 .aiLineB {
@@ -779,6 +808,10 @@
 	animation: grow 4s ease-out infinite;
 }
 
+.webKpiA {
+	animation-delay: 0s;
+}
+
 .webKpiB {
 	animation-delay: 0.2s;
 }
@@ -825,6 +858,10 @@
 	transform-box: fill-box;
 	transform-origin: bottom;
 	animation: rise 4s ease-out infinite;
+}
+
+.webBarA {
+	animation-delay: 0s;
 }
 
 .webBarB {
